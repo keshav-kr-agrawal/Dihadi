@@ -1,12 +1,12 @@
 {
- "pages": 2,
- "figures": 36,
+ "pages": 3,
+ "figures": 48,
  "in_its_row": {
-  "Docling": 36,
-  "Patram 1.5": 36
+  "Docling": 42,
+  "Patram 1.5": 48
  },
  "on_the_page": {
-  "Docling": 36,
-  "Patram 1.5": 36
+  "Docling": 47,
+  "Patram 1.5": 48
  }
 }
