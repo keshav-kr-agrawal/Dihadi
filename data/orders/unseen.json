@@ -278,5 +278,64 @@
   ],
   "source": "https://github.com/peopleandlaws/minimum-wages-india",
   "sha256": "bc13834f09d45fca08fa8039b9be78786667fadfd779f1dd1832c6f357fb2cc8"
+ },
+ {
+  "id": "andhra-pradesh_2025-04",
+  "state": "Andhra Pradesh",
+  "set": "new layout",
+  "signed": "2025-04-07",
+  "pages": [
+   18,
+   20,
+   22,
+   23
+  ],
+  "also": [
+   1
+  ],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "f8699b4c9ceaac668867442763af189e70647a01f910e483c25d0cc72339fcb1"
+ },
+ {
+  "id": "telangana_2026-06",
+  "state": "Telangana",
+  "set": "new layout",
+  "signed": "2026-05-30",
+  "pages": [
+   2
+  ],
+  "also": [
+   1
+  ],
+  "source": "https://simpliance.in/download/file/dXBsb2Fkcy9nb3Z0bm90aWZpY2F0aW9uL1RoZSBUZWxhbmdhbmEgTWluaW11bSBXYWdlcyAgTm90aWZpY2F0aW9uIChKdW5lMjAyNikucGRm",
+  "sha256": "9607b5ae1a93f9c5b9d14df6f9fb796415b2d4de44d659a3edec392fcfeb01b2"
+ },
+ {
+  "id": "tripura_2026-10",
+  "state": "Tripura",
+  "set": "next issue",
+  "signed": "2026-12-08",
+  "pages": [
+   1,
+   8,
+   15,
+   17,
+   33
+  ],
+  "also": [],
+  "source": "https://ascent-hr.com/wp-content/uploads/2026/12/Tripura_revision-of-minimum-wages-and-VDA-for-various-employments.pdf",
+  "sha256": "032b6f0cf27443cf9c6e27410c2f4ed68270d992dc3cd67c0a0091f5b29c4c22"
+ },
+ {
+  "id": "meghalaya_2026-10",
+  "state": "Meghalaya",
+  "set": "next issue",
+  "signed": "2026-10-08",
+  "pages": [
+   1
+  ],
+  "also": [],
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Meghalaya_-Revised-Minimum-Wages-Rates-effective-from-1st-October2026.pdf",
+  "sha256": "c23ded4522f4a2867b01403d7c7f9d12fddf5cfa73f1563a8c10a1d7780bdb9e"
  }
 ]

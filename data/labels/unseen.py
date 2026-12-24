@@ -70,6 +70,23 @@ add("rajasthan_2023-01", 3, "2023-01-01", [(U, None, None, 7410, 285)])
 add("rajasthan_2023-01", 4, "2023-01-01", [(S, None, None, 7722, 297), (K, None, None, 8034, 309)])
 add("rajasthan_2023-01", 5, "2023-01-01", [(H, None, None, 9334, 359)])
 
+# Second blind test. Labelled after the rules had been corrected on everything above, and before any reader saw these.
+AP, V = "andhra-pradesh_2025-04", 8710
+for z, v in (("Zone I", (4520, 4102, 3886, 3700)), ("Zone II", (4302, 3886, 3757, 3370))):
+    add(AP, 18, "2025-04-01", [(c, b, V, b + V, None) for c, b in zip((K, S + " a", S + " b", U), v)], scope="Shops and Commercial Establishments", zone=z)
+add(AP, 20, "2025-04-01", [(K, 4938, V, 13648, None), (S, 4102, V, 12812, None), (U, 3370, V, 12080, None)], scope="Construction")
+add(AP, 22, "2025-04-01", [(H, 6050, 8438, 14488, None), (K, 4783, 8438, 13221, None), (K, 4456, 8438, 12894, None), (K, 4265, 8438, 12703, None), (S, 3734, 8438, 12172, None), (U, 3263, 8438, 11701, None)], scope="Metal Foundries")
+add(AP, 23, "2025-04-01", [(H, 10322, 12624, 22946, None), (K, 8322, 10182, 18504, None), (S, 6822, 8364, 15186, None), (U, 5822, 7117, 12939, None)], scope="Factory")
+for i, z in enumerate(("Zone I", "Zone II", "Zone III")):
+    add("telangana_2026-06", 2, "2026-06-01", [(c, None, None, m - 1000 * i, None) for c, m in ((U, 16000), (S, 17000), (K, 18500), (H, 20000))], zone=z)
+TR = "tripura_2026-10"  # two allowances are printed, the previous and the present one, so neither is labelled
+add(TR, 1, "2026-10-01", [(K, 8739, None, 9959, None), (S, 7814, None, 8905, None), (U, 7123, None, 8118, None)], scope="Shops and Establishments")
+add(TR, 8, "2026-10-01", [(K, 11797, None, 13444, None), (S, 10721, None, 12191, None), (U, 10032, None, 11433, None)], scope="Private Security Guard")
+add(TR, 15, "2026-10-01", [(K, 7836, None, 8930, None), (S, 7428, None, 8465, None), (U, 7021, None, 8002, None)], scope="Petrol Pump")
+add(TR, 17, "2026-10-01", [(H, 19453, None, 22170, None), (K, 9323, None, 10625, None), (S, 8064, None, 9190, None), (U, 7829, None, 8922, None)], scope="Mechanical Workshops")
+add(TR, 33, "2026-10-01", [(H, 447, None, None, 510), (K, 391, None, None, 446), (S, 336, None, None, 383), (U, 292, None, None, 333)], scope=WORK, period="day")
+add("meghalaya_2026-10", 1, "2026-10-01", [(U, 525, 39, None, 564), (S, 565, 43, None, 608), (K, 605, 45, None, 650), (H, 645, 48, None, 693)], period="day")
+
 for f in F:  # every printed sum must hold in the labels themselves
     t = f["month"] if f["base_period"] == "month" else f["day"]
     if f["base"] and f["da"]:

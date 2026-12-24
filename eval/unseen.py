@@ -2,7 +2,8 @@
 
 The labels were made and committed before any reader saw these pages. The blind scores use the code exactly as it
 stood before those pages were scored: commit 2647487 for the English orders, 0abeda7 for the Hindi ones, whose
-code was written on Haryana, Uttar Pradesh and Jharkhand only. Every later score is not blind.
+code was written on Haryana, Uttar Pradesh and Jharkhand only. The rules were then corrected on all of these, and
+tested blind a second time on four more orders, with commit 28f36b3. Every later score is not blind.
 
   python eval/unseen.py --blind    the blind scores, with the old code taken from the repository's history
   python eval/unseen.py            the code as it is now
@@ -19,9 +20,10 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).parents[1]
 READ = "Extract all text from this page."
-BLIND = {"english": "2647487", "hindi": "0abeda7"}
+BLIND = {"english": "2647487", "hindi": "0abeda7", "new layout": "28f36b3", "next issue": "28f36b3"}
 FIELDS = ("base", "da", "month", "day")
-SETS = {"english": "English orders", "hindi work": "Hindi orders the code was written on", "hindi": "Hindi orders kept apart"}
+SETS = {"english": "English orders", "hindi work": "Hindi orders the code was written on", "hindi": "Hindi orders kept apart",
+        "new layout": "Second test: states and layouts new to the corrected code", "next issue": "Second test: the next issue of orders it knows"}
 
 
 def norm(s: str) -> str:
@@ -68,7 +70,7 @@ def blind(reader: str, show: int) -> int:
                 continue
             subprocess.run(["tar", "-x", "-C", d], input=old.stdout, check=True)
             print(f"\nBlind, with the code of commit {commit}", flush=True)
-            bad |= subprocess.run([sys.executable, __file__, "--set", s, "--code", d, "--reader", reader, "--show", str(show), "--save", f"unseen_blind_{s}" + ("_docling" if reader == "docling" else "")]).returncode
+            bad |= subprocess.run([sys.executable, __file__, "--set", s, "--code", d, "--reader", reader, "--show", str(show), "--save", f"unseen_blind_{s.replace(' ', '_')}" + ("_docling" if reader == "docling" else "")]).returncode
     return bad
 
 

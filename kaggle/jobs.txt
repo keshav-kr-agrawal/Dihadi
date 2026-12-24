@@ -5,6 +5,8 @@ eval/altered_pages.py --live
 eval/unseen.py --live
 eval/direct.py --live
 eval/flat.py --live
+eval/unseen.py --live --show 0
+eval/flat.py  --live
 eval/direct.py  --live
 eval/tablevqa.py --n 100 --live
 eval/all_pages.py --live
