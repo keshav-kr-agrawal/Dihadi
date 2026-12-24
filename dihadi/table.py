@@ -89,7 +89,32 @@ def guess_header_rows(grid: list[list[Cell]]) -> int:
     return max(n, 1) if len(grid) > 1 else 0
 
 
+def _too_tall(rows: list[list[tuple[str, int, int, bool]]]) -> list[list[tuple[str, int, int, bool]]]:
+    """Mend a heading cell marked taller than it is printed.
+
+    It shows as a second heading row that sticks out past the table by exactly the cells that were pushed aside.
+    The width is taken from the plain rows below. Cells are shortened from the right until the row fits.
+    """
+    plain = [sum(c[2] for c in r) for r in rows if r and all(c[1] == 1 for c in r)]
+    if len(rows) < 4 or not plain or len(rows[0]) < 2:
+        return rows
+    width = max(set(plain), key=plain.count)
+    tall = [i for i, c in enumerate(rows[0]) if c[1] > 1]
+    out = sum(rows[0][i][2] for i in tall) + sum(c[2] for c in rows[1]) - width
+    if out <= 0 or sum(c[2] for c in rows[0]) != width or plain.count(width) < 2:
+        return rows
+    first = list(rows[0])
+    for i in reversed(tall):
+        if out <= 0:
+            break
+        text, _, cs, head = first[i]
+        first[i] = (text, 1, cs, head)
+        out -= cs
+    return [first, *rows[1:]] if out == 0 else rows
+
+
 def _expand(rows: list[list[tuple[str, int, int, bool]]]) -> list[list[Cell]]:
+    rows = _too_tall(rows)
     grid: list[dict[int, Cell]] = [{} for _ in rows]
     for ri, row in enumerate(rows):
         ci = 0
