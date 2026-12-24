@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 
 from .hindi import english
 from .table import Cell, Table, is_value, number
@@ -170,7 +170,9 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
     out: list[Rate] = []
     page_eff = effective_date(page_text)
     page_work = work_named(page_text)
+    area = ""
     for ti, t in enumerate(tables):
+        area = _area_above(t) or area
         cat_col = _category_column(t)
         if cat_col is None:
             continue
@@ -180,6 +182,9 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
             cells = [x for x in (r[c].text for r in t.body if c < len(r)) if x.strip()]
             if cells and sum(_sum(x) is not None for x in cells) * 2 > len(cells):
                 roles[c] = ("total", (roles[c] or ("", ""))[1] or "sum")
+        titled = _TITLE.search(english(t.before))
+        if titled and len({r[1] for r in roles.values() if r and r[1]}) < 2:  # 'Monthly rates' right above the table
+            roles = {c: r and (r[0], "month" if titled[1].lower().endswith(("month", "monthly")) else "day") for c, r in roles.items()}
         _parts_are_not_totals(roles, heads)
         totals = [c for c, r in roles.items() if r and r[0] == "total"]
         near = effective_date(t.before)
@@ -188,10 +193,11 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
             _start_that_adds_up(t, cols)
         stacked = [cols["stack"] for _, _, cols in blocks if "stack" in cols]
         below: dict[int, list[list[Cell]]] = {}
-        for r in t.body:
+        body = [q for r in t.body for q in _one_worker_each(r, cat_col)]
+        for r in body:
             if cat_col < len(r):
                 below.setdefault(r[cat_col].row, []).append(r)
-        for r in t.body:
+        for r in body:
             if cat_col >= len(r) or stacked and r is not below[r[cat_col].row][0]:
                 continue
             label = r[cat_col].text
@@ -201,9 +207,12 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
             grades, mates = re.findall(r"\(\s*([a-d])\s*\)", english(label), re.I), below[r[cat_col].row]
             if len(grades) > 1 and len(grades) == len(mates):  # 'Semi-skilled (A) (B)' beside two rows of figures
                 cat = category(re.sub(r"\(\s*[a-d]\s*\)", "", english(label), flags=re.I)) + " " + grades[[x is r for x in mates].index(True)].lower()
-            scope = _scope(r, cat_col, heads) or page_work
+            row_scope = _scope(r, cat_col, heads) or page_work
             before: Rate | None = None
             for eff, zone, cols in blocks:
+                group = _GROUP.search(heads[min(c for k, c in cols.items() if isinstance(c, int))]) if any(isinstance(c, int) for c in cols.values()) else None
+                scope = " ".join(x for x in (row_scope, group and group[1]) if x)
+                zone = zone or area
                 rate = Rate(cat, label, scope=scope, zone=zone)
                 if set(cols) & {"stack"}:
                     # Monthly over daily, inside one cell or in rows that share the worker's cell.
@@ -277,6 +286,28 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
                     rate.doubts.append("The order prints the parts of the wage but no total.")
                 out.append(rate)
     return out
+
+
+_TITLE = re.compile(r"\b(per day|daily|per month|monthly)\s*(?:rates?|wages?|minimum wages?)?\W*$", re.I)
+_GROUP = re.compile(r"['\"‘’“”]([कखगघ])['\"‘’“”]?\s*श्रेणी")  # Jharkhand sorts employments into groups क and ख
+
+
+def _area_above(t: Table) -> str:
+    """The one area named in the text above a table: '"A" category areas shall be paid ...'."""
+    found = {z for m in re.finditer(r"\b(?:zone|area)\W{0,3}(?:iv|iii|ii|i|[A-D])\b", english(t.before)) if (z := _zone(m[0]))}
+    return found.pop() if len(found) == 1 else ""
+
+
+def _one_worker_each(r: list[Cell], cat_col: int) -> list[list[Cell]]:
+    """'Semi-skilled (A) (B)' with two figures in every cell of the row is two rows. Each keeps the printed cell it is in."""
+    if cat_col >= len(r):
+        return [r]
+    n = len(re.findall(r"\(\s*[a-d]\s*\)", english(r[cat_col].text), re.I))
+    cells = [re.findall(r"\d[\d,]*(?:\.\d+)?", c.text) for c in r]
+    filled = [k for k, v in enumerate(cells) if k > cat_col and v]
+    if n < 2 or r[cat_col].rowspan > 1 or not filled or any(len(cells[k]) != n for k in filled):
+        return [r]
+    return [[replace(c, text=cells[k][i]) if k in filled else c for k, c in enumerate(r)] for i in range(n)]
 
 
 def _start_that_adds_up(t: Table, cols: dict) -> None:

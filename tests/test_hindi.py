@@ -27,3 +27,11 @@ def test_a_hindi_table():
 
 def test_english_is_left_alone():
     assert english("Total V.D.A. per month") == "Total V.D.A. per month"
+
+
+def test_two_grades_in_one_row_and_an_area_above_the_table():
+    one = '<table><tr><th>श्रेणी</th><th>न्यूनतम वेतन प्रति माह</th></tr><tr><td>कुशल (ए) (बी)</td><td>100.00\n200.00</td></tr></table>'
+    assert [(r.category, r.month) for r in read_rates(parse_tables(one), one)] == [("skilled a", 100), ("skilled b", 200)]
+    t = '"B" श्रेणी के क्षेत्र ("A" श्रेणी को छोड़कर) हेतु <u>मासिक दरें</u>' + '<table><tr><th>कोटि</th><th>\'क\' श्रेणी के नियोजन हेतु दैनिक दरें कुल</th></tr><tr><td>कुशल</td><td>13050</td></tr></table>'
+    r, = read_rates(parse_tables(t), t)
+    assert (r.zone, r.scope, r.month, r.day) == ("Area B", "क", 13050, None)
