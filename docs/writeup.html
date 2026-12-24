@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Dihadi: the wage order, read and checked</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:15mm 17mm}
+body{font:400 10.2pt/1.42 "Anek Devanagari",sans-serif;color:#1a1512;margin:0;font-variant-numeric:tabular-nums}
+h1{font-size:23pt;font-weight:800;line-height:1.1;margin:0 0 3mm}h2{font-size:12.5pt;font-weight:800;margin:5mm 0 1.2mm;break-after:avoid}
+p{margin:0 0 2mm}table{border-collapse:collapse;width:100%;margin:2mm 0 3mm;break-inside:avoid}
+td,th{text-align:left;padding:1.1mm 0 .6mm;border-bottom:.3mm solid #1a151226;font-weight:400}th{color:#6a5f55}
+td+td,th+th{text-align:right;padding-left:5mm;white-space:nowrap}b{font-weight:600}.wait{background:#ffe48a}
+</style></head><body>
+<h1>Dihadi: the wage order, read and checked</h1>
+<p>Track 2, Read, then retrieve. Code, data and recorded readings: github.com/keshav-kr-agrawal/Dihadi</p>
+
+<h2>Problem</h2>
+<p>A worker in Delhi is paid ₹600 a day. The legal rate is on a government order: a scanned page, in English, full of tables. All nine Delhi orders we collected, from 2020 to 2025, also warn that a "case of tampering with the order has come to our notice". So the worker needs two things: the right figure, and a reason to trust the page it came from.</p>
+
+<h2>Approach</h2>
+<p>Dihadi takes the question in Hindi, Hinglish or English, finds the order for that place and date, and answers "₹110 a day short" with the printed cell marked on the scan. It says "below the rate on this order", never "illegal". If it holds no order for a place, it says so and gives no rate.</p>
+<p><b>Patram 1.5 reads.</b> It turns each page into text with HTML tables. <b>Code does the rest.</b> It rebuilds merged cells, assigns each figure to a worker, area and start date, and then checks the page against itself: old rate + allowance = new rate, and month ÷ 26 = day. It also checks each order against the ones before and after it. A figure that fails is flagged, not vouched for.</p>
+<p>We first planned to have Patram write queries over the tables. On 100 public TableVQA-Bench questions that scored 56, against 63 when Patram answered from the picture (8-bit model; 95% interval for the change −17 to +3). We had set +8 as the bar beforehand, so we dropped it.</p>
+
+<h2>Results</h2>
+<table><tr><th>Orders the code was written on: 41 orders, 52 pages</th><th>Docling</th><th>Patram 1.5</th></tr>
+<tr><td>Printed figures found on the page (1,159)</td><td>99.5%</td><td>100%</td></tr>
+<tr><td>Figures given to the right worker, area and period (1,171)</td><td>86.2%</td><td>100%</td></tr></table>
+<p>These pages are not a blind test: the table code was corrected until every figure was right, using Patram's output. The second row therefore favours Patram. The fair test is the next one.</p>
+<p class="wait">UNSEEN ORDERS: 19 orders, labelled and code frozen before any reader saw them. Waiting for the readings.</p>
+<table><tr><th>Altered scans: one digit changed on each of 44 Delhi pages</th><th>First run</th><th>After the fix</th></tr>
+<tr><td>Altered figure flagged</td><td>42 of 44</td><td>44 of 44</td></tr>
+<tr><td>False alarms on 59 untouched rows</td><td>0</td><td>0</td></tr></table>
+<p>Patram read all 44 false figures exactly as printed, so better reading alone would not help. The arithmetic catches them. In the two misses, Patram had marked heading cells as taller than they are and the daily rate was taken for a monthly one.</p>
+<p>The same check flags a genuine order. Delhi's October 2024 page prints ₹21,927 for matriculates. Its own sum gives ₹21,917, and the next order starts from ₹21,917.</p>
+<p class="wait">PATRAM ASKED DIRECTLY, CROPPED AND BLURRED PAGES, SEARCH, TABLEVQA-BENCH: waiting for the readings.</p>
+
+<h2>Failures</h2>
+<p><b>No sums, no check.</b> Orders from the Andamans, Jammu and Kashmir, Mizoram and Sikkim print only final rates. A changed digit there goes unnoticed. We tried every possible single-digit change on the labels: all are caught for Delhi, the Centre, Odisha, Meghalaya, Assam, Punjab and Daman, 82 to 88% for West Bengal, Chandigarh and Nagaland, and none for those four.</p>
+<p><b>A careful forger can pass.</b> Someone who changes the allowance, the total and the daily rate together leaves a page that adds up. Only the neighbouring orders can catch that. On the Delhi labels they caught 9,320 of 11,454 such forgeries. But when the allowance was changed on the newest order, which has no later one to compare with, they caught none of 461.</p>
+<p><b>Our labels were read by eye</b> from the page pictures, and most of the newest orders came from HR and news sites that repost them.</p>
+
+<h2>Next steps</h2>
+<p>Get orders straight from each labour department, add the Hindi-language states, and test the answers with workers.</p>
+</body></html>
