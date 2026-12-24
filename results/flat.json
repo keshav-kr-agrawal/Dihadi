@@ -2784,8 +2784,8 @@
   "figures": 183,
   "in_its_row": 0,
   "right_worker": 87,
-  "checked_right_worker": 84,
-  "checked_rows": 32,
+  "checked_right_worker": 0,
+  "checked_rows": 0,
   "checked_wrong": 0,
   "extra": 32,
   "wrong": [
@@ -4625,8 +4625,8 @@
   "figures": 198,
   "in_its_row": 1,
   "right_worker": 73,
-  "checked_right_worker": 34,
-  "checked_rows": 21,
+  "checked_right_worker": 2,
+  "checked_rows": 1,
   "checked_wrong": 0,
   "extra": 39,
   "wrong": [
@@ -6606,8 +6606,8 @@
   "figures": 75,
   "in_its_row": 0,
   "right_worker": 42,
-  "checked_right_worker": 60,
-  "checked_rows": 29,
+  "checked_right_worker": 51,
+  "checked_rows": 26,
   "checked_wrong": 0,
   "extra": 22,
   "wrong": [
@@ -7657,11 +7657,11 @@
  "third": {
   "figures": 205,
   "in_its_row": 0,
-  "right_worker": 89,
-  "checked_right_worker": 76,
-  "checked_rows": 96,
-  "checked_wrong": 27,
-  "extra": 82,
+  "right_worker": 109,
+  "checked_right_worker": 95,
+  "checked_rows": 87,
+  "checked_wrong": 0,
+  "extra": 81,
   "wrong": [
    [
     "karnataka_2025-04",

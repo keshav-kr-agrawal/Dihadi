@@ -31,15 +31,15 @@ python evaluate.py
 | 41 orders the code was written on, 1,171 figures in the right place | Patram 100%, Docling 86.6% | no |
 | Unseen English orders, 320 figures | read 100%, placed 26.2% | yes |
 | Unseen Hindi orders, 198 figures | read 100%, placed 3.0% | yes |
-| Rules corrected on those, then two new states, 75 figures | read 100%, placed 0% | yes |
 | Rules corrected on those, then the next issue of a known order, 34 figures | read 100%, placed 100% | yes |
-| The same four sets with today's rules | placed 99.4%, 98.0%, 100%, 100% | no |
-| Rules find nothing, so Patram lists the rates and the page checks them: two new states | 80% to the right class of worker, no wrong wage | no |
+| Rules corrected on those, then two new states, 75 figures | read 100%, placed 0%, no wrong wage given | yes |
+| Rules corrected on those, then two more new states, 205 figures | read 100%, placed 12.7%, a wrong wage in 43 of 120 rows | yes |
+| The same five sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, no wrong wage | no |
 | One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms | no |
 | Patram asked directly, handed the right page, 101 questions | 48 right rates, or 25 when it may decline; Dihadi 101 | no |
 | 147 questions we wrote the way workers ask | 147 right, no invented rates | no |
 
-"Placed" means the right worker, area, date and column. The blind scores run the old code from this repository's history, so clone it in full, not with `--depth 1`.
+"Placed" means the right worker, area, date and column. So a known layout can be trusted, and a new one needs a person to look at the marked cell. The blind scores run the old code from this repository's history, so clone it in full, not with `--depth 1`.
 
 The last rows, on public benchmarks, go here once the readings are in.
 

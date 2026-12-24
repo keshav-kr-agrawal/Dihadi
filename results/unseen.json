@@ -5,6 +5,8 @@
   "on_page": 320,
   "in_its_row": 318,
   "right_worker": 318,
+  "rows": 112,
+  "wrong_wage": 0,
   "extra": 0,
   "wrong": [
    [
@@ -35,6 +37,8 @@
   "on_page": 183,
   "in_its_row": 183,
   "right_worker": 183,
+  "rows": 60,
+  "wrong_wage": 0,
   "extra": 0,
   "wrong": []
  },
@@ -44,6 +48,8 @@
   "on_page": 198,
   "in_its_row": 194,
   "right_worker": 194,
+  "rows": 56,
+  "wrong_wage": 0,
   "extra": 0,
   "wrong": [
    [
@@ -94,6 +100,8 @@
   "on_page": 75,
   "in_its_row": 75,
   "right_worker": 75,
+  "rows": 33,
+  "wrong_wage": 0,
   "extra": 0,
   "wrong": []
  },
@@ -103,7 +111,111 @@
   "on_page": 34,
   "in_its_row": 34,
   "right_worker": 34,
+  "rows": 17,
+  "wrong_wage": 0,
   "extra": 0,
   "wrong": []
+ },
+ "third": {
+  "pages": 6,
+  "figures": 205,
+  "on_page": 205,
+  "in_its_row": 196,
+  "right_worker": 205,
+  "rows": 157,
+  "wrong_wage": 0,
+  "extra": 9,
+  "wrong": [
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    15638,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    14738,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    13788,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    15288,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    14338,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    13438,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    14888,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    13988,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    13038,
+    null
+   ]
+  ]
  }
 }

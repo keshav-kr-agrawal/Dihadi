@@ -20,7 +20,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
-from unseen import FIELDS, READ, SETS, compare, compare_loosely, figures  # noqa: E402
+from unseen import FIELDS, READ, SETS, compare, compare_loosely, figures, same  # noqa: E402
 
 from dihadi import pages  # noqa: E402
 from dihadi.hindi import english  # noqa: E402
@@ -44,12 +44,6 @@ def rates(reply: str) -> tuple[list[Rate], list]:
             out.append(Rate(cat, c[0], str(d[0]) if d else None, amount(c[7]), amount(c[6]), amount(c[4]), da=amount(c[5]), scope=c[2],
                             zone=_zone(english(c[1])) or (f"Area {where[1].upper()}" if where else c[1])))
     return out, rows
-
-
-def same(f: dict, g: Rate) -> bool:
-    """The wage shown is a printed total for this class of worker. A daily rate may differ in its paise."""
-    return f["category"].split()[0] == g.category.split()[0] and all(
-        getattr(g, k) is None or f[k] is None or abs(getattr(g, k) - f[k]) < (1 if k == "day" else 0.01) for k in ("month", "day"))
 
 
 def main():

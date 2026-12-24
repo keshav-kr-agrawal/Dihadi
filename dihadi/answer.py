@@ -130,6 +130,13 @@ class Book:
             want = getattr(q, k)
             if want:
                 rows = [x for x in rows if want.lower() in getattr(x[2], k).lower()] or rows
+        same: dict[tuple, set] = {}
+        for _, _, r in rows:
+            same.setdefault((r.zone, r.scope, r.label), set()).add((r.month, r.day))
+        if any(len(v) > 1 for v in same.values()):  # one description, two rates: at least one was misplaced
+            return Answer("doubtful", "इस आदेश से एक ही काम की दो अलग दरें पढ़ी गईं, इसलिए दिहाड़ी यह दर पक्की नहीं बता सकती। पन्ना खुद देखें।",
+                          "Two different rates were read for the same work on this order, so Dihadi will not vouch for either. Please look at the page yourself.",
+                          order=rows[0][0].id, page=rows[0][1], notes=notes, **base)
         verdicts = {q.paid is None or q.paid >= pay(x[2]) for x in rows}
         if len({pay(x[2]) for x in rows}) > 1 and (q.paid is None or len(verdicts) > 1):
             # Some of these rates are above the pay and some are not. Which one applies is the worker's to say.

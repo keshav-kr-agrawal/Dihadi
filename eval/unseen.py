@@ -70,6 +70,12 @@ def compare_loosely(facts: list[dict], rows: list[tuple[str, set]]) -> int:
     return right
 
 
+def same(f: dict, g) -> bool:
+    """The wage shown is a printed total for this class of worker. A daily rate may differ in its paise."""
+    return f["category"].split()[0] == g.category.split()[0] and all(
+        getattr(g, k) is None or f[k] is None or abs(getattr(g, k) - f[k]) < (1 if k == "day" else 0.01) for k in ("month", "day"))
+
+
 def figures(text: str) -> set[float]:
     import re
 
@@ -137,7 +143,7 @@ def main():
 
     out = {}
     for s, title in SETS.items():
-        R = T = X = P = N = L = missing = 0
+        R = T = X = P = N = L = W = G = missing = 0
         lines, bad = [], []
         for o in orders:
             if o["set"] != s:
@@ -160,6 +166,8 @@ def main():
                 fs = [f for f in facts if f["doc"] == o["id"] and f["page"] == p]
                 a1, b1, c1, w = compare(fs, page.rates)
                 L += compare_loosely(fs, [(g.category, {getattr(g, k) for k in FIELDS}) for g in page.rates])
+                G += len(page.rates)
+                W += sum(not any(same(f, g) for f in fs) for g in page.rates)
                 seen = figures(page.text)
                 n += sum(f[k] in seen for f in fs for k in FIELDS if f[k] is not None)
                 r, t, x, bad = r + a1, t + b1, x + c1, bad + w
@@ -169,11 +177,11 @@ def main():
         if missing:
             print(f"{title}: {missing} pages not read yet")
         if T:
-            print(f"\n{title}: {P} pages, {T} labelled figures\n  Read correctly somewhere on the page  {100 * N / T:.1f}%\n  In the right row, column and date     {100 * R / T:.1f}%\n  On a row for the right worker class   {100 * L / T:.1f}%")
+            print(f"\n{title}: {P} pages, {T} labelled figures\n  Read correctly somewhere on the page  {100 * N / T:.1f}%\n  In the right row, column and date     {100 * R / T:.1f}%\n  On a row for the right worker class   {100 * L / T:.1f}%\n  Rows given with a wrong wage          {W} of {G}")
             print("\n".join(lines))
             for w in bad[:a.show]:
                 print("     ", *w)
-            out[s] = dict(pages=P, figures=T, on_page=N, in_its_row=R, right_worker=L, extra=X, wrong=bad)
+            out[s] = dict(pages=P, figures=T, on_page=N, in_its_row=R, right_worker=L, rows=G, wrong_wage=W, extra=X, wrong=bad)
     if out:
         name = a.save or "unseen" + ("_docling" if a.reader == "docling" else "")
         (ROOT / "results").mkdir(exist_ok=True)

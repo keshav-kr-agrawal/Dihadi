@@ -16,6 +16,7 @@ COLUMNS = ["Worker class", "Area or zone", "Kind of work", "Start date", "Starti
 ASK = ("List every minimum wage rate printed on this page as one HTML table with exactly these columns: " + ", ".join(COLUMNS) + ". "
        "Write one row for each worker class, area and start date. Copy the figures exactly as printed. "
        "Write dates as DD.MM.YYYY. Leave a cell empty if the page does not print it. If the page prints no rates, answer: none.")
+PART = re.compile(r"\W*(?:basic(?: (?:wages?|pay|rate))?|v?\.?\s*d\.?\s*a\.?|(?:special|dearness|variable dearness) allowance)\W*", re.I)
 DOUBT = "This page is laid out in a new way, so Patram listed the rates itself. Check the marked cell."
 
 
@@ -28,6 +29,8 @@ def _printed_row(want: dict, cat: str | None, tables: list[Table]) -> tuple[str,
     """The one printed row that holds all these figures, unless it is about another class: (class, cells, row)."""
     for ti, t in enumerate(tables):
         for ri, r in enumerate(t.grid):
+            if any(PART.fullmatch(c.text) for c in r):
+                continue  # this row holds one part of the wage, not the wage
             named = {k for c in r if (k := category(c.text)) and not is_value(c.text)}
             if cat and named and cat not in named or not cat and len(named) != 1:
                 continue
@@ -74,4 +77,7 @@ def listed(reply: str, page_text: str, tables: list[Table]) -> list[Rate]:
         row = [x for c in tables[at[0]].grid[at[1]] if len(c.text) < 60 and not category(c.text) and (x := amount(c.text)) is not None]
         if not any(x > (r.month or r.day) and x not in said for x in row) and not (r.month is None and any(x > r.day and x not in {r.base, r.da} for x in row if x > 2000)):
             out.append(r)
-    return out
+    paid: dict[tuple, set] = {}
+    for r in out:
+        paid.setdefault((r.category, r.label, r.scope, r.zone, r.effective), set()).add((r.month, r.day))
+    return [r for r in out if len(paid[r.category, r.label, r.scope, r.zone, r.effective]) == 1]  # one description, two wages: neither is kept

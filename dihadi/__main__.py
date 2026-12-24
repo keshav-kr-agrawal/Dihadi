@@ -120,6 +120,8 @@ def main():
         print(f"\nFrom {order.title}, page {x.page}. {order.url}")
         for c in x.checks:
             print("  ok " if c["ok"] else "  NO ", c["says"])
+        if a.file:
+            print("  !   Nobody has checked how Dihadi reads this order. Look at the marked cell before you rely on it.")
         if DOUBT in x.rate.get("doubts", ()):
             print("  !  ", DOUBT)
         for n in x.notes:

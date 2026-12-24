@@ -183,3 +183,20 @@ def test_columns_that_only_name_zones():
 def test_a_rate_per_index_point_is_not_a_wage():
     t = "<table>" + _row("Name", "Basic Wage", "VDA RATE", "VDA", "Total Wage") + _row("Skilled", 8322, "9.80", 10182, 18504) + _row("Unskilled", 5822, "6.85", 7117, 12939) + "</table>"
     assert [(r.base, r.da, r.month) for r in _rates(t)] == [(8322, 10182, 18504), (5822, 7117, 12939)]
+
+
+def test_basic_allowance_and_total_under_each_other():
+    """Karnataka: only the total is the wage, and the class stands in a row of its own."""
+    t = "<table>" + _row("", "", "ZONE-I", "ZONE-I", "ZONE-II", "ZONE-II") + _row("", "", "PER MONTH", "PER DAY", "PER MONTH", "PER DAY") + '<tr><td colspan="6">HIGH SKILLED WORKERS</td></tr>' + "".join([
+        _row("Pharmacist", "Basic", "15,423.40", "593.21", "14,688.95", "564.96"), _row("Supervisor", "VDA", "4113.60", "158.22", "4113.60", "158.22"),
+        _row("others", "Total", "19,537.00", "751.43", "18,802.55", "723.18")]) + "</table>"
+    got = _rates(t)
+    assert [(r.category, r.zone, r.base, r.da, r.month, r.day) for r in got] == [("highly skilled", "Zone I", 15423.4, 4113.6, 19537, 751.43), ("highly skilled", "Zone II", 14688.95, 4113.6, 18802.55, 723.18)]
+    assert (got[0].refs["month"].row, got[0].refs["month"].col) == (5, 2)
+
+
+def test_classes_across_the_top():
+    """Maharashtra: 'S-Skilled' is semi-skilled, and the figure still points at its printed cell."""
+    t = "BAKERIES Rs.5538.00 Special Allowance<table>" + _row("Zone", "Skilled", "S-Skilled", "Un-Sk.") + _row("I", 15638, 14738, 13788) + _row("II", 15288, 14338, 13438) + "</table>"
+    got = {(r.category, r.zone): (r.month, r.scope, r.refs["month"].row, r.refs["month"].col) for r in _rates(t)}
+    assert got[("semi-skilled", "Zone II")] == (14338, "BAKERIES", 2, 2) and got[("unskilled", "Zone I")] == (13788, "BAKERIES", 1, 3) and len(got) == 6

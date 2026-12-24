@@ -23,7 +23,8 @@ def category(text: str) -> str | None:
     Some orders print the class and then every job in it. The class is what comes first.
     """
     t = _NUMBERED.sub("", english(text).lower())
-    t = re.sub(r"\bs/ ?skilled", "semi skilled", t)
+    t = re.sub(r"\bs ?[/.\-–] ?skilled", "semi skilled", t)  # 'S/skilled' and 'S-Skilled' are semi-skilled
+    t = re.sub(r"\b(semi|un)[ \-–]*sk\b\.?", r"\1 skilled", t)
     t = re.sub(r"[\s\-–_/.()]+", " ", t).strip()
     return _class(re.match(r".{0,60}(?=\s|$)|.*", t)[0]) or _class(t)
 
@@ -88,7 +89,7 @@ def effective_date(page_text: str, signed: str | None = None) -> dt.date | None:
     """
     t = re.sub(r"\s+", " ", re.sub(r"</?su[pb]>", "", english(page_text)))
     pats = [
-        r"(?:w\.? ?e\.? ?f\.?|with effect from|effective (?:from|for)|payable from|(?:period|paid) (?:starting )?from|(?:come into force|take effect) (?:on|from)(?: the)?)\W{0,4}(.{0,40})",
+        r"(?:\bwages?(?: and v\.?d\.?a\.?)? from|w\.? ?e\.? ?f\.?|with effect from|effective (?:from|for)|payable from|(?:period|paid) (?:starting )?from|(?:come into force|take effect) (?:on|from)(?: the)?)\W{0,4}(.{0,40})",
     ]
     hits: list[dt.date] = []
     for p in pats:
@@ -98,6 +99,8 @@ def effective_date(page_text: str, signed: str | None = None) -> dt.date | None:
                 hits.append(ds[0])
     if not hits and signed and re.search(r"with immediate effect", t, re.I):
         return dt.date.fromisoformat(signed)
+    if not hits and (m := re.search(r"\bfrom (\S{6,10}) to (\S{6,10})", t, re.I)) and dates(m[1]) and dates(m[2]) and re.search(r"minimum wages?", t[: m.start()], re.I):
+        hits = dates(m[1])  # 'TOTAL MINIMUM WAGES ... FROM 1.1.2025 TO 30.6.2025'
     return max(hits) if hits else None
 
 
@@ -190,6 +193,9 @@ def work_named(page_text: str) -> str:
     m = re.match(r"\W*[A-Z][A-Z ]{3,30}? ?[-–] ?([A-Z][A-Z ,&]{5,120})\n", re.sub(r"<[^>]+>", "", page_text))  # 'ANDHRAPRADESH - FACTORY' as the title
     if m:
         return " ".join(m[1].split())
+    m = re.search(r"^\W*\d{1,3}\.\s*([A-Z][a-z]+(?: [\w,&]+){1,8})\W*\n+\W*Notification No", re.sub(r"<[^>]+>", "", page_text), re.M)  # a handbook's numbered heading
+    if m:
+        return m[1]
     m = re.search(r"<b>\s*(?:\d{1,2}\.\s*)([A-Z][A-Z ,&/\n]{12,200})\.?\s*</b>", page_text)  # a numbered heading in capitals
     return " ".join(m[1].split()) if m and re.search(r"minimum (?:rates? of )?wage", page_text, re.I) else ""
 
@@ -197,6 +203,9 @@ def work_named(page_text: str) -> str:
 def work_above(before: str) -> str:
     """'SCHEDULE II Employment in Public Motor Transport', printed as the heading of a table."""
     t = " ".join(before.split())
+    m = re.search(r"([A-Z][A-Z &/,]{3,60}?)\s+Rs\.?\s*[\d.,]+\s+Special Allowance$", t)  # Maharashtra's summary: 'BAKERIES Rs.5538.00 Special Allowance'
+    if m:
+        return m[1]
     m = (re.search(r"employment (?:in|on|of)\s+([^.:;]{4,120})$", t, re.I) or re.search(r"employment of\s*[\"“]\s*([^\"”]{4,120})[\"”]", t, re.I)
          or re.search(r"([\u0900-\u097f][\u0900-\u097f ,/]{2,80}?)\s+में\s*नियोजन(?!\S*\s*में)", t))
     return m[1].strip() if m and not re.search(r"\bstate\b|scheduled|अनुसूचित|\ball\b", m[1], re.I) else ""
@@ -210,6 +219,7 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
     area = ""
     for ti, t in enumerate(tables):
         set_notes_aside(t)
+        t = _classes_down(_parts_across(t))
         area = _area_above(t) or area
         cat_col = _category_column(t)
         if cat_col is None:
@@ -374,10 +384,59 @@ def set_notes_aside(t: Table) -> None:
             return
 
 
+_PART = {"basic": "Basic wage", "vda": "VDA", "da": "VDA", "total": "Total wage"}
+
+
+def _parts_across(t: Table) -> Table:
+    """Karnataka prints Basic, VDA and Total one under the other. Side by side they are one row for each worker."""
+    name = lambda c: _PART.get(re.sub(r"[^a-z]", "", c.text.lower()))  # noqa: E731
+    k = next((k for k in range(min(t.n_cols, 4)) if sum(name(r[k]) == "Total wage" for r in t.grid) and sum(name(r[k]) == "VDA" for r in t.grid)), None)
+    if k is None:
+        return t
+    first = next(i for i, r in enumerate(t.grid) if name(r[k]))
+    top = [r for r in t.grid[:first] if not (r[0].text and all(c is r[0] or not c.text for c in r))]  # headings, without the class rows
+    wide = [c for c in range(t.n_cols) if c > k]
+    head = [[*r[: k + 1], *(r[c] for c in wide for _ in range(3))] for r in top]
+    blank = Cell("", 0, 0)
+    head.append([*(blank for _ in range(k + 1)), *(Cell(p, 0, c) for c in wide for p in ("Basic wage", "VDA", "Total wage"))])
+    body, held, label = [], {}, None
+    for r in t.grid[len(top) if first == len(top) else 0 :]:
+        if any(r is x for x in top):
+            continue
+        if part := name(r[k]):
+            label = label or r[:k]
+            if part in held:
+                held = {}  # a part is missing: nothing is guessed
+            held[part] = r
+            if part == "Total wage":
+                body.append([*label, r[k], *(held[p][c] if p in held else blank for c in wide for p in ("Basic wage", "VDA", "Total wage"))])
+                held, label = {}, None
+        elif r[0].text and all(c is r[0] or not c.text for c in r):
+            body.append([*r[: k + 1], *(r[c] if r[c] is r[0] else blank for c in wide for _ in range(3))])
+    return Table(head + body, t.caption, t.before, len(head))
+
+
+def _classes_down(t: Table) -> Table:
+    """Maharashtra prints the classes across the top and the zones down the side. Turned on its side it is like the rest."""
+    if t.notes or len(t.grid) < 2:
+        return t
+    top, down = t.grid[0], [r[0].text for r in t.grid[1:]]
+    cols = [c for c in range(1, t.n_cols) if len(top[c].text) < 30 and category(top[c].text)]
+    roman = lambda x: re.fullmatch(r"\W*(?:zone\W*)?(i{1,3}|iv|[a-d])\W*", x, re.I)  # noqa: E731
+    named = re.fullmatch(r"\W*(zone|area)s?\W*", top[0].text, re.I)
+    if len(cols) > 1 and named and all(roman(x) for x in down if x):
+        rows = [r for r in t.grid[1:] if r[0].text]
+        head = [Cell("Category", 0, 0), *(replace(r[0], text=f"{named[1].title()} {roman(r[0].text)[1].upper()}") for r in rows)]
+        return Table([head, *([top[c], *(r[c] for r in rows)] for c in cols)], t.caption, t.before, 1)
+    if named and sum(bool(roman(c.text)) for c in top[1:]) > 1 and any(category(x) for x in down):  # 'Zone | I | II | III'
+        return Table([[top[0], *(replace(c, text=f"{named[1].title()} {m[1].upper()}") if (m := roman(c.text)) else c for c in top[1:])], *t.grid[1:]], t.caption, t.before, 1)
+    return t
+
+
 def _plain_zones(t: Table, heads: dict, roles: dict) -> None:
     """Telangana's columns say only 'Zone-I'. That they are wages, and for a month, is in the title above the table."""
     title = english(t.before)[-200:]
-    if any(roles.values()) or not re.search(r"\bwages?\b|\brates?\b", title, re.I):
+    if any(roles.values()) or not re.search(r"\bwages?\b|\brates?\b|\ballowance\b", title, re.I):
         return
     for c, h in heads.items():
         vs = [v for r in t.body if c < len(r) and (v := amount(r[c].text)) is not None]

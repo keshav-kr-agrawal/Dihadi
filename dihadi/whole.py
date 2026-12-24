@@ -5,6 +5,7 @@ often printed on another page than the rates. Pages without rates are opened onl
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Callable
 
@@ -25,6 +26,8 @@ def _runs_on(t: Table) -> bool:
     top = [c.text for c in t.grid[0]] if t.grid else []
     if any(category(x) for x in top) and any(is_value(x) for x in top):
         return True
+    if len({x for x in top if re.fullmatch(r"\W*(?:zone|area)?\W*(?:i{1,3}|iv|[a-d])\W*", x, re.I) or category(x)}) > 1:
+        return False  # it has headings of its own: zones, or classes of worker
     named = any(len(x) < 150 and is_wage_heading(x) for c in range(t.n_cols) for x in t.header_path(c).split(" | "))
     return not named and any(category(c.text) for r in t.grid for c in r) and any(is_value(c.text) for r in t.grid for c in r[1:])
 
