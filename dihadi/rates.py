@@ -209,7 +209,7 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
     page_work = work_named(page_text) or work
     area = ""
     for ti, t in enumerate(tables):
-        _set_notes_aside(t)
+        set_notes_aside(t)
         area = _area_above(t) or area
         cat_col = _category_column(t)
         if cat_col is None:
@@ -221,6 +221,8 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
             cells = [x for x in (r[c].text for r in t.body if c < len(r)) if x.strip()]
             if cells and sum(_sum(x) is not None for x in cells) * 2 > len(cells):
                 roles[c] = ("total", (roles[c] or ("", ""))[1] or "sum")
+        for c in [c for c in roles if c - 1 in roles and all(r[c] is r[c - 1] or not r[c].text and not r[c - 1].text for r in t.body if c < len(r))]:
+            roles[c] = None  # one column of wide cells, not two columns
         _plain_zones(t, heads, roles)
         titled = _TITLE.search(english(t.before))
         if titled and len({r[1] for r in roles.values() if r and r[1]}) < 2:  # 'Monthly rates' right above the table
@@ -357,7 +359,7 @@ _TITLE = re.compile(r"\b(per day|daily|per month|monthly)\s*(?:rates?|wages?|min
 _GROUP = re.compile(r"['\"‘’“”]([कखगघ])['\"‘’“”]?\s*(?:श्रेणी|category)", re.I)  # Jharkhand sorts employments into groups क and ख
 
 
-def _set_notes_aside(t: Table) -> None:
+def set_notes_aside(t: Table) -> None:
     """Andhra Pradesh prints the index and the dates in the first rows of the table, above the headings."""
     if t.notes or category(" ".join(c.text for c in t.grid[0])):
         return

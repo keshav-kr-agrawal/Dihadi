@@ -20,6 +20,7 @@ import numpy as np
 from . import locate
 from .answer import Book, Order
 from .ask import STATES, understand
+from .second import ASK as LIST, DOUBT
 from .pages import LONG_SIDE, length, orders, picture
 from .patram import NotRecorded, Reader
 from .whole import Page, read_order
@@ -83,7 +84,8 @@ def main():
 
         images = pictures(a.file)
         rd = Reader(ROOT / "my_recordings", connect())
-        whole = read_order(list(range(1, len(images) + 1)), lambda p: rd.ask(READ, images[p - 1], 6000, a.file.name))
+        whole = read_order(list(range(1, len(images) + 1)), lambda p: rd.ask(READ, images[p - 1], 6000, a.file.name),
+                           again=lambda p: rd.ask(LIST, images[p - 1], 6000, a.file.name))
         state = a.state or state_named([pg.text for pg in whole.values()]) or q.state or "This order"
         rates = [(p, r) for p, pg in whole.items() for r in pg.rates]
         if not rates:
@@ -118,6 +120,8 @@ def main():
         print(f"\nFrom {order.title}, page {x.page}. {order.url}")
         for c in x.checks:
             print("  ok " if c["ok"] else "  NO ", c["says"])
+        if DOUBT in x.rate.get("doubts", ()):
+            print("  !  ", DOUBT)
         for n in x.notes:
             print("  -", n)
         found = mark(*find(x.order, x.page), x.rate["refs"][x.kind], a.out)

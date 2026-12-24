@@ -8,7 +8,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 
-from .rates import Rate, category, effective_date, is_wage_heading, read_rates, work_named
+from .rates import Rate, category, effective_date, is_wage_heading, read_rates, set_notes_aside, work_named
+from .second import listed, worth_asking
 from .table import Table, is_value, parse_tables
 
 
@@ -28,8 +29,8 @@ def _runs_on(t: Table) -> bool:
     return not named and any(category(c.text) for r in t.grid for c in r) and any(is_value(c.text) for r in t.grid for c in r[1:])
 
 
-def read_order(pages: list[int], ask: Callable[[int], str | None], length: int = 0, signed: str | None = None) -> dict[int, Page]:
-    """ask(page) gives the text of a page, or None when it has not been read. `length` is the number of pages in the file."""
+def read_order(pages: list[int], ask: Callable[[int], str | None], length: int = 0, signed: str | None = None, again: Callable[[int], str] | None = None) -> dict[int, Page]:
+    """again(page) asks Patram for its own list of rates, for a page the rules cannot place. ask(page) gives the text of a page, or None when it has not been read. `length` is the number of pages in the file."""
     out: dict[int, Page] = {}
     last: Table | None = None
     work = ""
@@ -40,6 +41,7 @@ def read_order(pages: list[int], ask: Callable[[int], str | None], length: int =
         ts = parse_tables(text)
         goes_on = False
         for i, t in enumerate(ts):
+            set_notes_aside(t)
             if last and t.n_cols == last.n_cols and _runs_on(t):
                 # Cells keep their own row numbers, so each still points at the page it is printed on.
                 goes_on = goes_on or i == 0
@@ -47,6 +49,8 @@ def read_order(pages: list[int], ask: Callable[[int], str | None], length: int =
             last = ts[i]
         work = work_named(text) or (work if goes_on else "")
         out[p] = Page(text, ts, read_rates(ts, text, work))
+        if again and worth_asking(ts, out[p].rates):
+            out[p].rates = listed(again(p), text, ts)
     if any(r.effective is None for pg in out.values() for r in pg.rates):
         date = next((d for pg in out.values() if (d := effective_date(pg.text, signed))), None)
         for p in range(1, length + 1):

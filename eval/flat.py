@@ -6,6 +6,9 @@ There is one prompt, written before any answer was seen and not changed after. T
 as Dihadi's own rules. The strict one wants the right worker, area, kind of work, start date and column. It is hard on
 a list that leaves out a date the page does not print, so the second one, added after the answers were seen, only asks
 that the figure stands on a row for the right worker class.
+
+The last line is what Dihadi does with such a list when its own rules find nothing on a page: it keeps only the rows
+the page itself agrees with. Those checks were written after these answers were seen, so that score is not blind.
 """
 from __future__ import annotations
 
@@ -17,19 +20,14 @@ import sys
 
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
-from unseen import FIELDS, SETS, compare, compare_loosely, figures  # noqa: E402
+from unseen import FIELDS, READ, SETS, compare, compare_loosely, figures  # noqa: E402
 
 from dihadi import pages  # noqa: E402
 from dihadi.hindi import english  # noqa: E402
 from dihadi.patram import NotRecorded, Reader  # noqa: E402
 from dihadi.rates import Rate, _zone, amount, category, dates  # noqa: E402
+from dihadi.second import ASK, listed  # noqa: E402
 from dihadi.table import parse_tables  # noqa: E402
-
-COLUMNS = ["Worker class", "Area or zone", "Kind of work", "Start date", "Starting rate", "Dearness allowance", "Total per month", "Total per day"]
-ASK = ("List every minimum wage rate printed on this page as one HTML table with exactly these columns: " + ", ".join(COLUMNS) + ". "
-       "Write one row for each worker class, area and start date. Copy the figures exactly as printed. "
-       "Write dates as DD.MM.YYYY. Leave a cell empty if the page does not print it. If the page prints no rates, answer: none.")
-
 
 def rates(reply: str) -> tuple[list[Rate], list]:
     """The rows as rates, and each row's worker class with every figure on it."""
@@ -46,6 +44,12 @@ def rates(reply: str) -> tuple[list[Rate], list]:
             out.append(Rate(cat, c[0], str(d[0]) if d else None, amount(c[7]), amount(c[6]), amount(c[4]), da=amount(c[5]), scope=c[2],
                             zone=_zone(english(c[1])) or (f"Area {where[1].upper()}" if where else c[1])))
     return out, rows
+
+
+def same(f: dict, g: Rate) -> bool:
+    """The wage shown is a printed total for this class of worker. A daily rate may differ in its paise."""
+    return f["category"].split()[0] == g.category.split()[0] and all(
+        getattr(g, k) is None or f[k] is None or abs(getattr(g, k) - f[k]) < (1 if k == "day" else 0.01) for k in ("month", "day"))
 
 
 def main():
@@ -67,30 +71,36 @@ def main():
         rd.ask_many([(ASK, see(o, p)) for o in orders for p in o["pages"]], 6000, "flat")
     rd.backend, out = None, {}
     for s, title in SETS.items():
-        R = T = X = L = waiting = 0
+        R = T = X = L = K = G = W = waiting = 0
         lines, bad = [], []
         for o in [o for o in orders if o["set"] == s]:
             r = t = x = 0
             for p in o["pages"]:
                 try:
-                    got, rows = rates(rd.ask(ASK, pages.picture(o["id"], p, ROOT / "data/pages", replay=True), 6000))
+                    image = pages.picture(o["id"], p, ROOT / "data/pages", replay=True)
+                    reply, text = rd.ask(ASK, image, 6000), rd.ask(READ, image, 6000)
+                    got, rows = rates(reply)
                 except NotRecorded:
                     waiting += 1
                     continue
                 fs = [f for f in facts if f["doc"] == o["id"] and f["page"] == p]
                 a1, b1, c1, w = compare(fs, got)
                 L += compare_loosely(fs, rows)
+                kept = listed(reply, text, parse_tables(text))
+                K += len(kept)
+                G += compare_loosely(fs, [(g.category, {getattr(g, k) for k in FIELDS}) for g in kept])
+                W += sum(not any(same(f, g) for f in fs) for g in kept)
                 r, t, x, bad = r + a1, t + b1, x + c1, bad + w
             lines.append(f"  {o['id']:26}{r:5} of {t:4}" + (f"   {x} rows not labelled" if x else ""))
             R, T, X = R + r, T + t, X + x
         if waiting:
             print(f"{title}: {waiting} pages not read yet")
         if T:
-            print(f"\n{title}, listed by Patram itself: {T} labelled figures\n  In the right row, column and date     {100 * R / T:.1f}%\n  On a row for the right worker class   {100 * L / T:.1f}%")
+            print(f"\n{title}, listed by Patram itself: {T} labelled figures\n  In the right row, column and date     {100 * R / T:.1f}%\n  On a row for the right worker class   {100 * L / T:.1f}%\n  The same, after checking the page     {100 * G / T:.1f}%   ({K} rows kept, {W} with a wrong wage)")
             print("\n".join(lines))
             for w in bad[:a.show]:
                 print("     ", *w)
-            out[s] = dict(figures=T, in_its_row=R, right_worker=L, extra=X, wrong=bad)
+            out[s] = dict(figures=T, in_its_row=R, right_worker=L, checked_right_worker=G, checked_rows=K, checked_wrong=W, extra=X, wrong=bad)
     if out:
         (ROOT / "results/flat.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
 

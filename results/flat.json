@@ -3,6 +3,9 @@
   "figures": 320,
   "in_its_row": 43,
   "right_worker": 186,
+  "checked_right_worker": 54,
+  "checked_rows": 43,
+  "checked_wrong": 0,
   "extra": 54,
   "wrong": [
    [
@@ -2781,6 +2784,9 @@
   "figures": 183,
   "in_its_row": 0,
   "right_worker": 87,
+  "checked_right_worker": 84,
+  "checked_rows": 32,
+  "checked_wrong": 0,
   "extra": 32,
   "wrong": [
    [
@@ -4619,6 +4625,9 @@
   "figures": 198,
   "in_its_row": 1,
   "right_worker": 73,
+  "checked_right_worker": 34,
+  "checked_rows": 21,
+  "checked_wrong": 0,
   "extra": 39,
   "wrong": [
    [
@@ -6597,6 +6606,9 @@
   "figures": 75,
   "in_its_row": 0,
   "right_worker": 42,
+  "checked_right_worker": 60,
+  "checked_rows": 29,
+  "checked_wrong": 0,
   "extra": 22,
   "wrong": [
    [
@@ -7355,6 +7367,9 @@
   "figures": 34,
   "in_its_row": 6,
   "right_worker": 34,
+  "checked_right_worker": 17,
+  "checked_rows": 17,
+  "checked_wrong": 0,
   "extra": 14,
   "wrong": [
    [

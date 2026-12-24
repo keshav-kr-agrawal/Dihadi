@@ -92,91 +92,10 @@
   "pages": 5,
   "figures": 75,
   "on_page": 75,
-  "in_its_row": 67,
-  "right_worker": 71,
+  "in_its_row": 75,
+  "right_worker": 75,
   "extra": 0,
-  "wrong": [
-   [
-    "andhra-pradesh_2025-04",
-    23,
-    "highly skilled",
-    "",
-    "2025-04-01",
-    "da",
-    12624,
-    12.15
-   ],
-   [
-    "andhra-pradesh_2025-04",
-    23,
-    "highly skilled",
-    "",
-    "2025-04-01",
-    "month",
-    22946,
-    12624.0
-   ],
-   [
-    "andhra-pradesh_2025-04",
-    23,
-    "skilled",
-    "",
-    "2025-04-01",
-    "da",
-    10182,
-    9.8
-   ],
-   [
-    "andhra-pradesh_2025-04",
-    23,
-    "skilled",
-    "",
-    "2025-04-01",
-    "month",
-    18504,
-    10182.0
-   ],
-   [
-    "andhra-pradesh_2025-04",
-    23,
-    "semi-skilled",
-    "",
-    "2025-04-01",
-    "da",
-    8364,
-    8.05
-   ],
-   [
-    "andhra-pradesh_2025-04",
-    23,
-    "semi-skilled",
-    "",
-    "2025-04-01",
-    "month",
-    15186,
-    8364.0
-   ],
-   [
-    "andhra-pradesh_2025-04",
-    23,
-    "unskilled",
-    "",
-    "2025-04-01",
-    "da",
-    7117,
-    6.85
-   ],
-   [
-    "andhra-pradesh_2025-04",
-    23,
-    "unskilled",
-    "",
-    "2025-04-01",
-    "month",
-    12939,
-    7117.0
-   ]
-  ]
+  "wrong": []
  },
  "next issue": {
   "pages": 5,
