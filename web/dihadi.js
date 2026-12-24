@@ -74,6 +74,9 @@ const Dihadi = (D => {
       const keep = rows.filter(r => r[f].toLowerCase().includes(q[k].toLowerCase()));
       if (keep.length) rows = keep;
     }
+    const same = {};
+    for (const r of rows) (same[JSON.stringify([r.z, r.s, r.l])] ||= new Set()).add(r.m + ' ' + r.d);
+    if (Object.values(same).some(v => v.size > 1)) return { status: 'doubtful', two: true, row: rows[0], order: rows[0].o, kind: rows[0].d != null ? 'day' : 'month', due: rows[0].d ?? rows[0].m, q };
     const value = r => q.period == 'month' && r.m ? r.m : r.d || (r.m || 0) / (r.n || 26);
     const values = new Set(rows.map(value));
     if (values.size > 1 && (q.paid == null || new Set(rows.map(r => q.paid >= value(r))).size > 1)) {

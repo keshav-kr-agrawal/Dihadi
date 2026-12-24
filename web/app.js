@@ -11,9 +11,9 @@
     hi: {
       ph: 'दिल्ली में मज़दूर हूँ, ₹600 रोज़…', other: 'English', speak: 'सुनें', close: 'बंद करें', day: 'रोज़', month: 'महीना',
       below: (a, u) => [rs(a.short) + `<small>${u} कम मिल रहे हैं</small>`, 0], meets: () => ['इस आदेश की दर से कम नहीं', 1],
-      rate: (a, u) => [rs(a.due) + `<small>${u}</small>`, 0], doubtful: () => ['इस पन्ने का एक अंक मेल नहीं खाता', 1],
+      rate: (a, u) => [rs(a.due) + `<small>${u}</small>`, 0], doubtful: a => [a.two ? 'एक ही काम की दो अलग दरें' : 'इस पन्ने का एक अंक मेल नहीं खाता', 1],
       line: a => `${state(D.orders[a.order].state)} के आदेश में ${job(a.row.c)} काम की दर ${rs(a.due)} ${a.kind == 'day' ? 'रोज़' : 'महीना'} है, ${date(a.row.e)} से।`,
-      doubt: a => a.row.right != null ? `पन्ने पर ${rs(printed(a))} छपा है। उसी पन्ने का जोड़ और अगला आदेश, दोनों ${rs(a.row.right)} कहते हैं।` : 'दिहाड़ी यह दर पक्की नहीं बता सकती। पन्ना खुद देखें।',
+      doubt: a => !a.two && a.row.right != null ? `पन्ने पर ${rs(printed(a))} छपा है। उसी पन्ने का जोड़ और अगला आदेश, दोनों ${rs(a.row.right)} कहते हैं।` : 'दिहाड़ी यह दर पक्की नहीं बता सकती। पन्ना खुद देखें।',
       nfState: a => [`${state(a.q.state)} का आदेश दिहाड़ी के पास नहीं है`, `इसलिए कोई दर नहीं बताई जाएगी। अभी ये हैं: ${Dihadi.states.map(state).join(', ')}।`],
       nfDate: a => ['इस तारीख की दर नहीं मिली', `${state(a.q.state)} में ${date(a.q.on)} के लिए ${job(a.q.category)} काम की दर किसी पढ़े हुए आदेश में नहीं है।`],
       need: { state: 'आप किस राज्य में काम करते हैं?', category: 'काम कैसा है?' }, choose: 'आपकी जगह या काम कौन सा है?', chooseLine: 'इस आदेश में एक से ज़्यादा दरें हैं।',
@@ -27,9 +27,9 @@
     en: {
       ph: 'Helper in Delhi, ₹600 a day…', other: 'हिंदी', speak: 'Listen', close: 'Close', day: 'a day', month: 'a month',
       below: (a, u) => [rs(a.short) + `<small>${u} short</small>`, 0], meets: () => ['Not below this order’s rate', 1],
-      rate: (a, u) => [rs(a.due) + `<small>${u}</small>`, 0], doubtful: () => ['One figure on this page doesn’t add up', 1],
+      rate: (a, u) => [rs(a.due) + `<small>${u}</small>`, 0], doubtful: a => [a.two ? 'Two different rates for the same work' : 'One figure on this page doesn’t add up', 1],
       line: a => `The ${state(D.orders[a.order].state)} order sets ${rs(a.due)} ${a.kind == 'day' ? 'a day' : 'a month'} for ${job(a.row.c)} work, from ${date(a.row.e)}.`,
-      doubt: a => a.row.right != null ? `The page prints ${rs(printed(a))}. Its own sum and the next order both say ${rs(a.row.right)}.` : 'Dihadi will not vouch for this rate. Look at the page yourself.',
+      doubt: a => !a.two && a.row.right != null ? `The page prints ${rs(printed(a))}. Its own sum and the next order both say ${rs(a.row.right)}.` : 'Dihadi will not vouch for this rate. Look at the page yourself.',
       nfState: a => [`Dihadi has no order for ${state(a.q.state)}`, `So it won’t give a rate. It has: ${Dihadi.states.map(state).join(', ')}.`],
       nfDate: a => ['No rate found for that date', `No order Dihadi has read covers ${job(a.q.category)} work in ${state(a.q.state)} on ${date(a.q.on)}.`],
       need: { state: 'Which state do you work in?', category: 'What kind of work is it?' }, choose: 'Which is yours?', chooseLine: 'This order has more than one rate.',
