@@ -36,7 +36,8 @@ python evaluate.py
 | The same four sets with today's rules | placed 99.4%, 98.0%, 100%, 100% | no |
 | Rules find nothing, so Patram lists the rates and the page checks them: two new states | 80% to the right class of worker, no wrong wage | no |
 | One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms | no |
-| 147 questions from workers | 147 right, no invented rates | no |
+| Patram asked directly, handed the right page, 101 questions | 48 right rates, or 25 when it may decline; Dihadi 101 | no |
+| 147 questions in workers' words | 147 right, no invented rates | no |
 
 "Placed" means the right worker, area, date and column. The blind scores run the old code from this repository's history, so clone it in full, not with `--depth 1`.
 

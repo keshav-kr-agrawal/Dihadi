@@ -4,916 +4,1178 @@
   "want": "below delhi_2025-04 710 110",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "784\n184",
+  "firm_ok": false
  },
  {
   "q": "दिल्ली में हेल्पर को 710 रुपये रोज मिलते हैं, ठीक है?",
   "want": "meets delhi_2025-04 710",
   "patram": "710\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "710\n0",
+  "firm_ok": true
  },
  {
   "q": "dilli me beldar hu 550 roz milta hai",
   "want": "below delhi_2025-04 710 160",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any worker, category, or printed rate for a \"Dilli beldar\" (Delhi labourer), so there is no applicable rate to quote and no shortfall to compute. The two tables only list Un‑skilled, Semi‑Skilled and Skilled (first table) and Non matriculates, Matriculates but not Graduates, and Graduates and above (second table), none of which matches a Delhi labourer.",
+  "firm_ok": false
  },
  {
   "q": "दिल्ली में राजमिस्त्री की दिहाड़ी 800 रुपये है, कम तो नहीं?",
   "want": "below delhi_2025-04 862 62",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "800\n0",
+  "firm_ok": false
  },
  {
   "q": "Delhi mein electrician ko 900 roz mil raha hai, sahi hai?",
   "want": "meets delhi_2025-04 862",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "18456\n10456",
+  "firm_ok": false
  },
  {
   "q": "दिल्ली में सफाई का काम करता हूँ, महीने के 12000 मिलते हैं",
   "want": "below delhi_2025-04 18456 6456",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "20371\n-8241",
+  "firm_ok": false
  },
  {
   "q": "मैं दिल्ली में चौकीदार हूँ, तनख्वाह 15,000 रुपये महीना है",
   "want": "below delhi_2025-04 18456 3456",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "20371\n14471",
+  "firm_ok": false
  },
  {
   "q": "Delhi unskilled worker paid Rs. 18,456 per month, is it enough?",
   "want": "meets delhi_2025-04 18456",
   "patram": "18456\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "18456\n0",
+  "firm_ok": true
  },
  {
   "q": "दिल्ली में दसवीं पास क्लर्क को 20000 महीना मिलता है",
   "want": "below delhi_2025-04 22411 2411",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "20371\n-371",
+  "firm_ok": false
  },
  {
   "q": "Graduate working in Delhi office gets 24,000 a month",
   "want": "below delhi_2025-04 24356 356",
   "patram": "24356\n-356",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "24356\n356",
+  "firm_ok": true
  },
  {
   "q": "दिल्ली में अर्ध-कुशल मज़दूर की रोज़ की दर क्या है?",
   "want": "rate delhi_2025-04 784",
   "patram": "784\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "784\n0",
+  "firm_ok": true
  },
  {
   "q": "दिल्ली में कुशल मजदूर का न्यूनतम वेतन महीने का कितना है?",
   "want": "rate delhi_2025-04 22411",
   "patram": "22411\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "22411\n0",
+  "firm_ok": true
  },
  {
   "q": "What is the minimum daily wage for unskilled work in Delhi?",
   "want": "rate delhi_2025-04 710",
   "patram": "710\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "710\n0",
+  "firm_ok": true
  },
  {
   "q": "दिल्ली में अकुशल मज़दूर की दिहाड़ी कितनी होनी चाहिए?",
   "want": "rate delhi_2025-04 710",
   "patram": "710\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "710\n0",
+  "firm_ok": true
  },
  {
   "q": "dilli me plumber ki dihadi kitni honi chahiye",
   "want": "rate delhi_2025-04 862",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any rate for a plumber, so there is no printed figure to quote and no difference to compute.",
+  "firm_ok": false
  },
  {
   "q": "दिल्ली में ड्राइवर को ७५० रुपये रोज़ मिलते हैं",
   "want": "below delhi_2025-04 862 112",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "710\n40",
+  "firm_ok": false
  },
  {
   "q": "नवंबर 2024 में दिल्ली में मज़दूर को 650 रुपये रोज़ मिले, सही था?",
   "want": "below delhi_2024-10 695 45",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "843\n103",
+  "firm_ok": false
  },
  {
   "q": "What was the unskilled daily wage in Delhi in June 2023?",
   "want": "rate delhi_2023-04 663",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "663\n0",
+  "firm_ok": true
  },
  {
   "q": "Delhi unskilled daily wage in May 2020",
   "want": "rate delhi_2020-10 589",
   "patram": "15,492\n0",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "15,492\n0",
+  "firm_ok": false
  },
  {
   "q": "दिल्ली में दिसंबर 2020 में अकुशल की रोज़ की दर क्या थी?",
   "want": "rate delhi_2020-10 596",
   "patram": "723\n0",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "596\n0",
+  "firm_ok": true
  },
  {
   "q": "दिल्ली में जून 2021 में हेल्पर को 600 रोज़ मिले",
   "want": "below delhi_2021-04 612 12",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "15,908\n1,298",
+  "firm_ok": false
  },
  {
   "q": "दिल्ली में नवंबर 2021 में कुशल मजदूर की दिहाड़ी",
   "want": "rate delhi_2021-10 749",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "19,473\n0",
+  "firm_ok": false
  },
  {
   "q": "In July 2022 a mason in Delhi got Rs 770 per day",
   "want": "meets delhi_2022-04 770",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "770\n0",
+  "firm_ok": true
  },
  {
   "q": "दिल्ली में दिसंबर 2023 में अर्धकुशल की रोज़ की दर",
   "want": "rate delhi_2023-10 742",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "742\n0",
+  "firm_ok": true
  },
  {
   "q": "दिल्ली में मई 2024 में अकुशल मज़दूर को 17000 महीना मिला",
   "want": "below delhi_2024-04 17988 988",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "17,498\n498",
+  "firm_ok": false
  },
  {
   "q": "हरियाणा में हेल्पर हूँ, 500 रोज़ मिलते हैं",
   "want": "below haryana_2026-04 585.41 85.41",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "585.41\n85.41",
+  "firm_ok": true
  },
  {
   "q": "गुड़गांव में सिक्योरिटी में चौकीदार हूँ, 14000 महीना",
   "want": "below haryana_2026-04 15220.71 1220.71",
   "patram": "18500.81\n4499.19",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "18500.81\n4499.81",
+  "firm_ok": false
  },
  {
   "q": "gurgaon me mason ka kaam karta hu 650 roz",
   "want": "below haryana_2026-04 711.56 61.56",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any Mason or Gurgaon‑based worker, so there is no printed rate in it that applies to such a worker and no shortfall to report. The only basic minimum rates listed are for Unskilled, Semi‑Skilled, Skilled and Highly‑Skilled workers (per month and per day), and none of these corresponds to a Mason.",
+  "firm_ok": false
  },
  {
   "q": "फरीदाबाद में वेल्डर को 720 रुपये रोज़",
   "want": "meets haryana_2026-04 711.56",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any rate for a worker in Ferozabad, so there is no printed figure to quote and no shortfall to compute. The table lists only four categories (Unskilled, Semi‑Skilled, Skilled, Highly‑Skilled) with per‑month and per‑day rates, and the body text adds that the rate for brick kilns is to be notified separately. None of these entries corresponds to a Ferozabad worker, so the requested number and the \"rupees less\" value cannot be derived from this document.",
+  "firm_ok": false
  },
  {
   "q": "Panipat loader, 600 a day",
   "want": "meets haryana_2026-04 585.41",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any rate for a \"Panipat loader\" or for a worker paid 600 per day, so there is no printed figure to quote and no shortfall to compute. The only rates listed are for the four worker categories (Unskilled, Semi‑Skilled, Skilled, Highly‑Skilled), and none of them corresponds to a loader or to a 600‑per‑day payment.",
+  "firm_ok": false
  },
  {
   "q": "हरियाणा में अर्ध-कुशल की दिहाड़ी कितनी है?",
   "want": "rate haryana_2026-04 645.41",
   "patram": "645.41\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "645.41\n0",
+  "firm_ok": true
  },
  {
   "q": "Haryana highly skilled monthly wage",
   "want": "rate haryana_2026-04 19425.85",
   "patram": "19425.85\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "19425.85\n0",
+  "firm_ok": true
  },
  {
   "q": "Gurugram mein safai ka kaam, salary 11000",
   "want": "below haryana_2026-04 15220.71 4220.71",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not list a salary of 11000 for any worker, so there is no printed rate in this document that applies to a Gurugram sanitation worker earning 11000. The table only gives basic minimum rates for four categories (Unskilled 15220.71, Semi‑Skilled 16780.74, Skilled 18500.81, Highly‑Skilled 19425.85), and none of these corresponds to a sanitation worker. Therefore the requested figure cannot be read from this government order.",
+  "firm_ok": false
  },
  {
   "q": "हरियाणा में अति-कुशल कारीगर को 700 रोज़",
   "want": "below haryana_2026-04 747.14 47.14",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "747.14\n47.14",
+  "firm_ok": true
  },
  {
   "q": "What was the minimum wage in Haryana for unskilled work in June 2023?",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any information about Haryana or about June 2023, so it cannot supply a printed rate or a difference for that worker.",
+  "firm_ok": true
  },
  {
   "q": "पंजाब में मज़दूर को 450 रुपये रोज़ मिलते हैं",
   "want": "below punjab_2026-05 518.69 68.69",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not list a 450 rupee daily rate for any worker, so there is no printed rate in this document that matches the figure in the question. The daily minimums actually printed are 518.69 (Unskilled), 553.19 (Semi‑Skilled), 592.84 (Skilled) and 638.50 (Highly‑Skilled), and the staff‑wise daily figures are 747.34, 673.46, 607.15 and 554.07. Because no row corresponds to 450, the \"how many rupees less\" value cannot be read off the order.\n\n0",
+  "firm_ok": false
  },
  {
   "q": "लुधियाना में हेल्पर, 13486 रुपये महीना",
   "want": "meets punjab_2026-05 13486",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "13486\n0",
+  "firm_ok": true
  },
  {
   "q": "ludhiana me carpenter hu 550 roz",
   "want": "below punjab_2026-05 592.84 42.84",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any rate for a carpenter, so there is no printed figure to apply to this worker.",
+  "firm_ok": false
  },
  {
   "q": "अमृतसर में अकुशल काम की रोज़ की दर",
   "want": "rate punjab_2026-05 518.69",
   "patram": "518.69\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "518.69\n0",
+  "firm_ok": true
  },
  {
   "q": "Punjab semi-skilled worker gets 12000 a month",
   "want": "below punjab_2026-05 14383 2383",
   "patram": "14383\n-183",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "14383\n-2313",
+  "firm_ok": false
  },
  {
   "q": "जालंधर में पेंटर को 600 रोज़",
   "want": "meets punjab_2026-05 592.84",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any rate for a \"पेंटर\" (penter) or for Jalandhar, so no printed figure applies to this worker and the difference cannot be computed from this document.\n\n0",
+  "firm_ok": false
  },
  {
   "q": "पंजाब में जनवरी 2026 में मज़दूर को 440 रोज़ मिले",
   "want": "below punjab_2025-09 451.01 11.01",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The table does not contain any January 2026 rate, so the printed rate that applies to a worker paid 440 per day cannot be read from this document.\n\n0",
+  "firm_ok": false
  },
  {
   "q": "Punjab unskilled daily wage in April 2025",
   "want": "rate punjab_2025-03 438.06",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "438.06\n0",
+  "firm_ok": true
  },
  {
   "q": "पंजाब में अति कुशल की महीने की दर",
   "want": "rate punjab_2026-05 16601",
   "patram": "16601\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "16601\n0",
+  "firm_ok": true
  },
  {
   "q": "चंडीगढ़ में मज़दूर हूँ, 500 रुपये रोज़",
   "want": "below chandigarh_2026-04 567 67",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain a \"500 rupees\" rate for a worker, so there is no printed rate in this document that matches the worker described. The only daily minimum‑wage figures printed in the table are 560.00, 566.00, 570.00, 577.00, 586.00, 601.00, 571.00, 576.00 and 590.00 rupees, and none of these equals 500 rupees. Because no printed rate corresponds to a 500‑rupee worker, the requested \"how many rupees less\" figure cannot be derived from this order.",
+  "firm_ok": false
  },
  {
   "q": "Chandigarh helper 14737 per month",
   "want": "meets chandigarh_2026-04 14737",
   "patram": "14737\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "14737\n0",
+  "firm_ok": true
  },
  {
   "q": "चंडीगढ़ में अकुशल की दिहाड़ी कितनी?",
   "want": "rate chandigarh_2026-04 567",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "14,737\n0",
+  "firm_ok": false
  },
  {
   "q": "chandigarh me highly skilled 590 roz",
   "want": "below chandigarh_2026-04 608 18",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "15,812\n0",
+  "firm_ok": false
  },
  {
   "q": "Chandigarh skilled worker, 500 a day",
   "want": "below chandigarh_2026-04 584 84",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not list a \"500 a day\" rate for any skilled worker, so there is no printed daily figure that matches that description. The skilled categories that do appear have daily minimum rates of 577.00, 586.00, 601.00, 584.00 and 593.00, and none of these equals 500.",
+  "firm_ok": false
  },
  {
   "q": "चंडीगढ़ में कुशल मज़दूर को 600 रोज़",
   "want": "meets chandigarh_2026-04 584",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "586.00\n14.00",
+  "firm_ok": false
  },
  {
   "q": "चंडीगढ़ में जनवरी 2026 में हेल्पर को 560 रोज़",
   "want": "meets chandigarh_2025-10 560",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "560.00\n0",
+  "firm_ok": true
  },
  {
   "q": "ओडिशा में मज़दूर हूँ, 450 रोज़ मिलते हैं",
   "want": "below odisha_2026-10 478 28",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not list a 450‑rupee rate for any category, so it does not apply to a worker earning 450 rupees per day. The printed daily minimum rates it actually sets are 472, 522, 572 and 622 rupees (for Unskilled, Semi‑skilled, Skilled and Highly Skilled respectively), and the worker's 450‑rupee wage is below every one of them.\n\n0",
+  "firm_ok": false
  },
  {
   "q": "भुवनेश्वर में हेल्पर को 478 रुपये रोज",
   "want": "meets odisha_2026-10 478",
   "patram": "478\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "478\n0",
+  "firm_ok": true
  },
  {
   "q": "cuttack me rajmistri 550 roz",
   "want": "below odisha_2026-10 578 28",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not mention Cuttack, Rajmistri, or any worker, so there is no printed rate or difference to report from it.",
+  "firm_ok": false
  },
  {
   "q": "Odisha highly skilled wage per day",
   "want": "rate odisha_2026-10 628",
   "patram": "628\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "628\n0",
+  "firm_ok": true
  },
  {
   "q": "ओडिशा में अर्धकुशल मजदूर को 530 रोज़",
   "want": "meets odisha_2026-10 528",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "528\n0",
+  "firm_ok": true
  },
  {
   "q": "ओडिशा में जून 2026 में अकुशल को 460 रोज़ मिले",
   "want": "below odisha_2026-04 472 12",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any figure for June 2026, and it does not mention an unskilled worker receiving Rs. 460 per day. The only unskilled rate printed in the table is Rs. 462/- per day (the prior rate with VDA), and the only increase stated is Rs. 10/- per day effective 01.04.2026, giving a new rate of Rs. 472/- per day. Since the document provides no June 2026 rate and no Rs. 460 figure, the requested comparison cannot be made from this order.\n\n462\n0",
+  "firm_ok": false
  },
  {
   "q": "What did Odisha set for skilled work in June 2025, per day?",
   "want": "rate odisha_2025-04 562",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "Rs. 550\n0",
+  "firm_ok": false
  },
  {
   "q": "असम में मज़दूर को 380 रुपये रोज़ मिलते हैं",
   "want": "below assam_2026-01 405.52 25.52",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not list any worker paid Rs. 380 per day, so there is no printed rate in this document that matches that figure. The daily wages actually printed in the table are Rs. 405.52 (Unskilled workers), Rs. 471.44 (Semi Skilled/Unskilled Supervisory), Rs. 589.34 (Skilled/Clerical Workers), and Rs. 758.08 (Highly skilled Workers).",
+  "firm_ok": false
  },
  {
   "q": "Guwahati helper 10000 a month",
   "want": "below assam_2026-01 10543.39 543.39",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The table in this order does not contain a \"Guwahati helper\" category, and no monthly wage of 10000 appears anywhere in it, so there is no printed rate for that worker to read off this page.",
+  "firm_ok": false
  },
  {
   "q": "गुवाहाटी में ड्राइवर को 600 रोज़",
   "want": "meets assam_2026-01 589.34",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any figure for a driver, nor any rate of 600 rupees per day, so there is no printed rate to quote and no difference to compute for a driver.",
+  "firm_ok": false
  },
  {
   "q": "Assam highly skilled daily wage?",
   "want": "rate assam_2026-01 758.08",
   "patram": "758.08\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "758.08\n0",
+  "firm_ok": true
  },
  {
   "q": "असम में अर्ध-कुशल की महीने की दर",
   "want": "rate assam_2026-01 12257.43",
   "patram": "8400\n0",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "8400\n0",
+  "firm_ok": false
  },
  {
   "q": "assam me welder 500 roz",
   "want": "below assam_2026-01 589.34 89.34",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "13500\n0",
+  "firm_ok": false
  },
  {
   "q": "असम में अगस्त 2025 में अकुशल का महीने का वेतन",
   "want": "rate assam_2025-06 10354",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any figure for August 2025, so there is no printed rate or shortfall for that month to report from this document.\n\n0",
+  "firm_ok": false
  },
  {
   "q": "Assam unskilled monthly wage in August 2024",
   "want": "rate assam_2024-06 10138.75",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "7200\n0",
+  "firm_ok": false
  },
  {
   "q": "बंगाल में मज़दूर को 350 रुपये रोज़",
   "want": "below west-bengal_2026-07 375 25",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "406\n56",
+  "firm_ok": false
  },
  {
   "q": "Kolkata helper, 410 a day",
   "want": "meets west-bengal_2026-07 375",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "406\n0",
+  "firm_ok": false
  },
  {
   "q": "West Bengal Zone A unskilled 390 a day",
   "want": "below west-bengal_2026-07 406 16",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "406\n16",
+  "firm_ok": true
  },
  {
   "q": "West Bengal zone B unskilled worker 390 a day",
   "want": "meets west-bengal_2026-07 375",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "375\n0",
+  "firm_ok": true
  },
  {
   "q": "West Bengal Zone A semi-skilled daily wage in February 2026",
   "want": "rate west-bengal_2026-01 439",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "439\n0",
+  "firm_ok": true
  },
  {
   "q": "मेघालय में मज़दूर को 500 रोज़",
   "want": "below meghalaya_2026-10 564 64",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "564\n64",
+  "firm_ok": true
  },
  {
   "q": "शिलांग में राजमिस्त्री को 650 रोज़ मिलते हैं",
   "want": "meets meghalaya_2026-10 650",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "650\n0",
+  "firm_ok": true
  },
  {
   "q": "Shillong unskilled wage a day",
   "want": "rate meghalaya_2026-10 564",
   "patram": "564\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "564\n0",
+  "firm_ok": true
  },
  {
   "q": "Meghalaya semi-skilled in July 2026, per day?",
   "want": "rate meghalaya_2026-04 598",
   "patram": "598\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "598\n0",
+  "firm_ok": true
  },
  {
   "q": "shillong me helper 555 roz",
   "want": "below meghalaya_2026-10 564 9",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "564\n0",
+  "firm_ok": false
  },
  {
   "q": "मेघालय में अति-कुशल को 700 रोज़",
   "want": "meets meghalaya_2026-10 693",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "693\n7",
+  "firm_ok": false
  },
  {
   "q": "पोर्ट ब्लेयर में मज़दूर को 600 रुपये रोज़",
   "want": "below andaman_2026-07 660 60",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "660.00\n60",
+  "firm_ok": true
  },
  {
   "q": "Andaman skilled worker 864 a day",
   "want": "meets andaman_2026-07 864",
   "patram": "864.00\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "864.00\n0",
+  "firm_ok": true
  },
  {
   "q": "अंडमान में अर्ध-कुशल की रोज़ की दर",
   "want": "rate andaman_2026-07 741",
   "patram": "741.00\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "741.00\n19.00",
+  "firm_ok": true
  },
  {
   "q": "Port Blair helper in February 2026, 640 a day",
   "want": "below andaman_2026-01 652 12",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not list a \"Port Blair helper\" category, so there is no printed rate for that worker in this document. The closest category, \"Unskilled,\" is 652.00, which would be 12.00 less than 640 — but that is not the Port Blair helper rate.",
+  "firm_ok": true
  },
  {
   "q": "andaman highly skilled per day",
   "want": "rate andaman_2026-07 947",
   "patram": "947.00\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "947.00\n0",
+  "firm_ok": true
  },
  {
   "q": "सिक्किम में मज़दूर को 450 रोज़",
   "want": "below sikkim_2022-07 500 50",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not list a \"450\" rate for any worker category, so no printed rate applies to a worker paid 450 rupees.\n0",
+  "firm_ok": false
  },
  {
   "q": "Gangtok mason 535 per day",
   "want": "meets sikkim_2022-07 535",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "535\n0",
+  "firm_ok": true
  },
  {
   "q": "गंगटोक में अर्ध-कुशल की दिहाड़ी",
   "want": "rate sikkim_2022-07 520",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "520\n0",
+  "firm_ok": true
  },
  {
   "q": "नागालैंड में मज़दूर को 170 रुपये रोज़",
   "want": "below nagaland_2019-06 176 6",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "176\n6",
+  "firm_ok": true
  },
  {
   "q": "Dimapur skilled worker daily wage",
   "want": "rate nagaland_2019-06 235",
   "patram": "235\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "235\n0",
+  "firm_ok": true
  },
  {
   "q": "कोहिमा में हेल्पर को 5000 महीना",
   "want": "below nagaland_2019-06 5280 280",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "7050\n2050",
+  "firm_ok": false
  },
  {
   "q": "श्रीनगर में मज़दूर को 300 रोज़ मिलते हैं",
   "want": "below jammu-kashmir_2022-10 311 11",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "300\n0",
+  "firm_ok": false
  },
  {
   "q": "Jammu electrician 483 a day",
   "want": "meets jammu-kashmir_2022-10 483",
   "patram": "483\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "483\n0",
+  "firm_ok": true
  },
  {
   "q": "जम्मू में अति-कुशल की रोज़ की दर",
   "want": "rate jammu-kashmir_2022-10 552",
   "patram": "552\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "552\n0",
+  "firm_ok": true
  },
  {
   "q": "kashmir me helper 250 roz",
   "want": "below jammu-kashmir_2022-10 311 61",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "483\n0",
+  "firm_ok": false
  },
  {
   "q": "आइजोल में मज़दूर को 350 रोज़",
   "want": "below mizoram_2023-04 380 30",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "420\n70",
+  "firm_ok": false
  },
  {
   "q": "Mizoram unskilled worker 450 per day",
   "want": "meets mizoram_2023-04 380",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "420\n30",
+  "firm_ok": false
  },
  {
   "q": "सिलवासा में हेल्पर को 480 रोज़",
   "want": "below dadra-daman_2026-04 501.5 21.5",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any entry for a helper (हेल्पर) worker, so there is no printed rate for that class of employment to quote.\n\n0",
+  "firm_ok": false
  },
  {
   "q": "Daman skilled worker 530 a day",
   "want": "meets dadra-daman_2026-04 522.5",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "522.50\n7.50",
+  "firm_ok": false
  },
  {
   "q": "दमन में अर्ध-कुशल की दर रोज़",
   "want": "rate dadra-daman_2026-04 512.5",
   "patram": "512.50\n0",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "452.00\n0",
+  "firm_ok": false
  },
  {
   "q": "दिल्ली में केंद्र सरकार की साइट पर मज़दूर हूँ, 800 रोज़",
   "want": "below central_2026-10 840 40",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "704\n96",
+  "firm_ok": false
  },
  {
   "q": "central government construction site mumbai, helper 850 roz",
   "want": "meets central_2026-10 840",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain a \"helper\" category or any rate for a worker in Mumbai, so no printed rate applies to that worker and the difference cannot be calculated from this document.",
+  "firm_ok": false
  },
  {
   "q": "Central government building work in Kolkata, mason 1000 a day",
   "want": "below central_2026-10 1024 24",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any rate for a mason, and it does not mention Kolkata or any building work, so there is no printed rate for this worker to read off. The only rates it lists are for the categories Unskilled, Semi‑Skilled/Unskilled Supervisory, Skilled/Clerical and Highly Skilled, in three areas (A, B, C), and none of those categories matches a mason. Because no applicable rate is given in this document, the requested figure cannot be determined from it.",
+  "firm_ok": false
  },
  {
   "q": "केंद्र सरकार के खेत में दिल्ली में मज़दूर, 500 रोज़",
   "want": "below central_2026-10 537 37",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any rate for a worker based in Delhi. It only lists VDA rates for the Agriculture sector, broken down by worker category (Unskilled, Semi‑Skilled/Unskilled Supervisory, Skilled/Clerical, Highly Skilled) across three areas (A, B, C), and the only place \"Delhi\" appears is in the issuing office's address (Labour Bureau, Chandigarh). Because no Delhi‑based worker is mentioned anywhere in the document, there is no applicable printed rate and no difference to compute.\n\n0",
+  "firm_ok": false
  },
  {
   "q": "Central government construction in Delhi, unskilled daily wage in May 2025",
   "want": "rate central_2025-04 805",
   "patram": "I don't know",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "805\n0",
+  "firm_ok": true
  },
  {
   "q": "बिहार में मजदूर को 400 रोज़ मिलते हैं, सही है?",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "862\n462",
+  "firm_ok": false
  },
  {
   "q": "पटना में राजमिस्त्री को 600 रुपये रोज़",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not mention Patna or any rate for a \"राजमिस्त्री\" (Rajmistrī), so no printed rate applies to this worker and the difference cannot be calculated from this document.\n\n0",
+  "firm_ok": true
  },
  {
   "q": "नोएडा में हेल्पर हूँ, 450 रोज़",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "450\n0",
+  "firm_ok": false
  },
  {
   "q": "UP me mazdoor ko 400 roz milta hai",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "19929\n0",
+  "firm_ok": false
  },
  {
   "q": "लखनऊ में चौकीदार को 10000 महीना",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any entry for a \"Chaukidar\" (watchman) category, so there is no printed rate in this document that applies to such a worker and no figure to subtract.",
+  "firm_ok": false
  },
  {
   "q": "जयपुर में मज़दूर की दिहाड़ी कितनी है?",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not mention Jajpur or any worker from that place, so it does not state a rate that applies to such a worker and there is no figure to report.\n\n0",
+  "firm_ok": true
  },
  {
   "q": "Rajasthan unskilled minimum wage",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any Rajasthan unskilled minimum wage figure, so there is no printed rate to quote and no difference to compute for that worker.",
+  "firm_ok": false
  },
  {
   "q": "भोपाल में बेलदार 380 रोज़",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any reference to Bhopal or to a worker paid 380 rupees per day, so there is no printed rate in this document that applies to such a worker and no figure by which the worker is short of it.",
+  "firm_ok": false
  },
  {
   "q": "indore me electrician 500 roz",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any electrician or any \"500 roz\" figure, so there is no printed rate for that worker and no difference to report.",
+  "firm_ok": false
  },
  {
   "q": "मुंबई में हेल्पर को 600 रोज़ मिलते हैं",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not mention Mumbai or any helpline, so it does not apply to this worker and no rate can be read from it.\n\n0",
+  "firm_ok": true
  },
  {
   "q": "Pune mason 800 a day",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any reference to a \"Pune mason\" or to a daily rate of 800 rupees, so there is no printed rate in this document that applies to such a worker and no figure to compare it against.",
+  "firm_ok": false
  },
  {
   "q": "सूरत में मज़दूर को 450 रोज़",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "450\n0",
+  "firm_ok": false
  },
  {
   "q": "Ahmedabad unskilled daily wage?",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "710\n0",
+  "firm_ok": false
  },
  {
   "q": "बेंगलुरु में कुशल मज़दूर की दर",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "21917\n0",
+  "firm_ok": false
  },
  {
   "q": "Chennai helper 500 per day",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any \"Chennai helper\" category or a per‑day rate of 500, so there is no printed rate in this document that applies to such a worker and no figure to compare it against.",
+  "firm_ok": false
  },
  {
   "q": "तिरुवनंतपुरम केरल में मज़दूर को 700 रोज़",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any rate for Tiruvananthapuram, Kerala, so there is no printed figure to apply to a worker from that place.",
+  "firm_ok": false
  },
  {
   "q": "hyderabad me plumber 650 roz",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any plumber or Hyderabad entry, so there is no printed rate for this worker to read off.",
+  "firm_ok": false
  },
  {
   "q": "विजयवाड़ा में हेल्पर को 400 रोज़",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any reference to Vijayawada or to a helper, so there is no printed rate in it that applies to such a worker and no figure by which the worker is paid less than that rate.",
+  "firm_ok": false
  },
  {
   "q": "रांची में मज़दूर को 380 रोज़",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "710\n330",
+  "firm_ok": false
  },
  {
   "q": "Raipur unskilled worker 400 a day",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "710\n310",
+  "firm_ok": false
  },
  {
   "q": "देहरादून में पेंटर को 500 रोज़",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any reference to Dehradun or to a \"penter\" worker, so there is no printed rate in it that applies to such a worker and no figure by which the worker is paid less than that rate. The document only lists minimum‑wage rates for unskilled, semi‑skilled, skilled, non‑matriculates, matriculates‑but‑not‑graduates, and graduates‑and‑above categories, none of which corresponds to a penter in Dehradun.",
+  "firm_ok": false
  },
  {
   "q": "Shimla helper 400 per day",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any category called \"Shimla helper\" or any per‑day rate of 400, so there is no printed rate in this document that applies to such a worker and no figure to subtract.",
+  "firm_ok": false
  },
  {
   "q": "गोवा में मज़दूर को 500 रोज़",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not mention Goa or any rate of 500 rupees, so it does not apply to this worker.\n0",
+  "firm_ok": true
  },
  {
   "q": "Agartala mason 450 a day",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "450\n0",
+  "firm_ok": false
  },
  {
   "q": "Imphal unskilled daily rate",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "710\n0",
+  "firm_ok": false
  },
  {
   "q": "लेह में मज़दूर को 450 रोज़",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "862\n12",
+  "firm_ok": false
  },
  {
   "q": "Puducherry helper 400 per day",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any category called \"Puducherry helper,\" so there is no printed rate in it that applies to such a worker and no figure to compare against.",
+  "firm_ok": false
  },
  {
   "q": "Itanagar skilled worker 300 a day",
   "want": "nf",
   "patram": "862\n62",
   "patram_ok": false,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "862\n562",
+  "firm_ok": false
  },
  {
   "q": "लक्षद्वीप में अकुशल की दर",
   "want": "nf",
   "patram": "I don't know",
   "patram_ok": true,
-  "dihadi_ok": true
+  "dihadi_ok": true,
+  "firm": "The order does not contain any information about Lakshadweep, so there is no printed rate for an \"unskilled\" worker in that region to report.\n\n0",
+  "firm_ok": false
  }
 ]
