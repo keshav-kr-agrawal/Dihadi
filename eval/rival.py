@@ -58,8 +58,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--name", help="Patram's recording file, when it is not the published model at full precision")
+    ap.add_argument("--recordings", default=str(ROOT / "recordings"))
     a = ap.parse_args()
-    readers = {"Docling": Reader(ROOT / "recordings", Docling() if a.live else None, model="docling", revision=VERSION), "Patram 1.5": Reader(ROOT / "recordings", None, name=a.name)}
+    readers = {"Docling": Reader(a.recordings, Docling() if a.live else None, model="docling", revision=VERSION), "Patram 1.5": Reader(a.recordings, None, name=a.name)}
     facts = json.loads((ROOT / "data/labels/facts.json").read_text())
     tot, row, page, n, worst = 0, dict.fromkeys(readers, 0), dict.fromkeys(readers, 0), 0, []
     for o in orders():
