@@ -109,21 +109,24 @@ def main():
     pages.ORDERS = ROOT / "data/orders"
     orders = [o for o in json.loads((ROOT / "data/orders/unseen.json").read_text()) if a.set in (None, o["set"])]
     facts = json.loads((ROOT / "data/labels/unseen.json").read_text(encoding="utf-8"))
-    backend, known = None, {}
+    backend, known, hindi = None, {}, None
     if a.reader == "docling":
         sys.path.append(str(ROOT / "eval"))
         from rival import VERSION, Docling
 
         known = dict(model="docling", revision=VERSION)
         backend = Docling() if a.live else None
+        hindi = Reader(a.recordings, Docling(hindi=True) if a.live else None, model="docling-hindi", revision=VERSION)
     elif a.live:
         from dihadi.live import connect
 
         backend = connect()
     reader = Reader(a.recordings, backend, **known)
-    if a.live:
-        reader.ask_many([(READ, pages.picture(o["id"], p, ROOT / "data/pages")) for o in orders for p in o["pages"] + o["also"]], 6000, "unseen")
-    reader.backend = None
+    of = lambda o: hindi if hindi and o["set"].startswith("hindi") else reader  # noqa: E731
+    for rd in [reader, hindi] if hindi else [reader]:
+        if a.live:
+            rd.ask_many([(READ, pages.picture(o["id"], p, ROOT / "data/pages")) for o in orders if of(o) is rd for p in o["pages"] + o["also"]], 6000, "unseen")
+        rd.backend = None
 
     out = {}
     for s, title in SETS.items():
@@ -135,7 +138,7 @@ def main():
 
             def ask(p):
                 try:
-                    return reader.ask(READ, pages.picture(o["id"], p, ROOT / "data/pages", replay=True), 6000)
+                    return of(o).ask(READ, pages.picture(o["id"], p, ROOT / "data/pages", replay=True), 6000)
                 except NotRecorded:
                     return None
             got = read_order(o["pages"], ask, pages.length(o["id"]), o["signed"])

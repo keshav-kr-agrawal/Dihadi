@@ -28,12 +28,20 @@ VERSION = "2.159.2"
 
 
 class Docling:
+    """Its defaults cannot read Hindi letters, so Hindi pages get its Devanagari model."""
     batch, setup = 1, f"docling {VERSION}, defaults for a scanned page"
 
-    def __init__(self):
-        from docling.document_converter import DocumentConverter
+    def __init__(self, hindi: bool = False):
+        from docling.document_converter import DocumentConverter, ImageFormatOption
 
         self.reader = DocumentConverter()
+        if hindi:
+            from docling.datamodel.base_models import InputFormat
+            from docling.datamodel.pipeline_options import PdfPipelineOptions, RapidOcrOptions
+
+            how = ImageFormatOption(pipeline_options=PdfPipelineOptions(ocr_options=RapidOcrOptions(lang=["devanagari"])))
+            self.reader = DocumentConverter(format_options={InputFormat.IMAGE: how})
+            self.setup = f"docling {VERSION}, RapidOCR devanagari"
 
     def __call__(self, calls, n):
         import io
