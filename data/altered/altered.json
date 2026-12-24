@@ -1,0 +1,706 @@
+[
+ {
+  "file": "delhi_2021-04_p1_1.jpg",
+  "doc": "delhi_2021-04",
+  "page": 1,
+  "category": "unskilled",
+  "effective": "2021-04-01",
+  "field": "da",
+  "printed": 416,
+  "altered": 412,
+  "box": [
+   565,
+   1424,
+   14,
+   23
+  ]
+ },
+ {
+  "file": "delhi_2021-04_p1_2.jpg",
+  "doc": "delhi_2021-04",
+  "page": 1,
+  "category": "skilled",
+  "effective": "2021-04-01",
+  "field": "base",
+  "printed": 18797,
+  "altered": 18792,
+  "box": [
+   409,
+   1548,
+   14,
+   23
+  ]
+ },
+ {
+  "file": "delhi_2021-04_p1_3.jpg",
+  "doc": "delhi_2021-04",
+  "page": 1,
+  "category": "unskilled",
+  "effective": "2021-04-01",
+  "field": "day",
+  "printed": 612,
+  "altered": 912,
+  "box": [
+   999,
+   1432,
+   14,
+   25
+  ]
+ },
+ {
+  "file": "delhi_2021-04_p1_4.jpg",
+  "doc": "delhi_2021-04",
+  "page": 1,
+  "category": "semi-skilled",
+  "effective": "2021-04-01",
+  "field": "month",
+  "printed": 17537,
+  "altered": 13537,
+  "box": [
+   774,
+   1477,
+   14,
+   23
+  ]
+ },
+ {
+  "file": "delhi_2021-04_p2_1.jpg",
+  "doc": "delhi_2021-04",
+  "page": 2,
+  "category": "non-matriculate",
+  "effective": "2021-04-01",
+  "field": "month",
+  "printed": 17537,
+  "altered": 17527,
+  "box": [
+   878,
+   575,
+   12,
+   22
+  ]
+ },
+ {
+  "file": "delhi_2021-04_p2_2.jpg",
+  "doc": "delhi_2021-04",
+  "page": 2,
+  "category": "non-matriculate",
+  "effective": "2021-04-01",
+  "field": "month",
+  "printed": 17537,
+  "altered": 17533,
+  "box": [
+   895,
+   575,
+   14,
+   22
+  ]
+ },
+ {
+  "file": "delhi_2021-04_p2_3.jpg",
+  "doc": "delhi_2021-04",
+  "page": 2,
+  "category": "non-matriculate",
+  "effective": "2021-04-01",
+  "field": "day",
+  "printed": 675,
+  "altered": 875,
+  "box": [
+   1048,
+   552,
+   14,
+   22
+  ]
+ },
+ {
+  "file": "delhi_2021-04_p2_4.jpg",
+  "doc": "delhi_2021-04",
+  "page": 2,
+  "category": "non-matriculate",
+  "effective": "2021-04-01",
+  "field": "day",
+  "printed": 675,
+  "altered": 275,
+  "box": [
+   1048,
+   552,
+   14,
+   22
+  ]
+ },
+ {
+  "file": "delhi_2021-10_p1_1.jpg",
+  "doc": "delhi_2021-10",
+  "page": 1,
+  "category": "semi-skilled",
+  "effective": "2021-10-01",
+  "field": "month",
+  "printed": 17693,
+  "altered": 17293,
+  "box": [
+   898,
+   1494,
+   14,
+   23
+  ]
+ },
+ {
+  "file": "delhi_2021-10_p1_2.jpg",
+  "doc": "delhi_2021-10",
+  "page": 1,
+  "category": "unskilled",
+  "effective": "2021-10-01",
+  "field": "month",
+  "printed": 16064,
+  "altered": 16069,
+  "box": [
+   931,
+   1448,
+   14,
+   23
+  ]
+ },
+ {
+  "file": "delhi_2021-10_p1_3.jpg",
+  "doc": "delhi_2021-10",
+  "page": 1,
+  "category": "skilled",
+  "effective": "2021-10-01",
+  "field": "day",
+  "printed": 749,
+  "altered": 744,
+  "box": [
+   1105,
+   1543,
+   15,
+   23
+  ]
+ },
+ {
+  "file": "delhi_2021-10_p1_4.jpg",
+  "doc": "delhi_2021-10",
+  "page": 1,
+  "category": "skilled",
+  "effective": "2021-10-01",
+  "field": "da",
+  "printed": 182,
+  "altered": 982,
+  "box": [
+   701,
+   1538,
+   7,
+   24
+  ]
+ },
+ {
+  "file": "delhi_2021-10_p2_1.jpg",
+  "doc": "delhi_2021-10",
+  "page": 2,
+  "category": "non-matriculate",
+  "effective": "2021-10-01",
+  "field": "month",
+  "printed": 17693,
+  "altered": 10693,
+  "box": [
+   961,
+   545,
+   15,
+   23
+  ]
+ },
+ {
+  "file": "delhi_2021-10_p2_2.jpg",
+  "doc": "delhi_2021-10",
+  "page": 2,
+  "category": "matriculate",
+  "effective": "2021-10-01",
+  "field": "base",
+  "printed": 19291,
+  "altered": 19191,
+  "box": [
+   581,
+   589,
+   15,
+   24
+  ]
+ },
+ {
+  "file": "delhi_2021-10_p2_3.jpg",
+  "doc": "delhi_2021-10",
+  "page": 2,
+  "category": "graduate",
+  "effective": "2021-10-01",
+  "field": "base",
+  "printed": 20976,
+  "altered": 20974,
+  "box": [
+   616,
+   683,
+   15,
+   24
+  ]
+ },
+ {
+  "file": "delhi_2021-10_p2_4.jpg",
+  "doc": "delhi_2021-10",
+  "page": 2,
+  "category": "graduate",
+  "effective": "2021-10-01",
+  "field": "day",
+  "printed": 815,
+  "altered": 715,
+  "box": [
+   1163,
+   685,
+   14,
+   24
+  ]
+ },
+ {
+  "file": "delhi_2022-04_p1_1.jpg",
+  "doc": "delhi_2022-04",
+  "page": 1,
+  "category": "semi-skilled",
+  "effective": "2022-04-01",
+  "field": "da",
+  "printed": 494,
+  "altered": 794,
+  "box": [
+   621,
+   1031,
+   11,
+   18
+  ]
+ },
+ {
+  "file": "delhi_2022-04_p1_2.jpg",
+  "doc": "delhi_2022-04",
+  "page": 1,
+  "category": "unskilled",
+  "effective": "2022-04-01",
+  "field": "month",
+  "printed": 16506,
+  "altered": 86506,
+  "box": [
+   789,
+   996,
+   4,
+   18
+  ]
+ },
+ {
+  "file": "delhi_2022-04_p1_3.jpg",
+  "doc": "delhi_2022-04",
+  "page": 1,
+  "category": "non-matriculate",
+  "effective": "2022-04-01",
+  "field": "day",
+  "printed": 700,
+  "altered": 730,
+  "box": [
+   991,
+   1375,
+   11,
+   18
+  ]
+ },
+ {
+  "file": "delhi_2022-04_p1_4.jpg",
+  "doc": "delhi_2022-04",
+  "page": 1,
+  "category": "non-matriculate",
+  "effective": "2022-04-01",
+  "field": "base",
+  "printed": 17693,
+  "altered": 17793,
+  "box": [
+   453,
+   1375,
+   11,
+   18
+  ]
+ },
+ {
+  "file": "delhi_2023-04_p1_1.jpg",
+  "doc": "delhi_2023-04",
+  "page": 1,
+  "category": "matriculate",
+  "effective": "2023-04-01",
+  "field": "base",
+  "printed": 20357,
+  "altered": 24357,
+  "box": [
+   505,
+   1456,
+   12,
+   20
+  ]
+ },
+ {
+  "file": "delhi_2023-04_p1_2.jpg",
+  "doc": "delhi_2023-04",
+  "page": 1,
+  "category": "semi-skilled",
+  "effective": "2023-04-01",
+  "field": "da",
+  "printed": 494,
+  "altered": 434,
+  "box": [
+   808,
+   1008,
+   12,
+   19
+  ]
+ },
+ {
+  "file": "delhi_2023-04_p1_3.jpg",
+  "doc": "delhi_2023-04",
+  "page": 1,
+  "category": "graduate",
+  "effective": "2023-04-01",
+  "field": "day",
+  "printed": 875,
+  "altered": 877,
+  "box": [
+   1064,
+   1522,
+   11,
+   20
+  ]
+ },
+ {
+  "file": "delhi_2023-04_p1_4.jpg",
+  "doc": "delhi_2023-04",
+  "page": 1,
+  "category": "unskilled",
+  "effective": "2023-04-01",
+  "field": "base",
+  "printed": 16792,
+  "altered": 13792,
+  "box": [
+   495,
+   967,
+   12,
+   19
+  ]
+ },
+ {
+  "file": "delhi_2023-10_p1_1.jpg",
+  "doc": "delhi_2023-10",
+  "page": 1,
+  "category": "unskilled",
+  "effective": "2023-10-01",
+  "field": "month",
+  "printed": 17494,
+  "altered": 17694,
+  "box": [
+   973,
+   957,
+   10,
+   16
+  ]
+ },
+ {
+  "file": "delhi_2023-10_p1_2.jpg",
+  "doc": "delhi_2023-10",
+  "page": 1,
+  "category": "non-matriculate",
+  "effective": "2023-10-01",
+  "field": "da",
+  "printed": 286,
+  "altered": 986,
+  "box": [
+   723,
+   1383,
+   9,
+   16
+  ]
+ },
+ {
+  "file": "delhi_2023-10_p1_3.jpg",
+  "doc": "delhi_2023-10",
+  "page": 1,
+  "category": "semi-skilled",
+  "effective": "2023-10-01",
+  "field": "da",
+  "printed": 286,
+  "altered": 288,
+  "box": [
+   756,
+   992,
+   10,
+   15
+  ]
+ },
+ {
+  "file": "delhi_2023-10_p1_4.jpg",
+  "doc": "delhi_2023-10",
+  "page": 1,
+  "category": "graduate",
+  "effective": "2023-10-01",
+  "field": "base",
+  "printed": 22744,
+  "altered": 29744,
+  "box": [
+   535,
+   1479,
+   9,
+   15
+  ]
+ },
+ {
+  "file": "delhi_2024-04_p1_1.jpg",
+  "doc": "delhi_2024-04",
+  "page": 1,
+  "category": "non-matriculate",
+  "effective": "2024-04-01",
+  "field": "month",
+  "printed": 19825,
+  "altered": 19827,
+  "box": [
+   983,
+   1574,
+   11,
+   19
+  ]
+ },
+ {
+  "file": "delhi_2024-04_p1_2.jpg",
+  "doc": "delhi_2024-04",
+  "page": 1,
+  "category": "semi-skilled",
+  "effective": "2024-04-01",
+  "field": "da",
+  "printed": 546,
+  "altered": 547,
+  "box": [
+   710,
+   1189,
+   12,
+   19
+  ]
+ },
+ {
+  "file": "delhi_2024-04_p1_3.jpg",
+  "doc": "delhi_2024-04",
+  "page": 1,
+  "category": "semi-skilled",
+  "effective": "2024-04-01",
+  "field": "day",
+  "printed": 763,
+  "altered": 743,
+  "box": [
+   1075,
+   1189,
+   12,
+   19
+  ]
+ },
+ {
+  "file": "delhi_2024-04_p1_4.jpg",
+  "doc": "delhi_2024-04",
+  "page": 1,
+  "category": "non-matriculate",
+  "effective": "2024-04-01",
+  "field": "month",
+  "printed": 19825,
+  "altered": 13825,
+  "box": [
+   934,
+   1574,
+   12,
+   19
+  ]
+ },
+ {
+  "file": "delhi_2024-10_p1_1.jpg",
+  "doc": "delhi_2024-10",
+  "page": 1,
+  "category": "unskilled",
+  "effective": "2024-10-01",
+  "field": "base",
+  "printed": 17988,
+  "altered": 87988,
+  "box": [
+   512,
+   1430,
+   8,
+   22
+  ]
+ },
+ {
+  "file": "delhi_2024-10_p1_2.jpg",
+  "doc": "delhi_2024-10",
+  "page": 1,
+  "category": "semi-skilled",
+  "effective": "2024-10-01",
+  "field": "month",
+  "printed": 19929,
+  "altered": 19924,
+  "box": [
+   981,
+   1471,
+   13,
+   22
+  ]
+ },
+ {
+  "file": "delhi_2024-10_p1_3.jpg",
+  "doc": "delhi_2024-10",
+  "page": 1,
+  "category": "semi-skilled",
+  "effective": "2024-10-01",
+  "field": "day",
+  "printed": 767,
+  "altered": 167,
+  "box": [
+   1099,
+   1471,
+   13,
+   22
+  ]
+ },
+ {
+  "file": "delhi_2024-10_p1_4.jpg",
+  "doc": "delhi_2024-10",
+  "page": 1,
+  "category": "skilled",
+  "effective": "2024-10-01",
+  "field": "month",
+  "printed": 21917,
+  "altered": 21967,
+  "box": [
+   968,
+   1513,
+   7,
+   22
+  ]
+ },
+ {
+  "file": "delhi_2024-10_p2_1.jpg",
+  "doc": "delhi_2024-10",
+  "page": 2,
+  "category": "graduate",
+  "effective": "2024-10-01",
+  "field": "da",
+  "printed": 104,
+  "altered": 504,
+  "box": [
+   766,
+   447,
+   7,
+   21
+  ]
+ },
+ {
+  "file": "delhi_2024-10_p2_2.jpg",
+  "doc": "delhi_2024-10",
+  "page": 2,
+  "category": "graduate",
+  "effective": "2024-10-01",
+  "field": "month",
+  "printed": 23836,
+  "altered": 29836,
+  "box": [
+   931,
+   447,
+   12,
+   22
+  ]
+ },
+ {
+  "file": "delhi_2024-10_p2_3.jpg",
+  "doc": "delhi_2024-10",
+  "page": 2,
+  "category": "non-matriculate",
+  "effective": "2024-10-01",
+  "field": "da",
+  "printed": 104,
+  "altered": 102,
+  "box": [
+   794,
+   320,
+   15,
+   21
+  ]
+ },
+ {
+  "file": "delhi_2024-10_p2_4.jpg",
+  "doc": "delhi_2024-10",
+  "page": 2,
+  "category": "non-matriculate",
+  "effective": "2024-10-01",
+  "field": "da",
+  "printed": 104,
+  "altered": 105,
+  "box": [
+   794,
+   320,
+   15,
+   21
+  ]
+ },
+ {
+  "file": "delhi_2025-04_p1_1.jpg",
+  "doc": "delhi_2025-04",
+  "page": 1,
+  "category": "matriculate",
+  "effective": "2025-04-01",
+  "field": "day",
+  "printed": 862,
+  "altered": 868,
+  "box": [
+   1146,
+   1505,
+   12,
+   20
+  ]
+ },
+ {
+  "file": "delhi_2025-04_p1_2.jpg",
+  "doc": "delhi_2025-04",
+  "page": 1,
+  "category": "unskilled",
+  "effective": "2025-04-01",
+  "field": "month",
+  "printed": 18456,
+  "altered": 13456,
+  "box": [
+   885,
+   1046,
+   11,
+   19
+  ]
+ },
+ {
+  "file": "delhi_2025-04_p1_3.jpg",
+  "doc": "delhi_2025-04",
+  "page": 1,
+  "category": "semi-skilled",
+  "effective": "2025-04-01",
+  "field": "month",
+  "printed": 20371,
+  "altered": 20372,
+  "box": [
+   928,
+   1094,
+   5,
+   18
+  ]
+ },
+ {
+  "file": "delhi_2025-04_p1_4.jpg",
+  "doc": "delhi_2025-04",
+  "page": 1,
+  "category": "matriculate",
+  "effective": "2025-04-01",
+  "field": "da",
+  "printed": 494,
+  "altered": 496,
+  "box": [
+   686,
+   1504,
+   13,
+   19
+  ]
+ }
+]

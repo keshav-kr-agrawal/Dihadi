@@ -1,0 +1,37 @@
+"""Prints every table in the write-up from recorded readings. No GPU needed.
+
+  python evaluate.py                            the published model
+  python evaluate.py --name Patram1.5-7B-8bit   the 8-bit run on a CPU
+"""
+import argparse
+import pathlib
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).parent
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--name", help="recording file, when it is not the published model at full precision")
+    a = ap.parse_args()
+    name = ["--name", a.name] if a.name else []
+    steps = [
+        ("Reading the figures on real orders", ["eval/orders.py", *name]),
+        ("Altered scans", ["eval/altered_pages.py", *name]),
+        ("Every possible single-digit change, on the labels", ["eval/altered_digits.py"]),
+        ("Worker questions, from Patram's readings", ["eval/questions.py", "--from", "patram", *name]),
+        ("Worker questions, from hand-made labels", ["eval/questions.py", "--from", "labels"]),
+        ("Should Patram write queries?", ["eval/deciding_test.py"]),
+    ]
+    failed = []
+    for title, cmd in steps:
+        print(f"\n\n=== {title}\n", flush=True)
+        if subprocess.run([sys.executable, *cmd], cwd=ROOT).returncode:
+            failed.append(title)
+    print("\n\nEvery table printed." if not failed else f"\n\nNot printed: {', '.join(failed)}")
+    sys.exit(bool(failed))
+
+
+if __name__ == "__main__":
+    main()

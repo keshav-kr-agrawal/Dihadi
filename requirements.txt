@@ -1,0 +1,7 @@
+# enough to replay every result and run the tests; reading new pages needs kaggle/requirements.txt or dihadi/cpu.py
+numpy
+opencv-python-headless
+pyarrow
+pymupdf
+rapidfuzz
+pytest

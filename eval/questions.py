@@ -30,17 +30,26 @@ def from_labels() -> Book:
     return Book(list(book.values()))
 
 
-def from_patram(folder: str) -> Book:
-    from dihadi.patram import Reader
+def from_patram(folder: str, name: str | None = None, texts: dict | None = None) -> Book:
+    """Pages that Patram has not read yet are left out, and said so."""
+    from dihadi.patram import NotRecorded, Reader
     from orders import READ
 
-    reader, out = Reader(folder, None), []
+    reader, out, missing = Reader(folder, None, name=name), [], []
     for o in orders():
         x = Order(o["id"], o["state"], o["title"], o["signed"], o["source"])
         for p in o["pages"]:
-            text = reader.ask(READ, picture(o["id"], p), 6000, "order")
+            try:
+                text = reader.ask(READ, picture(o["id"], p), 6000, "order")
+            except NotRecorded:
+                missing.append(f"{o['id']} p{p}")
+                continue
+            if texts is not None:
+                texts[o["id"], p] = text
             x.rates += [(p, r) for r in read_rates(parse_tables(text), text)]
         out.append(x)
+    if missing:
+        print(f"Not read yet: {len(missing)} pages, for example {missing[0]}", file=sys.stderr)
     return Book(out)
 
 
@@ -58,8 +67,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="src", choices=["labels", "patram"], default="patram")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
+    ap.add_argument("--name", help="recording file, when it is not the published model at full precision")
     a = ap.parse_args()
-    book = from_labels() if a.src == "labels" else from_patram(a.recordings)
+    book = from_labels() if a.src == "labels" else from_patram(a.recordings, a.name)
     qs = [l.rsplit(" | ", 1) for l in (ROOT / "data/questions/questions.txt").read_text(encoding="utf-8").splitlines() if l and l[0] != "#"]
     right, total, bad, invented, wrong_rate = Counter(), Counter(), [], 0, 0
     for q, want in qs:

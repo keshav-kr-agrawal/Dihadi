@@ -12,7 +12,7 @@ import sys
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT))
 from dihadi.pages import orders, picture  # noqa: E402
-from dihadi.patram import Reader  # noqa: E402
+from dihadi.patram import NotRecorded, Reader  # noqa: E402
 from dihadi.rates import read_rates  # noqa: E402
 from dihadi.table import parse_tables  # noqa: E402
 
@@ -65,23 +65,33 @@ def main():
         backend = connect()
     reader = Reader(a.recordings, backend, name=a.name)
     facts = json.loads((ROOT / "data/labels/facts.json").read_text())
-    R = T = X = 0
+    R = T = X = waiting = 0
     bad = []
     for o in orders():
         if a.only and o["id"] not in a.only.split(","):
             continue
         r = t = x = 0
         for p in o["pages"]:
-            text = reader.ask(READ, picture(o["id"], p), 6000, "order")
+            try:
+                text = reader.ask(READ, picture(o["id"], p), 6000, "order")
+            except NotRecorded:
+                waiting += 1
+                continue
             fs = [f for f in facts if f["doc"] == o["id"] and f["page"] == p]
             if not fs:
                 continue
             a1, b1, c1, w = compare(fs, read_rates(parse_tables(text), text))
             r, t, x = r + a1, t + b1, x + c1
             bad += w
+        if not t:
+            continue
         print(f"{o['id']:26} {r:4} of {t:4} figures right" + (f"   {x} rows read that are not labelled" if x else ""))
         R, T, X = R + r, T + t, X + x
-    print(f"\nAll orders: {R} of {T} figures right ({100 * R / T:.1f}%), {X} unlabelled rows read")
+    if waiting:
+        print(f"{waiting} pages not read yet")
+    if not T:
+        return
+    print(f"\nAll pages read: {R} of {T} figures right ({100 * R / T:.1f}%), {X} unlabelled rows read")
     for w in bad[:40]:
         print("  ", *w)
     (ROOT / "results").mkdir(exist_ok=True)

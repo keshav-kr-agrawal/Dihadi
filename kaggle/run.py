@@ -14,7 +14,7 @@ from huggingface_hub import HfApi, snapshot_download
 
 ROOT = pathlib.Path(__file__).parents[1]
 REC = ROOT / "recordings"
-JOBS = [["eval/orders.py", "--live"], ["eval/tablevqa.py", "--n", "100", "--live"]]
+JOBS = [["eval/orders.py", "--live"], ["eval/altered_pages.py", "--live"], ["eval/tablevqa.py", "--n", "100", "--live"]]
 MORE = [["eval/tablevqa.py", "--start", "100", "--n", "1400", "--live", "--read-only"]]  # only worth it on the fast server
 
 api = HfApi()

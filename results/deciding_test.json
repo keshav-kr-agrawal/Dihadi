@@ -1,0 +1,15 @@
+{
+ "setup": "Patram 1.5, language weights in 8 bits, CPU",
+ "questions": 100,
+ "alone": 63,
+ "query": 56,
+ "gain": -7,
+ "interval_95": [
+  -17.0,
+  3.0
+ ],
+ "query_fixed": 10,
+ "query_broke": 17,
+ "query_gave_a_result": 79,
+ "bar": 8
+}
