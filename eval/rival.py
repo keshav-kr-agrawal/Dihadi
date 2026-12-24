@@ -83,6 +83,9 @@ def main():
                 s = sum(v in figures(text) for v in want)
                 row[name], page[name], marks[name] = row[name] + r, page[name] + s, s
             worst.append((marks["Docling"] - marks["Patram 1.5"], o["id"], p, len(want), marks))
+    if a.live:
+        for m in json.loads((ROOT / "data/altered/altered.json").read_text()):
+            readers["Docling"].ask(READ, (ROOT / "data/altered" / m["file"]).read_bytes(), 6000, "altered")
     if not tot:
         return print("No page has been read by both yet.")
     print(f"{tot} labelled figures on {n} pages read by both\n{'':14}{'in its row':>12}{'on the page':>13}")

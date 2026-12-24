@@ -16,6 +16,7 @@ from collections import Counter
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
 from orders import READ  # noqa: E402
+from rival import VERSION  # noqa: E402
 
 from dihadi import checks  # noqa: E402
 from dihadi.pages import orders, picture  # noqa: E402
@@ -30,13 +31,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--name", help="recording file, when it is not the published model at full precision")
+    ap.add_argument("--reader", choices=["patram", "docling"], default="patram")
+    ap.add_argument("--recordings", default=str(ROOT / "recordings"))
     a = ap.parse_args()
     backend = None
     if a.live:
         from dihadi.live import connect
 
         backend = connect()
-    rd, folder = Reader(ROOT / "recordings", backend, name=a.name), ROOT / "data/altered"
+    who = dict(model="docling", revision=VERSION) if a.reader == "docling" else dict(name=a.name)
+    rd, folder = Reader(a.recordings, backend, **who), ROOT / "data/altered"
     read = lambda image: (lambda t: read_rates(parse_tables(t), t))(rd.ask(READ, image, 6000, "altered"))  # noqa: E731
     made = sorted(json.loads((folder / "altered.json").read_text()), key=lambda m: (m["file"][-5], m["file"]))
     clean = {}
@@ -79,7 +83,7 @@ def main():
             checked += 1
             alarms += not sound(r, page, doc)[1]
     n = out["pages"]
-    print(f"Altered scans: one digit changed on each of {n} Delhi pages" + (f" ({waiting} more not read yet)" if waiting else ""))
+    print(f"{a.reader.title()}, altered scans: one digit changed on each of {n} Delhi pages" + (f" ({waiting} more not read yet)" if waiting else ""))
     for k in ("read as altered", "read as it was before", "misread", "row not read", "caught by the page's own sums", "caught with the other orders too"):
         print(f"  {k:36} {out[k]:4} of {n}")
     print(f"  false alarms on untouched rows       {alarms:4} of {checked}")
@@ -87,7 +91,7 @@ def main():
         if not r["caught"]:
             print("  got through:", r["file"], r["field"], r["printed"], "->", r["altered"], "read", r["got"])
     if n:
-        (ROOT / f"results/altered_pages{'_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(out, false_alarms=alarms, untouched_rows=checked, rows=rows), indent=1))
+        (ROOT / f"results/altered_pages{'_docling' if a.reader == 'docling' else '_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(out, false_alarms=alarms, untouched_rows=checked, rows=rows), indent=1))
 
 
 if __name__ == "__main__":
