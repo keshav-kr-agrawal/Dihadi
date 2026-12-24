@@ -3,7 +3,8 @@
 The labels were made and committed before any reader saw these pages. The blind scores use the code exactly as it
 stood before those pages were scored: commit 2647487 for the English orders, 0abeda7 for the Hindi ones, whose
 code was written on Haryana, Uttar Pradesh and Jharkhand only. The rules were then corrected on all of these, and
-tested blind a second time on three more orders, with commit 28f36b3. Every later score is not blind.
+tested blind a second time on three more orders, with commit 28f36b3, and a third time on two more, with b4877e0, when
+Patram's own list had been added for pages the rules cannot place. Every later score is not blind.
 
   python eval/unseen.py --blind    the blind scores, with the old code taken from the repository's history
   python eval/unseen.py            the code as it is now
@@ -12,6 +13,7 @@ tested blind a second time on three more orders, with commit 28f36b3. Every late
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import pathlib
 import subprocess
@@ -20,10 +22,11 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).parents[1]
 READ = "Extract all text from this page."
-BLIND = {"english": "2647487", "hindi": "0abeda7", "new layout": "28f36b3", "next issue": "28f36b3"}
+BLIND = {"english": "2647487", "hindi": "0abeda7", "new layout": "28f36b3", "next issue": "28f36b3", "third": "b4877e0"}
 FIELDS = ("base", "da", "month", "day")
 SETS = {"english": "English orders", "hindi work": "Hindi orders the code was written on", "hindi": "Hindi orders kept apart",
-        "new layout": "Second test: states and layouts new to the corrected code", "next issue": "Second test: the next issue of orders it knows"}
+        "new layout": "Second test: states and layouts new to the corrected code", "next issue": "Second test: the next issue of orders it knows",
+        "third": "Third test: new layouts, with Patram's own list where the rules find nothing"}
 
 
 def norm(s: str) -> str:
@@ -125,6 +128,10 @@ def main():
     of = lambda o: hindi if hindi and o["set"].startswith("hindi") else reader  # noqa: E731
     for rd in [reader, hindi] if hindi else [reader]:
         if a.live:
+            if rd is reader and a.reader == "patram":
+                from dihadi.second import ASK as LIST
+
+                rd.ask_many([(LIST, pages.picture(o["id"], p, ROOT / "data/pages")) for o in orders for p in o["pages"]], 6000, "flat")
             rd.ask_many([(READ, pages.picture(o["id"], p, ROOT / "data/pages")) for o in orders if of(o) is rd for p in o["pages"] + o["also"]], 6000, "unseen")
         rd.backend = None
 
@@ -141,7 +148,12 @@ def main():
                     return of(o).ask(READ, pages.picture(o["id"], p, ROOT / "data/pages", replay=True), 6000)
                 except NotRecorded:
                     return None
-            got = read_order(o["pages"], ask, pages.length(o["id"]), o["signed"])
+            more = {}
+            if a.reader == "patram" and "again" in inspect.signature(read_order).parameters:
+                from dihadi.second import ASK
+
+                more["again"] = lambda p: reader.ask(ASK, pages.picture(o["id"], p, ROOT / "data/pages", replay=True), 6000)
+            got = read_order(o["pages"], ask, pages.length(o["id"]), o["signed"], **more)
             missing += len(o["pages"]) - len(got)
             r = t = x = n = 0
             for p, page in got.items():

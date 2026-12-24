@@ -325,5 +325,33 @@
   "also": [],
   "source": "https://ascent-hr.com/wp-content/uploads/2026/12/Tripura_revision-of-minimum-wages-and-VDA-for-various-employments.pdf",
   "sha256": "032b6f0cf27443cf9c6e27410c2f4ed68270d992dc3cd67c0a0091f5b29c4c22"
+ },
+ {
+  "id": "karnataka_2025-04",
+  "state": "Karnataka",
+  "set": "third",
+  "signed": null,
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "also": [],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "701666d38214375ac2c4ff6cd467fb5b1d52f05afbf42bf66db58cd29080b2cf"
+ },
+ {
+  "id": "maharashtra_2025-01",
+  "state": "Maharashtra",
+  "set": "third",
+  "signed": null,
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "also": [],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "2b76c5c874dd1a7b535ea5316f75765cf1028866a38d83a825638125736201a9"
  }
 ]

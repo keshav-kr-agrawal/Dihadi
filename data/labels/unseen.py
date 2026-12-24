@@ -86,6 +86,29 @@ add(TR, 15, "2026-10-01", [(K, 7836, None, 8930, None), (S, 7428, None, 8465, No
 add(TR, 17, "2026-10-01", [(H, 19453, None, 22170, None), (K, 9323, None, 10625, None), (S, 8064, None, 9190, None), (U, 7829, None, 8922, None)], scope="Mechanical Workshops")
 add(TR, 33, "2026-10-01", [(H, 447, None, None, 510), (K, 391, None, None, 446), (S, 336, None, None, 383), (U, 292, None, None, 333)], scope=WORK, period="day")
 
+# Third blind test. Karnataka's page 3 has office staff and drivers only, so nothing on it belongs to a class of worker.
+SHOPS = "Shops and Commercial Establishments"
+KA = {H: ((15423.40, 593.21), (14688.95, 564.96), (13989.48, 538.06), (13323.31, 512.44)), K: ((14021.27, 539.28), (13353.59, 513.60), (12717.71, 489.14), (12112.10, 465.85)),
+      S: ((12746.61, 490.25), (12139.63, 466.91), (11561.55, 444.68), (11011.00, 423.50)), U: ((11587.83, 445.69), (11036.03, 424.46), (10510.50, 404.25), (10010.00, 385.00))}
+for c, v in KA.items():
+    for z, (m, d) in zip(("Zone I", "Zone II", "Zone III", "Zone IV"), v):
+        add("karnataka_2025-04", 1 if c in (H, K) else 2, "2025-04-01", [(c, m, 4113.60, round(m + 4113.60, 2), round(d + 158.22, 2))], scope=SHOPS, zone=z)
+# Maharashtra: total wages by industry, one row here for each zone: skilled, semi-skilled, unskilled.
+# The cinema table also has columns for multiplexes and touring talkies, which are not zones and are left out.
+MH = {1: {"Advocates or Attorneys": ((19392, 17922, 16867), (18552, 17082, 16027)), "Automobile Repairing": ((14040, 13640, 13340), (13740, 13340, 13040), (13440, 13040, 12740)),
+          "Bakeries": ((15638, 14738, 13788), (15288, 14338, 13438), (14888, 13988, 13038)), "Canteen & Clubs": ((15316, 14616, 14116), (15016, 14316, 13816), (14816, 14116, 13616)),
+          "Card Board Boxes": ((14322, 13547, 12812), (13547, 12812, 12077), (12812, 12077, 11302))},
+      2: {"Cement": ((10836, 10736, 10636), (10536, 10436, 10336), (10236, 10136, 10036)), "Chemical Fertilizers": ((17563, 16028, 14483), (16938, 15403, 13858), (16318, 14778, 13278)),
+          "Cinema Exhibition": ((12468, 11968, 11468), (11968, 11468, 10968)), "Cloth Dyeing & Printing": ((13195, 12695, 12395), (12895, 12395, 12095)),
+          "Construction of Roads": ((24238, 22723, 21643), (23368, 21853, 20778), (22503, 20988, 19908)), "Cotton Ginning": ((16430, 14880, 13330), (15855, 14310, 12760), (15210, 13655, 12105))},
+      3: {"Cycle Mechanic": ((16585, 15055, 13610), (15055, 13610, 12165)), "Dairy": ((17898, 16298, 14708), (17098, 15333, 13908), (16298, 14708, 13108)),
+          "Dispensary": ((16888, 16688, 16388), (16588, 16188, 15888), (15888, 15688, 15388)), "Drugs & Pharmaceuticals": ((18775, 17355, 16340), (18170, 16750, 15735), (17760, 16340, 15325)),
+          "Dyes & Chemicals": ((13996, 13496, 12996), (13296, 12796, 12296), (12296, 11796, 11296)), "Engineering": ((18620, 17195, 16180), (18215, 16790, 15775), (17395, 15975, 14965))}}
+for p, tables in MH.items():
+    for w, zones in tables.items():
+        for z, v in zip(("Zone I", "Zone II", "Zone III"), zones):
+            add("maharashtra_2025-01", p, "2025-01-01", [(c, None, None, m, None) for c, m in zip((K, S, U), v)], scope=w, zone=z)
+
 for f in F:  # every printed sum must hold in the labels themselves
     t = f["month"] if f["base_period"] == "month" else f["day"]
     if f["base"] and f["da"]:
