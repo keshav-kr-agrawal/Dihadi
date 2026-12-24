@@ -79,6 +79,8 @@ def guess_header_rows(grid: list[list[Cell]]) -> int:
         rest = [c.text for c in r[1:]] or [c.text for c in r]
         filled = [t for t in rest if t.strip()]
         values = [t for t in filled if is_value(t)]
+        if i < 3 and len(filled) > 1 and all(re.fullmatch(r"\W*(?:FY ?)?(?:19|20)\d\d\W*", t) for t in filled) and not re.search(r"\d", r[0].text):
+            continue  # a row of years above a table of figures is a header
         numbering = filled and [re.sub(r"\D", "", t) for t in filled] == [
             str(k) for k in range(int(re.sub(r"\D", "", filled[0]) or 0), int(re.sub(r"\D", "", filled[0]) or 0) + len(filled))
         ] and len(filled) > 1 and int(re.sub(r"\D", "", filled[0]) or 9) <= 3

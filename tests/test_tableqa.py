@@ -15,8 +15,8 @@ T = parse_tables("""| Year | Team | Points | Prize |
 def test_query_over_a_parsed_table():
     db = q.load(T)
     assert db.names == ["year", "team", "points", "prize"]
-    assert q.run(db, "SELECT SUM(points__num) FROM t WHERE team='Reds'") == ["1244"]
-    assert q.run(db, "SELECT prize FROM t ORDER BY points__num DESC LIMIT 1") == ["$ 3.5"]
+    assert q.run(db, "SELECT SUM(points) FROM t WHERE team='Reds'") == ["1244"]
+    assert q.run(db, "SELECT prize FROM t ORDER BY points DESC LIMIT 1") == ["$ 3.5"]
     assert q.as_number("$ (1.0)") == -1.0
 
 

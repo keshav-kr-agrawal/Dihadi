@@ -47,11 +47,11 @@ class Db:
     table: Table
 
     def schema(self, rows: int = 60) -> str:
-        """What the model sees: the columns, which have a number twin, and the rows themselves."""
-        cols = ", ".join(n + (f" TEXT, {n}__num REAL" if k else " TEXT") for n, k in zip(self.names, self.numeric))
+        """What the model sees: typed columns, then the rows as printed."""
+        cols = ", ".join(n + (" REAL" if k else " TEXT") for n, k in zip(self.names, self.numeric))
         out = [f"CREATE TABLE t (row_id INTEGER, {cols});", " | ".join(["row_id"] + self.names)]
         for i, r in enumerate(self.table.body[:rows]):
-            out.append(" | ".join([str(i + 1)] + [c.text for c in r]))
+            out.append(" | ".join([str(i + 1)] + [" ".join(c.text.split()) for c in r]))
         if len(self.table.body) > rows:
             out.append(f"... {len(self.table.body) - rows} more rows")
         return "\n".join(out)
@@ -59,17 +59,16 @@ class Db:
 
 def load(t: Table) -> Db:
     names = column_names(t)
-    vals = [[c.text for c in r] for r in t.body]
+    vals = [[" ".join(c.text.split()) for c in r] for r in t.body]
     numeric = []
     for c in range(t.n_cols):
-        filled = [v[c] for v in vals if v[c].strip(" -–—")]
-        numeric.append(bool(filled) and sum(as_number(x) is not None for x in filled) * 10 >= 6 * len(filled))
+        filled = [v[c] for v in vals if c < len(v) and v[c].strip(" -–—")]
+        numeric.append(bool(filled) and sum(as_number(x) is not None for x in filled) * 10 >= 8 * len(filled))
     con = sqlite3.connect(":memory:")
-    defs = ["row_id INTEGER"] + [f'"{n}" TEXT' for n in names] + [f'"{n}__num" REAL' for n, k in zip(names, numeric) if k]
-    con.execute(f"CREATE TABLE t ({', '.join(defs)})")
+    con.execute("CREATE TABLE t (" + ", ".join(["row_id INTEGER"] + [f'"{n}" ' + ("REAL" if k else "TEXT COLLATE NOCASE") for n, k in zip(names, numeric)]) + ")")
     for i, v in enumerate(vals):
-        row = [i + 1] + v + [as_number(v[c]) for c, k in enumerate(numeric) if k]
-        con.execute(f"INSERT INTO t VALUES ({','.join('?' * len(row))})", row)
+        v = v + [""] * (len(names) - len(v))
+        con.execute(f"INSERT INTO t VALUES ({','.join('?' * (len(names) + 1))})", [i + 1] + [as_number(x) if k else x for x, k in zip(v, numeric)])
     con.commit()
     return Db(con, names, numeric, t)
 
@@ -81,6 +80,26 @@ def extract_sql(reply: str) -> str | None:
     return m[0].split(";")[0].strip() if m else None
 
 
+def nearest(db: Db, sql: str) -> str:
+    """Point a quoted name at the cell it means: 'shogun v vera' finds 'Shogun vs. Vera'."""
+    from rapidfuzz import fuzz
+
+    def fix(m):
+        col, op, lit = m[1].strip('"').lower(), m[2], m[3].replace("''", "'")
+        if col not in db.names or db.numeric[db.names.index(col)]:
+            return m[0]
+        cells = {" ".join(r[db.names.index(col)].text.split()) for r in db.table.body if db.names.index(col) < len(r)}
+        if any(c.lower() == lit.lower() for c in cells) or not cells:
+            return m[0]
+        best = max(cells, key=lambda c: fuzz.token_sort_ratio(c.lower(), lit.lower()))
+        if fuzz.token_sort_ratio(best.lower(), lit.lower()) < 75:
+            inside = [c for c in cells if lit.lower() in c.lower()]
+            return f"{m[1]} LIKE '%{m[3]}%'" if inside and op == "=" else m[0]
+        return f"{m[1]} {op} '" + best.replace("'", "''") + "'"
+
+    return re.sub(r"""("?\w+"?)\s*(=|!=|<>)\s*'((?:[^']|'')*)'""", fix, sql)
+
+
 def run(db: Db, sql: str, seconds: float = 2.0) -> list[str]:
     """Run one read-only SELECT. Raises on anything else, on errors, and on queries that hang."""
     if not re.match(r"\s*(select|with)\b", sql, re.I):
@@ -89,14 +108,24 @@ def run(db: Db, sql: str, seconds: float = 2.0) -> list[str]:
     db.con.set_progress_handler(lambda: time.monotonic() > end, 5000)
     db.con.execute("PRAGMA query_only=ON")
     out: list[str] = []
-    for row in db.con.execute(sql).fetchmany(60):
-        for v in row:
+    cur = db.con.execute(nearest(db, sql))
+    cols = [d[0].lower() for d in cur.description]
+    for row in cur.fetchmany(60):
+        for name, v in zip(cols, row):
             if v is None:
                 continue
-            s = _show(v)
+            s = _printed(db, name, v) or _show(v)
             if s:
                 out.append(s)
     return out
+
+
+def _printed(db: Db, name: str, v) -> str | None:
+    """A number taken straight from a column is given back the way the table prints it."""
+    if name not in db.names or not isinstance(v, float):
+        return None
+    c = db.names.index(name)
+    return next((" ".join(r[c].text.split()) for r in db.table.body if c < len(r) and as_number(r[c].text) == v), None)
 
 
 def _show(v) -> str:

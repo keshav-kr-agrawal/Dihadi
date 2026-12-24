@@ -15,6 +15,7 @@ from huggingface_hub import HfApi, snapshot_download
 ROOT = pathlib.Path(__file__).parents[1]
 REC = ROOT / "recordings"
 JOBS = [["eval/orders.py", "--live"], ["eval/tablevqa.py", "--n", "100", "--live"]]
+MORE = [["eval/tablevqa.py", "--start", "100", "--n", "1400", "--live", "--read-only"]]  # only worth it on the fast server
 
 api = HfApi()
 repo = api.whoami()["name"] + "/dihadi-recordings"
@@ -61,6 +62,7 @@ def start_server() -> bool:
 
 if start_server():
     os.environ["DIHADI_VLLM_URL"] = "http://127.0.0.1:8000"
+    JOBS += MORE
     os.environ["DIHADI_SETUP"] = "vllm 0.30.0, float16, 2x T4"
 else:
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.57.6", "accelerate", "einops"], check=False)

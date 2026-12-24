@@ -47,22 +47,32 @@ ASK = {"vwtq": ("You are asked to answer questions asked on {w}.\n" + _WTQ, "Que
        "fintabnetqa": ("You are asked to answer questions asked on {w}.\n" + _FIN, "Question")}
 ASK["vwtq_syn"] = ASK["vwtq"]
 
-READ = "Convert the table in this image to HTML. Keep every row, column and merged cell. Use <table>, <tr>, <th>, <td>, rowspan and colspan. Return only the HTML."
+READ = "Extract all text from this page."  # a prompt the model was trained on; tables come back as HTML
 
-SQL = """Write one SQLite SELECT statement that answers the {kind} from the table below.
+SQL = """Write one SQLite query that answers the {kind} about the table t.
 
+Examples
+Question: how many players scored more than 10 goals?
+SQL: SELECT COUNT(*) FROM t WHERE goals > 10
+Question: which team is listed after the lions?
+SQL: SELECT team FROM t WHERE row_id = (SELECT row_id FROM t WHERE team = 'Lions') + 1
+Question: what is the difference in points between the first and last placed team?
+SQL: SELECT MAX(points) - MIN(points) FROM t
+Question: who has the most wins?
+SQL: SELECT player FROM t ORDER BY wins DESC LIMIT 1
+Statement: there are 3 more games in may than in june
+SQL: SELECT (SELECT COUNT(*) FROM t WHERE month = 'May') - (SELECT COUNT(*) FROM t WHERE month = 'June') = 3
+Statement: the match in paris had 2000 people
+SQL: SELECT EXISTS (SELECT 1 FROM t WHERE city = 'Paris' AND crowd = 2000)
+
+Table
 {schema}
 
-Rules:
-- Every column is TEXT as printed. A column with a number twin also has <name>__num as REAL. Use the twin to compare, sort, add or average.
-- Copy cell values exactly as they are printed when you filter on them.
-- {shape}
-- Return only the SQL.
-
+{shape}
 {kind_cap}: {question}
 SQL:"""
-SHAPE = {"vwtq": "Select only the answer itself, with no extra columns.", "vtabfact": "Return a single value: 1 if the statement is true, 0 if it is false.",
-         "fintabnetqa": "Select the cell as printed, from the TEXT column, unless the question needs arithmetic."}
+SHAPE = {"vwtq": "Select only the answer. Return only the SQL.", "vtabfact": "The result must be 1 if the statement is true and 0 if it is false. Return only the SQL.",
+         "fintabnetqa": "Select only the answer. Return only the SQL."}
 SHAPE["vwtq_syn"] = SHAPE["vwtq"]
 
 
@@ -150,6 +160,7 @@ def main():
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--live", action="store_true")
+    ap.add_argument("--read-only", action="store_true", help="record the readings and direct answers, score nothing")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
     ap.add_argument("--cache", default=str(ROOT / "data/benchmarks"))
     a = ap.parse_args()
@@ -159,6 +170,14 @@ def main():
 
         backend = connect()
     xs = questions(pathlib.Path(a.cache))[a.start:a.start + a.n]
+    if a.read_only:
+        rd = Reader(a.recordings, backend)
+        for i in range(0, len(xs), 40):
+            part = xs[i:i + 40]
+            rd.ask_many([(ask_text(x, "an image"), x["image"]) for x in part], 128, "alone")
+            rd.ask_many([(READ, x["image"]) for x in part], 4096, "read")
+            print(f"{i + len(part)} of {len(xs)} tables read", flush=True)
+        return
     preds, why, trace = answers(Reader(a.recordings, backend), xs)
     marks = {k: score(xs, v) for k, v in preds.items()}
     names = {"alone": "Patram alone", "text": "Patram reads, then answers from its reading", "code": "Patram reads, code works it out"}

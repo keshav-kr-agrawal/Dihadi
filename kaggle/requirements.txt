@@ -3,3 +3,4 @@ pymupdf
 pillow
 opencv-python-headless
 huggingface_hub
+rapidfuzz
