@@ -43,6 +43,8 @@ def main():
     rd, folder = Reader(a.recordings, backend, **who), ROOT / "data/altered"
     read = lambda image: (lambda t: read_rates(parse_tables(t), t))(rd.ask(READ, image, 6000, "altered"))  # noqa: E731
     made = sorted(json.loads((folder / "altered.json").read_text()), key=lambda m: (m["file"][-5], m["file"]))
+    if a.live:  # several at once, where the server allows it
+        rd.ask_many([(READ, (folder / m["file"]).read_bytes()) for m in made], 6000, "altered")
     clean = {}
     for o in orders():
         if o["id"].startswith("delhi"):

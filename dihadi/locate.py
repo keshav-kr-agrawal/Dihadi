@@ -79,13 +79,13 @@ def _back(box: Box, rot: np.ndarray) -> list[list[float]]:
     return [[float(v) for v in inv @ np.array([px, py, 1.0])] for px, py in ((x, y), (x + w, y), (x + w, y + h), (x, y + h))]
 
 
-def find_cell(page: np.ndarray, table: int, row_from_end: int, col_from_end: int, n_body: int, n_cols: int) -> list[list[float]] | None:
+def find_cell(page: np.ndarray, table: int, row_from_end: int, col_from_end: int, n_body: int, n_cols: int, traced=None) -> list[list[float]] | None:
     """Corners of a body cell, counted from the bottom right, where headers cannot disturb the count.
 
     A stamp or a smudge can break one box open. Its row and column are still known from the
     neighbours, so the cell is taken as the crossing of the two.
     """
-    tables, rot = ruled_tables(page)
+    tables, rot = traced or ruled_tables(page)
     if table >= len(tables):
         return None
     rows = tables[table]

@@ -15,7 +15,9 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
-from dihadi import answer, ask, checks, locate  # noqa: E402
+from dihadi import answer, ask, checks  # noqa: E402
+from dihadi.__main__ import corners  # noqa: E402
+from dihadi.locate import ruled_tables  # noqa: E402
 from dihadi.pages import orders, picture  # noqa: E402
 
 
@@ -32,10 +34,9 @@ def equation(c, r) -> dict:
     return dict(ok=c.ok, link="before" if c.name == "chain" else "after", rate=rs(r.base if c.name == "chain" else (r.month if "month" in c.cells else r.day)))
 
 
-def box(page: np.ndarray, tables, ref) -> list | None:
-    t = tables[ref.table]
-    q = locate.find_cell(page, ref.table, t.n_rows - 1 - ref.row, t.n_cols - 1 - ref.col, len(t.body), t.n_cols)
-    h, w = page.shape[:2]
+def box(image: np.ndarray, page, ref, traced) -> list | None:
+    q = corners(image, page, vars(ref), traced)
+    h, w = image.shape[:2]
     return [[round(x / w, 4), round(y / h, 4)] for x, y in q] if q is not None else None
 
 
@@ -60,9 +61,10 @@ def main():
                    k=[equation(c, r) for c in found], right=checks.settles(r, found, others), mp=r.base_period)
         if a.src != "labels":
             if (o.id, p) not in cache:
-                cache[o.id, p] = cv2.imdecode(np.frombuffer(picture(o.id, p), np.uint8), 1), pages[o.id, p].tables
-            im, ts = cache[o.id, p]
-            row["b"] = {k: b for k in ("day", "month") if k in r.refs and (b := box(im, ts, r.refs[k]))}
+                im = cv2.imdecode(np.frombuffer(picture(o.id, p), np.uint8), 1)
+                cache[o.id, p] = im, pages[o.id, p], ruled_tables(im)
+            im, pg, traced = cache[o.id, p]
+            row["b"] = {k: b for k in ("day", "month") if k in r.refs and (b := box(im, pg, r.refs[k], traced))}
             row["ref"] = {k: r.refs[k].text for k in ("day", "month") if k in r.refs}
         out.append(row)
         m = meta[o.id]

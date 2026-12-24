@@ -159,7 +159,7 @@ def work_named(page_text: str) -> str:
     """The kind of work a whole page is about, when it says 'employees employed in Agriculture'."""
     for m in _WORK.finditer(re.sub(r"<[^>]+>", " \n", page_text)):
         w = " ".join(m[1].split())
-        if not re.search(r"\bstate\b|scheduled|\ball\b|union territory", w, re.I):
+        if not re.search(r"\bstate\b|scheduled|\ball\b|union territory|\boffices?\b|government", w, re.I):
             return w
     return ""
 

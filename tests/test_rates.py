@@ -123,3 +123,10 @@ def test_a_figure_that_was_not_read_is_reported():
 def test_immediate_effect_means_the_day_it_was_signed():
     assert str(effective_date("revised with immediate effect.", "2019-06-14")) == "2019-06-14"
     assert effective_date("Dated 14 June 2019", "2019-06-14") is None
+
+
+def test_the_copy_list_does_not_name_the_work():
+    from dihadi.rates import work_named
+
+    assert work_named("necessary directions for workers employed in the offices of the Government of Delhi\n") == ""
+    assert work_named("payable to the employees working in Agriculture w.e.f. 01.10.2026") == "Agriculture"

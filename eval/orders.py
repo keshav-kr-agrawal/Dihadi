@@ -73,6 +73,8 @@ def main():
 
         backend = connect()
     reader = Reader(a.recordings, backend, name=a.name)
+    if a.live:  # several at once, where the server allows it
+        reader.ask_many([(READ, picture(o["id"], p)) for o in orders() if not a.only or o["id"] in a.only.split(",") for p in o["pages"]], 6000, "order")
     facts = json.loads((ROOT / "data/labels/facts.json").read_text())
     R = T = X = waiting = 0
     bad = []
