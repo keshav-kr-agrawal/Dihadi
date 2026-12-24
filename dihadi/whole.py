@@ -43,7 +43,7 @@ def read_order(pages: list[int], ask: Callable[[int], str | None], length: int =
             if last and t.n_cols == last.n_cols and _runs_on(t):
                 # Cells keep their own row numbers, so each still points at the page it is printed on.
                 goes_on = goes_on or i == 0
-                ts[i] = Table(last.grid[:last.n_header] + t.grid, last.caption, last.before, last.n_header)
+                ts[i] = Table(last.grid[:last.n_header] + t.grid, last.caption, last.before, last.n_header, last.notes)
             last = ts[i]
         work = work_named(text) or (work if goes_on else "")
         out[p] = Page(text, ts, read_rates(ts, text, work))

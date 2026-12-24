@@ -26,6 +26,7 @@ class Table:
     caption: str = ""
     before: str = ""  # the text printed just above the table
     n_header: int = field(default=-1)
+    notes: int = 0  # rows of information printed inside the table, above its headings
 
     def __post_init__(self):
         if self.n_header < 0:
@@ -46,7 +47,7 @@ class Table:
     def header_path(self, col: int) -> str:
         """Every header text above a column, top to bottom, without repeats."""
         out: list[str] = []
-        for r in self.grid[: self.n_header]:
+        for r in self.grid[self.notes : self.n_header]:
             if col < len(r) and r[col].text and r[col].text not in out:
                 out.append(r[col].text)
         return " | ".join(out)
@@ -75,9 +76,12 @@ def guess_header_rows(grid: list[list[Cell]]) -> int:
             break
     if n == len(grid):
         n = 0
+    numbered = False
     for i, r in enumerate(grid):
         rest = [c.text for c in r[1:]] or [c.text for c in r]
         filled = [t for t in rest if t.strip()]
+        if numbered:
+            return max(i, n) if n <= i else n  # nothing under the row that numbers the columns is a heading
         if i and len(r) > 1 and r[0].colspan == len(r) and not re.search(r"\d", r[0].text) and r[0].text:
             return i  # one cell across the whole table divides its rows, and is not a heading of its columns
         values = [t for t in filled if is_value(t)]
@@ -86,6 +90,7 @@ def guess_header_rows(grid: list[list[Cell]]) -> int:
         numbering = filled and [re.sub(r"\D", "", t) for t in filled] == [
             str(k) for k in range(int(re.sub(r"\D", "", filled[0]) or 0), int(re.sub(r"\D", "", filled[0]) or 0) + len(filled))
         ] and len(filled) > 1 and int(re.sub(r"\D", "", filled[0]) or 9) <= 3
+        numbered = numbering and len(filled) == len(rest) > 2 and re.fullmatch(r"\W*[01]?\W*", r[0].text)
         if filled and len(values) * 2 >= len(filled) and not numbering:
             return max(i, n) if n <= i else n
     return max(n, 1) if len(grid) > 1 else 0

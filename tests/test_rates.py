@@ -143,3 +143,43 @@ def test_class_in_a_row_of_its_own_and_a_table_that_goes_on():
 def test_columns_are_found_by_what_adds_up():
     t = '<table><tr><th>Category</th><th>Basic rate per month</th><th>Cumulative existing VDA rate per month</th><th>Gross increase amount of VDA since Jan 2016 per month</th><th>New rate w.e.f. 01.01.2025 per month</th></tr><tr><td>A). Skilled</td><td>13800</td><td>20632</td><td>7412</td><td>21212</td></tr><tr><td>B). Unskilled</td><td>7500</td><td>11215</td><td>4028</td><td>11528</td></tr></table>'
     assert [(r.category, r.base, r.da, r.month) for r in read_rates(parse_tables(t), t)] == [("skilled", 13800, 7412, 21212), ("unskilled", 7500, 4028, 11528)]
+
+
+def _rates(html, text=""):
+    from dihadi.rates import read_rates
+    from dihadi.table import parse_tables
+
+    return read_rates(parse_tables(html), text or html)
+
+
+def _row(*cells):
+    return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+
+
+def test_notes_above_the_headings_and_class_behind_the_figures():
+    """Andhra Pradesh: index and dates first, two zones side by side, the class in the last column."""
+    t = "ANDHRAPRADESH - SHOPS AND OFFICES\n<table>" + "".join([
+        _row("CPI points notified", "01-04-2025", "1886", "", "", "", "", ""), _row("VDA to be paid from", "01-04-2025", "to", "30-09-2025", "1361", "", "", ""),
+        _row("Name of the Category", "Basic Wage", "Basic Wage", "VDA", "VDA", "Total Wage", "Total Wage", "SKILL Category"),
+        _row("SHOPS", "Zone-I", "Zone-II", "Zone-I", "Zone-II", "Zone-I", "Zone-II", ""),
+        _row("Manager", 5557, 5138, 8710, 8710, 14267, 13848, ""), _row("Electrician", 4520, 4302, 8710, 8710, 13230, 13012, "SKILLED"),
+        _row("Peon", 3700, 3370, 8710, 8710, 12410, 12080, "UN-SKILLED")]) + "</table>"
+    got = {(r.category, r.zone): (r.base, r.da, r.month, r.effective, r.scope) for r in _rates(t)}
+    assert got == {("skilled", "Zone I"): (4520, 8710, 13230, "2025-04-01", "SHOPS AND OFFICES"), ("skilled", "Zone II"): (4302, 8710, 13012, "2025-04-01", "SHOPS AND OFFICES"),
+                   ("unskilled", "Zone I"): (3700, 8710, 12410, "2025-04-01", "SHOPS AND OFFICES"), ("unskilled", "Zone II"): (3370, 8710, 12080, "2025-04-01", "SHOPS AND OFFICES")}
+
+
+def test_a_heading_ends_the_class_above_it():
+    t = "<table>" + "".join([_row("Sl.", "Name", "Basic Wage", "VDA", "Total Wage"), _row(1, 2, 3, 4, 5), _row("IV", "UN-SKILLED:", "", "", ""),
+                             _row(1, "Peon", 3263, 8438, 11701), _row("V", "OFFICE STAFF:", "", "", ""), _row(1, "Manager", 5749, 8438, 14187)]) + "</table>"
+    assert [(r.category, r.month) for r in _rates(t)] == [("unskilled", 11701)]
+
+
+def test_columns_that_only_name_zones():
+    t = "Fixation of Wages for month:\nTable.1\n<table>" + _row("Skill Category", "Zone-I", "Zone-II") + _row("(1)", "(2)", "(3)") + _row("Unskilled", "₹16,000", "₹15,000") + _row("Skilled", "₹18,500", "₹17,500") + "</table>"
+    assert [(r.category, r.zone, r.month) for r in _rates(t)] == [("unskilled", "Zone I", 16000), ("unskilled", "Zone II", 15000), ("skilled", "Zone I", 18500), ("skilled", "Zone II", 17500)]
+
+
+def test_a_rate_per_index_point_is_not_a_wage():
+    t = "<table>" + _row("Name", "Basic Wage", "VDA RATE", "VDA", "Total Wage") + _row("Skilled", 8322, "9.80", 10182, 18504) + _row("Unskilled", 5822, "6.85", 7117, 12939) + "</table>"
+    assert [(r.base, r.da, r.month) for r in _rates(t)] == [(8322, 10182, 18504), (5822, 7117, 12939)]
