@@ -1,0 +1,82 @@
+"""How well are the rates on real wage orders read? Compared with labels made by eye.
+
+  python eval/orders.py            replay     python eval/orders.py --live     read the pages now
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).parents[1]
+sys.path.insert(0, str(ROOT))
+from dihadi.pages import orders, picture  # noqa: E402
+from dihadi.patram import Reader  # noqa: E402
+from dihadi.rates import read_rates  # noqa: E402
+from dihadi.table import parse_tables  # noqa: E402
+
+READ = "Read this page. Write the running text as plain text and every table as HTML, in reading order. Keep every row, column and merged cell with rowspan and colspan. Return only the page."
+FIELDS = ("base", "da", "month", "day")
+
+
+def norm(s: str) -> str:
+    return "".join(ch for ch in s.lower() if ch.isalnum())[:14]
+
+
+def compare(facts: list[dict], rates: list) -> tuple[int, int, int, list]:
+    """Figures right, figures labelled, figures read that no label supports."""
+    right = total = extra = 0
+    wrong, used = [], set()
+    for f in facts:
+        got = [(i, r) for i, r in enumerate(rates) if i not in used and r.category == f["category"] and r.effective == f["effective"] and r.zone == f["zone"] and (not f["scope"] or norm(r.scope) == norm(f["scope"]))]
+        i, r = min(got, key=lambda g: sum(getattr(g[1], k) != f[k] for k in FIELDS), default=(None, None))
+        used.add(i)
+        for k in FIELDS:
+            if f[k] is None:
+                continue
+            total += 1
+            v = getattr(r, k) if r else None
+            if v == f[k]:
+                right += 1
+            else:
+                wrong.append((f["doc"], f["page"], f["category"], f["zone"], f["effective"], k, f[k], v))
+    extra = sum(1 for i, r in enumerate(rates) if i not in used)
+    return right, total, extra, wrong
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--live", action="store_true")
+    ap.add_argument("--recordings", default=str(ROOT / "recordings"))
+    a = ap.parse_args()
+    backend = None
+    if a.live:
+        from dihadi.live import connect
+
+        backend = connect()
+    reader = Reader(a.recordings, backend)
+    facts = json.loads((ROOT / "data/labels/facts.json").read_text())
+    R = T = X = 0
+    bad = []
+    for o in orders():
+        r = t = x = 0
+        for p in o["pages"]:
+            text = reader.ask(READ, picture(o["id"], p), 6000, "order")
+            fs = [f for f in facts if f["doc"] == o["id"] and f["page"] == p]
+            if not fs:
+                continue
+            a1, b1, c1, w = compare(fs, read_rates(parse_tables(text), text))
+            r, t, x = r + a1, t + b1, x + c1
+            bad += w
+        print(f"{o['id']:26} {r:4} of {t:4} figures right" + (f"   {x} rows read that are not labelled" if x else ""))
+        R, T, X = R + r, T + t, X + x
+    print(f"\nAll orders: {R} of {T} figures right ({100 * R / T:.1f}%), {X} unlabelled rows read")
+    for w in bad[:40]:
+        print("  ", *w)
+    (ROOT / "results").mkdir(exist_ok=True)
+    (ROOT / "results/orders.json").write_text(json.dumps(dict(right=R, total=T, extra=X, wrong=bad), indent=1))
+
+
+if __name__ == "__main__":
+    main()

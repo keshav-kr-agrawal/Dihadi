@@ -1,0 +1,216 @@
+[
+ {
+  "id": "delhi_2025-04",
+  "state": "Delhi",
+  "title": "F.No.(142)/02/MW/VII/Part file/211-241",
+  "signed": "2025-04-15",
+  "pages": [
+   1
+  ],
+  "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/da15april2025.pdf",
+  "sha256": "ecb24b6d068ee93143b779f758e67c68caec0e46285bcc42fe006f878320cbf6"
+ },
+ {
+  "id": "delhi_2024-10",
+  "state": "Delhi",
+  "title": "F.No.(142)/02/MW/VII/Part file/3478-3495",
+  "signed": "2024-09-26",
+  "pages": [
+   1,
+   2
+  ],
+  "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/da_oct_2024.pdf",
+  "sha256": "a5816572c0ebcad99724e8675b7502abf25500f4dd018e42bad51dc1788036ed"
+ },
+ {
+  "id": "delhi_2024-04",
+  "state": "Delhi",
+  "title": "F.No.(142)/02/MW/VII/Part file/3502-3519",
+  "signed": "2024-09-26",
+  "pages": [
+   1
+  ],
+  "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/da_april_24.pdf",
+  "sha256": "ef6a4e707320375195425dcdbe8af102f9af36a39f5926707648efaeb9e735dc"
+ },
+ {
+  "id": "delhi_2023-10",
+  "state": "Delhi",
+  "title": "F.No.(142)/02/MW/VII/Part file/5206-5224",
+  "signed": "2023-10-23",
+  "pages": [
+   1
+  ],
+  "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/minimum_wages.pdf",
+  "sha256": "74954d379c3747c31794dcc45be778ec8dc9dee7f4a295c8d5fb68fcd3535e95"
+ },
+ {
+  "id": "delhi_2023-04",
+  "state": "Delhi",
+  "title": "F.No.(142)/02/MW/VIII/Part file/429-443",
+  "signed": "2023-04-20",
+  "pages": [
+   1
+  ],
+  "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/minimum_wages_current.pdf",
+  "sha256": "2cfa1d9ba08e1f1033757c44469a816325d3458f3172a23c8fdab11534cbca6a"
+ },
+ {
+  "id": "delhi_2022-04",
+  "state": "Delhi",
+  "title": "F.No.12(142)/02/MW/VII/Partfile/2618-2641",
+  "signed": "2022-05-23",
+  "pages": [
+   1
+  ],
+  "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/1da.pdf",
+  "sha256": "bfe49fee92e86bfd12e3f8e75ef1c2817a9e7a5b30323bee8a3bcb81dc640f72"
+ },
+ {
+  "id": "delhi_2021-10",
+  "state": "Delhi",
+  "title": "F.No.12(142)/02/MW/VIII/Part file/4456",
+  "signed": "2021-11-11",
+  "pages": [
+   1,
+   2
+  ],
+  "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/2damworder.pdf",
+  "sha256": "a2d9c09c724393df78ec16421cfae50f34b4d8e8649393e1937c129611d7067a"
+ },
+ {
+  "id": "delhi_2021-04",
+  "state": "Delhi",
+  "title": "F.No.12(142)/02/MW/VII/Partfile/2044-2055",
+  "signed": "2021-06-18",
+  "pages": [
+   1,
+   2
+  ],
+  "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/3da.pdf",
+  "sha256": "82e63d7b45b1e6bba24bcfe07f50b5be543579352ea4502275280221f223d5f7"
+ },
+ {
+  "id": "delhi_2020-10",
+  "state": "Delhi",
+  "title": "F.No.12(142)/02/MW/VII/Partfile/3786-3809",
+  "signed": "2020-12-07",
+  "pages": [
+   1
+  ],
+  "source": "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/4da.pdf",
+  "sha256": "6835ff20a9368a2401dc90ab768a37babd9da62e2e77f11aca4c0c0c7b2626cd"
+ },
+ {
+  "id": "andaman_2025-07",
+  "state": "Andaman and Nicobar Islands",
+  "title": "Order No. 357",
+  "signed": "2025-07-08",
+  "pages": [
+   1
+  ],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "51690d6cd68f32db3ffc2a18fa28074ec7d968941aca83248dda5522e2a66cab"
+ },
+ {
+  "id": "odisha_2025-04",
+  "state": "Odisha",
+  "title": "No. 2602/LC",
+  "signed": "2025-04-30",
+  "pages": [
+   1
+  ],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "5c1c1e8bf6374c7642d3b6f70f0bb6507466ec081af8e97592aa5d0c3b7c53c4"
+ },
+ {
+  "id": "mizoram_2023-04",
+  "state": "Mizoram",
+  "title": "No.B.14015/4/2010-LESDE/417",
+  "signed": "2023-06-16",
+  "pages": [
+   1
+  ],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "db66208257711513e78f3b51edbb7f130d76f6548bf7bd2228b819fb1f582926"
+ },
+ {
+  "id": "nagaland_2019-06",
+  "state": "Nagaland",
+  "title": "NO. LAB-1/6/2004 (Pt-II)",
+  "signed": "2019-06-14",
+  "pages": [
+   1,
+   2
+  ],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "4136664e4f6a9cc7f78df360b262870363c9d57b6a64942833109bb7810350e0"
+ },
+ {
+  "id": "assam_2024-06",
+  "state": "Assam",
+  "title": "No.E-238621/694",
+  "signed": "2025-01-12",
+  "pages": [
+   2
+  ],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "a4cb2d1ce71fe05638685211a54c200ea440f8931ead0d83509abc3b658acfbb"
+ },
+ {
+  "id": "chandigarh_2025-04",
+  "state": "Chandigarh",
+  "title": "No. ST/(CPI)/2025-26/3376",
+  "signed": "2025-09-03",
+  "pages": [
+   1
+  ],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "7b510106f33ec095bd356db9e3b0010057a1a91012e953eba4bbe82cc90433e5"
+ },
+ {
+  "id": "sikkim_2022-07",
+  "state": "Sikkim",
+  "title": "No. 29/DL",
+  "signed": "2022-09-14",
+  "pages": [
+   1
+  ],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "614f452f8b7b773e6ab045a8b4aaac5de8c793908af8bef0c0d7d367237fdb42"
+ },
+ {
+  "id": "jammu-kashmir_2022-10",
+  "state": "Jammu and Kashmir",
+  "title": "S.O. 513",
+  "signed": "2022-10-12",
+  "pages": [
+   1
+  ],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "584a9687d6a87b0ca70fd567e18d58a131ede78b8b3e03880715fe9e1c214cbf"
+ },
+ {
+  "id": "west-bengal_2025-07",
+  "state": "West Bengal",
+  "title": "No. 20/Stat/14/RW/24/2023/LCS/JLC",
+  "signed": "2025-06-17",
+  "pages": [
+   1,
+   2
+  ],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "193c5511731d4a6f1965c024d427ea8926433a929f8010d6741fb5e60928b5f8"
+ },
+ {
+  "id": "punjab_2025-03",
+  "state": "Punjab",
+  "title": "No. ST/8340",
+  "signed": "2025-04-16",
+  "pages": [
+   2
+  ],
+  "source": "https://github.com/peopleandlaws/minimum-wages-india",
+  "sha256": "5ee046f3cf797b9c9bec9a0aeb7c9b613abd167d82d1ae260c5c1c9ce34b6ccb"
+ }
+]
