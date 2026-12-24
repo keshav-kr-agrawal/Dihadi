@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -18,12 +19,14 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).parents[1]
 CODE = "bbe4391"
-old = tempfile.TemporaryDirectory()
-got = subprocess.run(["git", "-C", str(ROOT), "archive", CODE, "dihadi"], capture_output=True)
-if got.returncode:
-    sys.exit(f"Commit {CODE} is not in this copy. Clone with full history to replay this test.")
-subprocess.run(["tar", "-x", "-C", old.name], input=got.stdout, check=True)
-sys.path[:0] = [old.name, str(ROOT / "eval")]
+if __name__ == "__main__" and "DIHADI_OLD" not in os.environ:  # start again with the old code in front of today's
+    with tempfile.TemporaryDirectory() as old:
+        got = subprocess.run(["git", "-C", str(ROOT), "archive", CODE, "dihadi"], capture_output=True)
+        if got.returncode:
+            sys.exit(f"Commit {CODE} is not in this copy. Clone with full history to replay this test.")
+        subprocess.run(["tar", "-x", "-C", old], input=got.stdout, check=True)
+        sys.exit(subprocess.run([sys.executable, __file__, *sys.argv[1:]], env={**os.environ, "DIHADI_OLD": old}).returncode)
+sys.path[:0] = [os.environ.get("DIHADI_OLD", str(ROOT)), str(ROOT / "eval")]
 from dihadi import tableqa  # noqa: E402  (before tablevqa, which would load the code as it is now)
 from dihadi.patram import Reader  # noqa: E402
 from dihadi.table import parse_tables  # noqa: E402

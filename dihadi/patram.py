@@ -82,6 +82,7 @@ class Vllm:
 
     def _one(self, call, n):
         import base64
+        import urllib.error
         import urllib.request
 
         prompt, image = call
@@ -90,8 +91,13 @@ class Vllm:
             content.insert(0, {"type": "image_url", "image_url": {"url": ("data:image/png;base64," if image[:4] == b"\x89PNG" else "data:image/jpeg;base64,") + base64.b64encode(image).decode()}})
         body = json.dumps({"model": self.name, "messages": [{"role": "user", "content": content}], "temperature": 0, "max_tokens": n}).encode()
         req = urllib.request.Request(self.url + "/v1/chat/completions", body, {"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=int(os.environ.get("DIHADI_TIMEOUT", 900))) as r:
-            d = json.load(r)
+        try:
+            with urllib.request.urlopen(req, timeout=int(os.environ.get("DIHADI_TIMEOUT", 900))) as r:
+                d = json.load(r)
+        except urllib.error.HTTPError as e:
+            log = Path("recordings/log_server.txt")  # what the server itself said, before a restart writes over it
+            said = [ln for ln in log.read_text(errors="replace").splitlines() if "INFO" not in ln][-60:] if log.exists() else []
+            raise RuntimeError("\n".join([f"The server answered {e.code}: {e.read()[:500]!r}", *said])) from None
         u = d.get("usage", {})
         return d["choices"][0]["message"]["content"], u.get("prompt_tokens"), u.get("completion_tokens")
 

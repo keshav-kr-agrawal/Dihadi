@@ -169,6 +169,7 @@ def main():
         from dihadi.live import connect
 
         backend = connect()
+        backend.batch = min(backend.batch, 4)  # the server stopped once on eight of these at a time
     xs = questions(pathlib.Path(a.cache))[a.start:a.start + a.n]
     if a.read_only:
         rd = Reader(a.recordings, backend)
