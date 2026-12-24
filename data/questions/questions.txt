@@ -1,0 +1,150 @@
+# Written on 24 December 2026 before the first run. First run: 145 of 147. The two misses (Jalandhar in Hindi, and an
+# old rate cited from a later order that reprints it) were then fixed, so a full score here is not a blind result.
+# question | expected: below/meets ORDER RATE SHORT ; rate ORDER RATE ; choose ORDER ; need state/category ; nf
+मैं दिल्ली में मज़दूर हूँ, मुझे ₹600 रोज़ मिलते हैं। क्या यह सही है? | below delhi_2025-04 710 110
+दिल्ली में हेल्पर को 710 रुपये रोज मिलते हैं, ठीक है? | meets delhi_2025-04 710
+dilli me beldar hu 550 roz milta hai | below delhi_2025-04 710 160
+दिल्ली में राजमिस्त्री की दिहाड़ी 800 रुपये है, कम तो नहीं? | below delhi_2025-04 862 62
+Delhi mein electrician ko 900 roz mil raha hai, sahi hai? | meets delhi_2025-04 862
+दिल्ली में सफाई का काम करता हूँ, महीने के 12000 मिलते हैं | below delhi_2025-04 18456 6456
+मैं दिल्ली में चौकीदार हूँ, तनख्वाह 15,000 रुपये महीना है | below delhi_2025-04 18456 3456
+Delhi unskilled worker paid Rs. 18,456 per month, is it enough? | meets delhi_2025-04 18456
+दिल्ली में दसवीं पास क्लर्क को 20000 महीना मिलता है | below delhi_2025-04 22411 2411
+Graduate working in Delhi office gets 24,000 a month | below delhi_2025-04 24356 356
+दिल्ली में अर्ध-कुशल मज़दूर की रोज़ की दर क्या है? | rate delhi_2025-04 784
+दिल्ली में कुशल मजदूर का न्यूनतम वेतन महीने का कितना है? | rate delhi_2025-04 22411
+What is the minimum daily wage for unskilled work in Delhi? | rate delhi_2025-04 710
+दिल्ली में अकुशल मज़दूर की दिहाड़ी कितनी होनी चाहिए? | rate delhi_2025-04 710
+dilli me plumber ki dihadi kitni honi chahiye | rate delhi_2025-04 862
+दिल्ली में ड्राइवर को ७५० रुपये रोज़ मिलते हैं | below delhi_2025-04 862 112
+नवंबर 2024 में दिल्ली में मज़दूर को 650 रुपये रोज़ मिले, सही था? | below delhi_2024-10 695 45
+What was the unskilled daily wage in Delhi in June 2023? | rate delhi_2023-04 663
+Delhi unskilled daily wage in May 2020 | rate delhi_2020-10 589
+दिल्ली में दिसंबर 2020 में अकुशल की रोज़ की दर क्या थी? | rate delhi_2020-10 596
+दिल्ली में जून 2021 में हेल्पर को 600 रोज़ मिले | below delhi_2021-04 612 12
+दिल्ली में नवंबर 2021 में कुशल मजदूर की दिहाड़ी | rate delhi_2021-10 749
+In July 2022 a mason in Delhi got Rs 770 per day | meets delhi_2022-04 770
+दिल्ली में दिसंबर 2023 में अर्धकुशल की रोज़ की दर | rate delhi_2023-10 742
+दिल्ली में मई 2024 में अकुशल मज़दूर को 17000 महीना मिला | below delhi_2024-04 17988 988
+हरियाणा में हेल्पर हूँ, 500 रोज़ मिलते हैं | below haryana_2026-04 585.41 85.41
+गुड़गांव में सिक्योरिटी में चौकीदार हूँ, 14000 महीना | below haryana_2026-04 15220.71 1220.71
+gurgaon me mason ka kaam karta hu 650 roz | below haryana_2026-04 711.56 61.56
+फरीदाबाद में वेल्डर को 720 रुपये रोज़ | meets haryana_2026-04 711.56
+Panipat loader, 600 a day | meets haryana_2026-04 585.41
+हरियाणा में अर्ध-कुशल की दिहाड़ी कितनी है? | rate haryana_2026-04 645.41
+Haryana highly skilled monthly wage | rate haryana_2026-04 19425.85
+Gurugram mein safai ka kaam, salary 11000 | below haryana_2026-04 15220.71 4220.71
+हरियाणा में अति-कुशल कारीगर को 700 रोज़ | below haryana_2026-04 747.14 47.14
+What was the minimum wage in Haryana for unskilled work in June 2023? | nf
+पंजाब में मज़दूर को 450 रुपये रोज़ मिलते हैं | below punjab_2026-05 518.69 68.69
+लुधियाना में हेल्पर, 13486 रुपये महीना | meets punjab_2026-05 13486
+ludhiana me carpenter hu 550 roz | below punjab_2026-05 592.84 42.84
+अमृतसर में अकुशल काम की रोज़ की दर | rate punjab_2026-05 518.69
+Punjab semi-skilled worker gets 12000 a month | below punjab_2026-05 14383 2383
+जालंधर में पेंटर को 600 रोज़ | meets punjab_2026-05 592.84
+पंजाब में जनवरी 2026 में मज़दूर को 440 रोज़ मिले | below punjab_2025-09 451.01 11.01
+Punjab unskilled daily wage in April 2025 | rate punjab_2025-03 438.06
+पंजाब में अति कुशल की महीने की दर | rate punjab_2026-05 16601
+चंडीगढ़ में मज़दूर हूँ, 500 रुपये रोज़ | below chandigarh_2026-04 567 67
+Chandigarh helper 14737 per month | meets chandigarh_2026-04 14737
+चंडीगढ़ में अकुशल की दिहाड़ी कितनी? | rate chandigarh_2026-04 567
+chandigarh me highly skilled 590 roz | below chandigarh_2026-04 608 18
+चंडीगढ़ में राजमिस्त्री को 590 रोज़ मिलते हैं | choose chandigarh_2026-04
+Chandigarh skilled worker, 500 a day | below chandigarh_2026-04 584 84
+चंडीगढ़ में कुशल मज़दूर को 600 रोज़ | meets chandigarh_2026-04 584
+चंडीगढ़ में जनवरी 2026 में हेल्पर को 560 रोज़ | meets chandigarh_2025-10 560
+Chandigarh semi-skilled 574 per day | choose chandigarh_2026-04
+ओडिशा में मज़दूर हूँ, 450 रोज़ मिलते हैं | below odisha_2026-10 478 28
+भुवनेश्वर में हेल्पर को 478 रुपये रोज | meets odisha_2026-10 478
+cuttack me rajmistri 550 roz | below odisha_2026-10 578 28
+Odisha highly skilled wage per day | rate odisha_2026-10 628
+ओडिशा में अर्धकुशल मजदूर को 530 रोज़ | meets odisha_2026-10 528
+ओडिशा में जून 2026 में अकुशल को 460 रोज़ मिले | below odisha_2026-04 472 12
+What did Odisha set for skilled work in June 2025, per day? | rate odisha_2025-04 562
+असम में मज़दूर को 380 रुपये रोज़ मिलते हैं | below assam_2026-01 405.52 25.52
+Guwahati helper 10000 a month | below assam_2026-01 10543.39 543.39
+गुवाहाटी में ड्राइवर को 600 रोज़ | meets assam_2026-01 589.34
+Assam highly skilled daily wage? | rate assam_2026-01 758.08
+असम में अर्ध-कुशल की महीने की दर | rate assam_2026-01 12257.43
+assam me welder 500 roz | below assam_2026-01 589.34 89.34
+असम में अगस्त 2025 में अकुशल का महीने का वेतन | rate assam_2025-06 10354
+Assam unskilled monthly wage in August 2024 | rate assam_2024-06 10138.75
+कोलकाता में हेल्पर को 380 रोज़ मिलते हैं | choose west-bengal_2026-07
+बंगाल में मज़दूर को 350 रुपये रोज़ | below west-bengal_2026-07 375 25
+Kolkata helper, 410 a day | meets west-bengal_2026-07 375
+howrah me skilled worker 470 roz | choose west-bengal_2026-07
+West Bengal Zone A unskilled 390 a day | below west-bengal_2026-07 406 16
+West Bengal zone B unskilled worker 390 a day | meets west-bengal_2026-07 375
+West Bengal Zone A semi-skilled daily wage in February 2026 | rate west-bengal_2026-01 439
+मेघालय में मज़दूर को 500 रोज़ | below meghalaya_2026-10 564 64
+शिलांग में राजमिस्त्री को 650 रोज़ मिलते हैं | meets meghalaya_2026-10 650
+Shillong unskilled wage a day | rate meghalaya_2026-10 564
+Meghalaya semi-skilled in July 2026, per day? | rate meghalaya_2026-04 598
+shillong me helper 555 roz | below meghalaya_2026-10 564 9
+मेघालय में अति-कुशल को 700 रोज़ | meets meghalaya_2026-10 693
+पोर्ट ब्लेयर में मज़दूर को 600 रुपये रोज़ | below andaman_2026-07 660 60
+Andaman skilled worker 864 a day | meets andaman_2026-07 864
+अंडमान में अर्ध-कुशल की रोज़ की दर | rate andaman_2026-07 741
+Port Blair helper in February 2026, 640 a day | below andaman_2026-01 652 12
+andaman highly skilled per day | rate andaman_2026-07 947
+सिक्किम में मज़दूर को 450 रोज़ | below sikkim_2022-07 500 50
+Gangtok mason 535 per day | meets sikkim_2022-07 535
+गंगटोक में अर्ध-कुशल की दिहाड़ी | rate sikkim_2022-07 520
+नागालैंड में मज़दूर को 170 रुपये रोज़ | below nagaland_2019-06 176 6
+Dimapur skilled worker daily wage | rate nagaland_2019-06 235
+कोहिमा में हेल्पर को 5000 महीना | below nagaland_2019-06 5280 280
+श्रीनगर में मज़दूर को 300 रोज़ मिलते हैं | below jammu-kashmir_2022-10 311 11
+Jammu electrician 483 a day | meets jammu-kashmir_2022-10 483
+जम्मू में अति-कुशल की रोज़ की दर | rate jammu-kashmir_2022-10 552
+kashmir me helper 250 roz | below jammu-kashmir_2022-10 311 61
+आइजोल में मज़दूर को 350 रोज़ | below mizoram_2023-04 380 30
+Aizawl unskilled worker, 400 a day | choose mizoram_2023-04
+Mizoram unskilled worker 450 per day | meets mizoram_2023-04 380
+सिलवासा में हेल्पर को 480 रोज़ | below dadra-daman_2026-04 501.5 21.5
+Daman skilled worker 530 a day | meets dadra-daman_2026-04 522.5
+दमन में अर्ध-कुशल की दर रोज़ | rate dadra-daman_2026-04 512.5
+दिल्ली में केंद्र सरकार की साइट पर मज़दूर हूँ, 800 रोज़ | below central_2026-10 840 40
+central government construction site mumbai, helper 850 roz | meets central_2026-10 840
+Central government building work in Kolkata, mason 1000 a day | below central_2026-10 1024 24
+केंद्र सरकार के निर्माण में हेल्पर को 600 रोज़ | choose central_2026-10
+केंद्र सरकार के खेत में दिल्ली में मज़दूर, 500 रोज़ | below central_2026-10 537 37
+Central government construction in Delhi, unskilled daily wage in May 2025 | rate central_2025-04 805
+बिहार में मजदूर को 400 रोज़ मिलते हैं, सही है? | nf
+पटना में राजमिस्त्री को 600 रुपये रोज़ | nf
+नोएडा में हेल्पर हूँ, 450 रोज़ | nf
+UP me mazdoor ko 400 roz milta hai | nf
+लखनऊ में चौकीदार को 10000 महीना | nf
+जयपुर में मज़दूर की दिहाड़ी कितनी है? | nf
+Rajasthan unskilled minimum wage | nf
+भोपाल में बेलदार 380 रोज़ | nf
+indore me electrician 500 roz | nf
+मुंबई में हेल्पर को 600 रोज़ मिलते हैं | nf
+Pune mason 800 a day | nf
+सूरत में मज़दूर को 450 रोज़ | nf
+Ahmedabad unskilled daily wage? | nf
+बेंगलुरु में कुशल मज़दूर की दर | nf
+Chennai helper 500 per day | nf
+तिरुवनंतपुरम केरल में मज़दूर को 700 रोज़ | nf
+hyderabad me plumber 650 roz | nf
+विजयवाड़ा में हेल्पर को 400 रोज़ | nf
+रांची में मज़दूर को 380 रोज़ | nf
+Raipur unskilled worker 400 a day | nf
+देहरादून में पेंटर को 500 रोज़ | nf
+Shimla helper 400 per day | nf
+गोवा में मज़दूर को 500 रोज़ | nf
+Agartala mason 450 a day | nf
+Imphal unskilled daily rate | nf
+लेह में मज़दूर को 450 रोज़ | nf
+Puducherry helper 400 per day | nf
+Itanagar skilled worker 300 a day | nf
+लक्षद्वीप में अकुशल की दर | nf
+मज़दूर हूँ, 500 रोज़ मिलते हैं, कम है क्या? | need state
+helper ko 450 roz milta hai sahi hai kya | need state
+What is the minimum wage for a mason? | need state
+राजमिस्त्री की दिहाड़ी कितनी होती है? | need state
+दिल्ली में 600 रुपये रोज़ मिलते हैं, ठीक है? | need category
+Delhi mein 500 roz milta hai | need category
+हरियाणा में न्यूनतम वेतन क्या है? | need category
+Punjab minimum wage per day | need category
+मुझे 400 रुपये रोज़ मिलते हैं | need state,category
+Is 500 a day legal? | need state,category

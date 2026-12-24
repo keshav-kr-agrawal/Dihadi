@@ -96,7 +96,10 @@ class Book:
         if not rows:
             return []
         newest = max(x[2].effective for x in rows)
-        return [x for x in rows if x[2].effective == newest]
+        rows = [x for x in rows if x[2].effective == newest]
+        # A later order often reprints the old rate beside the new one. Cite the order that set it.
+        own = [x for x in rows if x[2].effective == max(r.effective for _, r in x[0].rates if r.effective)]
+        return own or rows
 
     def verify(self, order: Order, page: int, rate: Rate) -> list[checks.Check]:
         mates = [r for o, p, r in self.rows if o.id == order.id and p == page]
@@ -148,7 +151,7 @@ class Book:
             notes.append(f"The order prints {len({pay(x[2]) for x in rows})} different rates for {q.category} work. This is the lowest, for {', '.join(x for x in (rate.scope, rate.zone) if x) or rate.label}.")
         if q.job:
             notes.append(f"'{q.job}' was taken as {q.category} work. If your work is graded differently, choose the grade.")
-        if (today - dt.date.fromisoformat(rate.effective)).days > 400 and on == today:
+        if (today - dt.date.fromisoformat(rate.effective)).days > 200 and on == today:
             notes.append(f"This is the newest order Dihadi has for {q.state}. A newer one may exist.")
         kind = q.period if getattr(rate, q.period) is not None else ("month" if rate.month is not None else "day")
         due = getattr(rate, kind)
