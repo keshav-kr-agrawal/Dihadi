@@ -21,6 +21,7 @@ def main():
         ("Orders the code had never seen: blind", ["eval/unseen.py", "--blind", "--show", "0"]),
         ("The same orders with Docling: blind", ["eval/unseen.py", "--blind", "--show", "0", "--reader", "docling"]),
         ("The same orders after the code was corrected: not blind", ["eval/unseen.py", "--show", "0"]),
+        ("Unseen orders, listed by Patram itself", ["eval/flat.py"]),
         ("Patram and Docling on the same pages", ["eval/rival.py", *name]),
         ("Altered scans", ["eval/altered_pages.py", *name]),
         ("Every possible single-digit change, on the labels", ["eval/altered_digits.py"]),
