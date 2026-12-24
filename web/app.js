@@ -54,7 +54,7 @@
   function page(a, whole) {
     const o = D.orders[a.order], [w, h] = o.pages[a.row.p] || [];
     if (!w) return '';
-    const kind = a.status == 'doubtful' && a.row.right != null ? a.row.mp : a.kind, b = a.row.b?.[kind], src = `pages/${a.order}_p${a.row.p}.jpg`;
+    const kind = a.status == 'doubtful' && a.row.right != null ? a.row.mp : a.kind, b = a.row.b?.[kind], src = `../data/pages/${a.order}_p${a.row.p}.jpg`;
     let view = [0, 0, w, h];
     if (!whole && b) {
       const y = b.map(p => p[1] * h), mid = (Math.min(...y) + Math.max(...y)) / 2, wide = innerWidth >= 900, tall = w * (wide ? .5 : .62);

@@ -5,7 +5,7 @@ import datetime as dt
 import re
 from dataclasses import asdict, dataclass, field
 
-from .table import Cell, Table, number
+from .table import Cell, Table, is_value, number
 
 CATEGORIES = [
     "unskilled", "semi-skilled", "skilled", "highly skilled",
@@ -152,12 +152,12 @@ def _sum(text: str) -> tuple[float, float, float] | None:
     return tuple(float(x.replace(",", "")) for x in m.groups()) if m else None
 
 
-_WORK = re.compile(r"(?:employed|working) in\s+(?:employments? in\s+)?(.{4,160}?)\s*(?:w\.? ?e\.? ?f|shall|on the basis|:|\.\s|\.?$|\n)", re.I)
+_WORK = re.compile(r"(?:employed|working) in\s+(?:employments? in\s+)?(.{4,400}?)\s*(?:w\.? ?e\.? ?f|shall|on the basis|:|\.\s|\.?$|\n)", re.I)
 
 
 def work_named(page_text: str) -> str:
     """The kind of work a whole page is about, when it says 'employees employed in Agriculture'."""
-    for m in _WORK.finditer(re.sub(r"<[^>]+>", " \n", page_text)):
+    for m in _WORK.finditer(re.sub(r"<[^>]+>", " \n", re.sub(r"</?(?:b|i|u|strong|em|su[bp])>", "", page_text))):
         w = " ".join(m[1].split())
         if not re.search(r"\bstate\b|scheduled|\ball\b|union territory|\boffices?\b|government", w, re.I):
             return w
@@ -183,23 +183,33 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
         totals = [c for c, r in roles.items() if r and r[0] == "total"]
         near = effective_date(t.before)
         blocks = _periods(roles, heads, totals)
+        stacked = [cols["stack"] for _, _, cols in blocks if "stack" in cols]
+        below: dict[int, list[list[Cell]]] = {}
         for r in t.body:
-            if cat_col >= len(r):
+            if cat_col < len(r):
+                below.setdefault(r[cat_col].row, []).append(r)
+        for r in t.body:
+            if cat_col >= len(r) or stacked and r is not below[r[cat_col].row][0]:
                 continue
             label = r[cat_col].text
             cat = category(label)
             if not cat:
                 continue
-            scope = _scope(r, cat_col, roles) or page_work
+            scope = _scope(r, cat_col, heads) or page_work
             before: Rate | None = None
             for eff, zone, cols in blocks:
                 rate = Rate(cat, label, scope=scope, zone=zone)
                 if set(cols) & {"stack"}:
-                    vs = [float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", r[cols["stack"]].text)]
+                    # Monthly over daily, inside one cell or in rows that share the worker's cell.
+                    vs, at = [], []
+                    for q in below[r[cat_col].row]:
+                        for x in re.findall(r"\d[\d,]*(?:\.\d+)?", q[cols["stack"]].text):
+                            vs.append(float(x.replace(",", "")))
+                            at.append(q[cols["stack"]])
                     if len(vs) >= 2 and vs[0] > vs[1]:
                         rate.month, rate.day = vs[0], vs[1]
                         rate.effective = str(eff or near or page_eff) if (eff or near or page_eff) else None
-                        rate.refs = {"month": _ref(ti, r[cols["stack"]]), "day": _ref(ti, r[cols["stack"]])}
+                        rate.refs = {"month": _ref(ti, at[0]), "day": _ref(ti, at[1])}
                         out.append(rate)
                     continue
                 rate.effective = str(eff or near or page_eff) if (eff or near or page_eff) else None
@@ -244,6 +254,9 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
                     rate.base, rate.base_date, rate.base_period = before.month, before.effective, "month"
                     rate.refs["base"] = before.refs["month"]
                 before = rate
+                if rate.base_date and rate.da is None and len(basic) == 2 and len(blocks) == 1:
+                    # Old rate beside new, both whole: the old one is the rate for its own dates.
+                    out.append(Rate(cat, label, rate.base_date, basic["day"][0], basic["month"][0], scope=scope, zone=zone, refs={k: _ref(ti, r[basic[k][1]]) for k in basic}))
                 if rate.day is None and rate.month is None:
                     if rate.base is None:
                         continue
@@ -266,11 +279,14 @@ def _category_column(t: Table) -> int | None:
     return best
 
 
-def _scope(row: list[Cell], cat_col: int, roles: dict) -> str:
+NOTICE = re.compile(r"notification|\bnos?\b.*\bdate", re.I)  # a column that names the notice behind a rate, not the work
+
+
+def _scope(row: list[Cell], cat_col: int, heads: dict) -> str:
     parts = []
     for c in range(cat_col):
         txt = row[c].text
-        if txt and not re.fullmatch(r"\W*\w{0,4}\W*", txt) and not category(txt) and number(txt) is None:
+        if txt and not re.fullmatch(r"\W*\w{0,4}\W*", txt) and not category(txt) and not is_value(txt) and not NOTICE.search(heads.get(c, "")):
             parts.append(txt)
     return " ".join(parts)
 

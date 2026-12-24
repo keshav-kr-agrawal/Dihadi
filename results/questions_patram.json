@@ -1,0 +1,22 @@
+{
+ "source": "patram",
+ "right": {
+  "below": 45,
+  "meets": 24,
+  "rate": 32,
+  "nf": 30,
+  "choose": 6,
+  "need": 10
+ },
+ "total": {
+  "below": 45,
+  "meets": 24,
+  "rate": 32,
+  "nf": 30,
+  "choose": 6,
+  "need": 10
+ },
+ "invented": 0,
+ "wrong_rate": 0,
+ "wrong": []
+}

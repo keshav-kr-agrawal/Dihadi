@@ -21,7 +21,9 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
-from orders import FIELDS, READ, compare  # noqa: E402
+from orders import FIELDS, READ, compare, printed  # noqa: E402
+
+from rival import VERSION, Docling  # noqa: E402
 
 from dihadi.locate import ruled_tables  # noqa: E402
 from dihadi.pages import orders, picture  # noqa: E402
@@ -116,14 +118,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--name", help="recording file, when it is not the published model at full precision")
+    ap.add_argument("--reader", choices=["patram", "docling"], default="patram", help="Docling reads only the pictures, not the other formats")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
     a = ap.parse_args()
     backend = None
-    if a.live:
+    if a.live and a.reader == "docling":
+        backend = Docling()
+    elif a.live:
         from dihadi.live import connect
 
         backend = connect()
-    rd = Reader(a.recordings, backend, name=a.name)
+    rd = Reader(a.recordings, backend, **(dict(model="docling", revision=VERSION) if a.reader == "docling" else dict(name=a.name)))
     facts = json.loads((ROOT / "data/labels/facts.json").read_text())
 
     def shot(d: str, p: int, prompt: str, side: int | None, crop: bool) -> bytes:
@@ -138,9 +143,12 @@ def main():
     todo = [(d, p, [f for f in facts if f["doc"] == d and f["page"] == p]) for d, p in todo]
     todo = [x for x in todo if x[2]]
     total = sum(f[k] is not None for _, _, fs in todo for f in fs for k in FIELDS)
+    on_page = sum(len(printed(f)) for _, _, fs in todo for f in fs)
     result = {}
     print(f"{total} labelled figures on {len(todo)} pages\n{'':50}{'on the page':>12}{'in its row':>12}")
     for way, (prompt, side, crop) in WAYS.items():
+        if a.reader == "docling" and prompt != READ:
+            continue
         try:
             texts = rd.ask_many([(prompt, shot(d, p, prompt, side, crop)) for d, p, _ in todo], N, f"way:{way}")
         except NotRecorded as e:
@@ -154,11 +162,11 @@ def main():
                 if len(dates) == 1:
                     r.effective = next(iter(dates))
             row += compare(fs, rates)[0]
-            page += sum(f[k] in figures(text) for f in fs for k in FIELDS if f[k] is not None)
-        result[way] = dict(on_the_page=page, in_its_row=row, total=total)
-        print(f"{way:50}{100 * page / total:11.1f}%{100 * row / total:11.1f}%", flush=True)
+            page += sum(v in figures(text) for f in fs for v in printed(f))
+        result[way] = dict(on_the_page=page, in_its_row=row, total=total, printed=on_page)
+        print(f"{way:50}{100 * page / on_page:11.1f}%{100 * row / total:11.1f}%", flush=True)
     if result:
-        (ROOT / f"results/ways{'_' + a.name if a.name else ''}.json").write_text(json.dumps(result, indent=1))
+        (ROOT / f"results/ways{'_docling' if a.reader == 'docling' else '_' + a.name if a.name else ''}.json").write_text(json.dumps(result, indent=1))
 
 
 if __name__ == "__main__":

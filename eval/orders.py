@@ -29,6 +29,11 @@ def read(o: dict, reader: Reader) -> dict[int, Page]:
     return read_order(o["pages"], ask, length(o["id"]), o["signed"])
 
 
+def printed(f: dict) -> list[float]:
+    """The figures of a label that stand on the page. Assam prints its allowance in two parts and never their sum."""
+    return [f[k] for k in FIELDS if f[k] is not None and not (k == "da" and f["doc"].startswith("assam"))]
+
+
 def norm(s: str) -> str:
     return "".join(ch for ch in s.lower() if ch.isalnum())
 

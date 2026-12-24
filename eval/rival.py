@@ -18,7 +18,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
-from orders import FIELDS, READ, compare, read  # noqa: E402
+from orders import FIELDS, READ, compare, printed, read  # noqa: E402
 
 from dihadi.pages import orders  # noqa: E402
 from dihadi.patram import Reader  # noqa: E402
@@ -61,6 +61,7 @@ def main():
     a = ap.parse_args()
     readers = {"Docling": Reader(a.recordings, Docling() if a.live else None, model="docling", revision=VERSION), "Patram 1.5": Reader(a.recordings, None, name=a.name)}
     facts = json.loads((ROOT / "data/labels/facts.json").read_text())
+    on_page = 0
     tot, row, page, n, worst = 0, dict.fromkeys(readers, 0), dict.fromkeys(readers, 0), 0, []
     for o in orders():
         whole = {name: read(o, rd) for name, rd in readers.items()}
@@ -71,8 +72,8 @@ def main():
                 print(o["id"], p, flush=True)
             if len(got) < len(readers) or not fs:
                 continue
-            n, want = n + 1, [f[k] for f in fs for k in FIELDS if f[k] is not None]
-            tot, marks = tot + len(want), {}
+            n, want = n + 1, [v for f in fs for v in printed(f)]
+            tot, on_page, marks = tot + sum(f[k] is not None for f in fs for k in FIELDS), on_page + len(want), {}
             for name, page_ in got.items():
                 r = compare(fs, page_.rates)[0]
                 s = sum(v in figures(page_.text) for v in want)
@@ -85,12 +86,12 @@ def main():
         return print("No page has been read by both yet.")
     print(f"{tot} labelled figures on {n} pages read by both\n{'':14}{'in its row':>12}{'on the page':>13}")
     for name in readers:
-        print(f"{name:14}{100 * row[name] / tot:11.1f}%{100 * page[name] / tot:12.1f}%")
+        print(f"{name:14}{100 * row[name] / tot:11.1f}%{100 * page[name] / on_page:12.1f}%   ({on_page - page[name]} missing or misread)")
     print("Pages where they differ, by figures found on the page:")
     for d, i, p, w, m in sorted(worst):
         if d:
             print(f"  {i} p{p}: Patram {m['Patram 1.5']}, Docling {m['Docling']}, of {w}")
-    (ROOT / f"results/rival{'_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(pages=n, figures=tot, in_its_row=row, on_the_page=page), indent=1))
+    (ROOT / f"results/rival{'_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(pages=n, figures=tot, printed=on_page, in_its_row=row, on_the_page=page), indent=1))
 
 
 if __name__ == "__main__":
