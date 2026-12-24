@@ -2,6 +2,7 @@
 # is picked up while it runs. Lines starting with "fast" are skipped when the fast server is not available.
 eval/orders.py --live --recordings recordings
 eval/altered_pages.py --live
+eval/unseen.py --live
 eval/direct.py --live
 eval/all_pages.py --live
 eval/ways.py --live

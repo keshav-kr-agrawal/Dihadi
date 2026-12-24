@@ -1,0 +1,129 @@
+"""How well are orders read that were not used while the table code was written?
+
+The labels were made and committed before any reader saw these pages. English orders are scored with the
+code as it was frozen before that (commit 2647487); Hindi orders after the Hindi part was written on two
+states and tried on five others.
+
+  python eval/unseen.py            replay     python eval/unseen.py --live     read the pages now
+  python eval/unseen.py --code DIR   use the dihadi package of another checkout
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).parents[1]
+READ = "Extract all text from this page."
+FIELDS = ("base", "da", "month", "day")
+SETS = {"english": "English orders", "hindi work": "Hindi orders the code was written on", "hindi": "Hindi orders kept apart"}
+
+
+def norm(s: str) -> str:
+    return "".join(ch for ch in (s or "").lower() if ch.isalnum())
+
+
+def fits(f: dict, r) -> bool:
+    """Same worker, same start date, same area, and the kind of work if the label names one."""
+    where = f["zone"] == r.zone or not f["zone"].isascii() and norm(f["zone"]) in norm(r.zone)
+    return r.category == f["category"] and r.effective == f["effective"] and where and norm(f["scope"]) in norm(r.scope)
+
+
+def compare(facts: list[dict], rates: list) -> tuple[int, int, int, list]:
+    right = total = 0
+    wrong, used = [], set()
+    for f in facts:
+        got = [(i, r) for i, r in enumerate(rates) if i not in used and fits(f, r)]
+        i, r = min(got, key=lambda g: sum(f[k] is not None and getattr(g[1], k) != f[k] for k in FIELDS), default=(None, None))
+        used.add(i)
+        for k in FIELDS:
+            if f[k] is not None:
+                total += 1
+                v = getattr(r, k) if r else None
+                right += v == f[k]
+                if v != f[k]:
+                    wrong.append((f["doc"], f["page"], f["category"], f["zone"], f["effective"], k, f[k], v))
+    return right, total, sum(i not in used for i in range(len(rates))), wrong
+
+
+def figures(text: str) -> set[float]:
+    import re
+
+    return {float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", text) if x.replace(",", "")}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--live", action="store_true")
+    ap.add_argument("--recordings", default=str(ROOT / "recordings"))
+    ap.add_argument("--reader", choices=["patram", "docling"], default="patram")
+    ap.add_argument("--code", default=str(ROOT))
+    ap.add_argument("--set", choices=list(SETS))
+    ap.add_argument("--show", type=int, default=12, help="how many misses to print")
+    a = ap.parse_args()
+    sys.path.insert(0, a.code)
+    from dihadi import pages
+    from dihadi.patram import NotRecorded, Reader
+    from dihadi.whole import read_order
+
+    pages.ORDERS = ROOT / "data/orders"
+    orders = [o for o in json.loads((ROOT / "data/orders/unseen.json").read_text()) if a.set in (None, o["set"])]
+    facts = json.loads((ROOT / "data/labels/unseen.json").read_text(encoding="utf-8"))
+    backend, known = None, {}
+    if a.reader == "docling":
+        sys.path.append(str(ROOT / "eval"))
+        from rival import VERSION, Docling
+
+        known = dict(model="docling", revision=VERSION)
+        backend = Docling() if a.live else None
+    elif a.live:
+        from dihadi.live import connect
+
+        backend = connect()
+    reader = Reader(a.recordings, backend, **known)
+    if a.live:
+        reader.ask_many([(READ, pages.picture(o["id"], p, ROOT / "data/pages")) for o in orders for p in o["pages"] + o["also"]], 6000, "unseen")
+    reader.backend = None
+
+    out = {}
+    for s, title in SETS.items():
+        R = T = X = P = N = missing = 0
+        lines, bad = [], []
+        for o in orders:
+            if o["set"] != s:
+                continue
+
+            def ask(p):
+                try:
+                    return reader.ask(READ, pages.picture(o["id"], p, ROOT / "data/pages", replay=True), 6000)
+                except NotRecorded:
+                    return None
+            got = read_order(o["pages"], ask, pages.length(o["id"]), o["signed"])
+            missing += len(o["pages"]) - len(got)
+            r = t = x = n = 0
+            for p, page in got.items():
+                fs = [f for f in facts if f["doc"] == o["id"] and f["page"] == p]
+                a1, b1, c1, w = compare(fs, page.rates)
+                seen = figures(page.text)
+                n += sum(f[k] in seen for f in fs for k in FIELDS if f[k] is not None)
+                r, t, x, bad = r + a1, t + b1, x + c1, bad + w
+            if t:
+                lines.append(f"  {o['id']:26}{n:5} on the page {r:5} in their row   of {t:4}" + (f"   {x} rows not labelled" if x else ""))
+            R, T, X, N, P = R + r, T + t, X + x, N + n, P + len(got)
+        if missing:
+            print(f"{title}: {missing} pages not read yet")
+        if T:
+            print(f"\n{title}: {P} pages, {T} labelled figures\n  Read correctly somewhere on the page  {100 * N / T:.1f}%\n  In the right row, column and date     {100 * R / T:.1f}%")
+            print("\n".join(lines))
+            for w in bad[:a.show]:
+                print("     ", *w)
+            out[s] = dict(pages=P, figures=T, on_page=N, in_its_row=R, extra=X, wrong=bad)
+    if out:
+        name = "unseen" + ("_docling" if a.reader == "docling" else "") + ("" if pathlib.Path(a.code) == ROOT else "_frozen_code")
+        (ROOT / "results").mkdir(exist_ok=True)
+        (ROOT / f"results/{name}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
