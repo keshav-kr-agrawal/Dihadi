@@ -38,3 +38,23 @@ CHANDIGARH = """the period starting from 01.04.2025 to 30.09.2025.
 <tr><td>Monthly Old Rate 01.10.2024 to 31.03.2025 (in Rs.)</td><td>Daily Old Rate 01.10.2024 to 31.03.2025 (in Rs.)</td><td>Monthly New Rate 01.04.2025 to 30.09.2025 (in Rs.)</td><td>Daily New Rate 01.04.2025 to 30.09.2025 (in Rs.)</td></tr>
 <tr><td>1.</td><td>Un-skilled</td><td>14,142.00</td><td>544.00</td><td>14,394/-</td><td>554.00</td></tr>
 <tr><td>7.</td><td>Class III (Staff)</td><td>14,417.00</td><td>555.00</td><td>14,669/-</td><td>564.00</td></tr></table>"""
+
+DELHI_2024_P2 = """The following rates shall be applicable w.e.f 01/10/2024
+<table><tr><td rowspan="2">Category</td><td>Rates as on 01/04/2024</td><td>D.A(pm) w.e.f 01/10/2024</td><td colspan="2">Rates from (Rupees)) 01/10/2024</td></tr>
+<tr><td>(Rupees)</td><td>(Rupees)</td><td>Per-month</td><td>Per-day</td></tr>
+<tr><td>Non-Matriculate</td><td>19,825/-</td><td>104/-</td><td>19,929/-</td><td>767/-</td></tr>
+<tr><td>Matriculate but not Graduate</td><td>21,813/-</td><td>104/-</td><td>21,927/-</td><td>843/-</td></tr>
+<tr><td>Graduate and above</td><td>23,732/-</td><td>104/-</td><td>23,836/-</td><td>917/-</td></tr></table>"""
+
+DELHI_2025_T2 = """rates shall be applicable w.e.f 01.04.2025
+<table><tr><td rowspan="2">Category</td><td>Rates as on 01.10.2024</td><td>D.A. (pm) w.e.f. 01.04.2025</td><td colspan="2">Rates from (Rupees) 01.04.2025</td></tr>
+<tr><td>(Rupees)</td><td>(Rupees)</td><td>Per- Month</td><td>Per- Day</td></tr>
+<tr><td>Matriculates but not Graduates</td><td>21917</td><td>494</td><td>22411</td><td>862</td></tr></table>"""
+
+WEST_BENGAL = """shall be effective in the period from 1st July 2025 to 31st December 2025.
+<table><tr><th rowspan="3">Sl. No</th><th rowspan="3">Scheduled Employments</th><th rowspan="3">Categories of Employees</th><th colspan="4">Minimum Rates of Wages</th></tr>
+<tr><th colspan="2">Zone A</th><th colspan="2">Zone B</th></tr><tr><th>Per Month</th><th>Per Day</th><th>Per Month</th><th>Per Day</th></tr>
+<tr><td>4</td><td>BISCUIT MANUFACTURING</td><td>Unskilled: Peon, Cleaner, Sweeper, Security Guard, helper</td><td>Rs. 10329</td><td>Rs. 397</td><td>Rs. 9760</td><td>Rs. 375</td></tr></table>"""
+
+PUNJAB = """<table><tr><td>Sr. No.</td><td>Categories</td><td>W.E.F. 1.9.2024 Monthly/Daily/ Per Hour/(In Rs.)</td><td>W.E.F. 1.3.2025 Monthly/Daily/ Per Hour/(In Rs.)</td></tr>
+<tr><td>1</td><td>Un-skilled</td><td>10996.04<br>422.92<br>52.86</td><td>11389.64<br>438.06<br>54.75</td></tr></table>"""

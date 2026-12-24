@@ -37,7 +37,14 @@ def month_days(rates: list[Rate]) -> int | None:
     return best if pairs and votes[best] * 2 > pairs else None
 
 
-def on_the_page(rate: Rate, days: int | None) -> list[Check]:
+def rounds_exactly(rates: list[Rate], days: int | None) -> bool:
+    """True when most rows on the page round the daily rate the ordinary way, so ₹1 off is an error."""
+    pairs = [r for r in rates if r.day and r.month]
+    good = sum(1 for r in pairs if days and int(r.month / days + 0.5) == r.day)
+    return len(pairs) > 1 and good * 2 > len(pairs)
+
+
+def on_the_page(rate: Rate, days: int | None, exact: bool = False) -> list[Check]:
     out = []
     total = rate.month if rate.base_period == "month" else rate.day
     if rate.base is not None and rate.da is not None and total is not None:
@@ -46,7 +53,8 @@ def on_the_page(rate: Rate, days: int | None) -> list[Check]:
         out.append(Check("step", ok, f"{_rs(rate.base)} + {_rs(rate.da)} = {_rs(want)}, and the order prints {_rs(total)}", ("base", "da", rate.base_period)))
     if days and rate.day is not None and rate.month is not None:
         want = rate.month / days
-        out.append(Check("day", abs(want - rate.day) <= 1.0, f"{_rs(rate.month)} over {days} days is ₹{want:,.2f}, and the order prints {_rs(rate.day)}", ("month", "day")))
+        ok = int(want + 0.5) == rate.day if exact else abs(want - rate.day) <= 1.0
+        out.append(Check("day", ok, f"{_rs(rate.month)} over {days} days is ₹{want:,.2f}, and the order prints {_rs(rate.day)}", ("month", "day")))
     return out
 
 
@@ -61,18 +69,38 @@ def chain(rate: Rate, earlier: list[Rate]) -> Check | None:
     was = p.month if rate.base_period == "month" else p.day
     if was is None:
         return None
+    if was != rate.base and p.base is not None and p.da is not None and p.base + p.da == rate.base:
+        # The slip is in the older order: its own sum gives the figure this one starts from.
+        return Check("chain", True, f"The order for {rate.base_date} prints {_rs(was)}, but its own sum gives {_rs(rate.base)}, which is where this one starts", ("base",))
     return Check("chain", was == rate.base, f"The order for {rate.base_date} ended at {_rs(was)}, and this one starts from {_rs(rate.base)}", ("base",))
 
 
 def verify(rate: Rate, same_page: list[Rate], earlier: list[Rate], later: list[Rate] = ()) -> list[Check]:
-    checks = on_the_page(rate, month_days(same_page))
+    days = month_days(same_page)
+    checks = on_the_page(rate, days, rounds_exactly(same_page, days))
     c = chain(rate, list(earlier))
     if c:
         checks.append(c)
     for nxt in later:  # the next order quotes this one's total, so it is a witness too
-        if nxt.category == rate.category and nxt.scope == rate.scope and nxt.base_date and nxt.base_date == rate.effective and nxt.base is not None:
+        if nxt.category == rate.category and nxt.scope == rate.scope and nxt.zone == rate.zone and nxt.base_date and nxt.base_date == rate.effective and nxt.base is not None:
             total = rate.month if nxt.base_period == "month" else rate.day
             if total is not None:
                 checks.append(Check("next", nxt.base == total, f"The next order starts from {_rs(nxt.base)}, and this one ends at {_rs(total)}", (nxt.base_period,)))
                 break
     return checks
+
+
+def settles(rate: Rate, checks: list[Check], later: list[Rate]) -> float | None:
+    """When the printed total is wrong, the sum on this page and the next order may both name the right one.
+
+    Delhi's October 2024 order prints 21,927 for matriculates. 21,813 + 104 is 21,917, and the
+    April 2025 order starts from 21,917. Two witnesses that never saw each other agree.
+    """
+    failed = {c.name for c in checks if not c.ok}
+    if not {"step", "next"} <= failed or rate.base is None or rate.da is None:
+        return None
+    total = rate.base + rate.da
+    for n in later:
+        if n.category == rate.category and n.scope == rate.scope and n.zone == rate.zone and n.base_date == rate.effective and n.base == total:
+            return total
+    return None

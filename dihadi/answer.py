@@ -124,7 +124,7 @@ class Book:
         pay = lambda r: r.month if q.period == "month" and r.month else r.day or (r.month or 0) / (r.days or 26)
         order, page, rate = min(rows, key=lambda x: pay(x[2]))
         if len({pay(x[2]) for x in rows}) > 1:
-            notes.append(f"The order prints {len(rows)} rates for {q.category} work. This is the lowest, for {rate.scope or rate.label}.")
+            notes.append(f"The order prints {len({pay(x[2]) for x in rows})} different rates for {q.category} work. This is the lowest, for {', '.join(x for x in (rate.scope, rate.zone) if x) or rate.label}.")
         if q.job:
             notes.append(f"'{q.job}' was taken as {q.category} work. If your work is graded differently, choose the grade.")
         if (today - dt.date.fromisoformat(rate.effective)).days > 400 and on == today:
@@ -147,6 +147,9 @@ class Book:
         when_hi, when_en = _hi_date(rate.effective), _en_date(rate.effective)
         head_hi = f"{sh} के आदेश में {ch} काम की दर {rs(due)} {per_hi} है, {when_hi} से लागू।"
         head_en = f"The {q.state} order sets {rs(due)} {per_en} for {q.category} work, from {when_en}."
+        right = checks.settles(rate, found, [r for o, p, r in self.rows if o.state == order.state and o.id != order.id])
+        if right is not None:
+            notes.append(f"The page prints {rs(rate.month if rate.base_period == 'month' else rate.day)}. Its own sum and the next order both say {rs(right)}.")
         if any(not c.ok for c in found):
             return Answer("doubtful", f"इस पन्ने का एक अंक बाकी हिसाब से मेल नहीं खाता, इसलिए दिहाड़ी यह दर पक्की नहीं बता सकती। पन्ना खुद देखें।",
                           "One figure on this page does not agree with the rest, so Dihadi will not vouch for the rate. Please look at the page yourself.", **common)

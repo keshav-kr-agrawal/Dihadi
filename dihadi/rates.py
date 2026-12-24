@@ -156,8 +156,17 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
             if not cat:
                 continue
             scope = _scope(r, cat_col, roles)
-            for eff, cols in blocks:
-                rate = Rate(cat, label, scope=scope)
+            before: Rate | None = None
+            for eff, zone, cols in blocks:
+                rate = Rate(cat, label, scope=scope, zone=zone)
+                if set(cols) & {"stack"}:
+                    vs = [float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", r[cols["stack"]].text)]
+                    if len(vs) >= 2 and vs[0] > vs[1]:
+                        rate.month, rate.day = vs[0], vs[1]
+                        rate.effective = str(eff or near or page_eff) if (eff or near or page_eff) else None
+                        rate.refs = {"month": _ref(ti, r[cols["stack"]]), "day": _ref(ti, r[cols["stack"]])}
+                        out.append(rate)
+                    continue
                 rate.effective = str(eff or near or page_eff) if (eff or near or page_eff) else None
                 basic = {}
                 for kind, c in cols.items():
@@ -186,6 +195,11 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
                         rate.refs["base"] = _ref(ti, r[c])
                         ds = dates(heads[c])
                         rate.base_date = str(ds[0]) if ds else None
+                if rate.base is None and rate.da is not None and before and before.month is not None:
+                    # Two half-years in one table: the second starts from the first one's total.
+                    rate.base, rate.base_date, rate.base_period = before.month, before.effective, "month"
+                    rate.refs["base"] = before.refs["month"]
+                before = rate
                 if rate.day is None and rate.month is None:
                     if rate.base is None:
                         continue
@@ -233,32 +247,39 @@ def _parts_are_not_totals(roles, heads) -> None:
                 roles[c] = ("base", r[1])
 
 
-def _periods(roles, heads, totals) -> list[tuple[dt.date | None, dict]]:
-    """Group columns into effective periods. Delhi's 2020 order prints two in one table."""
-    groups: list[tuple[dt.date | None, dict]] = []
+def _zone(head: str) -> str:
+    m = re.search(r"\b(zone|area|class)\W{0,3}(iv|iii|ii|i|[a-d]|\d)\b", head, re.I)
+    return f"{m[1].title()} {m[2].upper()}" if m else ""
+
+
+def _periods(roles, heads, totals) -> list[tuple[dt.date | None, str, dict]]:
+    """Group columns into effective periods and zones. Delhi's 2020 order prints two periods in one table."""
+    groups: list[tuple[dt.date | None, str, dict]] = []
     for c in totals:
-        period = roles[c][1] or "month"
         ds = dates(heads[c])
-        eff = ds[0] if ds else None
+        eff, zone = ds[0] if ds else None, _zone(heads[c])
+        # Punjab stacks the monthly, daily and hourly rate inside one cell.
+        stacked = re.search(r"monthly\W+daily|month\W+day", heads[c], re.I)
+        period = "stack" if stacked else roles[c][1] or "month"
         for g in groups:
-            if g[0] == eff and period not in g[1]:
-                g[1][period] = c
+            if g[0] == eff and g[1] == zone and period not in g[2]:
+                g[2][period] = c
                 break
         else:
-            groups.append((eff, {period: c}))
+            groups.append((eff, zone, {period: c}))
     if not groups:
         if not any(r and r[0] == "base" for r in roles.values()):
             return []
-        groups = [(None, {})]
+        groups = [(None, "", {})]
     dated = [g for g in groups if g[0]]
     undated = [g for g in groups if not g[0]]
     if dated and undated:  # an undated total beside dated ones belongs to the newest
         for g in undated:
-            for k, c in g[1].items():
-                max(dated, key=lambda x: x[0])[1].setdefault(k, c)
+            for k, c in g[2].items():
+                max(dated, key=lambda x: x[0])[2].setdefault(k, c)
         groups = dated
     left = -1
-    for eff, cols in sorted(groups, key=lambda g: min(g[1].values(), default=0)):
+    for _, _, cols in sorted(groups, key=lambda g: min(g[2].values(), default=0)):
         first = min(cols.values(), default=10**6)
         das = []
         for c in sorted(roles):

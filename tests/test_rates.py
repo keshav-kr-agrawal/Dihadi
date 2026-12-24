@@ -25,7 +25,7 @@ def test_two_periods_in_one_table():
     a, = one(pages.DELHI_2020, "unskilled", effective="2020-04-01")
     b, = one(pages.DELHI_2020, "unskilled", effective="2020-10-01")
     assert (a.base, a.da, a.month, a.day) == (14842, 468, 15310, 589)
-    assert (b.da, b.month, b.day) == (182, 15492, 596)
+    assert (b.base, b.da, b.month, b.day) == (15310, 182, 15492, 596)
 
 
 def test_assam_basic_wage_is_not_the_wage_due():
@@ -71,3 +71,20 @@ def test_labels():
 
 def test_effective_date_is_not_the_signing_date():
     assert str(effective_date("Dated: 15/04/2025 ... hereby declares ... which shall be payable for all categories w.e.f 01.04.2025.")) == "2025-04-01"
+
+
+def test_zones_and_stacked_cells():
+    a, b = rates(pages.WEST_BENGAL)
+    assert (a.zone, a.month, a.day, b.zone, b.month, b.day) == ("Zone A", 10329, 397, "Zone B", 9760, 375)
+    assert a.effective == "2025-07-01"
+    assert {(r.effective, r.month, r.day) for r in rates(pages.PUNJAB)} == {("2024-09-01", 10996.04, 422.92), ("2025-03-01", 11389.64, 438.06)}
+
+
+def test_the_misprint_in_a_signed_order():
+    now, nxt = rates(pages.DELHI_2024_P2), rates(pages.DELHI_2025_T2)
+    r = next(x for x in now if x.category == "matriculate")
+    found = checks.verify(r, now, nxt, nxt)
+    assert [c.name for c in found if not c.ok] == ["step", "next"]
+    assert checks.settles(r, found, nxt) == 21917
+    c = checks.verify(nxt[0], nxt, now)[-1]
+    assert (c.name, c.ok) == ("chain", True) and "prints ₹21,927" in c.says  # the newer order is not blamed
