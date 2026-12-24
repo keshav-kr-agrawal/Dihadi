@@ -18,6 +18,7 @@ def main():
     name = ["--name", a.name] if a.name else []
     steps = [
         ("Reading the figures on real orders", ["eval/orders.py", *name]),
+        ("Patram and Docling on the same pages", ["eval/rival.py", *name]),
         ("Altered scans", ["eval/altered_pages.py", *name]),
         ("Every possible single-digit change, on the labels", ["eval/altered_digits.py"]),
         ("Worker questions, from Patram's readings", ["eval/questions.py", "--from", "patram", *name]),

@@ -1,0 +1,98 @@
+"""The same pages read by Docling, an open document reader, and put through the same code as Patram's.
+
+  python eval/rival.py                       replay and compare
+  python eval/rival.py --live                read the pages now (pip install docling, in its own environment)
+  python eval/rival.py --name Patram1.5-7B-8bit     compare with the 8-bit run instead
+
+Two scores for each reader. "In its row" uses Dihadi's own table code, which was written with Patram's
+output in view. "On the page" only asks whether the printed figure appears in any table cell that was
+read, so it owes nothing to our code. Only pages both have read are counted.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
+from orders import FIELDS, READ, compare  # noqa: E402
+
+from dihadi.pages import orders, picture  # noqa: E402
+from dihadi.patram import NotRecorded, Reader  # noqa: E402
+from dihadi.rates import read_rates  # noqa: E402
+from dihadi.table import parse_tables  # noqa: E402
+
+VERSION = "2.159.2"
+
+
+class Docling:
+    batch, setup = 1, f"docling {VERSION}, defaults for a scanned page"
+
+    def __init__(self):
+        from docling.document_converter import DocumentConverter
+
+        self.reader = DocumentConverter()
+
+    def __call__(self, calls, n):
+        import io
+
+        from docling.datamodel.base_models import DocumentStream
+
+        out = []
+        for _, image in calls:
+            d = self.reader.convert(DocumentStream(name="page.jpg", stream=io.BytesIO(image))).document
+            parts = [x.export_to_html(d) if hasattr(x, "export_to_html") and type(x).__name__ == "TableItem" else getattr(x, "text", "") for x, _ in d.iterate_items()]
+            out.append(("\n\n".join(p for p in parts if p), 0, 0))
+        return out
+
+
+def figures(text: str) -> set[float]:
+    cells = [c for t in parse_tables(text) for row in t.body for c in row]
+    return {float(m.replace(",", "")) for c in cells for m in re.findall(r"\d[\d,]*(?:\.\d+)?", str(c)) if m.replace(",", "")}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--live", action="store_true")
+    ap.add_argument("--name", help="Patram's recording file, when it is not the published model at full precision")
+    a = ap.parse_args()
+    readers = {"Docling": Reader(ROOT / "recordings", Docling() if a.live else None, model="docling", revision=VERSION), "Patram 1.5": Reader(ROOT / "recordings", None, name=a.name)}
+    facts = json.loads((ROOT / "data/labels/facts.json").read_text())
+    tot, row, page, n, worst = 0, dict.fromkeys(readers, 0), dict.fromkeys(readers, 0), 0, []
+    for o in orders():
+        for p in o["pages"]:
+            fs = [f for f in facts if f["doc"] == o["id"] and f["page"] == p]
+            got = {}
+            for name, rd in readers.items():
+                try:
+                    got[name] = rd.ask(READ, picture(o["id"], p), 6000, f"order:{o['id']}:{p}")
+                except NotRecorded:
+                    pass
+            if a.live:
+                print(o["id"], p, len(got.get("Docling", "")), flush=True)
+            if len(got) < len(readers) or not fs:
+                continue
+            n, want = n + 1, [f[k] for f in fs for k in FIELDS if f[k] is not None]
+            tot, marks = tot + len(want), {}
+            for name, text in got.items():
+                r = compare(fs, read_rates(parse_tables(text), text))[0]
+                s = sum(v in figures(text) for v in want)
+                row[name], page[name], marks[name] = row[name] + r, page[name] + s, s
+            worst.append((marks["Docling"] - marks["Patram 1.5"], o["id"], p, len(want), marks))
+    if not tot:
+        return print("No page has been read by both yet.")
+    print(f"{tot} labelled figures on {n} pages read by both\n{'':14}{'in its row':>12}{'on the page':>13}")
+    for name in readers:
+        print(f"{name:14}{100 * row[name] / tot:11.1f}%{100 * page[name] / tot:12.1f}%")
+    print("Pages where they differ, by figures found on the page:")
+    for d, i, p, w, m in sorted(worst):
+        if d:
+            print(f"  {i} p{p}: Patram {m['Patram 1.5']}, Docling {m['Docling']}, of {w}")
+    (ROOT / f"results/rival{'_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(pages=n, figures=tot, in_its_row=row, on_the_page=page), indent=1))
+
+
+if __name__ == "__main__":
+    main()
