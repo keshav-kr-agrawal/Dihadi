@@ -7,3 +7,6 @@ __pycache__/
 data/benchmarks/
 my_recordings/
 marked.png
+
+# Drawn by docs/video/render.js. Drafts stay out; the final cut is added by hand.
+docs/dihadi.mp4
