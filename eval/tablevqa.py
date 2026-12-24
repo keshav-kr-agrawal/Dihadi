@@ -173,11 +173,12 @@ def main():
     xs = questions(pathlib.Path(a.cache))[a.start:a.start + a.n]
     if a.read_only:
         rd = Reader(a.recordings, backend)
+        for i in range(0, len(xs), 40):  # the short answers first, so that they are all there if the session ends early
+            rd.ask_many([(ask_text(x, "an image"), x["image"]) for x in xs[i:i + 40]], 128, "alone")
+            print(f"{min(i + 40, len(xs))} of {len(xs)} answered from the picture", flush=True)
         for i in range(0, len(xs), 40):
-            part = xs[i:i + 40]
-            rd.ask_many([(ask_text(x, "an image"), x["image"]) for x in part], 128, "alone")
-            rd.ask_many([(READ, x["image"]) for x in part], 4096, "read")
-            print(f"{i + len(part)} of {len(xs)} tables read", flush=True)
+            rd.ask_many([(READ, x["image"]) for x in xs[i:i + 40]], 4096, "read")
+            print(f"{min(i + 40, len(xs))} of {len(xs)} tables read", flush=True)
         return
     preds, why, trace = answers(Reader(a.recordings, backend), xs)
     marks = {k: score(xs, v) for k, v in preds.items()}

@@ -39,7 +39,7 @@ python evaluate.py
 | Patram asked directly, handed the right page, 101 questions | 48 right rates, or 25 when it may decline; Dihadi 101 | no |
 | 147 questions we wrote the way workers ask | 147 right, no invented rates | no |
 
-"Placed" means the right worker, area, date and column. So a known layout can be trusted, and a new one needs a person to look at the marked cell. The blind scores run the old code from this repository's history, so clone it in full, not with `--depth 1`.
+"Placed" means the right worker, area, date and column. So the next issue of a layout it knows worked, tested on one state's order, and a new layout needs a person to look at the marked cell. The blind scores run the old code from this repository's history, so clone it in full, not with `--depth 1`.
 
 The last rows, on public benchmarks, go here once the readings are in.
 
