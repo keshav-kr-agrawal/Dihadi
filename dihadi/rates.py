@@ -5,7 +5,7 @@ import datetime as dt
 import re
 from dataclasses import asdict, dataclass, field, replace
 
-from .hindi import english
+from .hindi import english, is_hindi
 from .table import Cell, Table, is_value, number
 
 CATEGORIES = [
@@ -14,9 +14,21 @@ CATEGORIES = [
 ]
 
 
+_NUMBERED = re.compile(r"^\W*(?:\d{1,2}|[a-z]|[ivx]{1,4})\s*[.)]+\W*(?=[a-z]{3}|s/)", re.I)
+
+
 def category(text: str) -> str | None:
-    """The skill class a row label names, with its grade kept: 'SKILLED-II' -> 'skilled ii'."""
-    t = re.sub(r"[\s\-–_/.()]+", " ", english(text).lower()).strip()
+    """The skill class a row label names, with its grade kept: 'SKILLED-II' -> 'skilled ii'.
+
+    Some orders print the class and then every job in it. The class is what comes first.
+    """
+    t = _NUMBERED.sub("", english(text).lower())
+    t = re.sub(r"\bs/ ?skilled", "semi skilled", t)
+    t = re.sub(r"[\s\-–_/.()]+", " ", t).strip()
+    return _class(re.match(r".{0,60}(?=\s|$)|.*", t)[0]) or _class(t)
+
+
+def _class(t: str) -> str | None:
     grade = ""
     m = re.search(r"\b(ii|i|2|1|a|b)\b(?!\w)", t)
     if m and re.search(r"skilled|class", t):
@@ -46,7 +58,7 @@ def category(text: str) -> str | None:
 
 _DATE = re.compile(r"\b(\d{1,2})\s*[./\-]\s*(\d{1,2})\s*[./\-]\s*(\d{4}|\d{2})\b")
 _MONTHS = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
-_LONG = re.compile(r"\b(\d{1,2})\s*(?:st|nd|rd|th|ª?t)?\s*(?:day\s+)?(?:of\s+)?([a-z]{3,9})\.?,?\s+(\d{4})\b", re.I)
+_LONG = re.compile(r"\b(\d{1,2})\s*(?:st|nd|rd|th|ª?t)?\s*(?:day\s+)?(?:of\s+)?([a-z]{3,9})\.?,?\s+(\d{4}|['’‘]\s?\d{2})\b", re.I)
 
 
 def dates(text: str) -> list[dt.date]:
@@ -58,7 +70,8 @@ def dates(text: str) -> list[dt.date]:
     for m in _LONG.finditer(t):
         mo = _MONTHS.get(m[2][:3].lower())
         if mo:
-            found.append((m.start(), int(m[1]), mo, int(m[3])))
+            y = int(re.sub(r"\D", "", m[3]))
+            found.append((m.start(), int(m[1]), mo, y if y > 99 else y + (1900 if y > 40 else 2000)))
     out = []
     for _, d, mo, y in sorted(found):
         try:
@@ -75,7 +88,7 @@ def effective_date(page_text: str, signed: str | None = None) -> dt.date | None:
     """
     t = re.sub(r"\s+", " ", re.sub(r"</?su[pb]>", "", english(page_text)))
     pats = [
-        r"(?:w\.? ?e\.? ?f\.?|with effect from|effective (?:from|for)|payable from|period (?:starting )?from|come into force (?:on|from))\W{0,4}(.{0,40})",
+        r"(?:w\.? ?e\.? ?f\.?|with effect from|effective (?:from|for)|payable from|period (?:starting )?from|(?:come into force|take effect) (?:on|from)(?: the)?)\W{0,4}(.{0,40})",
     ]
     hits: list[dt.date] = []
     for p in pats:
@@ -144,6 +157,10 @@ def _role(head: str) -> tuple[str, str] | None:
     return None
 
 
+def is_wage_heading(head: str) -> bool:
+    return bool(DAY.search(h := english(head)) or MONTH.search(h) or DA.search(h) or re.search(r"\bwages?\b|\brates?\b", h, re.I))
+
+
 _SUM = re.compile(r"^\D{0,6}(\d[\d,]*(?:\.\d+)?)\D{0,8}\+\D{0,8}(\d[\d,]*(?:\.\d+)?)\D{0,8}=\D{0,8}(\d[\d,]*(?:\.\d+)?)\D*$")
 
 
@@ -151,6 +168,12 @@ def _sum(text: str) -> tuple[float, float, float] | None:
     """'523 + 317 = 840', a whole sum inside one cell."""
     m = _SUM.match(text.strip())
     return tuple(float(x.replace(",", "")) for x in m.groups()) if m else None
+
+
+def amount(text: str) -> float | None:
+    """The one amount in a cell. 'Rs 200 x 30 = 6000' and '366 + 7 + 15 = 388' print their working, and then the amount."""
+    v = number(text)
+    return v if v is not None or "=" not in text else number(text.rsplit("=", 1)[1])
 
 
 _WORK = re.compile(r"(?:employed|working) in\s+(?:employments? in\s+)?(.{4,400}?)\s*(?:w\.? ?e\.? ?f|shall|on the basis|:|\.\s|\.?$|\n)", re.I)
@@ -162,20 +185,30 @@ def work_named(page_text: str) -> str:
         w = " ".join(m[1].split())
         if not re.search(r"\bstate\b|scheduled|\ball\b|union territory|\boffices?\b|government", w, re.I):
             return w
-    return ""
+    m = re.search(r"<b>\s*(?:\d{1,2}\.\s*)([A-Z][A-Z ,&/\n]{12,200})\.?\s*</b>", page_text)  # a numbered heading in capitals
+    return " ".join(m[1].split()) if m and re.search(r"minimum (?:rates? of )?wage", page_text, re.I) else ""
 
 
-def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
+def work_above(before: str) -> str:
+    """'SCHEDULE II Employment in Public Motor Transport', printed as the heading of a table."""
+    t = " ".join(before.split())
+    m = (re.search(r"employment (?:in|on|of)\s+([^.:;]{4,120})$", t, re.I) or re.search(r"employment of\s*[\"“]\s*([^\"”]{4,120})[\"”]", t, re.I)
+         or re.search(r"([\u0900-\u097f][\u0900-\u097f ,/]{2,80}?)\s+में\s*नियोजन(?!\S*\s*में)", t))
+    return m[1].strip() if m and not re.search(r"\bstate\b|scheduled|अनुसूचित|\ball\b", m[1], re.I) else ""
+
+
+def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list[Rate]:
     """Every wage rate in a page's tables. Columns are understood from their headers alone."""
     out: list[Rate] = []
     page_eff = effective_date(page_text)
-    page_work = work_named(page_text)
+    page_work = work_named(page_text) or work
     area = ""
     for ti, t in enumerate(tables):
         area = _area_above(t) or area
         cat_col = _category_column(t)
         if cat_col is None:
             continue
+        work = work_above(t.before) or page_work
         heads = {c: english(t.header_path(c)) for c in range(t.n_cols) if c != cat_col}
         roles = {c: _role(h) for c, h in heads.items()}
         for c in roles:
@@ -185,33 +218,49 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
         titled = _TITLE.search(english(t.before))
         if titled and len({r[1] for r in roles.values() if r and r[1]}) < 2:  # 'Monthly rates' right above the table
             roles = {c: r and (r[0], "month" if titled[1].lower().endswith(("month", "monthly")) else "day") for c, r in roles.items()}
+        for c, x in roles.items():
+            if x and x[0] == "total" and not x[1]:  # '503.00 per day': the period is printed in the cells
+                per = [("day" if DAY.search(q) else "month") if DAY.search(q) or MONTH.search(q) else "" for r in t.body if c < len(r) if number(q := english(r[c].text)) is not None]
+                if per and per[0] and len(set(per)) == 1:
+                    roles[c] = ("total", per[0])
         _parts_are_not_totals(roles, heads)
         totals = [c for c, r in roles.items() if r and r[0] == "total"]
         near = effective_date(t.before)
         blocks = _periods(roles, heads, totals)
         for _, _, cols in blocks:
             _start_that_adds_up(t, cols)
+            _find_what_adds_up(t, roles, cols)
+        blocks = _dated_above(blocks, t.before)
+        zones = [c for c in heads if re.fullmatch(r"\W*(?:name of )?(?:zone|area)\b.{0,10}", heads[c], re.I) and c > cat_col]
         stacked = [cols["stack"] for _, _, cols in blocks if "stack" in cols]
         below: dict[int, list[list[Cell]]] = {}
         body = [q for r in t.body for q in _one_worker_each(r, cat_col)]
         for r in body:
             if cat_col < len(r):
                 below.setdefault(r[cat_col].row, []).append(r)
+        under = ""
         for r in body:
             if cat_col >= len(r) or stacked and r is not below[r[cat_col].row][0]:
                 continue
             label = r[cat_col].text
+            if category(label) and (len(label) < 50 or r[cat_col].colspan == t.n_cols) and not any(re.search(r"\d", c.text) for c in r if c is not r[cat_col]):
+                under = label  # the class stands in a row of its own, above the jobs it covers
+                continue
+            label = under or label
             cat = category(label)
             if not cat:
                 continue
             grades, mates = re.findall(r"\(\s*([a-d])\s*\)", english(label), re.I), below[r[cat_col].row]
             if len(grades) > 1 and len(grades) == len(mates):  # 'Semi-skilled (A) (B)' beside two rows of figures
                 cat = category(re.sub(r"\(\s*[a-d]\s*\)", "", english(label), flags=re.I)) + " " + grades[[x is r for x in mates].index(True)].lower()
-            row_scope = _scope(r, cat_col, heads) or page_work
+            row_scope = _scope(r, cat_col, heads) or work
             before: Rate | None = None
             for eff, zone, cols in blocks:
                 group = _GROUP.search(heads[min(c for k, c in cols.items() if isinstance(c, int))]) if any(isinstance(c, int) for c in cols.values()) else None
                 scope = " ".join(x for x in (row_scope, group and group[1]) if x)
+                near_zone = [c for c in zones if c < min((c for c in cols.values() if isinstance(c, int)), default=0)]
+                if near_zone and (z := re.fullmatch(r"\W*([A-Dअबस])\W*", r[near_zone[-1]].text)):
+                    zone = "Zone " + {"अ": "A", "ब": "B", "स": "C"}.get(z[1], z[1])
                 zone = zone or area
                 rate = Rate(cat, label, scope=scope, zone=zone)
                 if set(cols) & {"stack"}:
@@ -227,19 +276,21 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
                         rate.refs = {"month": _ref(ti, at[0]), "day": _ref(ti, at[1])}
                         out.append(rate)
                     continue
-                rate.effective = str(eff or near or page_eff) if (eff or near or page_eff) else None
+                added = [d for c in cols.get("da", []) for d in dates(heads[c])]
+                when = eff or max([d for d in (near, *added) if d], default=page_eff)  # an undated total holds the newest allowance
+                rate.effective = str(when) if when else None
                 basic = {}
                 for kind, c in cols.items():
                     if kind == "other_bases":
                         continue
                     if kind == "da":
-                        vs = [number(r[k].text) if k < len(r) else None for k in c]
+                        vs = [amount(r[k].text) if k < len(r) else None for k in c]
                         if vs and None not in vs:
                             rate.da = round(sum(vs), 2)
                             rate.refs["da"] = _ref(ti, r[c[-1]])
                         continue
                     parts = _sum(r[c].text) if c < len(r) else None
-                    v = parts[2] if parts else number(r[c].text) if c < len(r) else None
+                    v = parts[2] if parts else amount(r[c].text) if c < len(r) else None
                     if v is None:
                         continue
                     if kind in ("base_day", "base_month"):
@@ -289,12 +340,13 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
 
 
 _TITLE = re.compile(r"\b(per day|daily|per month|monthly)\s*(?:rates?|wages?|minimum wages?)?\W*$", re.I)
-_GROUP = re.compile(r"['\"‘’“”]([कखगघ])['\"‘’“”]?\s*श्रेणी")  # Jharkhand sorts employments into groups क and ख
+_GROUP = re.compile(r"['\"‘’“”]([कखगघ])['\"‘’“”]?\s*(?:श्रेणी|category)", re.I)  # Jharkhand sorts employments into groups क and ख
 
 
 def _area_above(t: Table) -> str:
     """The one area named in the text above a table: '"A" category areas shall be paid ...'."""
     found = {z for m in re.finditer(r"\b(?:zone|area)\W{0,3}(?:iv|iii|ii|i|[A-D])\b", english(t.before)) if (z := _zone(m[0]))}
+    found = found or {f"Area {x}" for x in re.findall(r"[\"'“‘]([A-D])[\"'”’]\s*category\s*areas?\b", t.before, re.I)}
     return found.pop() if len(found) == 1 else ""
 
 
@@ -329,13 +381,45 @@ def _start_that_adds_up(t: Table, cols: dict) -> None:
             cols["other_bases"] = [c for c in [old, *cols["other_bases"]] if c != best]
 
 
+def _find_what_adds_up(t: Table, roles: dict, cols: dict) -> None:
+    """When start + allowance does not give the printed total, look for the two columns that do."""
+    for k in ["month"] if "month" in cols else ["day"]:
+        if k not in cols or "da" not in cols and "base_" + k not in cols:
+            continue
+        rows = [[amount(c.text) for c in r] + [None] * (t.n_cols - len(r)) for r in t.body]
+
+        def fits(b, das):
+            n = 0
+            for v in rows:
+                x = [v[i] for i in (b, *das, cols[k])]
+                n += None not in x and abs(sum(x[:-1]) - x[-1]) < 1
+            return n
+        whole = sum(v[cols[k]] is not None for v in rows)
+        if whole < 2 or fits(cols.get("base_" + k, cols[k]), cols.get("da", [])) * 2 > whole:
+            continue
+        near = [c for c in range(cols[k]) if roles.get(c) and roles[c][1] in ("", k)]
+        best = max(((fits(b, [d]), b, d) for b in near for d in near if b != d and roles[d][0].startswith("da") and roles[b][0] != "da"), default=(0, 0, 0), key=lambda x: x[0])
+        if best[0] * 5 >= whole * 4:
+            cols["base_" + k], cols["da"] = best[1], [best[2]]
+            cols.pop("other_bases", None)
+            return
+
+
+def _dated_above(blocks: list, before: str) -> list:
+    """Two blocks of columns side by side, and above the table the two spans of dates they are for."""
+    if len(blocks) < 2 or any(eff for eff, _, _ in blocks) or len({z for _, z, _ in blocks}) > 1:
+        return blocks
+    starts = [d[0] for m in re.finditer(r"with effect from (\S+)", english(before)) if (d := dates(m[1]))]
+    return [(d, z, c) for d, (_, z, c) in zip(starts, blocks)] if len(starts) == len(blocks) else blocks
+
+
 def _ref(ti: int, c: Cell) -> Ref:
     return Ref(ti, c.row, c.col, c.text)
 
 
 def _category_column(t: Table) -> int | None:
     best, hits = None, 0
-    for c in range(min(t.n_cols, 6)):
+    for c in range(t.n_cols):
         n = len({r[c].row for r in t.body if c < len(r) and category(r[c].text)})
         if n > hits:
             best, hits = c, n
@@ -360,14 +444,16 @@ def _parts_are_not_totals(roles, heads) -> None:
     240 is only the basic part. So when an allowance column is followed by a total, any wage
     column to the left of the first allowance is a part, whatever its header calls itself.
     """
-    das = [c for c, r in roles.items() if r and r[0] in ("da", "da_total")]
-    if not das:
-        return
-    first = min(das)
-    if any(r and r[0] == "total" and c > first for c, r in roles.items()):
-        for c, r in roles.items():
-            if r and r[0] == "total" and c < first:
-                roles[c] = ("base", r[1])
+    plain = {c: [w for x in h.split(" | ") if len(w := re.sub(r"[\d\W]|with effect from", "", x)) > (12 if dates(x) else 0)] for c, h in heads.items()}
+    order = [c for c in sorted(roles) if roles[c]]
+    starts = [c for c in order if plain[c] and plain[c] == plain[order[0]]] or [0]  # a second period repeats the first one's headings
+    for a, b in zip(starts, [*starts[1:], 10**6]):
+        block = {c: r for c, r in roles.items() if r and a <= c < b}
+        das = [c for c, r in block.items() if r[0] in ("da", "da_total")]
+        if das and any(r[0] == "total" and c > min(das) for c, r in block.items()):
+            for c, r in block.items():
+                if r[0] == "total" and c < min(das):
+                    roles[c] = ("base", r[1])
 
 
 def _zone(head: str) -> str:
@@ -390,11 +476,21 @@ def _periods(roles, heads, totals) -> list[tuple[dt.date | None, str, dict]]:
         # Punjab stacks the monthly, daily and hourly rate inside one cell.
         stacked = re.search(r"monthly\W+daily|month\W+day", heads[c], re.I)
         period = "stack" if stacked else roles[c][1] or "month"
+        if groups and re.search(r"rounded", heads[c], re.I) and groups[-1][0] == eff:
+            groups[-1][2][period] = c  # the same rate again, rounded: that is the one paid
+            continue
         for g in groups:
             if g[0] == eff and g[1] == zone and period not in g[2]:
                 g[2][period] = c
                 break
         else:
+            if any(g[0] == eff and g[1] == zone for g in groups) and not zone and not _GROUP.search(heads[c]) and is_hindi(heads[c]):
+                zone = heads[c]  # nothing but the heading tells the two apart
+                first = next(i for i, g in enumerate(groups) if g[0] == eff and not g[1])
+                if heads[groups[first][2].get(period, c)] != zone:
+                    groups[first] = (eff, heads[groups[first][2].get(period, c)], groups[first][2])
+                else:
+                    zone = ""
             groups.append((eff, zone, {period: c}))
     if not groups:
         if not any(r and r[0] == "base" for r in roles.values()):
@@ -415,7 +511,7 @@ def _periods(roles, heads, totals) -> list[tuple[dt.date | None, str, dict]]:
             if left < c < first and roles[c]:
                 kind, period = roles[c]
                 if kind == "base":
-                    k = "base_" + (period or "month")
+                    k = "base_" + (period or ("day" if "day" in cols and "month" not in cols else "month"))
                     if k in cols:  # an earlier full rate and the basic wage can both stand to the left
                         cols.setdefault("other_bases", []).append(cols[k])
                     cols[k] = c
@@ -425,6 +521,6 @@ def _periods(roles, heads, totals) -> list[tuple[dt.date | None, str, dict]]:
                     # 'Total V.D.A.' already holds the new part; 'previous VDAs' does not.
                     das = [c] if re.search(r"total", heads[c], re.I) else das + [c]
         left = max((c for c in cols.values() if isinstance(c, int)), default=left)
-        if das:
-            cols["da"] = das
+        if das:  # with a monthly and a daily allowance printed, only one of them belongs in the sum
+            cols["da"] = [c for c in das if roles[c][1] in ("", "month" if "month" in cols else "day")] or das
     return groups

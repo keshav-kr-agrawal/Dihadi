@@ -1,37 +1,37 @@
 {
  "Plain reading, tables as HTML": {
   "on_the_page": 1153,
-  "in_its_row": 979,
+  "in_its_row": 978,
   "total": 1171,
   "printed": 1159
  },
  "Table cropped": {
   "on_the_page": 1135,
-  "in_its_row": 726,
+  "in_its_row": 727,
   "total": 1171,
   "printed": 1159
  },
  "Small copy, 1000 px": {
   "on_the_page": 1127,
-  "in_its_row": 796,
+  "in_its_row": 800,
   "total": 1171,
   "printed": 1159
  },
  "Small copy, 1000 px, table cropped and enlarged": {
   "on_the_page": 1094,
-  "in_its_row": 639,
+  "in_its_row": 642,
   "total": 1171,
   "printed": 1159
  },
  "Small copy, 700 px": {
   "on_the_page": 1055,
-  "in_its_row": 300,
+  "in_its_row": 303,
   "total": 1171,
   "printed": 1159
  },
  "Small copy, 700 px, table cropped and enlarged": {
   "on_the_page": 956,
-  "in_its_row": 144,
+  "in_its_row": 145,
   "total": 1171,
   "printed": 1159
  }

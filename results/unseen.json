@@ -1,0 +1,88 @@
+{
+ "english": {
+  "pages": 19,
+  "figures": 320,
+  "on_page": 320,
+  "in_its_row": 318,
+  "extra": 0,
+  "wrong": [
+   [
+    "mizoram_1999-11",
+    2,
+    "skilled ii",
+    "",
+    "1999-11-23",
+    "day",
+    90,
+    null
+   ],
+   [
+    "mizoram_1999-11",
+    2,
+    "skilled i",
+    "",
+    "1999-11-23",
+    "day",
+    105,
+    null
+   ]
+  ]
+ },
+ "hindi work": {
+  "pages": 5,
+  "figures": 183,
+  "on_page": 183,
+  "in_its_row": 183,
+  "extra": 0,
+  "wrong": []
+ },
+ "hindi": {
+  "pages": 9,
+  "figures": 198,
+  "on_page": 198,
+  "in_its_row": 194,
+  "extra": 0,
+  "wrong": [
+   [
+    "uttarakhand_2024-04",
+    1,
+    "clerical i",
+    "एक लाख",
+    "2024-04-01",
+    "month",
+    15275,
+    null
+   ],
+   [
+    "uttarakhand_2024-04",
+    1,
+    "clerical ii",
+    "एक लाख",
+    "2024-04-01",
+    "month",
+    14340,
+    null
+   ],
+   [
+    "uttarakhand_2024-04",
+    1,
+    "clerical i",
+    "शेष",
+    "2024-04-01",
+    "month",
+    15035,
+    null
+   ],
+   [
+    "uttarakhand_2024-04",
+    1,
+    "clerical ii",
+    "शेष",
+    "2024-04-01",
+    "month",
+    14139,
+    null
+   ]
+  ]
+ }
+}

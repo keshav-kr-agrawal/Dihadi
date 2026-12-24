@@ -13,10 +13,10 @@ _WAGE = r"(?:वेतन|मजदूरी|मजूरी|मजदुरी)
 _GAP = r"[\s\-–:]*"
 WORDS = [(re.compile(a), f" {b} ") for a, b in (
     # who
-    (rf"{_HALF}{_GAP}कुशल", "semi-skilled"),
+    (rf"{_HALF}{_GAP}कुशल|अर्[\u0915-\u0939\u094d]{{1,3}}{_GAP}कुशल", "semi-skilled"),
     (rf"(?:अति|उच्च|अत्यधिक|उच्चतर){_GAP}कुशल", "highly skilled"),
     (rf"अकुशल|अ{_GAP}कुशल", "unskilled"),
-    (r"कुशल", "skilled"),
+    (r"(?<![\u0900-\u097f])कुशल", "skilled"),  # with letters in front it is some other class: better none than a wrong one
     (r"मैट्रि?क(?:ुलेट)?\s*(?:से\s*कम|पास\s*नहीं)|गैर\s*मैट्रिक", "non matriculate"),
     (r"मैट्रि?क\w*", "matriculate"),
     (r"स्नातक", "graduate"),
@@ -31,6 +31,7 @@ WORDS = [(re.compile(a), f" {b} ") for a, b in (
     (r"प्रति\s*दिन|प्रति\s*दिवस|दैनिक", "per day"),
     (r"प्रति\s*घंटा|घंटेवार", "per hour"),
     (r"दर(?:ें|ों|े)?(?=\W|$)", "rate"),
+    (r"रा[उऊ]ं?ड\s*अप(?:\s*कर)?|पूर्णांकित", "rounded"),
     (r"सूचकांक|बिन्दु|बिंदु|अंक", "index"),
     (r"क्र(?:म|मां?क|\.|0|०)?\s*(?:सं(?:ख्या|0|०|\.)?)?(?=\W|$)|क्रमॉक|क्रमाक", "s no"),
     (r"अधिसूचना", "notification"),

@@ -78,6 +78,8 @@ def guess_header_rows(grid: list[list[Cell]]) -> int:
     for i, r in enumerate(grid):
         rest = [c.text for c in r[1:]] or [c.text for c in r]
         filled = [t for t in rest if t.strip()]
+        if i and len(r) > 1 and r[0].colspan == len(r) and not re.search(r"\d", r[0].text) and r[0].text:
+            return i  # one cell across the whole table divides its rows, and is not a heading of its columns
         values = [t for t in filled if is_value(t)]
         if i < 3 and len(filled) > 1 and all(re.fullmatch(r"\W*(?:FY ?)?(?:19|20)\d\d\W*", t) for t in filled) and not re.search(r"\d", r[0].text):
             continue  # a row of years above a table of figures is a header

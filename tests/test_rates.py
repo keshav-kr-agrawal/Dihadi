@@ -130,3 +130,16 @@ def test_the_copy_list_does_not_name_the_work():
 
     assert work_named("necessary directions for workers employed in the offices of the Government of Delhi\n") == ""
     assert work_named("payable to the employees working in Agriculture w.e.f. 01.10.2026") == "Agriculture"
+
+
+def test_class_in_a_row_of_its_own_and_a_table_that_goes_on():
+    from dihadi.whole import read_order
+    a = '<table><tr><th rowspan="2">Category of Workers</th><th colspan="2">Revised Wages w.e.f. 01.04.2025</th></tr><tr><th>Daily</th><th>Monthly</th></tr><tr><td colspan="3">UN-SKILLED WORKERS:</td></tr><tr><td>Sweeper/ Peon</td><td>425</td><td>12,750</td></tr></table>'
+    b = '<table><tr><th>SKILLED WORKERS:</th><th>Rupees</th><th>Rupees</th></tr><tr><td>Mason Grade-I</td><td>493</td><td>14,790</td></tr></table>'
+    got = read_order([1, 2], {1: a, 2: b}.get, 2)
+    assert [(r.category, r.effective, r.day, r.month) for p in got.values() for r in p.rates] == [("unskilled", "2025-04-01", 425, 12750), ("skilled", "2025-04-01", 493, 14790)]
+
+
+def test_columns_are_found_by_what_adds_up():
+    t = '<table><tr><th>Category</th><th>Basic rate per month</th><th>Cumulative existing VDA rate per month</th><th>Gross increase amount of VDA since Jan 2016 per month</th><th>New rate w.e.f. 01.01.2025 per month</th></tr><tr><td>A). Skilled</td><td>13800</td><td>20632</td><td>7412</td><td>21212</td></tr><tr><td>B). Unskilled</td><td>7500</td><td>11215</td><td>4028</td><td>11528</td></tr></table>'
+    assert [(r.category, r.base, r.da, r.month) for r in read_rates(parse_tables(t), t)] == [("skilled", 13800, 7412, 21212), ("unskilled", 7500, 4028, 11528)]
