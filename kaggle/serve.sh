@@ -12,7 +12,9 @@ $ENV/bin/hf download bharatgenai/Patram1.5-7B --revision "$REV" --local-dir $MOD
 SITE=$($ENV/bin/python -c "import importlib.util as u;print(u.find_spec('vllm').submodule_search_locations[0])")
 cp $MODEL/vllm_patch/patram15_vllm0.30.0_patched.py "$SITE/model_executor/models/patram15.py"
 VLLM_SITE=$SITE $ENV/bin/python $MODEL/vllm_patch/register_arch.py
+# The two T4s cannot share memory directly, so results go between them the ordinary way.
+unset PYTORCH_CUDA_ALLOC_CONF PYTORCH_ALLOC_CONF; export NCCL_P2P_DISABLE=1
 GPUS=$(nvidia-smi -L | wc -l)
-exec $ENV/bin/vllm serve $MODEL --served-model-name patram --port 8000 --dtype half --tensor-parallel-size "$GPUS" \
+exec $ENV/bin/vllm serve $MODEL --served-model-name patram --port 8000 --dtype half --tensor-parallel-size "$GPUS" --disable-custom-all-reduce \
   --max-model-len 16384 --max-num-batched-tokens 8192 --max-num-seqs 8 --gpu-memory-utilization 0.92 --limit-mm-per-prompt '{"image": 1, "video": 0}' \
   --chat-template $MODEL/vllm_patch/chat_template_trained.jinja --trust-remote-code
