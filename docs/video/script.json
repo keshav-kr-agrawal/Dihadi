@@ -1,0 +1,14 @@
+[
+ {"s":"paper","d":4.6,"t":"In Delhi, the minimum wage is printed on a page like this one."},
+ {"s":"paper","d":4.4,"t":"It is a scan, it is in English, and it changes twice a year."},
+ {"s":"phone","d":5.6,"t":"With Dihadi you ask in Hindi: I am a labourer in Delhi, I get 600 rupees a day."},
+ {"s":"phone","d":5.6,"t":"The answer: 110 rupees a day short. The order says 710."},
+ {"s":"phone","d":4.6,"t":"And this is the printed cell that says so."},
+ {"s":"warn","d":6.0,"t":"Delhi's orders carry a warning: a case of tampering has come to our notice."},
+ {"s":"digit","d":6.0,"t":"So we changed one digit on 44 test copies. Here, 675 became 875."},
+ {"s":"digit","d":8.2,"t":"Patram 1.5 read the false figure exactly as printed. The page's own arithmetic gave it away."},
+ {"s":"count","d":8.4,"t":"The first run caught 42 of the 44. We fixed how the table is rebuilt, and now it catches all 44."},
+ {"s":"real","d":9.6,"t":"It flags a real order too. This one prints 21,927, but its own sum, and the next order, say 21,917."},
+ {"s":"none","d":7.0,"t":"When Dihadi has no order for a state, it says so, and gives no rate."},
+ {"s":"end","d":6.4,"t":"Every result can be replayed with one command, and no GPU."}
+]

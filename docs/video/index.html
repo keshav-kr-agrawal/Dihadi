@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Dihadi, the video</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffc812;--ink:#1a1512;--mark:#d8230f;--soft:#6a5f55}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:"Anek Devanagari",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.s{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.sun{background:var(--sun)}.white{background:#fff}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0}
+.cam img{display:block}
+.cam svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+polygon,rect.r{fill:none;stroke:var(--mark);stroke-width:5;stroke-linejoin:round}
+.t{position:absolute;font-weight:800;line-height:1.04;letter-spacing:-.01em;font-size:92px}
+.m{position:absolute;font-weight:600;line-height:1.3;font-size:44px}
+.phone{position:absolute;width:480px;height:984px;border:12px solid var(--ink);border-radius:58px;overflow:hidden;background:var(--sun)}
+.phone iframe{border:0;width:400px;height:800px;transform:scale(1.14);transform-origin:0 0}
+.no{color:var(--mark)}
+table{border-collapse:collapse;position:absolute}
+td,th{text-align:left;font-size:42px;padding:20px 0 16px;border-bottom:2px solid #1a151233;font-weight:600}
+th{font-weight:400;color:var(--soft);font-size:32px}
+td.n,th.n{text-align:right;padding-left:90px}
+#cap{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:rgb(26 21 18/.92);color:#fff;font-weight:600;font-size:36px;line-height:1.25;padding:15px 28px 10px;border-radius:12px;max-width:1500px;text-align:center;text-wrap:balance;z-index:9}
+#cap:empty{display:none}
+</style></head><body>
+<div id="root"></div><div id="cap"></div>
+<script src="film.js"></script></body></html>
