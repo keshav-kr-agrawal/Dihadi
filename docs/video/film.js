@@ -16,16 +16,21 @@ scene('white', page(P + 'delhi_2025-04_p1.jpg', 1419, 2000), (s, t, d) => {
 });
 root.lastChild.id = 'paper';
 
-scene('sun', `<div class="phone" style="left:150px;top:48px"><iframe src="../../web/index.html"></iframe></div>
+const Q = 'दिल्ली में मज़दूर हूँ, ₹600 रोज़ मिलते हैं', K = 'केरल में मज़दूर हूँ, ₹600 रोज़ मिलते हैं';
+const phone = q => `<div class="phone" style="left:150px;top:48px"><iframe src="../../web/index.html#${encodeURIComponent(q)}"></iframe></div>`;
+// Type the question into the real page, then let its answer show. Returns what has been typed.
+function type(s, q, t, a, b) {
+  const doc = s.$('iframe').contentDocument; if (!doc?.getElementById('q')) return '';
+  if (!doc.getElementById('still')) { const st = doc.createElement('style'); st.id = 'still'; st.textContent = '*{animation:none!important;caret-color:transparent}.scan polygon{stroke-dashoffset:0!important}.try{visibility:hidden}::-webkit-scrollbar{display:none}'; doc.head.append(st); }
+  const g = [...new Intl.Segmenter('hi').segment(q)].map(x => x.segment), typed = g.slice(0, Math.round(g.length * cl((t - a) / (b - 600 - a)))).join(''), done = t > b;
+  doc.getElementById('q').value = typed; for (const id of ['out', 'proof']) doc.getElementById(id).style.visibility = done ? '' : 'hidden';
+  return typed;
+}
+scene('sun', `${phone(Q)}<div class="ask t" style="left:760px;top:330px;width:1050px;font-size:112px;line-height:1.2"></div>
   <div class="t" style="left:760px;top:330px;font-size:250px;line-height:.9">₹110</div><div class="t" style="left:766px;top:575px;font-size:88px">a day short</div>
   <div class="view" style="position:absolute;left:740px;top:0;width:1180px;height:1080px;overflow:hidden;background:#fff">${page(P + 'delhi_2025-04_p1.jpg', 1419, 2000, box(1012, 975, 260, 39))}</div>`, (s, t, d, L) => {
-  const f = s.$('iframe').contentWindow, Q = 'दिल्ली में मज़दूर हूँ, ₹600 रोज़ मिलते हैं', g = [...new Intl.Segmenter('hi').segment(Q)].map(x => x.segment), n = Math.round(g.length * cl((t - 500) / (L[1] - 1100)));
-  const doc = f.document; if (!doc || !doc.getElementById('q')) return;
-  if (!doc.getElementById('still')) { const st = doc.createElement('style'); st.id = 'still'; st.textContent = '*{animation:none!important;caret-color:transparent}.scan polygon{stroke-dashoffset:0!important}.try{visibility:hidden}::-webkit-scrollbar{display:none}'; doc.head.append(st); }
-  const done = t > L[1] - 100;
-  doc.getElementById('q').value = done ? Q : g.slice(0, n).join('');
-  for (const id of ['out', 'proof']) doc.getElementById(id).style.visibility = done ? '' : 'hidden';
-  s.$$('.t').forEach((e, i) => come(e, at(t, L[1] + 150 + i * 160, 600, out)));
+  s.$('.ask').textContent = type(s, Q, t, 300, L[1] - 100); s.$('.ask').style.opacity = 1 - at(t, L[1] - 100, 200);
+  s.$$('.t:not(.ask)').forEach((e, i) => come(e, at(t, L[1] + 150 + i * 160, 600, out)));
   const k = at(t, L[2] - 300, 800); s.$('.view').style.transform = `translateX(${(1 - k) * 1200}px)`;
   cam(s.$('.cam'), 1040, mix(985, 990, k), mix(1.75, 1.95, at(t, L[2], d - L[2])), 640, 500); line(s.$('polygon'), at(t, L[2] + 700, 700, out));
 });
@@ -63,7 +68,9 @@ scene('white', page(P + 'delhi_2024-10_p2.jpg', 1415, 2000, box(874, 286, 146, 8
 });
 root.lastChild.id = 'real';
 
-scene('sun', `<div class="t" style="left:150px;top:330px;width:1500px;font-size:124px">केरल का आदेश<br>दिहाड़ी के पास नहीं है</div><div class="m" style="left:154px;top:640px;font-size:52px">Dihadi has no order for Kerala</div>`, (s, t) => { come(s.$('.t'), at(t, 100, 600, out)); come(s.$('.m'), at(t, 700, 600, out)); });
+scene('sun', `${phone(K)}<div class="ask t" style="left:760px;top:330px;width:1050px;font-size:112px;line-height:1.2"></div><div class="t" style="left:760px;top:350px;width:1050px;font-size:124px">No order,<br>so no rate</div>`, (s, t) => {
+  s.$('.ask').textContent = type(s, K, t, 200, 2900); s.$('.ask').style.opacity = 1 - at(t, 2900, 200); come(s.$('.t:not(.ask)'), at(t, 3150, 600, out));
+});
 root.lastChild.id = 'none';
 
 scene('sun', `<div class="t" style="left:150px;top:300px;font-size:260px;line-height:1">दिहाड़ी</div><div class="m" style="left:160px;top:610px;font-size:56px">python evaluate.py</div><div class="m" style="left:160px;top:706px;font-size:40px;font-weight:400">github.com/keshav-kr-agrawal/Dihadi</div>`, (s, t) => { come(s.$('.t'), at(t, 100, 600, out)); s.$$('.m').forEach((e, i) => come(e, at(t, 600 + i * 200, 600, out))); });
@@ -83,6 +90,6 @@ function seek(ms) {
   const p = plan.findLast(x => x.from <= ms) || plan[0], t = ms - p.from;
   for (const x of scenes) x.e.style.visibility = x == p.sc ? 'visible' : 'hidden';
   p.sc.draw(p.sc, t, p.len, p.L);
-  const i = p.L.findLastIndex(a => a <= t); document.getElementById('cap').textContent = window.captions === false ? '' : p.lines[i].t;
+  const i = p.L.findLastIndex(a => a <= t), c = document.getElementById('cap'); c.style.left = p.sc.$('.phone') ? '1290px' : ''; c.textContent = window.captions === false ? '' : p.lines[i].t;
 }
 if (location.search != '?still') ready.then(() => { const a = performance.now(); (function go() { seek((performance.now() - a) % total); requestAnimationFrame(go); })(); });
