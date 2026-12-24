@@ -1,21 +1,25 @@
 """How well are orders read that were not used while the table code was written?
 
-The labels were made and committed before any reader saw these pages. English orders are scored with the
-code as it was frozen before that (commit 2647487); Hindi orders after the Hindi part was written on two
-states and tried on five others.
+The labels were made and committed before any reader saw these pages. The blind scores use the code exactly as it
+stood before those pages were scored: commit 2647487 for the English orders, 0abeda7 for the Hindi ones, whose
+code was written on Haryana, Uttar Pradesh and Jharkhand only. Every later score is not blind.
 
-  python eval/unseen.py            replay     python eval/unseen.py --live     read the pages now
-  python eval/unseen.py --code DIR   use the dihadi package of another checkout
+  python eval/unseen.py --blind    the blind scores, with the old code taken from the repository's history
+  python eval/unseen.py            the code as it is now
+  python eval/unseen.py --live     read the pages now
 """
 from __future__ import annotations
 
 import argparse
 import json
 import pathlib
+import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).parents[1]
 READ = "Extract all text from this page."
+BLIND = {"english": "2647487", "hindi": "0abeda7"}
 FIELDS = ("base", "da", "month", "day")
 SETS = {"english": "English orders", "hindi work": "Hindi orders the code was written on", "hindi": "Hindi orders kept apart"}
 
@@ -53,8 +57,25 @@ def figures(text: str) -> set[float]:
     return {float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", text) if x.replace(",", "")}
 
 
+def blind(reader: str, show: int) -> int:
+    bad = 0
+    for s, commit in BLIND.items():
+        with tempfile.TemporaryDirectory() as d:
+            old = subprocess.run(["git", "-C", str(ROOT), "archive", commit, "dihadi"], capture_output=True)
+            if old.returncode:
+                print(f"{SETS[s]}: commit {commit} is not in this copy. Clone with full history to replay it.")
+                bad = 1
+                continue
+            subprocess.run(["tar", "-x", "-C", d], input=old.stdout, check=True)
+            print(f"\nBlind, with the code of commit {commit}", flush=True)
+            bad |= subprocess.run([sys.executable, __file__, "--set", s, "--code", d, "--reader", reader, "--show", str(show), "--save", f"unseen_blind_{s}" + ("_docling" if reader == "docling" else "")]).returncode
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--blind", action="store_true", help="replay the two blind scores")
+    ap.add_argument("--save", help="name of the results file")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
     ap.add_argument("--reader", choices=["patram", "docling"], default="patram")
@@ -62,6 +83,8 @@ def main():
     ap.add_argument("--set", choices=list(SETS))
     ap.add_argument("--show", type=int, default=12, help="how many misses to print")
     a = ap.parse_args()
+    if a.blind:
+        sys.exit(blind(a.reader, a.show))
     sys.path.insert(0, a.code)
     from dihadi import pages
     from dihadi.patram import NotRecorded, Reader
@@ -120,7 +143,7 @@ def main():
                 print("     ", *w)
             out[s] = dict(pages=P, figures=T, on_page=N, in_its_row=R, extra=X, wrong=bad)
     if out:
-        name = "unseen" + ("_docling" if a.reader == "docling" else "") + ("" if pathlib.Path(a.code) == ROOT else "_frozen_code")
+        name = a.save or "unseen" + ("_docling" if a.reader == "docling" else "")
         (ROOT / "results").mkdir(exist_ok=True)
         (ROOT / f"results/{name}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
 

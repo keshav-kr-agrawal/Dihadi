@@ -18,7 +18,9 @@ def main():
     name = ["--name", a.name] if a.name else []
     steps = [
         ("Reading the figures on real orders", ["eval/orders.py", *name]),
-        ("Orders the code had never seen", ["eval/unseen.py"]),
+        ("Orders the code had never seen: blind", ["eval/unseen.py", "--blind", "--show", "0"]),
+        ("The same orders with Docling: blind", ["eval/unseen.py", "--blind", "--show", "0", "--reader", "docling"]),
+        ("The same orders after the code was corrected: not blind", ["eval/unseen.py", "--show", "0"]),
         ("Patram and Docling on the same pages", ["eval/rival.py", *name]),
         ("Altered scans", ["eval/altered_pages.py", *name]),
         ("Every possible single-digit change, on the labels", ["eval/altered_digits.py"]),
