@@ -23,7 +23,7 @@ def read(o: dict, reader: Reader) -> dict[int, Page]:
     """One order as a reader sees it. Pages it has not read are left out."""
     def ask(p):
         try:
-            return reader.ask(READ, picture(o["id"], p), 6000, f"order:{o['id']}:{p}")
+            return reader.ask(READ, picture(o["id"], p, replay=reader.backend is None), 6000, f"order:{o['id']}:{p}")
         except NotRecorded:
             return None
     return read_order(o["pages"], ask, length(o["id"]), o["signed"])
