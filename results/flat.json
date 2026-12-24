@@ -7653,5 +7653,2066 @@
     null
    ]
   ]
+ },
+ "third": {
+  "figures": 205,
+  "in_its_row": 0,
+  "right_worker": 89,
+  "checked_right_worker": 76,
+  "checked_rows": 96,
+  "checked_wrong": 27,
+  "extra": 82,
+  "wrong": [
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone I",
+    "2025-04-01",
+    "base",
+    15423.4,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone I",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone I",
+    "2025-04-01",
+    "month",
+    19537.0,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone I",
+    "2025-04-01",
+    "day",
+    751.43,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone II",
+    "2025-04-01",
+    "base",
+    14688.95,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone II",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone II",
+    "2025-04-01",
+    "month",
+    18802.55,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone II",
+    "2025-04-01",
+    "day",
+    723.18,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone III",
+    "2025-04-01",
+    "base",
+    13989.48,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone III",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone III",
+    "2025-04-01",
+    "month",
+    18103.08,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone III",
+    "2025-04-01",
+    "day",
+    696.28,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone IV",
+    "2025-04-01",
+    "base",
+    13323.31,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone IV",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone IV",
+    "2025-04-01",
+    "month",
+    17436.91,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "highly skilled",
+    "Zone IV",
+    "2025-04-01",
+    "day",
+    670.66,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone I",
+    "2025-04-01",
+    "base",
+    14021.27,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone I",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone I",
+    "2025-04-01",
+    "month",
+    18134.87,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone I",
+    "2025-04-01",
+    "day",
+    697.5,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone II",
+    "2025-04-01",
+    "base",
+    13353.59,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone II",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone II",
+    "2025-04-01",
+    "month",
+    17467.19,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone II",
+    "2025-04-01",
+    "day",
+    671.82,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone III",
+    "2025-04-01",
+    "base",
+    12717.71,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone III",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone III",
+    "2025-04-01",
+    "month",
+    16831.31,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone III",
+    "2025-04-01",
+    "day",
+    647.36,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone IV",
+    "2025-04-01",
+    "base",
+    12112.1,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone IV",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone IV",
+    "2025-04-01",
+    "month",
+    16225.7,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    1,
+    "skilled",
+    "Zone IV",
+    "2025-04-01",
+    "day",
+    624.07,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone I",
+    "2025-04-01",
+    "base",
+    12746.61,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone I",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone I",
+    "2025-04-01",
+    "month",
+    16860.21,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone I",
+    "2025-04-01",
+    "day",
+    648.47,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone II",
+    "2025-04-01",
+    "base",
+    12139.63,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone II",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone II",
+    "2025-04-01",
+    "month",
+    16253.23,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone II",
+    "2025-04-01",
+    "day",
+    625.13,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone III",
+    "2025-04-01",
+    "base",
+    11561.55,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone III",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone III",
+    "2025-04-01",
+    "month",
+    15675.15,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone III",
+    "2025-04-01",
+    "day",
+    602.9,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone IV",
+    "2025-04-01",
+    "base",
+    11011.0,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone IV",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone IV",
+    "2025-04-01",
+    "month",
+    15124.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "semi-skilled",
+    "Zone IV",
+    "2025-04-01",
+    "day",
+    581.72,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone I",
+    "2025-04-01",
+    "base",
+    11587.83,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone I",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone I",
+    "2025-04-01",
+    "month",
+    15701.43,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone I",
+    "2025-04-01",
+    "day",
+    603.91,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone II",
+    "2025-04-01",
+    "base",
+    11036.03,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone II",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone II",
+    "2025-04-01",
+    "month",
+    15149.63,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone II",
+    "2025-04-01",
+    "day",
+    582.68,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone III",
+    "2025-04-01",
+    "base",
+    10510.5,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone III",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone III",
+    "2025-04-01",
+    "month",
+    14624.1,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone III",
+    "2025-04-01",
+    "day",
+    562.47,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone IV",
+    "2025-04-01",
+    "base",
+    10010.0,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone IV",
+    "2025-04-01",
+    "da",
+    4113.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone IV",
+    "2025-04-01",
+    "month",
+    14123.6,
+    null
+   ],
+   [
+    "karnataka_2025-04",
+    2,
+    "unskilled",
+    "Zone IV",
+    "2025-04-01",
+    "day",
+    543.22,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    19392,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    17922,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    16867,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    18552,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    17082,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    16027,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    14040,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    13640,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    13340,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    13740,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    13340,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    13040,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    13440,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    13040,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    12740,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    15638,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    14738,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    13788,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    15288,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    14338,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    13438,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    14888,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    13988,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    13038,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    15316,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    14616,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    14116,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    15016,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    14316,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    13816,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    14816,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    14116,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    13616,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    14322,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    13547,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    12812,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    13547,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    12812,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    12077,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    12812,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    12077,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    1,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    11302,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    10836,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    10736,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    10636,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    10536,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    10436,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    10336,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    10236,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    10136,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    10036,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    17563,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    16028,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    14483,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    16938,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    15403,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    13858,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    16318,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    14778,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    13278,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    12468,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    11968,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    11468,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    11968,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    11468,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    10968,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    13195,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    12695,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    12395,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    12895,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    12395,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    12095,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    24238,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    22723,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    21643,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    23368,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    21853,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    20778,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    22503,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    20988,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    19908,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    16430,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    14880,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    13330,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    15855,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    14310,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    12760,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    15210,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    13655,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    2,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    12105,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    16585,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    15055,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    13610,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    15055,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    13610,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    12165,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    17898,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    16298,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    14708,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    17098,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    15333,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    13908,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    16298,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    14708,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    13108,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    16888,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    16688,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    16388,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    16588,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    16188,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    15888,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    15888,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    15688,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    15388,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    18775,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    17355,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    16340,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    18170,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    16750,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    15735,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    17760,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    16340,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    15325,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    13996,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    13496,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    12996,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    13296,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    12796,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    12296,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    12296,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    11796,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    11296,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    18620,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    17195,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone I",
+    "2025-01-01",
+    "month",
+    16180,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    18215,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    16790,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone II",
+    "2025-01-01",
+    "month",
+    15775,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    17395,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "semi-skilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    15975,
+    null
+   ],
+   [
+    "maharashtra_2025-01",
+    3,
+    "unskilled",
+    "Zone III",
+    "2025-01-01",
+    "month",
+    14965,
+    null
+   ]
+  ]
  }
 }
