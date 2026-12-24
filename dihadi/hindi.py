@@ -1,0 +1,64 @@
+"""Orders in Hindi. The words that matter in a wage table are put into English, and the same rules read both.
+
+Spellings vary from order to order (अर्द्धकुशल, अर्धकुशल, अर्द्वकुशल), so words are matched loosely.
+"""
+from __future__ import annotations
+
+import re
+
+_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+_NUKTA = str.maketrans({"\u093c": None, "\u200d": None, "\u200c": None, "ँ": "ं", "।": "."})
+_HALF = r"अ(?:र्?|द)[दध््वध्र]*"  # अर्द्ध, अर्ध, अद्ध, अर्द्व
+_WAGE = r"(?:वेतन|मजदूरी|मजूरी|मजदुरी)"
+_GAP = r"[\s\-–:]*"
+WORDS = [(re.compile(a), f" {b} ") for a, b in (
+    # who
+    (rf"{_HALF}{_GAP}कुशल", "semi-skilled"),
+    (rf"(?:अति|उच्च|अत्यधिक|उच्चतर){_GAP}कुशल", "highly skilled"),
+    (rf"अकुशल|अ{_GAP}कुशल", "unskilled"),
+    (r"कुशल", "skilled"),
+    (r"मैट्रि?क(?:ुलेट)?\s*(?:से\s*कम|पास\s*नहीं)|गैर\s*मैट्रिक", "non matriculate"),
+    (r"मैट्रि?क\w*", "matriculate"),
+    (r"स्नातक", "graduate"),
+    (r"लिपिक\w*(?:\s*वर्गीय)?", "clerical"),
+    (r"\(\s*ए\s*\)", "(a)"), (r"\(\s*बी\s*\)", "(b)"),
+    # what the figure is
+    (rf"परिवर्त\S*\s*म\S*गाई\s*भत्त\S*|म\S*गाई\s*भत्त\S*|वी\.?\s*डी\.?\s*ए\.?", "dearness allowance"),
+    (rf"मूल\s*{_WAGE}|मूल\s*दर\S*|आधारभूत\s*{_WAGE}", "basic wage"),
+    (rf"कुल\s*{_WAGE}|कुल\s*योग|कुल|योग", "total wage"),
+    (rf"न्यूनतम\s*{_WAGE}|{_WAGE}", "minimum wage"),
+    (r"प्रति\s*माह|मासिक|प्रति\s*महीना", "per month"),
+    (r"प्रति\s*दिन|प्रति\s*दिवस|दैनिक", "per day"),
+    (r"प्रति\s*घंटा|घंटेवार", "per hour"),
+    (r"दर(?:ें|ों|े)?(?=\W|$)", "rate"),
+    (r"सूचकांक|बिन्दु|बिंदु|अंक", "index"),
+    (r"क्र(?:म|मां?क|\.|0|०)?\s*(?:सं(?:ख्या|0|०|\.)?)?(?=\W|$)|क्रमॉक|क्रमाक", "s no"),
+    (r"अधिसूचना", "notification"),
+    # where
+    (r"(?:जोन|ज़ोन)\W{0,4}अ(?=\W|$)", "zone A"), (r"(?:जोन|ज़ोन)\W{0,4}ब(?=\W|$)", "zone B"), (r"(?:जोन|ज़ोन)\W{0,4}स(?=\W|$)", "zone C"),
+    (r"(?:जोन|ज़ोन)", "zone"),
+    (r"([A-D])\W{0,4}श्रेणी\s*(?:के|का)?\s*क्षेत्र", r"area \1"),
+    (r"क्षेत्र", "area"),
+)]
+_D = r"\d{1,2}\s*[./\-]\s*\d{1,2}\s*[./\-]\s*\d{2,4}"
+_MONTH = {"जनवरी": "January", "फरवरी": "February", "मार्च": "March", "अप्रैल": "April", "मई": "May", "जून": "June", "जुलाई": "July",
+          "अगस्त": "August", "सितम्बर": "September", "सितंबर": "September", "अक्टूबर": "October", "अक्तूबर": "October", "नवम्बर": "November",
+          "नवंबर": "November", "दिसम्बर": "December", "दिसंबर": "December"}
+
+
+def is_hindi(text: str) -> bool:
+    return bool(re.search(r"[\u0904-\u0939]", text))
+
+
+def english(text: str) -> str:
+    """The wage words of a heading or a row label in English. Anything else is left as printed."""
+    if not is_hindi(text):
+        return text
+    t = text.translate(_DIGITS).translate(_NUKTA)
+    for m, e in _MONTH.items():
+        t = t.replace(m.translate(_NUKTA), e)
+    # '01.10.2025 से ... लागू / प्रभावी / देय / तक': the date a rate starts from
+    t = re.sub(rf"({_D}|\d{{1,2}}\s*[A-Z][a-z]+,?\s*\d{{4}})\s*(?:की\s*तिथि\s*)?से(?=[^\u0900-\u097f]|$)", r" with effect from \1 ", t)
+    for pat, e in WORDS:
+        t = pat.sub(e, t)
+    return re.sub(r"[ \t]+", " ", t).strip()

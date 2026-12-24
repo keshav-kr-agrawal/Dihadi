@@ -5,6 +5,7 @@ import datetime as dt
 import re
 from dataclasses import asdict, dataclass, field
 
+from .hindi import english
 from .table import Cell, Table, is_value, number
 
 CATEGORIES = [
@@ -15,7 +16,7 @@ CATEGORIES = [
 
 def category(text: str) -> str | None:
     """The skill class a row label names, with its grade kept: 'SKILLED-II' -> 'skilled ii'."""
-    t = re.sub(r"[\s\-–_/.()]+", " ", text.lower()).strip()
+    t = re.sub(r"[\s\-–_/.()]+", " ", english(text).lower()).strip()
     grade = ""
     m = re.search(r"\b(ii|i|2|1|a|b)\b(?!\w)", t)
     if m and re.search(r"skilled|class", t):
@@ -72,7 +73,7 @@ def effective_date(page_text: str, signed: str | None = None) -> dt.date | None:
 
     An order that takes effect immediately names no date. Then, and only then, it is the day it was signed.
     """
-    t = re.sub(r"\s+", " ", re.sub(r"</?su[pb]>", "", page_text))
+    t = re.sub(r"\s+", " ", re.sub(r"</?su[pb]>", "", english(page_text)))
     pats = [
         r"(?:w\.? ?e\.? ?f\.?|with effect from|effective (?:from|for)|payable from|period (?:starting )?from|come into force (?:on|from))\W{0,4}(.{0,40})",
     ]
@@ -173,8 +174,8 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
         cat_col = _category_column(t)
         if cat_col is None:
             continue
-        roles = {c: _role(t.header_path(c)) for c in range(t.n_cols) if c != cat_col}
-        heads = {c: t.header_path(c) for c in roles}
+        heads = {c: english(t.header_path(c)) for c in range(t.n_cols) if c != cat_col}
+        roles = {c: _role(h) for c, h in heads.items()}
         for c in roles:
             cells = [x for x in (r[c].text for r in t.body if c < len(r)) if x.strip()]
             if cells and sum(_sum(x) is not None for x in cells) * 2 > len(cells):
@@ -183,6 +184,8 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
         totals = [c for c, r in roles.items() if r and r[0] == "total"]
         near = effective_date(t.before)
         blocks = _periods(roles, heads, totals)
+        for _, _, cols in blocks:
+            _start_that_adds_up(t, cols)
         stacked = [cols["stack"] for _, _, cols in blocks if "stack" in cols]
         below: dict[int, list[list[Cell]]] = {}
         for r in t.body:
@@ -195,6 +198,9 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
             cat = category(label)
             if not cat:
                 continue
+            grades, mates = re.findall(r"\(\s*([a-d])\s*\)", english(label), re.I), below[r[cat_col].row]
+            if len(grades) > 1 and len(grades) == len(mates):  # 'Semi-skilled (A) (B)' beside two rows of figures
+                cat = category(re.sub(r"\(\s*[a-d]\s*\)", "", english(label), flags=re.I)) + " " + grades[[x is r for x in mates].index(True)].lower()
             scope = _scope(r, cat_col, heads) or page_work
             before: Rate | None = None
             for eff, zone, cols in blocks:
@@ -215,6 +221,8 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
                 rate.effective = str(eff or near or page_eff) if (eff or near or page_eff) else None
                 basic = {}
                 for kind, c in cols.items():
+                    if kind == "other_bases":
+                        continue
                     if kind == "da":
                         vs = [number(r[k].text) if k < len(r) else None for k in c]
                         if vs and None not in vs:
@@ -254,6 +262,11 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
                     rate.base, rate.base_date, rate.base_period = before.month, before.effective, "month"
                     rate.refs["base"] = before.refs["month"]
                 before = rate
+                for c in cols.get("other_bases", []):
+                    ds, v = dates(heads[c]), number(r[c].text) if c < len(r) else None
+                    if ds and v and re.search(r"total", heads[c], re.I):
+                        k = roles[c][1] or "month"
+                        out.append(Rate(cat, label, str(ds[0]), scope=scope, zone=zone, refs={k: _ref(ti, r[c])}, **{k: v}))
                 if rate.base_date and rate.da is None and len(basic) == 2 and len(blocks) == 1:
                     # Old rate beside new, both whole: the old one is the rate for its own dates.
                     out.append(Rate(cat, label, rate.base_date, basic["day"][0], basic["month"][0], scope=scope, zone=zone, refs={k: _ref(ti, r[basic[k][1]]) for k in basic}))
@@ -264,6 +277,25 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
                     rate.doubts.append("The order prints the parts of the wage but no total.")
                 out.append(rate)
     return out
+
+
+def _start_that_adds_up(t: Table, cols: dict) -> None:
+    """Of several figures an allowance could be added to, the one that gives the printed total in most rows."""
+    for k in ("month", "day"):
+        if "base_" + k not in cols or k not in cols or "da" not in cols or not cols.get("other_bases"):
+            continue
+
+        def fits(c):
+            n = 0
+            for r in t.body:
+                v = [number(r[i].text) if i < len(r) else None for i in (c, *cols["da"], cols[k])]
+                n += None not in v and abs(sum(v[:-1]) - v[-1]) < 1
+            return n
+        old = cols["base_" + k]
+        best = max([old, *cols["other_bases"]], key=fits)
+        if fits(best) > fits(old):
+            cols["base_" + k] = best
+            cols["other_bases"] = [c for c in [old, *cols["other_bases"]] if c != best]
 
 
 def _ref(ti: int, c: Cell) -> Ref:
@@ -352,13 +384,16 @@ def _periods(roles, heads, totals) -> list[tuple[dt.date | None, str, dict]]:
             if left < c < first and roles[c]:
                 kind, period = roles[c]
                 if kind == "base":
-                    cols["base_" + (period or "month")] = c
+                    k = "base_" + (period or "month")
+                    if k in cols:  # an earlier full rate and the basic wage can both stand to the left
+                        cols.setdefault("other_bases", []).append(cols[k])
+                    cols[k] = c
                 elif kind == "da":
                     das.append(c)
                 elif kind == "da_total":
                     # 'Total V.D.A.' already holds the new part; 'previous VDAs' does not.
                     das = [c] if re.search(r"total", heads[c], re.I) else das + [c]
-        left = max((c for c in cols.values()), default=left)
+        left = max((c for c in cols.values() if isinstance(c, int)), default=left)
         if das:
             cols["da"] = das
     return groups
