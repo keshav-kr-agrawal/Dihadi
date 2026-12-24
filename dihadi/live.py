@@ -45,6 +45,16 @@ class Local:
                 y = self.model.generate(**x, max_new_tokens=n, do_sample=False, temperature=None)
             m = x["input_ids"].shape[1]
             out.append((self.proc.post_process_image_text_to_text(y[:, m:])[0].strip(), int(m), int(y.shape[1] - m)))
+            if not self.torch.cuda.is_available():  # a 16 GB machine has little to spare, so give memory back after each page
+                import ctypes
+                import gc
+
+                del x, y
+                gc.collect()
+                try:
+                    ctypes.CDLL("libc.so.6").malloc_trim(0)
+                except OSError:
+                    pass
         return out
 
 

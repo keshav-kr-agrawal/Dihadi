@@ -28,7 +28,9 @@ class Linear8(nn.Module):
 
     def forward(self, x):
         if x[..., 0].numel() > 32:  # a whole page at once: unpack to 16 bits, which newer processors multiply far faster
-            w = (self.w.float() * self.s[:, None].float()).to(torch.bfloat16)
+            w = torch.empty(self.w.shape, dtype=torch.bfloat16)
+            for a in range(0, len(w), 1024):  # in slices, so the unpacked copy never needs 32 bits all at once
+                w[a:a + 1024] = self.w[a:a + 1024].float() * self.s[a:a + 1024, None].float()
             return nn.functional.linear(x.to(torch.bfloat16), w).to(x.dtype)
         y = torch._weight_int8pack_mm(x.reshape(-1, self.in_features).to(torch.bfloat16).contiguous(), self.w, self.s)
         return y.reshape(*x.shape[:-1], self.out_features).to(x.dtype)
