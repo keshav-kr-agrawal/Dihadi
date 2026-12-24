@@ -14,5 +14,5 @@ cp $MODEL/vllm_patch/patram15_vllm0.30.0_patched.py "$SITE/model_executor/models
 VLLM_SITE=$SITE $ENV/bin/python $MODEL/vllm_patch/register_arch.py
 GPUS=$(nvidia-smi -L | wc -l)
 exec $ENV/bin/vllm serve $MODEL --served-model-name patram --port 8000 --dtype half --tensor-parallel-size "$GPUS" \
-  --max-model-len 16384 --max-num-seqs 8 --gpu-memory-utilization 0.92 --limit-mm-per-prompt '{"image": 1, "video": 0}' \
+  --max-model-len 16384 --max-num-batched-tokens 8192 --max-num-seqs 8 --gpu-memory-utilization 0.92 --limit-mm-per-prompt '{"image": 1, "video": 0}' \
   --chat-template $MODEL/vllm_patch/chat_template_trained.jinja --trust-remote-code

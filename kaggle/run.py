@@ -1,79 +1,141 @@
-"""Runs the reading jobs in order and keeps the answers in a private dataset, <you>/dihadi-recordings.
+"""Runs the jobs in kaggle/jobs.txt and keeps the answers in a private dataset, <you>/dihadi-recordings.
 
 Tries the fast server first. If it does not start, the same jobs run through Transformers, more slowly.
+The code and the job list are fetched again before each job, so a fix does not need a new notebook run.
 """
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import threading
 import time
 import urllib.request
 
-from huggingface_hub import HfApi, snapshot_download
-
 ROOT = pathlib.Path(__file__).parents[1]
 REC = ROOT / "recordings"
-JOBS = [["eval/orders.py", "--live"], ["eval/altered_pages.py", "--live"], ["eval/tablevqa.py", "--n", "100", "--live"]]
-MORE = [["eval/tablevqa.py", "--start", "100", "--n", "1400", "--live", "--read-only"]]  # only worth it on the fast server
-
-api = HfApi()
-repo = api.whoami()["name"] + "/dihadi-recordings"
-api.create_repo(repo, repo_type="dataset", private=True, exist_ok=True)
-REC.mkdir(exist_ok=True)
-snapshot_download(repo, repo_type="dataset", local_dir=REC)
-done = threading.Event()
+URL = "http://127.0.0.1:8000"
+EVERY = 120  # seconds between saves
+WAIT = 60  # minutes to wait for new jobs once the list is done
+lock, done = threading.Lock(), threading.Event()
 
 
-def save(note: str):
-    (REC / "status.txt").write_text(f"{time.strftime('%F %T')} UTC {note}\n")
-    api.upload_folder(folder_path=REC, repo_id=repo, repo_type="dataset", ignore_patterns=[".cache/*"], commit_message=note)
+def save(note: str) -> bool:
+    with lock:
+        p = subprocess.run([sys.executable, str(ROOT / "kaggle/save.py"), *note.split()], capture_output=True, text=True)
+    if p.returncode:
+        print("save failed, will try again:", (p.stderr.strip().splitlines() or ["no message"])[-1], flush=True)
+    return not p.returncode
 
 
 def keep_saving():
-    while not done.wait(300):
-        try:
-            save("in progress")
-        except Exception as e:  # noqa: BLE001 - a failed save must not stop the reading
-            print("save failed, will try again:", e)
+    while not done.wait(EVERY):
+        save("in progress")
 
 
-threading.Thread(target=keep_saving, daemon=True).start()
+def refresh():
+    """The newest code and job list. Recordings and results are left alone."""
+    branch = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    for c in (["git", "fetch", "-q", "origin", branch], ["git", "checkout", "-q", "FETCH_HEAD", "--", "kaggle", "eval", "dihadi", "data"]):
+        if subprocess.run(c, cwd=ROOT).returncode:
+            return
+
+
+def jobs() -> list[str]:
+    return [ln.strip() for ln in (ROOT / "kaggle/jobs.txt").read_text().splitlines() if ln.strip() and ln[0] != "#"]
+
+
+def healthy() -> bool:
+    try:
+        urllib.request.urlopen(URL + "/health", timeout=10)
+        return True
+    except OSError:
+        return False
 
 
 def start_server() -> bool:
-    log = open(REC / "log_server.txt", "w")
-    p = subprocess.Popen(["bash", str(ROOT / "kaggle/serve.sh")], stdout=log, stderr=subprocess.STDOUT)
-    print("Starting the model server. This takes 10 to 15 minutes the first time.", flush=True)
+    log = REC / "log_server.txt"
+    with open(log, "w") as f:
+        p = subprocess.Popen(["bash", str(ROOT / "kaggle/serve.sh")], stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
+    print("Starting the model server. This takes 5 to 15 minutes the first time.", flush=True)
     for _ in range(180):  # half an hour
-        if p.poll() is not None:
-            break
-        try:
-            urllib.request.urlopen("http://127.0.0.1:8000/health", timeout=5)
+        if healthy():
             print("The server is up.", flush=True)
             return True
-        except OSError:
-            time.sleep(10)
-    p.kill()
-    print("The server did not start, so this will use the slower route. Last lines of its log:")
-    print("".join(open(REC / "log_server.txt").readlines()[-25:]), flush=True)
+        if p.poll() is not None:
+            break
+        time.sleep(10)
+    try:
+        os.killpg(p.pid, 9)
+    except ProcessLookupError:
+        pass
+    print("The server did not start. Last lines of its log:\n" + "\n".join(log.read_text().splitlines()[-25:]), flush=True)
     return False
 
 
-if start_server():
-    os.environ["DIHADI_VLLM_URL"] = "http://127.0.0.1:8000"
-    JOBS += MORE
-    os.environ["DIHADI_SETUP"] = "vllm 0.30.0, float16, 2x T4"
-else:
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.57.6", "accelerate", "einops"], check=False)
-for job in JOBS:
-    name = pathlib.Path(job[0]).stem
-    print("\n==", *job, flush=True)
-    with open(REC / f"log_{name}.txt", "w") as log:
-        p = subprocess.Popen([sys.executable, "-u", *job], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+def server() -> bool:
+    """Up to three tries. After a failure, give a fix to serve.sh fifteen minutes to arrive."""
+    for _ in range(3):
+        before = (ROOT / "kaggle/serve.sh").read_text()
+        if start_server():
+            return True
+        save("server did not start")
+        for _ in range(15):
+            time.sleep(60)
+            refresh()
+            if (ROOT / "kaggle/serve.sh").read_text() != before:
+                break
+        else:
+            return False
+    return False
+
+
+def run(job: str) -> int:
+    print("\n==", job, flush=True)
+    args = job.removeprefix("fast ").split()
+    with open(REC / f"log_{pathlib.Path(args[0]).stem}.txt", "w") as log:
+        p = subprocess.Popen([sys.executable, "-u", *args], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in p.stdout:
             print(line, end="", flush=True)
             log.write(line)
-    print("finished" if p.wait() == 0 else f"stopped with code {p.returncode}")
-done.set()
-save("finished")
+            log.flush()
+    return p.wait()
+
+
+def main():
+    save("fetch")
+    if not save("started"):
+        sys.exit("Answers cannot be saved, so this stops here rather than waste GPU time.")
+    threading.Thread(target=keep_saving, daemon=True).start()
+    fast = server()
+    if fast:
+        os.environ.update(DIHADI_VLLM_URL=URL, DIHADI_SETUP="vllm 0.30.0, float16, 2x T4")
+    else:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.57.6", "accelerate", "einops"], check=False)
+    finished, idle = set(), 0
+    while idle < WAIT:
+        refresh()
+        todo = [j for j in jobs() if j not in finished and (fast or not j.startswith("fast"))]
+        if not todo:
+            idle += 1
+            time.sleep(60)
+            continue
+        if todo[0] == "stop":
+            break
+        idle = 0
+        if fast and not healthy():
+            fast = start_server()
+            if not fast:
+                sys.exit("The server stopped and would not start again.")
+        code = run(todo[0])
+        finished.add(todo[0])
+        note = f"{'finished' if not code else f'stopped with code {code}'}: {todo[0]}"
+        print(note, flush=True)
+        save(note)
+    done.set()
+    save("all done")
+    shutil.copytree(REC, "/kaggle/working/recordings", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".cache"))  # a second copy, in the notebook's Output tab
+
+
+if __name__ == "__main__":
+    main()
