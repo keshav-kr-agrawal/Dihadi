@@ -4,22 +4,31 @@
   python eval/deciding_test.py --live     ask the model for whatever is not recorded yet
 
 The first 100 shuffled TableVQA-Bench questions, the only ones prompts were tuned on. The query column
-uses the benchmark's own tables, so a misread table cannot be the reason it loses.
+uses the benchmark's own tables, so a misread table cannot be the reason it loses. The tables are laid out by the code of commit bbe4391, taken from the
+repository's history, because that is the layout the model was shown.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import pathlib
+import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
-import tablevqa as T  # noqa: E402
-
-from dihadi import tableqa  # noqa: E402
+CODE = "bbe4391"
+old = tempfile.TemporaryDirectory()
+got = subprocess.run(["git", "-C", str(ROOT), "archive", CODE, "dihadi"], capture_output=True)
+if got.returncode:
+    sys.exit(f"Commit {CODE} is not in this copy. Clone with full history to replay this test.")
+subprocess.run(["tar", "-x", "-C", old.name], input=got.stdout, check=True)
+sys.path[:0] = [old.name, str(ROOT / "eval")]
+from dihadi import tableqa  # noqa: E402  (before tablevqa, which would load the code as it is now)
 from dihadi.patram import Reader  # noqa: E402
 from dihadi.table import parse_tables  # noqa: E402
+
+import tablevqa as T  # noqa: E402  isort: skip
 
 
 def main():
