@@ -58,3 +58,40 @@ WEST_BENGAL = """shall be effective in the period from 1st July 2025 to 31st Dec
 
 PUNJAB = """<table><tr><td>Sr. No.</td><td>Categories</td><td>W.E.F. 1.9.2024 Monthly/Daily/ Per Hour/(In Rs.)</td><td>W.E.F. 1.3.2025 Monthly/Daily/ Per Hour/(In Rs.)</td></tr>
 <tr><td>1</td><td>Un-skilled</td><td>10996.04<br>422.92<br>52.86</td><td>11389.64<br>438.06<br>54.75</td></tr></table>"""
+
+
+def _t(head, rows):
+    r = lambda cells: "<tr>" + "".join(c if c.startswith("<td") else f"<td>{c}</td>" for c in cells) + "</tr>"
+    return "<table>" + "".join(map(r, head + rows)) + "</table>"
+
+
+# (order, page) -> the page as a perfect reader would type it
+TYPED = {
+    ("haryana_2026-04", 3): "Minimum rates of wages with effect from 1st April, 2026 in respect of all the Employments in the State of Haryana. which were previously fixed vide Notification dated the 21st October, 2015.\n" + _t(
+        [["Sr. No.", "Categories of Workers", '<td colspan="2">Basic Minimum Rates of Wages</td>'], ["", "", "Per month", "Per day"]],
+        [["1.", "Unskilled", "15220.71", "585.41"], ["2", "Semi-Skilled", "16780.74", "645.41"], ["3", "Skilled", "18500.81", "711.56"], ["4", "Highly-Skilled", "19425.85", "747.14"]]),
+    ("meghalaya_2026-10", 1): "Dated : Shillong, the 8th October,2026.\n" + _t([["Sl. No.", "Category", "Minimum Wage + Revised VDA w.e.f. 01.10.2026"]],
+        [["1.", "Unskilled", "₹ 525 + ₹ 39 = ₹ 564"], ["2.", "Semi-skilled", "₹ 565 + ₹ 43 = ₹ 608"], ["3.", "Skilled", "₹ 605 + ₹ 45 = ₹ 650"], ["4.", "Highly Skilled", "₹ 645 + ₹ 48 = ₹ 693"]])
+        + "\nThe above rates of minimum wages are effective from 1st October, 2026. The existing hours of work i.e. 8 (eight) hours in a day and 48 hours a week shall continue.",
+    ("andaman_2026-07", 1): "declares the following Minimum Rates of Wages w.e.f. 01.07.2026 across all Employments\n" + _t([["Category of Employees", "Minimum Wage per Day"]],
+        [["Unskilled", "660.00"], ["Semi-Skilled/Unskilled Supervisory", "741.00"], ["Skilled/Clerical", "864.00"], ["Highly Skilled", "947.00"]]),
+    ("odisha_2026-10", 3): "from 1st October, 2026 shall be as follows:\n" + _t([["Category of employees", "Daily Minimum Rate of wages prior to 01.10.2026 (with VDA)", "Increase in VDA per day w.e.f. 01.10.2026", "Daily Minimum Rate of wages with VDA w.e.f. 01.10.2026"]],
+        [["Unskilled", "Rs. 472/-", "Rs. 6/-", "Rs. 478/-"], ["Semi-skilled", "Rs. 522/-", "Rs. 6/-", "Rs. 528/-"], ["Skilled", "Rs. 572/-", "Rs. 6/-", "Rs. 578/-"], ["Highly Skilled", "Rs. 622/-", "Rs. 6/-", "Rs. 628/-"]]),
+    ("punjab_2026-05", 1): "Basic Minimum rates of wages with effect from 1st May, 2026 in respect of all employments in the State of Punjab shall be as follows:\n" + _t(
+        [["Sr. No.", "Categories of Workers", '<td colspan="3">Basic Minimum Rates of Wages (in Rs.)</td>'], ["", "", "Per month", "Per day", "Per Hour"]],
+        [["1.", "Unskilled", "13486", "518.69", "64.83"], ["2", "Semi-Skilled", "14383", "553.19", "69.14"], ["3", "Skilled", "15414", "592.84", "74.10"], ["4", "Highly-Skilled", "16601", "638.50", "79.81"]])
+        + _t([["Sr. No.", "Staff wise Categories", '<td colspan="3">Basic Minimum Rates of Wages (in Rs.)</td>'], ["", "", "Per month", "Per day", "Per Hour"]],
+        [["1", "Staff Category-A", "19431", "747.34", "93.41"], ["2", "Staff Category-B", "17510", "673.46", "84.18"], ["3", "Staff Category-C", "15786", "607.15", "75.89"], ["4", "Staff Category-D", "14406", "554.07", "69.25"]])
+        + "Minimum rates of wages of Attached Labour in Agriculture (Un-skilled workers)" + _t([["Sr. No", "With Effect From", "With Meals Yearly (in Rs.)"]], [["1", "01.05.2026", "90973.28"]]),
+    ("assam_2026-01", 2): "payable w.e.f. 01-01-2026\n" + _t([["Category of Employees / Workers", "Wages per month", "Previous VDAs cumulated", "New VDA per month", "Total Wages per month", "Wages per day including VDA"]],
+        [["Unskilled workers", "Rs.7200/-", "Rs. 3154.03", "Rs. 189.36", "Rs. 10543.39", "Rs 405.52"], ["Semi Skilled/ unskilled Supervisory", "Rs.8400/-", "Rs. 3636.51", "Rs. 220.92", "Rs. 12257.43", "Rs 471.44"],
+         ["Skilled Workers /Clerical Workers", "Rs.10500/-", "Rs. 4546.59", "Rs. 276.15", "Rs. 15322.74", "Rs 589.34"], ["Highly skilled Workers", "Rs.13500/-", "Rs. 5854.93", "Rs. 355.05", "Rs. 19709.98", "Rs 758.08"]]),
+    ("dadra-daman_2026-04", 1): "Notification dated 18-08-2023 ... payable with effect from 01/04/2026 is hereby increased at the rate of ₹ 12.00 per day\nMinimum rates of wages payable per day\n" + _t(
+        [["Class of Employment", "Basic per day", "Special Allowance per day", "Total per day"]], [["Unskilled", "441.00", "60.50", "501.50"], ["Semi-Skilled", "452.00", "60.50", "512.50"], ["Skilled", "462.00", "60.50", "522.50"]]),
+    ("central_2026-10", 5): "dated 12th May, 2026 ... revises the rates of Variable Dearness Allowance w.e.f. 01.10.2026 ... as on 30.06.2026. The rates of Variable Dearness Allowance for employees employed in Construction Or Maintenance Of Roads Or Runways Or In Building Operations.\n" + _t(
+        [["Category of worker", '<td colspan="3">Rates of V.D.A. Area wise per day (in Rupees)</td>'], ["", "A", "B", "C"]], [["Unskilled", "317", "267", "215"], ["Semi-Skilled/Unskilled Supervisory", "354", "300", "251"], ["Skilled/Clerical", "387", "354", "300"], ["Highly Skilled", "418", "387", "354"]])
+        + "Therefore the minimum rates of wages showing the basic rates and Variable Dearness Allowance payable w.e.f. 01.10.2026 will be as under :-" + _t(
+        [["Category of worker", '<td colspan="3">Rates of wages including V.D.A. (in Rupees)</td>'], ["", "A Area", "B Area", "C Area"]],
+        [["Unskilled", "523 + 317 = 840", "437 + 267 = 704", "350 + 215 = 565"], ["Semi-Skilled/Unskilled Supervisory", "579 + 354 = 933", "494 + 300 = 794", "410 + 251 = 661"],
+         ["Skilled/ Clerical", "637 + 387 = 1024", "579 + 354 = 933", "494 + 300 = 794"], ["Highly Skilled", "693 + 418 = 1111", "637 + 387 = 1024", "579 + 354 = 933"]]),
+}

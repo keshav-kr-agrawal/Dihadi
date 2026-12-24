@@ -61,9 +61,15 @@ def test_a_page_that_disagrees_with_itself_is_not_vouched_for():
     assert bad.answer("Delhi unskilled 600 per day", TODAY).status == "doubtful"
 
 
-def test_lowest_rate_when_the_order_prints_several():
+def test_asks_when_the_answer_depends_on_the_kind_of_work():
     a = BOOK.answer("Mizoram unskilled 400 a day", TODAY)
-    assert (a.status, a.rate["day"]) == ("meets", 380) and a.notes
+    assert a.status == "need" and a.need == ["scope"]
+    assert {o["rate"] for o in a.options} == {420, 380}
+    q = understand("Mizoram unskilled 400 a day", TODAY)
+    q.scope = "PUBLIC MOTOR TRANSPORT EMPLOYEES"
+    assert BOOK.answer(q, TODAY).status == "meets"
+    # Below every rate on the order: no need to ask.
+    assert BOOK.answer("Mizoram unskilled 300 a day", TODAY).status == "below"
 
 
 def test_money_and_question_parts():

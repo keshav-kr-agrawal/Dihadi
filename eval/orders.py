@@ -21,7 +21,13 @@ FIELDS = ("base", "da", "month", "day")
 
 
 def norm(s: str) -> str:
-    return "".join(ch for ch in s.lower() if ch.isalnum())[:14]
+    return "".join(ch for ch in s.lower() if ch.isalnum())
+
+
+def same_work(a: str, b: str) -> bool:
+    """The label may be shorter than the page: 'Construction' for 'Construction or maintenance of roads'."""
+    a, b = norm(a), norm(b)
+    return a[:14] == b[:14] or bool(a and b) and (a.startswith(b) or b.startswith(a))
 
 
 def compare(facts: list[dict], rates: list) -> tuple[int, int, int, list]:
@@ -29,7 +35,7 @@ def compare(facts: list[dict], rates: list) -> tuple[int, int, int, list]:
     right = total = extra = 0
     wrong, used = [], set()
     for f in facts:
-        got = [(i, r) for i, r in enumerate(rates) if i not in used and r.category == f["category"] and r.effective == f["effective"] and r.zone == f["zone"] and (not f["scope"] or norm(r.scope) == norm(f["scope"]))]
+        got = [(i, r) for i, r in enumerate(rates) if i not in used and r.category == f["category"] and r.effective == f["effective"] and r.zone == f["zone"] and (not f["scope"] or same_work(r.scope, f["scope"]))]
         i, r = min(got, key=lambda g: sum(getattr(g[1], k) != f[k] for k in FIELDS), default=(None, None))
         used.add(i)
         for k in FIELDS:

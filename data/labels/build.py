@@ -87,17 +87,82 @@ for eff, v in [("2025-03-01", [(11389.64, 438.06), (12169.64, 468.06), (13066.64
                ("2013-09-01", [(6247.75, 240.64), (7027.75, 270.64), (7924.75, 305.14), (8956.75, 344.84)])]:
     add("punjab_2025-03", 2, "Punjab", eff, [(k, l, None, None, m, d) for (k, l), (m, d) in zip(SK, v)])
 
+# Orders in force in 2026, and the central chain behind them
+for doc, eff, v in [("haryana_2026-04", "2026-04-01", [(15220.71, 585.41), (16780.74, 645.41), (18500.81, 711.56), (19425.85, 747.14)])]:
+    for page in (1, 3):
+        add(doc, page, "Haryana", eff, [(k, l, None, None, m, d) for (k, l), (m, d) in zip(SK, v)])
+
+for doc, eff, v in [("meghalaya_2026-10", "2026-10-01", [(39, 564), (43, 608), (45, 650), (48, 693)]), ("meghalaya_2026-04", "2026-04-01", [(30, 555), (33, 598), (35, 640), (37, 682)])]:
+    add(doc, 1, "Meghalaya", eff, [(k, l, b, da, None, d) for (k, l), b, (da, d) in zip(SK, (525, 565, 605, 645), v)], period="day")
+
+SU = [("unskilled", "Unskilled"), ("semi-skilled", "Semi-Skilled/Unskilled Supervisory"), ("skilled", "Skilled/Clerical"), ("highly skilled", "Highly Skilled")]
+for doc, eff, v in [("andaman_2026-07", "2026-07-01", (660, 741, 864, 947)), ("andaman_2026-01", "2026-01-01", (652, 733, 856, 939))]:
+    add(doc, 1, "Andaman and Nicobar Islands", eff, [(k, l, None, None, None, d) for (k, l), d in zip(SU, v)])
+
+for doc, eff, prev, da, v in [("odisha_2026-10", "2026-10-01", "2026-04-01", 6, (478, 528, 578, 628)), ("odisha_2026-04", "2026-04-01", "2025-04-01", 10, (472, 522, 572, 622))]:
+    add(doc, 3, "Odisha", eff, [(k, l, d - da, da, None, d) for (k, l), d in zip(SK, v)], prev, period="day")
+
+add("punjab_2026-05", 1, "Punjab", "2026-05-01", [(k, l, None, None, m, d) for (k, l), (m, d) in zip(SK, [(13486, 518.69), (14383, 553.19), (15414, 592.84), (16601, 638.50)])])
+add("punjab_2026-05", 1, "Punjab", "2026-05-01", [(f"staff {k.lower()}", f"Staff Category-{k}", None, None, m, d) for k, m, d in [("A", 19431, 747.34), ("B", 17510, 673.46), ("C", 15786, 607.15), ("D", 14406, 554.07)]], table=1)
+for eff, v in [("2025-09-01", [(11726.40, 451.01), (12506.40, 481.01), (13403.40, 515.51), (14435.40, 555.20)]), ("2025-03-01", [(11389.64, 438.06), (12169.64, 468.06), (13066.64, 502.56), (14098.64, 542.25)]),
+               ("2013-09-01", [(6247.75, 240.64), (7027.75, 270.64), (7924.75, 305.14), (8956.75, 344.84)])]:
+    add("punjab_2025-09", 2, "Punjab", eff, [(k, l, None, None, m, d) for (k, l), (m, d) in zip(SK, v)])
+
+CD = [(k, l) for k, l, *_ in CH]
+CH2 = {"2026-04-01": [(14737, 567), (14887, 573), (14987, 576), (15187, 584), (15412, 593), (15812, 608), (15012, 577), (15162, 583), (15522, 597)],
+       "2025-10-01": [(14562, 560), (14712, 566), (14812, 570), (15012, 577), (15237, 586), (15637, 601), (14837, 571), (14987, 576), (15347, 590)],
+       "2025-04-01": [(m, d) for *_, m, d in CH]}
+for doc, effs in [("chandigarh_2026-04", ("2026-04-01", "2025-10-01")), ("chandigarh_2025-10", ("2025-10-01", "2025-04-01"))]:
+    for eff in effs:
+        add(doc, 1, "Chandigarh", eff, [(k, l, None, None, m, d) for (k, l), (m, d) in zip(CD, CH2[eff])])
+
+AS = [("unskilled", "Unskilled workers"), ("semi-skilled", "Semi Skilled/ unskilled Supervisory"), ("skilled", "Skilled Workers /Clerical Workers"), ("highly skilled", "Highly skilled Workers")]
+add("assam_2026-01", 2, "Assam", "2026-01-01", [(k, l, b, round(p + n, 2), m, d) for (k, l), (b, p, n, m, d) in zip(AS, [
+    (7200, 3154.03, 189.36, 10543.39, 405.52), (8400, 3636.51, 220.92, 12257.43, 471.44), (10500, 4546.59, 276.15, 15322.74, 589.34), (13500, 5854.93, 355.05, 19709.98, 758.08)])])
+add("assam_2025-06", 2, "Assam", "2025-06-01", [(k, l, b, round(p + n, 2), m, None) for (k, l), (b, p, n, m) in zip(AS, [
+    (7200, 3143.95, 10.08, 10354), (8400, 3624.75, 11.76, 12037), (10500, 4531.89, 14.70, 15047), (13500, 5826.03, 18.90, 19345)])])
+
+for doc, eff, za in [("west-bengal_2026-07", "2026-07-01", [(10558, 406), (11615, 447), (12777, 491), (14054, 541)]), ("west-bengal_2026-01", "2026-01-01", [(10386, 399), (11426, 439), (12569, 483), (13825, 532)])]:
+    for s, n in [("Any establishment in which manufacturing activity is carried out", 1), ("Automobile Engineering Repairing Workshops & Garages", 4), ("Beverage Manufacturing & Vending Establishments", 3)]:
+        for z, v in (("Zone A", za), ("Zone B", WB_B)):
+            add(doc, 1, "West Bengal", eff, [(k, l, None, None, m, d) for (k, l), (m, d) in list(zip(SK, v))[:n]], scope=s, zone=z)
+
+add("dadra-daman_2026-04", 1, "Dadra and Nagar Haveli and Daman and Diu", "2026-04-01", [(k, l, b, 60.5, None, d) for (k, l), b, d in zip(SK, (441, 452, 462), (501.5, 512.5, 522.5))], period="day")
+
+# Central sphere: (allowance A, B, C) for each class, as printed. Totals are typed separately so the sums can disagree.
+AG = [(333, 303, 300), (364, 335, 307), (395, 364, 334), (438, 407, 364)]
+CO = [(523, 437, 350), (579, 494, 410), (637, 579, 494), (693, 637, 579)]
+CENTRAL = [
+    ("2024-04", [(164, 151, 149), (178, 164, 152), (194, 178, 164), (214, 200, 178)], [(497, 454, 449), (542, 499, 459), (589, 542, 498), (652, 607, 542)],
+     3, [(255, 214, 172), (283, 240, 200), (311, 283, 240), (335, 311, 283)], [(778, 651, 522), (862, 734, 610), (948, 862, 734), (1028, 948, 862)]),
+    ("2024-10", [(167, 154, 152), (182, 167, 155), (198, 182, 167), (218, 204, 182)], [(500, 457, 452), (546, 502, 462), (593, 546, 501), (656, 611, 546)],
+     3, [(260, 218, 176), (289, 245, 204), (317, 289, 245), (342, 317, 289)], [(783, 655, 526), (868, 739, 614), (954, 868, 739), (1035, 954, 868)]),
+    ("2025-04", [(181, 167, 165), (198, 181, 168), (215, 198, 181), (237, 221, 198)], [(514, 470, 465), (562, 516, 475), (610, 562, 515), (675, 628, 562)],
+     3, [(282, 237, 191), (314, 266, 222), (344, 314, 266), (372, 344, 314)], [(805, 674, 541), (893, 760, 632), (981, 893, 760), (1065, 981, 893)]),
+    ("2025-10", [(181, 167, 165), (198, 181, 168), (215, 198, 181), (237, 221, 198)], [(514, 470, 465), (562, 516, 475), (610, 562, 515), (675, 628, 562)],
+     3, [(282, 237, 191), (314, 266, 222), (344, 314, 266), (372, 344, 314)], [(805, 674, 541), (893, 760, 632), (981, 893, 760), (1065, 981, 893)]),
+    ("2026-04", [(195, 180, 178), (214, 195, 181), (232, 214, 195), (256, 238, 214)], [(528, 483, 478), (578, 530, 488), (627, 578, 529), (694, 645, 578)],
+     5, [(304, 256, 206), (339, 287, 240), (371, 339, 287), (401, 371, 339)], [(827, 693, 556), (918, 781, 650), (1008, 918, 781), (1094, 1008, 918)]),
+    ("2026-10", [(204, 188, 186), (223, 204, 189), (242, 223, 204), (267, 248, 223)], [(537, 491, 486), (587, 539, 496), (637, 587, 538), (705, 655, 587)],
+     5, [(317, 267, 215), (354, 300, 251), (387, 354, 300), (418, 387, 354)], [(840, 704, 565), (933, 794, 661), (1024, 933, 794), (1111, 1024, 933)]),
+]
+for when, ada, atot, page, cda, ctot in CENTRAL:
+    for pg, scope, base, da, tot in [(1, "Agriculture", AG, ada, atot), (page, "Construction", CO, cda, ctot)]:
+        for i, z in enumerate("ABC"):
+            add(f"central_{when}", pg, "Central", when + "-01", [(k, l, b[i], a[i], None, t[i]) for (k, l), b, a, t in zip(SU, base, da, tot)], scope=scope, zone=f"Area {z}", table=1, period="day")
+
 if __name__ == "__main__":
     bad = 0
     prev = {(f["state"], f["category"], f["scope"], f["effective"]): f for f in F}
     for f in F:
         t = f["month"] if f["base_period"] == "month" else f["day"]
-        if f["base"] and f["da"] and f["base"] + f["da"] != t:
+        if f["base"] and f["da"] and abs(f["base"] + f["da"] - t) > (0.5 if t == int(t) else 0.005):
             bad += 1; print("step", f)
         if f["month"] and f["day"] and min(abs(f["month"] / d - f["day"]) for d in (26, 30)) > 1:
             bad += 1; print("day", f)
         p = prev.get((f["state"], f["category"], f["scope"], f["base_date"]))
-        if p and f["base"] and p["month"] and p["month"] != f["base"]:
-            bad += 1; print("chain", p["month"], f)
+        was = p and p["month" if f["base_period"] == "month" else "day"]
+        if was and f["base"] and was != f["base"]:
+            bad += 1; print("chain", was, f)
     pathlib.Path(__file__).with_name("facts.json").write_text(json.dumps(F, indent=0, ensure_ascii=False))
     print(len(F), "rows from", len({f["doc"] for f in F}), "orders;", bad, "disagree with the orders' own arithmetic")

@@ -48,6 +48,14 @@ STATES = {
     "Lakshadweep": "lakshadweep|लक्षद्वीप",
 }
 
+# Work under the central government has its own rates, whatever the state.
+CENTRAL = r"central gov\w*|central sphere|kendra? sarkar\w*|के[ंन्]+द्र सरकार|के[ंन्]+द्रीय|सेंट्रल गवर्नमेंट"
+MAYBE_CENTRAL = r"railways?|airport|major port|dock|mines?|coal ?field|रेलवे|एयरपोर्ट|हवाई अड्ड\w*|बंदरगाह|खदान|कोयला खान"
+# The annexure to the central orders puts these cities in area A.
+AREA_A = ("ahmedabad|bengaluru|bangalore|delhi|dilli|mumbai|kolkata|hyderabad|kanpur|chennai|nagpur|lucknow|pune|faridabad|ghaziabad|noida|secunderabad|gurgaon|gurugram|"
+          "अहमदाबाद|बेंगलुरु|बैंगलोर|दिल्ली|मुंबई|कोलकाता|हैदराबाद|कानपुर|चेन्नई|नागपुर|लखनऊ|पुणे|फरीदाबाद|गाजियाबाद|नोएडा|सिकंदराबाद|गुड़गांव|गुरुग्राम")
+WORK = [("construction", r"construction|site|building|road|निर्माण|साइट|सड़क|बिल्डिंग|इमारत"), ("agriculture", r"agricultur\w*|farm\w*|khet\w*|खेत\w*|खेती|कृषि")]
+
 # (class, words that name it outright)
 CLASSES = [
     ("highly skilled", r"highly[ -]?skilled|अति[ -]?कुशल|अत्यधिक कुशल|उच्च कुशल|हाईली स्किल्ड"),
@@ -85,6 +93,10 @@ class Ask:
     period: str = "day"
     on: dt.date | None = None
     lang: str = "hi"
+    zone: str | None = None
+    scope: str | None = None  # the kind of work or workplace, when the order has more than one rate
+    label: str | None = None  # the exact row, once chosen
+    maybe_central: str | None = None
 
 
 def _find(words: str, t: str):
@@ -101,6 +113,14 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
         a.state = names.pop()
     elif names:
         a.state = min(hits)[2]
+    if _find(CENTRAL, t):
+        a.state = "Central"
+        a.zone = "Area A" if _find(AREA_A, t) else None
+        a.scope = next((s for s, w in WORK if _find(w, t)), None)
+    elif m := _find(MAYBE_CENTRAL, t):
+        a.maybe_central = m[0]
+    if m := re.search(r"\b(zone|area)[ -]?([a-d])\b", t, re.I):
+        a.zone = f"{m[1].title()} {m[2].upper()}"
     for cls, w in CLASSES:
         if _find(w, t):
             a.category = cls
@@ -109,7 +129,7 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
         # A named trade wins over 'majdoori', which is also just the word for wages.
         for cls, w in reversed(JOBS):
             m = _find(w, t)
-            if m and not (m[0] in ("मज़दूरी", "मजदूरी")):
+            if m and (m[0] not in ("मज़दूरी", "मजदूरी") or re.search(re.escape(m[0]) + r" (?:का काम|कर)", t)):
                 a.category, a.job = cls, m[0]
                 break
     a.on = _when(t, today)

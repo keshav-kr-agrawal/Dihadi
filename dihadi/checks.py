@@ -44,16 +44,17 @@ def rounds_exactly(rates: list[Rate], days: int | None) -> bool:
     return len(pairs) > 1 and good * 2 > len(pairs)
 
 
-def on_the_page(rate: Rate, days: int | None, exact: bool = False) -> list[Check]:
+def on_the_page(rate: Rate, days: int | None, exact: bool = False, mates: list[Rate] = ()) -> list[Check]:
     out = []
     total = rate.month if rate.base_period == "month" else rate.day
     if rate.base is not None and rate.da is not None and total is not None:
         want = rate.base + rate.da
-        ok = abs(want - total) < 1.01 if not (float(want).is_integer() and float(total).is_integer()) else want == total
+        ok = abs(want - total) < (0.51 if float(total).is_integer() and not float(want).is_integer() else 0.006)  # a whole-rupee total of paise is rounded
         out.append(Check("step", ok, f"{_rs(rate.base)} + {_rs(rate.da)} = {_rs(want)}, and the order prints {_rs(total)}", ("base", "da", rate.base_period)))
     if days and rate.day is not None and rate.month is not None:
         want = rate.month / days
-        ok = int(want + 0.5) == rate.day if exact else abs(want - rate.day) <= 1.0
+        paise = any(r.day and not float(r.day).is_integer() for r in mates or [rate])
+        ok = abs(want - rate.day) < 0.011 if paise else int(want + 0.5) == rate.day if exact else abs(want - rate.day) <= 1.0
         out.append(Check("day", ok, f"{_rs(rate.month)} over {days} days is ₹{want:,.2f}, and the order prints {_rs(rate.day)}", ("month", "day")))
     return out
 
@@ -77,7 +78,7 @@ def chain(rate: Rate, earlier: list[Rate]) -> Check | None:
 
 def verify(rate: Rate, same_page: list[Rate], earlier: list[Rate], later: list[Rate] = ()) -> list[Check]:
     days = month_days(same_page)
-    checks = on_the_page(rate, days, rounds_exactly(same_page, days))
+    checks = on_the_page(rate, days, rounds_exactly(same_page, days), same_page)
     c = chain(rate, list(earlier))
     if c:
         checks.append(c)

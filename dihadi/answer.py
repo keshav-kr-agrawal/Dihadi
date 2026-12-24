@@ -36,6 +36,7 @@ class Answer:
     rate: dict | None = None
     short_by: float | None = None
     need: list[str] = field(default_factory=list)
+    options: list[dict] = field(default_factory=list)  # what to choose from, with the rate each one has
     checks: list[dict] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
 
@@ -51,7 +52,7 @@ HI_STATE = {"Delhi": "दिल्ली", "Chandigarh": "चंडीगढ़"
             "Madhya Pradesh": "मध्य प्रदेश", "Maharashtra": "महाराष्ट्र", "Gujarat": "गुजरात", "Karnataka": "कर्नाटक", "Tamil Nadu": "तमिलनाडु", "Kerala": "केरल", "Telangana": "तेलंगाना",
             "Andhra Pradesh": "आंध्र प्रदेश", "West Bengal": "पश्चिम बंगाल", "Jharkhand": "झारखंड", "Chhattisgarh": "छत्तीसगढ़", "Uttarakhand": "उत्तराखंड", "Himachal Pradesh": "हिमाचल प्रदेश",
             "Jammu and Kashmir": "जम्मू-कश्मीर", "Ladakh": "लद्दाख", "Goa": "गोवा", "Tripura": "त्रिपुरा", "Manipur": "मणिपुर", "Meghalaya": "मेघालय", "Arunachal Pradesh": "अरुणाचल प्रदेश",
-            "Puducherry": "पुडुचेरी", "Dadra and Nagar Haveli and Daman and Diu": "दादरा-नगर हवेली और दमन-दीव", "Lakshadweep": "लक्षद्वीप"}
+            "Puducherry": "पुडुचेरी", "Dadra and Nagar Haveli and Daman and Diu": "दादरा-नगर हवेली और दमन-दीव", "Lakshadweep": "लक्षद्वीप", "Central": "केंद्र सरकार"}
 
 
 def rs(v: float) -> str:
@@ -122,7 +123,27 @@ class Book:
                           f"No order Dihadi has read gives a rate for {q.category} work in {q.state} on {_en_date(str(on))}.", **base)
         notes = []
         pay = lambda r: r.month if q.period == "month" and r.month else r.day or (r.month or 0) / (r.days or 26)
+        for k in ("scope", "zone", "label"):
+            want = getattr(q, k)
+            if want:
+                rows = [x for x in rows if want.lower() in getattr(x[2], k).lower()] or rows
+        verdicts = {q.paid is None or q.paid >= pay(x[2]) for x in rows}
+        if len({pay(x[2]) for x in rows}) > 1 and (q.paid is None or len(verdicts) > 1):
+            # Some of these rates are above the pay and some are not. Which one applies is the worker's to say.
+            group = lambda *ks: lambda r: tuple(getattr(r, k) for k in ks)  # name only what the rate depends on
+            for by in (("zone",), ("scope",), ("label",), ("zone", "scope"), ("scope", "label"), ("zone", "scope", "label")):
+                split = {}
+                for _, _, r in rows:
+                    split.setdefault(group(*by)(r), set()).add(pay(r))
+                if all(len(v) == 1 for v in split.values()):
+                    break
+            opts = sorted((dict(zip(by, k), rate=min(v)) for k, v in split.items()), key=lambda o: -o["rate"])
+            lo, hi = opts[-1]["rate"], opts[0]["rate"]
+            return Answer("need", f"{sh} के आदेश में {ch} काम की एक से ज़्यादा दरें हैं, {rs(lo)} से {rs(hi)} तक। आपकी कौन सी है?",
+                          f"The {q.state} order has more than one rate for {q.category} work, from {rs(lo)} to {rs(hi)}. Which is yours?", need=list(by), options=opts, order=rows[0][0].id, page=rows[0][1], **base)
         order, page, rate = min(rows, key=lambda x: pay(x[2]))
+        if q.maybe_central:
+            notes.append(f"You said '{q.maybe_central}'. Work under the central government has its own, often higher, rates. Ask about 'central government' to see them.")
         if len({pay(x[2]) for x in rows}) > 1:
             notes.append(f"The order prints {len({pay(x[2]) for x in rows})} different rates for {q.category} work. This is the lowest, for {', '.join(x for x in (rate.scope, rate.zone) if x) or rate.label}.")
         if q.job:

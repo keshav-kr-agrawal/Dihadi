@@ -37,6 +37,9 @@ def category(text: str) -> str | None:
     m = re.search(r"\bclass (iii|ii|i|iv)\b", t)
     if m:
         return "class " + m[1]
+    m = re.search(r"\bstaff category ([a-d])\b", t)
+    if m:
+        return "staff " + m[1]
     return None
 
 
@@ -121,29 +124,56 @@ NOT_WAGE = re.compile(r"food|lodging|index|points?|s(?:l|r|\.)?\.? ?no\b|serial|
 def _role(head: str) -> tuple[str, str] | None:
     """(kind, period) for a column, from the headers stacked above it."""
     h = head
-    if NOT_WAGE.search(h):
+    if NOT_WAGE.search(h) or re.search(r"per\W{0,3}hour|hourly", h, re.I) and not (DAY.search(h) or MONTH.search(h)):
         return None
     period = "day" if DAY.search(h) else "month" if MONTH.search(h) else ""
     has_total = re.search(r"total (min|wage|rate)|with v\.?d|including|after adding|incl", h, re.I)
     if DA.search(h) and not has_total:
         return ("da_total" if re.search(r"total|cumulat|previous", h, re.I) else "da"), period
-    if OLD.search(h) and not has_total:
+    whole = re.search(r"basic min\w*\.? rates?", h, re.I)  # the full wage where a state fixes it without an allowance
+    if OLD.search(h) and not has_total and not whole:
         return "base", period
     if NEW.search(h) or period:
         return "total", period
     return None
 
 
+_SUM = re.compile(r"^\D{0,6}(\d[\d,]*(?:\.\d+)?)\D{0,8}\+\D{0,8}(\d[\d,]*(?:\.\d+)?)\D{0,8}=\D{0,8}(\d[\d,]*(?:\.\d+)?)\D*$")
+
+
+def _sum(text: str) -> tuple[float, float, float] | None:
+    """'523 + 317 = 840', a whole sum inside one cell."""
+    m = _SUM.match(text.strip())
+    return tuple(float(x.replace(",", "")) for x in m.groups()) if m else None
+
+
+_WORK = re.compile(r"(?:employed|working) in\s+(?:employments? in\s+)?(.{4,160}?)\s*(?:w\.? ?e\.? ?f|shall|on the basis|:|\.\s|\.?$|\n)", re.I)
+
+
+def work_named(page_text: str) -> str:
+    """The kind of work a whole page is about, when it says 'employees employed in Agriculture'."""
+    for m in _WORK.finditer(re.sub(r"<[^>]+>", " \n", page_text)):
+        w = " ".join(m[1].split())
+        if not re.search(r"\bstate\b|scheduled|\ball\b|union territory", w, re.I):
+            return w
+    return ""
+
+
 def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
     """Every wage rate in a page's tables. Columns are understood from their headers alone."""
     out: list[Rate] = []
     page_eff = effective_date(page_text)
+    page_work = work_named(page_text)
     for ti, t in enumerate(tables):
         cat_col = _category_column(t)
         if cat_col is None:
             continue
         roles = {c: _role(t.header_path(c)) for c in range(t.n_cols) if c != cat_col}
         heads = {c: t.header_path(c) for c in roles}
+        for c in roles:
+            cells = [x for x in (r[c].text for r in t.body if c < len(r)) if x.strip()]
+            if cells and sum(_sum(x) is not None for x in cells) * 2 > len(cells):
+                roles[c] = ("total", (roles[c] or ("", ""))[1] or "sum")
         _parts_are_not_totals(roles, heads)
         totals = [c for c, r in roles.items() if r and r[0] == "total"]
         near = effective_date(t.before)
@@ -155,7 +185,7 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
             cat = category(label)
             if not cat:
                 continue
-            scope = _scope(r, cat_col, roles)
+            scope = _scope(r, cat_col, roles) or page_work
             before: Rate | None = None
             for eff, zone, cols in blocks:
                 rate = Rate(cat, label, scope=scope, zone=zone)
@@ -176,11 +206,20 @@ def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
                             rate.da = round(sum(vs), 2)
                             rate.refs["da"] = _ref(ti, r[c[-1]])
                         continue
-                    v = number(r[c].text) if c < len(r) else None
+                    parts = _sum(r[c].text) if c < len(r) else None
+                    v = parts[2] if parts else number(r[c].text) if c < len(r) else None
                     if v is None:
                         continue
                     if kind in ("base_day", "base_month"):
                         basic[kind[5:]] = (v, c)
+                        continue
+                    if parts:
+                        rate.base, rate.da, _ = parts
+                        if kind == "sum":  # no period printed: nobody's monthly wage is under 2,000
+                            kind = "day" if v < 2000 else "month"
+                        rate.base_period = kind
+                        rate.refs["base"] = rate.refs["da"] = _ref(ti, r[c])
+                    elif kind == "sum":
                         continue
                     setattr(rate, kind, v)
                     rate.refs[kind] = _ref(ti, r[c])
@@ -249,7 +288,13 @@ def _parts_are_not_totals(roles, heads) -> None:
 
 def _zone(head: str) -> str:
     m = re.search(r"\b(zone|area|class)\W{0,3}(iv|iii|ii|i|[a-d]|\d)\b", head, re.I)
-    return f"{m[1].title()} {m[2].upper()}" if m else ""
+    if m:
+        return f"{m[1].title()} {m[2].upper()}"
+    m = re.search(r"(?:^|[\s'‘’\"(])([A-D])['‘’\")]*(?:\s+(?i:area))?\W*$", head) if re.search(r"\barea\b", head, re.I) else None
+    if m:
+        return f"Area {m[1]}"
+    m = re.search(r"\b(above|below) ground\b", head, re.I)
+    return f"{m[1].title()} ground" if m else ""
 
 
 def _periods(roles, heads, totals) -> list[tuple[dt.date | None, str, dict]]:

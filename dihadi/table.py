@@ -58,6 +58,8 @@ _DATEISH = re.compile(r"\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b")
 
 
 def is_value(text: str) -> bool:
+    if re.fullmatch(r"[^\d]{0,6}\d[\d,.]*[^\d=]{1,16}\d[\d,.]*\D{0,8}=\D{0,8}\d[\d,.]*\D{0,4}", text.strip()):  # 523 + 317 = 840
+        return True
     return bool(_VALUE.match(text.strip())) and not _DATEISH.search(text)
 
 

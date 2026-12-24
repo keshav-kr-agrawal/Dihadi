@@ -212,5 +212,254 @@
   ],
   "source": "https://github.com/peopleandlaws/minimum-wages-india",
   "sha256": "5ee046f3cf797b9c9bec9a0aeb7c9b613abd167d82d1ae260c5c1c9ce34b6ccb"
+ },
+ {
+  "id": "haryana_2026-04",
+  "state": "Haryana",
+  "title": "2/25/26-2 Lab.",
+  "signed": "2026-04-09",
+  "pages": [
+   1,
+   3
+  ],
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/04/HAMWA2026Sep4.pdf",
+  "sha256": "317fecc1a45516f0250cb389bf5b97bf31d5f687c71b33f459343fe32f5d8569"
+ },
+ {
+  "id": "meghalaya_2026-10",
+  "state": "Meghalaya",
+  "title": "LE&SD.9/2023/Pt/33",
+  "signed": "2026-10-08",
+  "pages": [
+   1
+  ],
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Meghalaya_-Revised-Minimum-Wages-Rates-effective-from-1st-October2026.pdf",
+  "sha256": "c23ded4522f4a2867b01403d7c7f9d12fddf5cfa73f1563a8c10a1d7780bdb9e"
+ },
+ {
+  "id": "meghalaya_2026-04",
+  "state": "Meghalaya",
+  "title": "LE&SD.9/2023/Pt/26",
+  "signed": "2026-05-01",
+  "pages": [
+   1
+  ],
+  "source": "https://www.simpliance.in/download/file/dXBsb2Fkcy9nb3Z0bm90aWZpY2F0aW9uL01lZ2hhbGF5YSBNaW5pbXVtIFdhZ2VzIE5vdGlmaWNhdGlvbiAoQXByIDIwMjYpLnBkZg==",
+  "sha256": "31bd444e2a0da84565e72ca7c0b715f245884447f7686b95d3f1f0dfda528bd1"
+ },
+ {
+  "id": "andaman_2026-07",
+  "state": "Andaman and Nicobar Islands",
+  "title": "229",
+  "signed": "2026-06-29",
+  "pages": [
+   1
+  ],
+  "source": "https://labour.and.nic.in/webPages/pdf/Minimum_wage_w.e.f%2001-07-2026.pdf",
+  "sha256": "e5e101aaa6932820ca343e6d12b371221292ae49d40704de628e48ae25a0fb6b"
+ },
+ {
+  "id": "andaman_2026-01",
+  "state": "Andaman and Nicobar Islands",
+  "title": "473",
+  "signed": "2025-12-19",
+  "pages": [
+   1
+  ],
+  "source": "https://labour.and.nic.in/webPages/pdf/MWJan2026.pdf",
+  "sha256": "7d57641e79e01d4ab096e0026205ebc0f2b79ee47d3abfadcfdb8bd63fd9623f"
+ },
+ {
+  "id": "odisha_2026-10",
+  "state": "Odisha",
+  "title": "8393/LC",
+  "signed": "2026-10-08",
+  "pages": [
+   3
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2026/10/Odisha_MW_OCT26.pdf",
+  "sha256": "2559edeec39c407a3b00e91a4d456edfa5bbafe3a3450ffd6ab34a98f333ebda"
+ },
+ {
+  "id": "odisha_2026-04",
+  "state": "Odisha",
+  "title": "3920",
+  "signed": "2026-05-01",
+  "pages": [
+   3
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2026/07/OdishaApril2026.pdf",
+  "sha256": "a52784b495013068af725df6964bce6f7dfc4851eca09c6707f88c430d2ccf5b"
+ },
+ {
+  "id": "punjab_2026-05",
+  "state": "Punjab",
+  "title": "Labour-Lab0MIWA/1/2021-4L(260032)/166",
+  "signed": "2026-05-01",
+  "pages": [
+   1
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2026/05/Revision-of-Minimum-wages-Notification-01.05.2026.pdf",
+  "sha256": "286f705e75d8f67238a63d5ed5a62dff05cb3962300be033203f7fa12179520c"
+ },
+ {
+  "id": "punjab_2025-09",
+  "state": "Punjab",
+  "title": "ST/24110",
+  "signed": "2025-12-24",
+  "pages": [
+   2
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2025/12/Minimum-Wages-in-Punjab-w-e-f-M-W-01-9-25-notification-issue-Dt-24-12-2025.pdf",
+  "sha256": "fa6b1c834e6e49a1fbb7643bfb4c33a3bbd4bd805a39ef4123056deb861b3bf4"
+ },
+ {
+  "id": "chandigarh_2026-04",
+  "state": "Chandigarh",
+  "title": "ST/(CPI)/2026-27/1980",
+  "signed": "2026-09-07",
+  "pages": [
+   1
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2026/09/Chandigarh-Minimum-Wage-Latest.pdf",
+  "sha256": "3afa1fc3f86b1168fa04517d24d88bcabf6dfc0e48119a638f91ba7a27f18483"
+ },
+ {
+  "id": "chandigarh_2025-10",
+  "state": "Chandigarh",
+  "title": "ST/(CPI)/2025-26/4856",
+  "signed": "2025-12-16",
+  "pages": [
+   1
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2025/12/M-W-01-10-2025-to-31-03-2026.pdf",
+  "sha256": "13aa64f4a4748f0af255b2e95daaa23a8dcb528a76e3737597b43580528b00a6"
+ },
+ {
+  "id": "assam_2026-01",
+  "state": "Assam",
+  "title": "E-238621/703",
+  "signed": "2026-06-17",
+  "pages": [
+   2
+  ],
+  "source": "https://labourcommissioner.assam.gov.in/sites/default/files/public_utility/VDA%20SchEmp%201-1-16.pdf",
+  "sha256": "a1c640e8e03eeb5cd091f0fbf2091e0c43983b877327897c69bc96e9f1286126"
+ },
+ {
+  "id": "assam_2025-06",
+  "state": "Assam",
+  "title": "E-238621/700",
+  "signed": "2026-02-13",
+  "pages": [
+   2
+  ],
+  "source": "https://labour.assam.gov.in/sites/default/files/public_utility/VDA%20for%20Scheduled%20Employment%20w.e.f%2001-06-2025.pdf",
+  "sha256": "4eff6b37655a84812f807553e6a1d1263f132ae9e3e48760d60fbe3652fb408a"
+ },
+ {
+  "id": "west-bengal_2026-07",
+  "state": "West Bengal",
+  "title": "30/Stat/14/RW/24/2023/LCS/JLC",
+  "signed": "2026-06-22",
+  "pages": [
+   1
+  ],
+  "source": "https://simpliance.in/download/file/dXBsb2Fkcy9nb3Z0bm90aWZpY2F0aW9uL1RoZSBXZXN0IEJlbmdhbCBNaW5pbXVtIFdhZ2VzIE5vdGlmaWNhdGlvbiAoSnVsIDIwMjYpLnBkZg==",
+  "sha256": "e5bf7c81950ef8f08e1816feb03a1a3def0edc95f9f864fb9479b2fdc40a52fd"
+ },
+ {
+  "id": "west-bengal_2026-01",
+  "state": "West Bengal",
+  "title": "07/Stat/14/RW/24/2023/LCS/JLC",
+  "signed": "2026-01-09",
+  "pages": [
+   1
+  ],
+  "source": "https://simpliance.in/download/file/dXBsb2Fkcy9nb3Z0bm90aWZpY2F0aW9uL1RoZSBXZXN0IEJlbmdhbCBNaW5pbXVtIFdhZ2VzIE5vdGlmaWNhdGlvbiAoSmFuIDIwMjYpLnBkZg==",
+  "sha256": "fdb8e24af5b1aeccc69fdd8701a44467ccaebe425f2e65b2abc1193f831fee69"
+ },
+ {
+  "id": "dadra-daman_2026-04",
+  "state": "Dadra and Nagar Haveli and Daman and Diu",
+  "title": "LE/LI/DMN/MWA-3(II)/2026/70",
+  "signed": "2026-04-30",
+  "pages": [
+   1
+  ],
+  "source": "https://cdnbbsr.s3waas.gov.in/s371e09b16e21f7b6919bbfc43f6a5b2f0/uploads/2026/05/2026050512932262.pdf",
+  "sha256": "c3a8a0d374af6f72ff76a50b4665b589d8bf6fa3d09da87250aa5e0aa21d440c"
+ },
+ {
+  "id": "central_2026-10",
+  "state": "Central",
+  "title": "6/1/2026-VDA",
+  "signed": "2026-09-30",
+  "pages": [
+   1,
+   5
+  ],
+  "source": "https://www.staffnews.in/wp-content/uploads/2026/10/VDA-orders-October-2026-1pdf-9791964ced2b51542c85580f7aec897b-6.pdf",
+  "sha256": "def9cc5adfc55fa796092498546a6d944a73b107b5892862c12ead74ea618ebc"
+ },
+ {
+  "id": "central_2026-04",
+  "state": "Central",
+  "title": "1/6(1) to 1/6(7)/2025-LS-II",
+  "signed": "2026-03-30",
+  "pages": [
+   1,
+   5
+  ],
+  "source": "https://www.staffnews.in/wp-content/uploads/2026/04/VDA-01-04-2026-mygov_17748804861.pdf",
+  "sha256": "939751d94de9d9a274f8eb6a989057a4855091b3903faa0321dd673a974627b6"
+ },
+ {
+  "id": "central_2025-10",
+  "state": "Central",
+  "title": "1/6(1) to 1/6(7)/2025-LS-II",
+  "signed": "2025-09-25",
+  "pages": [
+   1,
+   3
+  ],
+  "source": "https://www.staffnews.in/wp-content/uploads/2025/10/VDA-01-10-2025-mygov_17588918771.pdf",
+  "sha256": "bd4883a88a1262ed709017289fdb9002ea02299a5ae36f40d1a851a279daa146"
+ },
+ {
+  "id": "central_2025-04",
+  "state": "Central",
+  "title": "1/6(1) to 1/6(7)/2025-LS-II",
+  "signed": "2025-03-28",
+  "pages": [
+   1,
+   3
+  ],
+  "source": "https://www.staffnews.in/wp-content/uploads/2025/05/mygov_17431496131.pdf",
+  "sha256": "a2a116e803d97cf4960bfac1bc5ec5e8bb77d002511285f844321e53bc15e242"
+ },
+ {
+  "id": "central_2024-10",
+  "state": "Central",
+  "title": "1/27(1) to 1/27(7)/2024-LS-II",
+  "signed": "2024-09-25",
+  "pages": [
+   1,
+   3
+  ],
+  "source": "https://www.staffnews.in/wp-content/uploads/2024/09/VDA-25-09-2024-mygov_17272659741.pdf",
+  "sha256": "d7e3860c29e6556780386b1bf5d23af5b9a56d476c183fefa8dec1a793ce5d34"
+ },
+ {
+  "id": "central_2024-04",
+  "state": "Central",
+  "title": "1/7(1) to 1/7(7)",
+  "signed": "2024-04-01",
+  "pages": [
+   1,
+   3
+  ],
+  "source": "https://www.staffnews.in/wp-content/uploads/2024/04/VDA-Order-April-2024.pdf",
+  "sha256": "ffc71e82c65ac774b64d64a91abffd76b509d3d062c7a74e024c6ab1ba04a8e3"
  }
 ]
