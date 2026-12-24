@@ -1,0 +1,38 @@
+{
+ "Plain reading, tables as HTML": {
+  "on_the_page": 1153,
+  "in_its_row": 979,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Table cropped": {
+  "on_the_page": 1135,
+  "in_its_row": 726,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Small copy, 1000 px": {
+  "on_the_page": 1127,
+  "in_its_row": 796,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Small copy, 1000 px, table cropped and enlarged": {
+  "on_the_page": 1094,
+  "in_its_row": 639,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Small copy, 700 px": {
+  "on_the_page": 1055,
+  "in_its_row": 300,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Small copy, 700 px, table cropped and enlarged": {
+  "on_the_page": 956,
+  "in_its_row": 144,
+  "total": 1171,
+  "printed": 1159
+ }
+}
