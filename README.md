@@ -37,6 +37,8 @@ python evaluate.py
 | The same five sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, no wrong wage | no |
 | One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms | no |
 | Patram asked directly, handed the right page, 101 questions | 48 right rates, or 25 when it may decline; Dihadi 101 | no |
+| Search: 59 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 30, Dihadi 59 | no |
+| The same with all 107 questions, right order first | matching words 17, Param 2 Embedding 17, Dihadi 107 | no |
 | 147 questions we wrote the way workers ask | 147 right, no invented rates | no |
 
 "Placed" means the right worker, area, date and column. So the next issue of a layout it knows worked, tested on one state's order, and a new layout needs a person to look at the marked cell. The blind scores run the old code from this repository's history, so clone it in full, not with `--depth 1`.
