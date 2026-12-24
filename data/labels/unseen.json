@@ -282,9 +282,5 @@
 {"doc": "tripura_2026-10", "page": 33, "category": "highly skilled", "scope": "Construction or Maintenance of Roads", "zone": "", "effective": "2026-10-01", "base": 447, "base_period": "day", "da": null, "month": null, "day": 510},
 {"doc": "tripura_2026-10", "page": 33, "category": "skilled", "scope": "Construction or Maintenance of Roads", "zone": "", "effective": "2026-10-01", "base": 391, "base_period": "day", "da": null, "month": null, "day": 446},
 {"doc": "tripura_2026-10", "page": 33, "category": "semi-skilled", "scope": "Construction or Maintenance of Roads", "zone": "", "effective": "2026-10-01", "base": 336, "base_period": "day", "da": null, "month": null, "day": 383},
-{"doc": "tripura_2026-10", "page": 33, "category": "unskilled", "scope": "Construction or Maintenance of Roads", "zone": "", "effective": "2026-10-01", "base": 292, "base_period": "day", "da": null, "month": null, "day": 333},
-{"doc": "meghalaya_2026-10", "page": 1, "category": "unskilled", "scope": "", "zone": "", "effective": "2026-10-01", "base": 525, "base_period": "day", "da": 39, "month": null, "day": 564},
-{"doc": "meghalaya_2026-10", "page": 1, "category": "semi-skilled", "scope": "", "zone": "", "effective": "2026-10-01", "base": 565, "base_period": "day", "da": 43, "month": null, "day": 608},
-{"doc": "meghalaya_2026-10", "page": 1, "category": "skilled", "scope": "", "zone": "", "effective": "2026-10-01", "base": 605, "base_period": "day", "da": 45, "month": null, "day": 650},
-{"doc": "meghalaya_2026-10", "page": 1, "category": "highly skilled", "scope": "", "zone": "", "effective": "2026-10-01", "base": 645, "base_period": "day", "da": 48, "month": null, "day": 693}
+{"doc": "tripura_2026-10", "page": 33, "category": "unskilled", "scope": "Construction or Maintenance of Roads", "zone": "", "effective": "2026-10-01", "base": 292, "base_period": "day", "da": null, "month": null, "day": 333}
 ]

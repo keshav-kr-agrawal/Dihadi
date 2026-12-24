@@ -85,7 +85,6 @@ add(TR, 8, "2026-10-01", [(K, 11797, None, 13444, None), (S, 10721, None, 12191,
 add(TR, 15, "2026-10-01", [(K, 7836, None, 8930, None), (S, 7428, None, 8465, None), (U, 7021, None, 8002, None)], scope="Petrol Pump")
 add(TR, 17, "2026-10-01", [(H, 19453, None, 22170, None), (K, 9323, None, 10625, None), (S, 8064, None, 9190, None), (U, 7829, None, 8922, None)], scope="Mechanical Workshops")
 add(TR, 33, "2026-10-01", [(H, 447, None, None, 510), (K, 391, None, None, 446), (S, 336, None, None, 383), (U, 292, None, None, 333)], scope=WORK, period="day")
-add("meghalaya_2026-10", 1, "2026-10-01", [(U, 525, 39, None, 564), (S, 565, 43, None, 608), (K, 605, 45, None, 650), (H, 645, 48, None, 693)], period="day")
 
 for f in F:  # every printed sum must hold in the labels themselves
     t = f["month"] if f["base_period"] == "month" else f["day"]

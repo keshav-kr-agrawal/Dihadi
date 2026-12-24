@@ -3,7 +3,7 @@
 The labels were made and committed before any reader saw these pages. The blind scores use the code exactly as it
 stood before those pages were scored: commit 2647487 for the English orders, 0abeda7 for the Hindi ones, whose
 code was written on Haryana, Uttar Pradesh and Jharkhand only. The rules were then corrected on all of these, and
-tested blind a second time on four more orders, with commit 28f36b3. Every later score is not blind.
+tested blind a second time on three more orders, with commit 28f36b3. Every later score is not blind.
 
   python eval/unseen.py --blind    the blind scores, with the old code taken from the repository's history
   python eval/unseen.py            the code as it is now

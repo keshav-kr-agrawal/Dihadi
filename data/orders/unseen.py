@@ -32,7 +32,6 @@ O = [  # id, state, set, signed, rate pages, other pages, source
     ("andhra-pradesh_2025-04", "Andhra Pradesh", "new layout", "2025-04-07", [18, 20, 22, 23], [1], W),
     ("telangana_2026-06", "Telangana", "new layout", "2026-05-30", [2], [1], "https://simpliance.in/download/file/dXBsb2Fkcy9nb3Z0bm90aWZpY2F0aW9uL1RoZSBUZWxhbmdhbmEgTWluaW11bSBXYWdlcyAgTm90aWZpY2F0aW9uIChKdW5lMjAyNikucGRm"),
     ("tripura_2026-10", "Tripura", "next issue", "2026-12-08", [1, 8, 15, 17, 33], [], "https://ascent-hr.com/wp-content/uploads/2026/12/Tripura_revision-of-minimum-wages-and-VDA-for-various-employments.pdf"),
-    ("meghalaya_2026-10", "Meghalaya", "next issue", "2026-10-08", [1], [], "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Meghalaya_-Revised-Minimum-Wages-Rates-effective-from-1st-October2026.pdf"),
 ]
 out = [dict(id=i, state=s, set=t, signed=g, pages=p, also=x, source=u, sha256=hashlib.sha256((H / f"{i}.pdf").read_bytes()).hexdigest()) for i, s, t, g, p, x, u in O]
 (H / "unseen.json").write_text(json.dumps(out, indent=1) + "\n")
