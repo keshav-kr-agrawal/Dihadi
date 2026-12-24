@@ -11,13 +11,22 @@ import sys
 
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT))
-from dihadi.pages import orders, picture  # noqa: E402
+from dihadi.pages import length, orders, picture  # noqa: E402
 from dihadi.patram import NotRecorded, Reader  # noqa: E402
-from dihadi.rates import read_rates  # noqa: E402
-from dihadi.table import parse_tables  # noqa: E402
+from dihadi.whole import Page, read_order  # noqa: E402
 
 READ = "Extract all text from this page."  # one of the prompts the model was trained on; tables come back as HTML
 FIELDS = ("base", "da", "month", "day")
+
+
+def read(o: dict, reader: Reader) -> dict[int, Page]:
+    """One order as a reader sees it. Pages it has not read are left out."""
+    def ask(p):
+        try:
+            return reader.ask(READ, picture(o["id"], p), 6000, f"order:{o['id']}:{p}")
+        except NotRecorded:
+            return None
+    return read_order(o["pages"], ask, length(o["id"]), o["signed"])
 
 
 def norm(s: str) -> str:
@@ -71,16 +80,13 @@ def main():
         if a.only and o["id"] not in a.only.split(","):
             continue
         r = t = x = 0
-        for p in o["pages"]:
-            try:
-                text = reader.ask(READ, picture(o["id"], p), 6000, "order")
-            except NotRecorded:
-                waiting += 1
-                continue
+        got = read(o, reader)
+        waiting += len(o["pages"]) - len(got)
+        for p, page in got.items():
             fs = [f for f in facts if f["doc"] == o["id"] and f["page"] == p]
             if not fs:
                 continue
-            a1, b1, c1, w = compare(fs, read_rates(parse_tables(text), text))
+            a1, b1, c1, w = compare(fs, page.rates)
             r, t, x = r + a1, t + b1, x + c1
             bad += w
         if not t:

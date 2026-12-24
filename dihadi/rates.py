@@ -45,7 +45,7 @@ def category(text: str) -> str | None:
 
 _DATE = re.compile(r"\b(\d{1,2})\s*[./\-]\s*(\d{1,2})\s*[./\-]\s*(\d{4}|\d{2})\b")
 _MONTHS = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
-_LONG = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([a-z]{3,9})\.?,?\s+(\d{4})\b", re.I)
+_LONG = re.compile(r"\b(\d{1,2})\s*(?:st|nd|rd|th|ª?t)?\s*(?:day\s+)?(?:of\s+)?([a-z]{3,9})\.?,?\s+(\d{4})\b", re.I)
 
 
 def dates(text: str) -> list[dt.date]:
@@ -67,11 +67,14 @@ def dates(text: str) -> list[dt.date]:
     return out
 
 
-def effective_date(page_text: str) -> dt.date | None:
-    """The 'with effect from' date in the running text, not the date the order was signed."""
-    t = re.sub(r"\s+", " ", page_text)
+def effective_date(page_text: str, signed: str | None = None) -> dt.date | None:
+    """The 'with effect from' date in the running text, not the date the order was signed.
+
+    An order that takes effect immediately names no date. Then, and only then, it is the day it was signed.
+    """
+    t = re.sub(r"\s+", " ", re.sub(r"</?su[pb]>", "", page_text))
     pats = [
-        r"(?:w\.? ?e\.? ?f\.?|with effect from|effective from|payable from|period (?:starting )?from|come into force (?:on|from))\W{0,4}(.{0,40})",
+        r"(?:w\.? ?e\.? ?f\.?|with effect from|effective (?:from|for)|payable from|period (?:starting )?from|come into force (?:on|from))\W{0,4}(.{0,40})",
     ]
     hits: list[dt.date] = []
     for p in pats:
@@ -79,6 +82,8 @@ def effective_date(page_text: str) -> dt.date | None:
             ds = dates(m[1])
             if ds:
                 hits.append(ds[0])
+    if not hits and signed and re.search(r"with immediate effect", t, re.I):
+        return dt.date.fromisoformat(signed)
     return max(hits) if hits else None
 
 

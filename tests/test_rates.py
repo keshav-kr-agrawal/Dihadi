@@ -2,7 +2,8 @@ import sys, pathlib
 sys.path[:0] = [str(pathlib.Path(__file__).parent), str(pathlib.Path(__file__).parents[1])]
 import pages
 from dihadi import checks
-from dihadi.rates import category, effective_date, read_rates
+from dihadi.checks import verify
+from dihadi.rates import Rate, category, effective_date, read_rates
 from dihadi.table import number, parse_tables
 
 
@@ -99,3 +100,26 @@ def test_a_page_of_misreadings_is_still_checked():
     assert not any(c.ok for r in page for c in checks.on_the_page(r, None) if c.name == "day")
     page = [Rate("a", "", "2021-04-01", 8.75, 17537), Rate("b", "", "2021-04-01", 742, 19291)]
     assert [c.ok for r in page for c in checks.on_the_page(r, checks.month_days(page))] == [False, True]
+
+
+def test_an_order_is_read_as_a_whole():
+    from dihadi.whole import read_order
+
+    head = "<table><tr><th>Category</th><th>Per month</th><th>Per day</th></tr><tr><td>Unskilled</td><td>10329</td><td>397</td></tr></table>"
+    more = "<table><tr><td>Skilled</td><td>12499</td><td>481</td></tr></table>"
+    pages = {1: head, 2: more, 3: "Copy to all.", 4: "These rates shall come into force from the 17<sup>th</sup> Day of October, 2022"}
+    opened = []
+    got = read_order([1, 2], lambda p: (opened.append(p), pages[p])[1], length=9)
+    assert [(p, r.category, r.month, r.day, r.effective) for p in got for r in got[p].rates] == [(1, "unskilled", 10329, 397, "2022-10-17"), (2, "skilled", 12499, 481, "2022-10-17")]
+    assert got[2].rates[0].refs["day"].row == 0 and opened == [1, 2, 3, 4]  # the cell is on page 2, and nothing is read after the date is found
+
+
+def test_a_figure_that_was_not_read_is_reported():
+    page = [Rate("unskilled", "", month=17_000, day=654), Rate("semi-skilled", "", month=18_000, day=692), Rate("skilled", "", month=19_000)]
+    assert [c.name for c in verify(page[2], page, []) if not c.ok] == ["gap"]
+    assert all(c.ok for c in verify(page[0], page, []))
+
+
+def test_immediate_effect_means_the_day_it_was_signed():
+    assert str(effective_date("revised with immediate effect.", "2019-06-14")) == "2019-06-14"
+    assert effective_date("Dated 14 June 2019", "2019-06-14") is None

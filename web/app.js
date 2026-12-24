@@ -18,7 +18,7 @@
       nfDate: a => ['इस तारीख की दर नहीं मिली', `${state(a.q.state)} में ${date(a.q.on)} के लिए ${job(a.q.category)} काम की दर किसी पढ़े हुए आदेश में नहीं है।`],
       need: { state: 'आप किस राज्य में काम करते हैं?', category: 'काम कैसा है?' }, choose: 'आपकी जगह या काम कौन सा है?', chooseLine: 'इस आदेश में एक से ज़्यादा दरें हैं।',
       sum: 'पन्ने का अपना हिसाब', prints: p => `पन्ने पर छपा है ${p}`, before: r => `पिछला आदेश ${r} पर ख़त्म हुआ, यह वहीं से शुरू होता है`, after: r => `अगला आदेश भी ${r} से शुरू होता है`,
-      noBefore: r => `पिछला आदेश ${r} पर ख़त्म नहीं हुआ`, noAfter: r => `अगला आदेश ${r} से शुरू नहीं होता`,
+      noBefore: r => `पिछला आदेश ${r} पर ख़त्म नहीं हुआ`, noAfter: r => `अगला आदेश ${r} से शुरू नहीं होता`, gap: 'इस पंक्ति का एक अंक पढ़ा नहीं जा सका',
       none: 'इस पन्ने पर कोई जोड़ नहीं छपा, इसलिए अंक की जाँच नहीं हो सकी। छपा हुआ अंक खुद देखें।', unmarked: 'दिहाड़ी इस पन्ने पर खाना नहीं ढूँढ पाई, इसलिए पूरा पन्ना दिखा रही है।',
       jobNote: a => `"${esc(a.q.job)}" को ${job(a.q.category)} काम माना गया है।`, old: 'इससे नया आदेश आ चुका हो सकता है।', central: 'केंद्र सरकार के काम की दर अलग होती है। "केंद्र सरकार" लिखकर पूछें।',
       cannot: 'आदेश में सिर्फ़ एक ही तरह की दर छपी है, इसलिए रोज़ और महीने की तुलना नहीं हो सकती।', conv: a => `आदेश महीने में ${a.row.n} दिन गिनता है: ${rs(a.converted)}।`,
@@ -34,7 +34,7 @@
       nfDate: a => ['No rate found for that date', `No order Dihadi has read covers ${job(a.q.category)} work in ${state(a.q.state)} on ${date(a.q.on)}.`],
       need: { state: 'Which state do you work in?', category: 'What kind of work is it?' }, choose: 'Which is yours?', chooseLine: 'This order has more than one rate.',
       sum: 'The page’s own sums', prints: p => `The page prints ${p}`, before: r => `The last order ended at ${r}, where this one starts`, after: r => `The next order starts from ${r} too`,
-      noBefore: r => `The last order did not end at ${r}`, noAfter: r => `The next order does not start from ${r}`,
+      noBefore: r => `The last order did not end at ${r}`, noAfter: r => `The next order does not start from ${r}`, gap: 'A figure in this row could not be read',
       none: 'This page prints no sums, so the figure could not be checked. Look at the printed figure yourself.', unmarked: 'Dihadi could not find the cell on this page, so here is the whole page.',
       jobNote: a => `“${esc(a.q.job)}” was taken as ${job(a.q.category)} work.`, old: 'A newer order may exist.', central: 'Central government work has its own rates. Add “central government” to your question.',
       cannot: 'The order prints only one kind of rate, so daily and monthly pay can’t be compared.', conv: a => `This order counts ${a.row.n} days in a month: ${rs(a.converted)}.`,
@@ -77,6 +77,7 @@
       head([t.choose, 1], t.chooseLine, `<div class="pick">${a.options.map((o, i) => `<button type="button" data-o="${i}"><span>${esc(['zone', 'scope', 'label'].map(k => o[k]).filter(Boolean).join(', '))}</span><b>${rs(o.rate)}</b></button>`).join('')}</div>`);
     } else {
       const o = D.orders[a.order], sums = a.row.k.map(c => {
+        if (c.gap) return `<li class="no">${CROSS}<span><small>${t.gap}</small></span></li>`;
         if (c.eq) return `<li class="${c.ok ? '' : 'no'}">${c.ok ? TICK : CROSS}<span>${c.eq}${c.printed ? `<small>${t.prints(c.printed)}</small>` : ''}</span></li>`;
         return `<li class="${c.ok ? '' : 'no'}">${c.ok ? TICK : CROSS}<span><small>${t[(c.ok ? '' : 'no') + (c.link == 'before' ? (c.ok ? 'before' : 'Before') : c.ok ? 'after' : 'After')](c.rate)}</small></span></li>`;
       });

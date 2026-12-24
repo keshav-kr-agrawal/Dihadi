@@ -17,7 +17,6 @@ ROOT = pathlib.Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
 from dihadi import answer, ask, checks, locate  # noqa: E402
 from dihadi.pages import orders, picture  # noqa: E402
-from dihadi.table import parse_tables  # noqa: E402
 
 
 def equation(c, r) -> dict:
@@ -28,6 +27,8 @@ def equation(c, r) -> dict:
     if c.name == "day":
         d = next(d for d in (26, 30) if f"over {d} days" in c.says)
         return dict(ok=c.ok, eq=f"{rs(r.month)} ÷ {d} = {rs(round(r.month / d, 2))}", printed=rs(r.day))
+    if c.name == "gap":
+        return dict(ok=False, gap=list(c.cells))
     return dict(ok=c.ok, link="before" if c.name == "chain" else "after", rate=rs(r.base if c.name == "chain" else (r.month if "month" in c.cells else r.day)))
 
 
@@ -46,8 +47,8 @@ def main():
     a = ap.parse_args()
     from questions import from_labels, from_patram
 
-    texts: dict = {}
-    book = from_labels() if a.src == "labels" else from_patram(str(ROOT / "recordings"), a.name, texts)
+    pages: dict = {}
+    book = from_labels() if a.src == "labels" else from_patram(str(ROOT / "recordings"), a.name, pages)
     meta = {o["id"]: o for o in orders()}
     out, used, cache = [], {}, {}
     for o, p, r in book.rows:
@@ -59,7 +60,7 @@ def main():
                    k=[equation(c, r) for c in found], right=checks.settles(r, found, others), mp=r.base_period)
         if a.src != "labels":
             if (o.id, p) not in cache:
-                cache[o.id, p] = cv2.imdecode(np.frombuffer(picture(o.id, p), np.uint8), 1), parse_tables(texts[o.id, p])
+                cache[o.id, p] = cv2.imdecode(np.frombuffer(picture(o.id, p), np.uint8), 1), pages[o.id, p].tables
             im, ts = cache[o.id, p]
             row["b"] = {k: b for k in ("day", "month") if k in r.refs and (b := box(im, ts, r.refs[k]))}
             row["ref"] = {k: r.refs[k].text for k in ("day", "month") if k in r.refs}

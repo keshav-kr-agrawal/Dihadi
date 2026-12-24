@@ -54,7 +54,7 @@ def main():
     truth = {(f["doc"], f["page"], f["category"], f["effective"]): f for f in json.loads((ROOT / "data/labels/facts.json").read_text())}
 
     def sound(r, page, doc):
-        own = checks.on_the_page(r, days := checks.month_days(page), checks.rounds_exactly(page, days))
+        own = checks.on_the_page(r, days := checks.month_days(page), checks.rounds_exactly(page, days), page)
         others = [x for (d, _), rs in clean.items() if d != doc for x in rs]
         return all(c.ok for c in own), all(c.ok for c in checks.verify(r, page, others, others))
 

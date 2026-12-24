@@ -13,6 +13,13 @@ def orders() -> list[dict]:
     return json.loads((ORDERS / "orders.json").read_text(encoding="utf-8"))
 
 
+def length(order: str) -> int:
+    import pymupdf
+
+    with pymupdf.open(ORDERS / f"{order}.pdf") as d:
+        return len(d)
+
+
 def picture(order: str, page: int, folder: pathlib.Path = ROOT / "data/pages") -> bytes:
     """The committed picture if there is one, otherwise rendered now. Sideways pages are turned upright."""
     p = folder / f"{order}_p{page}.jpg"

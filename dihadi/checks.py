@@ -4,7 +4,7 @@ Three sums are printed on almost every Delhi order and none of them needs a mode
   step    last rate + dearness allowance = new rate
   day     monthly rate / 26 = daily rate
   chain   the rate this order starts from is the rate the previous order ended on
-A misread or altered digit has to survive all three to go unnoticed.
+A misread or altered digit has to survive all three to go unnoticed. A figure that could not be read at all is reported too.
 """
 from __future__ import annotations
 
@@ -57,7 +57,19 @@ def on_the_page(rate: Rate, days: int | None, exact: bool = False, mates: list[R
         out.append(Check("day", ok, f"{_rs(rate.month)} over {days} days is ₹{want:,.2f}, and the order prints {_rs(rate.day)}", ("month", "day")))
     elif rate.day and rate.month and not 20 <= rate.month / rate.day <= 31.5:  # no order pays a month as so few or so many days
         out.append(Check("day", False, f"{_rs(rate.month)} over 26 days is ₹{rate.month / 26:,.2f}, and the order prints {_rs(rate.day)}", ("month", "day")))
+    lost = missing(rate, mates)
+    if lost:
+        out.append(Check("gap", False, f"Most other rows on this page have a figure for {' and '.join(NAMES[k] for k in lost)}, and this row's could not be read", tuple(lost)))
     return out
+
+
+NAMES = {"base": "the starting rate", "da": "the allowance", "month": "the monthly rate", "day": "the daily rate"}
+
+
+def missing(rate: Rate, mates: list[Rate]) -> list[str]:
+    """Figures that were not read in this row though most rows like it have them. An unread figure must not pass in silence."""
+    like = [r for r in mates if r is not rate and r.effective == rate.effective and r.zone == rate.zone and r.scope == rate.scope]
+    return [k for k in NAMES if len(like) > 1 and getattr(rate, k) is None and sum(getattr(r, k) is not None for r in like) * 2 > len(like)]
 
 
 def chain(rate: Rate, earlier: list[Rate]) -> Check | None:

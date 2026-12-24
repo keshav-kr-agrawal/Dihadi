@@ -1,13 +1,13 @@
 {
  "pages": 44,
  "read as altered": 37,
- "caught by the page's own sums": 43,
- "caught with the other orders too": 43,
+ "caught by the page's own sums": 44,
+ "caught with the other orders too": 44,
  "misread": 7,
  "false_alarms": 0,
  "untouched_rows": 47,
  "misread_rows": 11,
- "misread_caught": 7,
+ "misread_caught": 11,
  "rows": [
   {
    "file": "delhi_2021-04_p1_1.jpg",
@@ -102,7 +102,7 @@
    ],
    "got": 794.0,
    "reading": "read as altered",
-   "caught": false
+   "caught": true
   },
   {
    "file": "delhi_2023-04_p1_1.jpg",

@@ -18,11 +18,10 @@ import sys
 
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
-from orders import FIELDS, READ, compare  # noqa: E402
+from orders import FIELDS, READ, compare, read  # noqa: E402
 
-from dihadi.pages import orders, picture  # noqa: E402
-from dihadi.patram import NotRecorded, Reader  # noqa: E402
-from dihadi.rates import read_rates  # noqa: E402
+from dihadi.pages import orders  # noqa: E402
+from dihadi.patram import Reader  # noqa: E402
 from dihadi.table import parse_tables  # noqa: E402
 
 VERSION = "2.159.2"
@@ -64,23 +63,19 @@ def main():
     facts = json.loads((ROOT / "data/labels/facts.json").read_text())
     tot, row, page, n, worst = 0, dict.fromkeys(readers, 0), dict.fromkeys(readers, 0), 0, []
     for o in orders():
+        whole = {name: read(o, rd) for name, rd in readers.items()}
         for p in o["pages"]:
             fs = [f for f in facts if f["doc"] == o["id"] and f["page"] == p]
-            got = {}
-            for name, rd in readers.items():
-                try:
-                    got[name] = rd.ask(READ, picture(o["id"], p), 6000, f"order:{o['id']}:{p}")
-                except NotRecorded:
-                    pass
+            got = {name: w[p] for name, w in whole.items() if p in w}
             if a.live:
-                print(o["id"], p, len(got.get("Docling", "")), flush=True)
+                print(o["id"], p, flush=True)
             if len(got) < len(readers) or not fs:
                 continue
             n, want = n + 1, [f[k] for f in fs for k in FIELDS if f[k] is not None]
             tot, marks = tot + len(want), {}
-            for name, text in got.items():
-                r = compare(fs, read_rates(parse_tables(text), text))[0]
-                s = sum(v in figures(text) for v in want)
+            for name, page_ in got.items():
+                r = compare(fs, page_.rates)[0]
+                s = sum(v in figures(page_.text) for v in want)
                 row[name], page[name], marks[name] = row[name] + r, page[name] + s, s
             worst.append((marks["Docling"] - marks["Patram 1.5"], o["id"], p, len(want), marks))
     if a.live:

@@ -1,6 +1,6 @@
 # One job per line, run from the top. The notebook reads this file again before each job, so a line added here
 # is picked up while it runs. Lines starting with "fast" are skipped when the fast server is not available.
-eval/orders.py --live
+eval/orders.py --live --recordings recordings
 eval/altered_pages.py --live
 eval/tablevqa.py --n 100 --live
 fast eval/tablevqa.py --start 100 --n 1400 --live --read-only

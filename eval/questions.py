@@ -15,9 +15,8 @@ from collections import Counter
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT))
 from dihadi.answer import Book, Order  # noqa: E402
-from dihadi.pages import orders, picture  # noqa: E402
-from dihadi.rates import Rate, read_rates  # noqa: E402
-from dihadi.table import parse_tables  # noqa: E402
+from dihadi.pages import orders  # noqa: E402
+from dihadi.rates import Rate  # noqa: E402
 
 TODAY = dt.date(2026, 12, 24)
 
@@ -30,23 +29,20 @@ def from_labels() -> Book:
     return Book(list(book.values()))
 
 
-def from_patram(folder: str, name: str | None = None, texts: dict | None = None) -> Book:
+def from_patram(folder: str, name: str | None = None, pages: dict | None = None) -> Book:
     """Pages that Patram has not read yet are left out, and said so."""
-    from dihadi.patram import NotRecorded, Reader
-    from orders import READ
+    from dihadi.patram import Reader
+    from orders import read
 
     reader, out, missing = Reader(folder, None, name=name), [], []
     for o in orders():
         x = Order(o["id"], o["state"], o["title"], o["signed"], o["source"])
-        for p in o["pages"]:
-            try:
-                text = reader.ask(READ, picture(o["id"], p), 6000, "order")
-            except NotRecorded:
-                missing.append(f"{o['id']} p{p}")
-                continue
-            if texts is not None:
-                texts[o["id"], p] = text
-            x.rates += [(p, r) for r in read_rates(parse_tables(text), text)]
+        got = read(o, reader)
+        missing += [f"{o['id']} p{p}" for p in o["pages"] if p not in got]
+        for p, page in got.items():
+            if pages is not None:
+                pages[o["id"], p] = page
+            x.rates += [(p, r) for r in page.rates]
         out.append(x)
     if missing:
         print(f"Not read yet: {len(missing)} pages, for example {missing[0]}", file=sys.stderr)
