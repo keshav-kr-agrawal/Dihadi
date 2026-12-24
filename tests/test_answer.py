@@ -1,0 +1,72 @@
+import datetime as dt, pathlib, sys
+sys.path[:0] = [str(pathlib.Path(__file__).parent), str(pathlib.Path(__file__).parents[1])]
+import pages
+from dihadi.answer import Book, Order, rs
+from dihadi.ask import understand
+from dihadi.rates import read_rates
+from dihadi.table import parse_tables
+
+TODAY = dt.date(2026, 12, 24)
+
+
+def order(id, state, page):
+    return Order(id, state, id, "", "", [(1, r) for r in read_rates(parse_tables(page), page)])
+
+
+BOOK = Book([order("d25", "Delhi", pages.DELHI_2025), order("d24", "Delhi", pages.DELHI_2024), order("d20", "Delhi", pages.DELHI_2020),
+             order("as", "Assam", pages.ASSAM), order("mz", "Mizoram", pages.MIZORAM), order("ch", "Chandigarh", pages.CHANDIGARH)])
+
+
+def test_the_question_from_the_plan():
+    a = BOOK.answer("मैं दिल्ली में मज़दूर हूँ, मुझे ₹600 रोज़ मिलते हैं। क्या यह सही है?", TODAY)
+    assert (a.status, a.short_by, a.order, a.kind) == ("below", 110, "d25", "day")
+    assert a.rate["refs"]["day"]["text"] == "710"
+    assert {c["name"] for c in a.checks} == {"step", "day", "chain"} and all(c["ok"] for c in a.checks)
+    assert "illegal" not in a.say_en.lower() and "अवैध" not in a.say
+
+
+def test_hinglish_and_devanagari_digits():
+    assert BOOK.answer("dilli mein helper ko 650 roz milta hai, sahi hai kya", TODAY).short_by == 60
+    assert BOOK.answer("दिल्ली में हेल्पर को ७२० रुपये रोज", TODAY).status == "meets"
+
+
+def test_the_date_picks_the_order():
+    a = BOOK.answer("What was the unskilled daily wage in Delhi in November 2024?", TODAY)
+    assert (a.status, a.order, a.rate["day"]) == ("rate", "d24", 695)
+    assert BOOK.answer("Delhi unskilled wage in May 2020", TODAY).rate["day"] == 589
+
+
+def test_monthly_pay():
+    a = BOOK.answer("Delhi mein skilled worker, salary 20000 mahina", TODAY)
+    assert (a.kind, a.short_by) == ("month", 2411)
+
+
+def test_never_invents_a_rate():
+    a = BOOK.answer("बिहार में मज़दूर को 400 रोज़ मिलते हैं", TODAY)
+    assert a.status == "not_found" and a.rate is None and "₹" not in a.say
+    assert BOOK.answer("Delhi unskilled wage in 2015", TODAY).status == "not_found"
+
+
+def test_asks_instead_of_guessing():
+    assert BOOK.answer("मुझे 600 रोज़ मिलते हैं, क्या यह सही मजदूरी है?", TODAY).need == ["state", "category"]
+
+
+def test_assam_trap():
+    a = BOOK.answer("असम में मज़दूर को 300 रोज़", TODAY)  # 240 a day is printed, and is not the answer
+    assert a.status == "below" and a.short_by == round(10138.75 / 30 - 300, 2) and a.kind == "month"
+
+
+def test_a_page_that_disagrees_with_itself_is_not_vouched_for():
+    bad = Book([order("d25", "Delhi", pages.DELHI_2025.replace(">710<", ">770<")), order("d24", "Delhi", pages.DELHI_2024)])
+    assert bad.answer("Delhi unskilled 600 per day", TODAY).status == "doubtful"
+
+
+def test_lowest_rate_when_the_order_prints_several():
+    a = BOOK.answer("Mizoram unskilled 400 a day", TODAY)
+    assert (a.status, a.rate["day"]) == ("meets", 380) and a.notes
+
+
+def test_money_and_question_parts():
+    assert rs(18456) == "₹18,456" and rs(1234567.5) == "₹12,34,567.50"
+    q = understand("In Gurugram a mason gets Rs. 750/- per day since 01/06/2025", TODAY)
+    assert (q.state, q.category, q.paid, q.period, str(q.on)) == ("Haryana", "skilled", 750, "day", "2025-06-01")

@@ -1,0 +1,106 @@
+"""Find the printed cell on the scan, from the table's own ruled lines.
+
+No model guesses the box. The ruled lines are traced, each closed box between them becomes a
+cell, and boxes are matched to the rows and columns Patram read. If the counts do not agree,
+nothing is marked: the page is shown without a box rather than with a wrong one.
+"""
+from __future__ import annotations
+
+import cv2
+import numpy as np
+
+Box = tuple[int, int, int, int]  # x, y, w, h in page pixels
+
+
+def _lines(gray: np.ndarray) -> np.ndarray:
+    ink = cv2.adaptiveThreshold(cv2.GaussianBlur(gray, (3, 3), 0), 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 25, 9)
+    h, w = gray.shape
+    # Short strokes, so a slightly tilted rule still survives as a chain of pieces.
+    a = cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (max(18, w // 45), 1)))
+    b = cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(18, w // 45))))
+    a = cv2.morphologyEx(a, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (w // 30, 5)))
+    b = cv2.morphologyEx(b, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (5, w // 30)))
+    return cv2.dilate(cv2.bitwise_or(a, b), np.ones((3, 3), np.uint8))
+
+
+def deskew_angle(gray: np.ndarray) -> float:
+    """Tilt of the long, nearly level lines, in degrees."""
+    edges = cv2.Canny(gray, 60, 180)
+    segs = cv2.HoughLinesP(edges, 1, np.pi / 1440, 120, minLineLength=gray.shape[1] // 5, maxLineGap=12)
+    if segs is None:
+        return 0.0
+    ang = [np.degrees(np.arctan2(y2 - y1, x2 - x1)) for x1, y1, x2, y2 in segs.reshape(-1, 4)]
+    ang = [a for a in ang if abs(a) < 8]
+    return float(np.median(ang)) if ang else 0.0
+
+
+def ruled_tables(page: np.ndarray) -> tuple[list[list[list[Box]]], np.ndarray]:
+    """Tables top to bottom, each a list of rows, each a list of cell boxes left to right."""
+    gray = page if page.ndim == 2 else cv2.cvtColor(page, cv2.COLOR_BGR2GRAY)
+    h, w = gray.shape
+    rot = cv2.getRotationMatrix2D((w / 2, h / 2), deskew_angle(gray), 1.0)
+    flat = cv2.warpAffine(gray, rot, (w, h), borderValue=255)
+    lines = _lines(flat)
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(lines)
+    tables = []
+    for i in range(1, n):
+        x, y, bw, bh, area = stats[i]
+        if bw < w * 0.25 or bh < h * 0.03 or bh > h * 0.95:
+            continue
+        frame = (lab[y:y + bh, x:x + bw] == i).astype(np.uint8)
+        m, _, st, _ = cv2.connectedComponentsWithStats(1 - frame, connectivity=4)
+        cells = [(x + a, y + b, c, d) for a, b, c, d, ar in st[1:m]
+                 if c > w * 0.02 and d > h * 0.006 and ar > 0.6 * c * d and a > 0 and b > 0 and a + c < bw and b + d < bh]
+        if len(cells) < 4:
+            continue
+        tables.append((y, _rows(cells)))
+    return [t for _, t in sorted(tables, key=lambda t: t[0])], rot
+
+
+def _rows(cells: list[Box]) -> list[list[Box]]:
+    """Rows by vertical centre. A cell merged over several rows joins the first it spans."""
+    rows: list[list[Box]] = []
+    for c in sorted(cells, key=lambda c: c[1] + c[3] / 2):
+        mid = c[1] + c[3] / 2
+        for r in rows:
+            ys = [q[1] + q[3] / 2 for q in r]
+            if abs(np.median(ys) - mid) < 0.45 * min(c[3], np.median([q[3] for q in r])):
+                r.append(c)
+                break
+        else:
+            rows.append([c])
+    return [sorted(r) for r in sorted(rows, key=lambda r: min(q[1] for q in r))]
+
+
+def _back(box: Box, rot: np.ndarray) -> list[list[float]]:
+    """The box's four corners on the original, still-tilted page."""
+    x, y, w, h = box
+    inv = cv2.invertAffineTransform(rot)
+    return [[float(v) for v in inv @ np.array([px, py, 1.0])] for px, py in ((x, y), (x + w, y), (x + w, y + h), (x, y + h))]
+
+
+def find_cell(page: np.ndarray, table: int, row_from_end: int, col_from_end: int, n_body: int, n_cols: int) -> list[list[float]] | None:
+    """Corners of a body cell, counted from the bottom right, where headers cannot disturb the count.
+
+    A stamp or a smudge can break one box open. Its row and column are still known from the
+    neighbours, so the cell is taken as the crossing of the two.
+    """
+    tables, rot = ruled_tables(page)
+    if table >= len(tables):
+        return None
+    rows = tables[table]
+    if len(rows) < n_body or row_from_end >= n_body or col_from_end >= n_cols:
+        return None
+    body = rows[-n_body:]
+    full = [r for r in body if len(r) == n_cols]
+    if len(full) < max(1, n_body // 3):
+        return None
+    cols = [(np.median([r[k][0] for r in full]), np.median([r[k][0] + r[k][2] for r in full])) for k in range(n_cols)]
+    row = body[-1 - row_from_end]
+    lo, hi = cols[-1 - col_from_end]
+    for b in row:
+        if abs(b[0] - lo) < 0.25 * (hi - lo) and abs(b[0] + b[2] - hi) < 0.25 * (hi - lo):
+            return _back(b, rot)
+    single = [b for b in row if b[3] <= 1.6 * np.median([q[3] for q in row])]
+    y0, y1 = np.median([b[1] for b in single]), np.median([b[1] + b[3] for b in single])
+    return _back((lo, y0, hi - lo, y1 - y0), rot)

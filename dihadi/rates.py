@@ -1,0 +1,277 @@
+"""From a table on an order to wage-rate records that know the cell they came from."""
+from __future__ import annotations
+
+import datetime as dt
+import re
+from dataclasses import asdict, dataclass, field
+
+from .table import Cell, Table, number
+
+CATEGORIES = [
+    "unskilled", "semi-skilled", "skilled", "highly skilled",
+    "non-matriculate", "matriculate", "graduate",
+]
+
+
+def category(text: str) -> str | None:
+    """The skill class a row label names, with its grade kept: 'SKILLED-II' -> 'skilled ii'."""
+    t = re.sub(r"[\s\-–_/.()]+", " ", text.lower()).strip()
+    grade = ""
+    m = re.search(r"\b(ii|i|2|1|a|b)\b(?!\w)", t)
+    if m and re.search(r"skilled|class", t):
+        grade = {"1": " i", "2": " ii"}.get(m[1], " " + m[1])
+    if re.search(r"\bnon ?matric", t):
+        return "non-matriculate"
+    if re.search(r"\bmatric", t):
+        return "matriculate"
+    if re.search(r"\bgraduat", t):
+        return "graduate"
+    if re.search(r"high(ly)? ?skill", t):
+        return "highly skilled"
+    if re.search(r"\bsemi ?skill", t):
+        return "semi-skilled" + grade
+    if re.search(r"\bun ?skill", t):
+        return "unskilled" + (grade if grade in (" i", " ii") else "")
+    if re.search(r"\bskill", t):
+        return "skilled" + grade
+    m = re.search(r"\bclass (iii|ii|i|iv)\b", t)
+    if m:
+        return "class " + m[1]
+    return None
+
+
+_DATE = re.compile(r"\b(\d{1,2})\s*[./\-]\s*(\d{1,2})\s*[./\-]\s*(\d{4}|\d{2})\b")
+_MONTHS = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
+_LONG = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([a-z]{3,9})\.?,?\s+(\d{4})\b", re.I)
+
+
+def dates(text: str) -> list[dt.date]:
+    found = []
+    t = re.sub(r"(?<=\d)\s+(?=[./]\s*\d)|(?<=[./])\s+(?=\d)", "", text)
+    for m in _DATE.finditer(t):
+        d, mo, y = int(m[1]), int(m[2]), int(m[3])
+        found.append((m.start(), d, mo, y + 2000 if y < 100 else y))
+    for m in _LONG.finditer(t):
+        mo = _MONTHS.get(m[2][:3].lower())
+        if mo:
+            found.append((m.start(), int(m[1]), mo, int(m[3])))
+    out = []
+    for _, d, mo, y in sorted(found):
+        try:
+            out.append(dt.date(y, mo, d))
+        except ValueError:
+            pass
+    return out
+
+
+def effective_date(page_text: str) -> dt.date | None:
+    """The 'with effect from' date in the running text, not the date the order was signed."""
+    t = re.sub(r"\s+", " ", page_text)
+    pats = [
+        r"(?:w\.? ?e\.? ?f\.?|with effect from|effective from|payable from|period (?:starting )?from|come into force (?:on|from))\W{0,4}(.{0,40})",
+    ]
+    hits: list[dt.date] = []
+    for p in pats:
+        for m in re.finditer(p, t, re.I):
+            ds = dates(m[1])
+            if ds:
+                hits.append(ds[0])
+    return max(hits) if hits else None
+
+
+@dataclass
+class Ref:
+    """One printed cell: which table on the page, and where in it."""
+    table: int
+    row: int
+    col: int
+    text: str
+
+
+@dataclass
+class Rate:
+    category: str
+    label: str
+    effective: str | None = None
+    day: float | None = None
+    month: float | None = None
+    base: float | None = None  # the figure this order starts from
+    base_date: str | None = None
+    da: float | None = None  # what it adds, same period as base
+    base_period: str = "month"
+    total_only: bool = True  # False when the order prints parts but no total
+    scope: str = ""
+    zone: str = ""
+    days: int | None = None  # days in a month, when the order shows it by printing both
+    refs: dict[str, Ref] = field(default_factory=dict)
+    doubts: list[str] = field(default_factory=list)
+
+    def json(self) -> dict:
+        return asdict(self)
+
+
+DAY = re.compile(r"per\W{0,3}da[yv]?\b|\bdaily\b|\bper\W{0,3}diem\b|\ba day\b|/ ?day|\bp\.? ?d\.?\b", re.I)
+MONTH = re.compile(r"per\W{0,3}month|\bmonthly\b|/ ?month|\bp\.? ?m\.?\b|\(pm\)", re.I)
+DA = re.compile(r"\bv\.? ?d\.? ?a\.?s?(?=\W|$)|\bd\.? ?a\.?s?(?=\W|$)|dearness|special allow", re.I)
+OLD = re.compile(r"rates? as on|old rate|existing|previous|last revised|vide notif|rates notified|\bbasic\b|\bbase\b", re.I)
+NEW = re.compile(r"rates? from|new rate|revised|total|with v|including|after adding|minimum (rate|wage)|wages?", re.I)
+NOT_WAGE = re.compile(r"food|lodging|index|points?|s(?:l|r|\.)?\.? ?no\b|serial|increase of", re.I)
+
+
+def _role(head: str) -> tuple[str, str] | None:
+    """(kind, period) for a column, from the headers stacked above it."""
+    h = head
+    if NOT_WAGE.search(h):
+        return None
+    period = "day" if DAY.search(h) else "month" if MONTH.search(h) else ""
+    has_total = re.search(r"total (min|wage|rate)|with v\.?d|including|after adding|incl", h, re.I)
+    if DA.search(h) and not has_total:
+        return ("da_total" if re.search(r"total|cumulat|previous", h, re.I) else "da"), period
+    if OLD.search(h) and not has_total:
+        return "base", period
+    if NEW.search(h) or period:
+        return "total", period
+    return None
+
+
+def read_rates(tables: list[Table], page_text: str = "") -> list[Rate]:
+    """Every wage rate in a page's tables. Columns are understood from their headers alone."""
+    out: list[Rate] = []
+    page_eff = effective_date(page_text)
+    for ti, t in enumerate(tables):
+        cat_col = _category_column(t)
+        if cat_col is None:
+            continue
+        roles = {c: _role(t.header_path(c)) for c in range(t.n_cols) if c != cat_col}
+        heads = {c: t.header_path(c) for c in roles}
+        _parts_are_not_totals(roles, heads)
+        totals = [c for c, r in roles.items() if r and r[0] == "total"]
+        near = effective_date(t.before)
+        blocks = _periods(roles, heads, totals)
+        for r in t.body:
+            if cat_col >= len(r):
+                continue
+            label = r[cat_col].text
+            cat = category(label)
+            if not cat:
+                continue
+            scope = _scope(r, cat_col, roles)
+            for eff, cols in blocks:
+                rate = Rate(cat, label, scope=scope)
+                rate.effective = str(eff or near or page_eff) if (eff or near or page_eff) else None
+                basic = {}
+                for kind, c in cols.items():
+                    if kind == "da":
+                        vs = [number(r[k].text) if k < len(r) else None for k in c]
+                        if vs and None not in vs:
+                            rate.da = round(sum(vs), 2)
+                            rate.refs["da"] = _ref(ti, r[c[-1]])
+                        continue
+                    v = number(r[c].text) if c < len(r) else None
+                    if v is None:
+                        continue
+                    if kind in ("base_day", "base_month"):
+                        basic[kind[5:]] = (v, c)
+                        continue
+                    setattr(rate, kind, v)
+                    rate.refs[kind] = _ref(ti, r[c])
+                if len(basic) == 2 and basic["day"][0]:
+                    n = basic["month"][0] / basic["day"][0]
+                    rate.days = round(n) if abs(n - round(n)) < 0.05 and 24 <= n <= 31 else None
+                if basic:
+                    want = "month" if rate.month is not None else "day" if rate.day is not None else next(iter(basic))
+                    if want in basic:
+                        rate.base, c = basic[want]
+                        rate.base_period = want
+                        rate.refs["base"] = _ref(ti, r[c])
+                        ds = dates(heads[c])
+                        rate.base_date = str(ds[0]) if ds else None
+                if rate.day is None and rate.month is None:
+                    if rate.base is None:
+                        continue
+                    rate.total_only = False
+                    rate.doubts.append("The order prints the parts of the wage but no total.")
+                out.append(rate)
+    return out
+
+
+def _ref(ti: int, c: Cell) -> Ref:
+    return Ref(ti, c.row, c.col, c.text)
+
+
+def _category_column(t: Table) -> int | None:
+    best, hits = None, 0
+    for c in range(min(t.n_cols, 6)):
+        n = len({r[c].row for r in t.body if c < len(r) and category(r[c].text)})
+        if n > hits:
+            best, hits = c, n
+    return best
+
+
+def _scope(row: list[Cell], cat_col: int, roles: dict) -> str:
+    parts = []
+    for c in range(cat_col):
+        txt = row[c].text
+        if txt and not re.fullmatch(r"\W*\w{0,4}\W*", txt) and not category(txt) and number(txt) is None:
+            parts.append(txt)
+    return " ".join(parts)
+
+
+def _parts_are_not_totals(roles, heads) -> None:
+    """Assam prints 'Wage per day 240' beside 'Total Wages per month 10138.75'.
+
+    240 is only the basic part. So when an allowance column is followed by a total, any wage
+    column to the left of the first allowance is a part, whatever its header calls itself.
+    """
+    das = [c for c, r in roles.items() if r and r[0] in ("da", "da_total")]
+    if not das:
+        return
+    first = min(das)
+    if any(r and r[0] == "total" and c > first for c, r in roles.items()):
+        for c, r in roles.items():
+            if r and r[0] == "total" and c < first:
+                roles[c] = ("base", r[1])
+
+
+def _periods(roles, heads, totals) -> list[tuple[dt.date | None, dict]]:
+    """Group columns into effective periods. Delhi's 2020 order prints two in one table."""
+    groups: list[tuple[dt.date | None, dict]] = []
+    for c in totals:
+        period = roles[c][1] or "month"
+        ds = dates(heads[c])
+        eff = ds[0] if ds else None
+        for g in groups:
+            if g[0] == eff and period not in g[1]:
+                g[1][period] = c
+                break
+        else:
+            groups.append((eff, {period: c}))
+    if not groups:
+        if not any(r and r[0] == "base" for r in roles.values()):
+            return []
+        groups = [(None, {})]
+    dated = [g for g in groups if g[0]]
+    undated = [g for g in groups if not g[0]]
+    if dated and undated:  # an undated total beside dated ones belongs to the newest
+        for g in undated:
+            for k, c in g[1].items():
+                max(dated, key=lambda x: x[0])[1].setdefault(k, c)
+        groups = dated
+    left = -1
+    for eff, cols in sorted(groups, key=lambda g: min(g[1].values(), default=0)):
+        first = min(cols.values(), default=10**6)
+        das = []
+        for c in sorted(roles):
+            if left < c < first and roles[c]:
+                kind, period = roles[c]
+                if kind == "base":
+                    cols["base_" + (period or "month")] = c
+                elif kind == "da":
+                    das.append(c)
+                elif kind == "da_total":
+                    # 'Total V.D.A.' already holds the new part; 'previous VDAs' does not.
+                    das = [c] if re.search(r"total", heads[c], re.I) else das + [c]
+        left = max((c for c in cols.values()), default=left)
+        if das:
+            cols["da"] = das
+    return groups

@@ -1,0 +1,158 @@
+"""From a question and the rates that were read, to an answer that carries its proof.
+
+The words never say 'illegal'. They say the pay is below the rate printed on this order, which
+is all the page can show.
+"""
+from __future__ import annotations
+
+import datetime as dt
+from dataclasses import asdict, dataclass, field
+
+from . import checks
+from .ask import Ask, understand
+from .rates import Rate
+
+
+@dataclass
+class Order:
+    id: str
+    state: str
+    title: str
+    signed: str
+    url: str
+    rates: list[tuple[int, Rate]] = field(default_factory=list)  # (page, rate)
+    note: str = ""
+
+
+@dataclass
+class Answer:
+    status: str  # below | meets | rate | need | not_found | doubtful
+    say: str
+    say_en: str
+    ask: dict
+    order: str | None = None
+    page: int | None = None
+    kind: str | None = None  # which printed cell is marked: day, or month when only that is printed
+    rate: dict | None = None
+    short_by: float | None = None
+    need: list[str] = field(default_factory=list)
+    checks: list[dict] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+    def json(self) -> dict:
+        return asdict(self)
+
+
+HI_CLASS = {"unskilled": "अकुशल", "semi-skilled": "अर्ध-कुशल", "skilled": "कुशल", "highly skilled": "अति-कुशल",
+            "non-matriculate": "दसवीं से कम", "matriculate": "दसवीं पास", "graduate": "स्नातक"}
+HI_MONTH = "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split()
+HI_STATE = {"Delhi": "दिल्ली", "Chandigarh": "चंडीगढ़", "Odisha": "ओडिशा", "Assam": "असम", "Mizoram": "मिज़ोरम", "Nagaland": "नागालैंड", "Sikkim": "सिक्किम",
+            "Andaman and Nicobar Islands": "अंडमान और निकोबार", "Punjab": "पंजाब", "Haryana": "हरियाणा", "Uttar Pradesh": "उत्तर प्रदेश", "Bihar": "बिहार", "Rajasthan": "राजस्थान",
+            "Madhya Pradesh": "मध्य प्रदेश", "Maharashtra": "महाराष्ट्र", "Gujarat": "गुजरात", "Karnataka": "कर्नाटक", "Tamil Nadu": "तमिलनाडु", "Kerala": "केरल", "Telangana": "तेलंगाना",
+            "Andhra Pradesh": "आंध्र प्रदेश", "West Bengal": "पश्चिम बंगाल", "Jharkhand": "झारखंड", "Chhattisgarh": "छत्तीसगढ़", "Uttarakhand": "उत्तराखंड", "Himachal Pradesh": "हिमाचल प्रदेश",
+            "Jammu and Kashmir": "जम्मू-कश्मीर", "Ladakh": "लद्दाख", "Goa": "गोवा", "Tripura": "त्रिपुरा", "Manipur": "मणिपुर", "Meghalaya": "मेघालय", "Arunachal Pradesh": "अरुणाचल प्रदेश",
+            "Puducherry": "पुडुचेरी", "Dadra and Nagar Haveli and Daman and Diu": "दादरा-नगर हवेली और दमन-दीव", "Lakshadweep": "लक्षद्वीप"}
+
+
+def rs(v: float) -> str:
+    """₹18,456 with Indian grouping."""
+    whole, frac = f"{v:.2f}".split(".")
+    if len(whole) > 3:
+        head, tail = whole[:-3], whole[-3:]
+        parts = []
+        while len(head) > 2:
+            parts.insert(0, head[-2:])
+            head = head[:-2]
+        whole = ",".join([head] * bool(head) + parts + [tail])
+    return "₹" + whole + ("" if frac == "00" else "." + frac)
+
+
+def _hi_date(iso: str) -> str:
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day} {HI_MONTH[d.month - 1]} {d.year}"
+
+
+def _en_date(iso: str) -> str:
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day} {d:%B %Y}"
+
+
+class Book:
+    """Every order that was read, ready to answer from."""
+
+    def __init__(self, orders: list[Order]):
+        self.orders = orders
+        self.rows = [(o, p, r) for o in orders for p, r in o.rates if r.effective]
+
+    @property
+    def states(self) -> list[str]:
+        return sorted({o.state for o, _, r in self.rows})
+
+    def find(self, state: str, category: str, on: dt.date) -> list[tuple[Order, int, Rate]]:
+        """Rows of the newest order in force on that day, for the class asked about."""
+        rows = [x for x in self.rows if x[0].state == state and x[2].effective <= on.isoformat() and (x[2].day or x[2].month)]
+        rows = [x for x in rows if x[2].category == category or x[2].category.rsplit(" ", 1)[0] == category and x[2].category.split()[-1] in ("i", "ii", "a", "b")]
+        if not rows:
+            return []
+        newest = max(x[2].effective for x in rows)
+        return [x for x in rows if x[2].effective == newest]
+
+    def verify(self, order: Order, page: int, rate: Rate) -> list[checks.Check]:
+        mates = [r for o, p, r in self.rows if o.id == order.id and p == page]
+        others = [r for o, p, r in self.rows if o.state == order.state and o.id != order.id]
+        return checks.verify(rate, mates, others, others)
+
+    def answer(self, question: str | Ask, today: dt.date) -> Answer:
+        q = question if isinstance(question, Ask) else understand(question, today)
+        base = dict(ask={**asdict(q), "on": str(q.on or today)})
+        on = q.on or today
+        if q.state and q.state not in self.states:
+            cov, cov_en = ", ".join(HI_STATE.get(s, s) for s in self.states), ", ".join(self.states)
+            return Answer("not_found", f"{HI_STATE.get(q.state, q.state)} का आदेश अभी दिहाड़ी के पास नहीं है, इसलिए कोई दर नहीं बताई जा सकती। अभी ये राज्य हैं: {cov}।",
+                          f"Dihadi has no order for {q.state} yet, so it will not give a rate. It covers: {cov_en}.", **base)
+        need = [k for k in ("state", "category") if getattr(q, k) is None]
+        if need:
+            hi = {"state": "आप किस राज्य में काम करते हैं?", "category": "काम कैसा है: अकुशल, अर्ध-कुशल या कुशल?"}
+            en = {"state": "Which state do you work in?", "category": "What kind of work is it: unskilled, semi-skilled or skilled?"}
+            return Answer("need", " ".join(hi[k] for k in need), " ".join(en[k] for k in need), need=need, **base)
+        rows = self.find(q.state, q.category, on)
+        sh, ch = HI_STATE.get(q.state, q.state), HI_CLASS.get(q.category, q.category)
+        if not rows:
+            return Answer("not_found", f"{sh} में {_hi_date(str(on))} के लिए {ch} काम की दर दिहाड़ी के पढ़े हुए किसी आदेश में नहीं मिली।",
+                          f"No order Dihadi has read gives a rate for {q.category} work in {q.state} on {_en_date(str(on))}.", **base)
+        notes = []
+        pay = lambda r: r.month if q.period == "month" and r.month else r.day or (r.month or 0) / (r.days or 26)
+        order, page, rate = min(rows, key=lambda x: pay(x[2]))
+        if len({pay(x[2]) for x in rows}) > 1:
+            notes.append(f"The order prints {len(rows)} rates for {q.category} work. This is the lowest, for {rate.scope or rate.label}.")
+        if q.job:
+            notes.append(f"'{q.job}' was taken as {q.category} work. If your work is graded differently, choose the grade.")
+        if (today - dt.date.fromisoformat(rate.effective)).days > 400 and on == today:
+            notes.append(f"This is the newest order Dihadi has for {q.state}. A newer one may exist.")
+        kind = q.period if getattr(rate, q.period) is not None else ("month" if rate.month is not None else "day")
+        due = getattr(rate, kind)
+        found = self.verify(order, page, rate)
+        paid, short = q.paid, None
+        if paid is not None and kind != q.period:
+            if rate.days:  # only with a divisor that this order itself shows
+                due_cmp = due / rate.days if q.period == "day" else due * rate.days
+                notes.append(f"The order prints only {rs(due)} a {kind}. It counts {rate.days} days in a month, which makes {rs(round(due_cmp, 2))} a {q.period}.")
+                short = round(due_cmp - paid, 2)
+            else:
+                notes.append(f"The order prints only a {'monthly' if kind == 'month' else 'daily'} rate, and not how many days it covers, so the two cannot be compared.")
+        elif paid is not None:
+            short = round(due - paid, 2)
+        common = dict(order=order.id, page=page, kind=kind, rate=rate.json(), checks=[asdict(c) for c in found], notes=notes, **base)
+        per_hi, per_en = ("रोज़", "a day") if kind == "day" else ("महीना", "a month")
+        when_hi, when_en = _hi_date(rate.effective), _en_date(rate.effective)
+        head_hi = f"{sh} के आदेश में {ch} काम की दर {rs(due)} {per_hi} है, {when_hi} से लागू।"
+        head_en = f"The {q.state} order sets {rs(due)} {per_en} for {q.category} work, from {when_en}."
+        if any(not c.ok for c in found):
+            return Answer("doubtful", f"इस पन्ने का एक अंक बाकी हिसाब से मेल नहीं खाता, इसलिए दिहाड़ी यह दर पक्की नहीं बता सकती। पन्ना खुद देखें।",
+                          "One figure on this page does not agree with the rest, so Dihadi will not vouch for the rate. Please look at the page yourself.", **common)
+        if short is None:
+            return Answer("rate", head_hi, head_en, **common)
+        unit_hi, unit_en = ("रोज़", "a day") if q.period == "day" else ("महीना", "a month")
+        if short > 0:
+            return Answer("below", f"आपको {rs(short)} {unit_hi} कम मिल रहे हैं। " + head_hi, f"You are being paid {rs(short)} {unit_en} less than this order's rate. " + head_en, short_by=short, **common)
+        return Answer("meets", "आपकी मज़दूरी इस आदेश की दर से कम नहीं है। " + head_hi, "Your pay is not below this order's rate. " + head_en, short_by=short, **common)
