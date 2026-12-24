@@ -18,11 +18,16 @@ def main():
     name = ["--name", a.name] if a.name else []
     steps = [
         ("Reading the figures on real orders", ["eval/orders.py", *name]),
+        ("Orders the code had never seen", ["eval/unseen.py"]),
         ("Patram and Docling on the same pages", ["eval/rival.py", *name]),
         ("Altered scans", ["eval/altered_pages.py", *name]),
         ("Every possible single-digit change, on the labels", ["eval/altered_digits.py"]),
         ("Worker questions, from Patram's readings", ["eval/questions.py", "--from", "patram", *name]),
         ("Worker questions, from hand-made labels", ["eval/questions.py", "--from", "labels"]),
+        ("Dihadi against asking Patram directly", ["eval/direct.py"]),
+        ("Ways of reading a page", ["eval/ways.py"]),
+        ("Finding the right order", ["eval/search.py"]),
+        ("TableVQA-Bench, a public benchmark", ["eval/tablevqa.py"]),
         ("Should Patram write queries?", ["eval/deciding_test.py"]),
     ]
     failed = []
