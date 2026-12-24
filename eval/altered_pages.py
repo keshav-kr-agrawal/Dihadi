@@ -74,24 +74,25 @@ def main():
         out["caught by the page's own sums"] += not own
         out["caught with the other orders too"] += not linked
         rows.append(dict(m, got=got, reading=as_read, caught=not linked))
-    alarms = checked = 0
+    alarms = checked = unread = noticed = 0
     for (doc, p), page in clean.items():
         for r in page:
             f = truth.get((doc, p, r.category, r.effective))
             if not f or None in (f["base"], f["da"], f["month"]) or f["base"] + f["da"] != f["month"]:
                 continue
-            checked += 1
-            alarms += not sound(r, page, doc)[1]
+            good, right = sound(r, page, doc)[1], all(getattr(r, k) == f[k] for k in FIELDS)
+            checked, unread = checked + right, unread + (not right)
+            alarms, noticed = alarms + (right and not good), noticed + (not right and not good)
     n = out["pages"]
     print(f"{a.reader.title()}, altered scans: one digit changed on each of {n} Delhi pages" + (f" ({waiting} more not read yet)" if waiting else ""))
     for k in ("read as altered", "read as it was before", "misread", "row not read", "caught by the page's own sums", "caught with the other orders too"):
         print(f"  {k:36} {out[k]:4} of {n}")
-    print(f"  false alarms on untouched rows       {alarms:4} of {checked}")
+    print(f"Untouched pages: {alarms} false alarms on {checked} rows read correctly; {noticed} of {unread} misread rows caught")
     for r in rows:
         if not r["caught"]:
             print("  got through:", r["file"], r["field"], r["printed"], "->", r["altered"], "read", r["got"])
     if n:
-        (ROOT / f"results/altered_pages{'_docling' if a.reader == 'docling' else '_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(out, false_alarms=alarms, untouched_rows=checked, rows=rows), indent=1))
+        (ROOT / f"results/altered_pages{'_docling' if a.reader == 'docling' else '_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(out, false_alarms=alarms, untouched_rows=checked, misread_rows=unread, misread_caught=noticed, rows=rows), indent=1))
 
 
 if __name__ == "__main__":

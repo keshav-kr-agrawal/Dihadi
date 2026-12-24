@@ -33,8 +33,7 @@ def month_days(rates: list[Rate]) -> int | None:
     for d in MONTH_DAYS:
         votes[d] = sum(1 for r in rates if r.day and r.month and abs(r.month / d - r.day) <= 1.0)
     best = max(votes, key=votes.get)
-    pairs = sum(1 for r in rates if r.day and r.month)
-    return best if pairs and votes[best] * 2 > pairs else None
+    return best if votes[best] else None  # one row within a rupee is enough, or a page of misreadings would go unchecked
 
 
 def rounds_exactly(rates: list[Rate], days: int | None) -> bool:
@@ -56,6 +55,8 @@ def on_the_page(rate: Rate, days: int | None, exact: bool = False, mates: list[R
         paise = any(r.day and not float(r.day).is_integer() for r in mates or [rate])
         ok = abs(want - rate.day) < 0.011 if paise else int(want + 0.5) == rate.day if exact else abs(want - rate.day) <= 1.0
         out.append(Check("day", ok, f"{_rs(rate.month)} over {days} days is ₹{want:,.2f}, and the order prints {_rs(rate.day)}", ("month", "day")))
+    elif rate.day and rate.month and not 20 <= rate.month / rate.day <= 31.5:  # no order pays a month as so few or so many days
+        out.append(Check("day", False, f"{_rs(rate.month)} over 26 days is ₹{rate.month / 26:,.2f}, and the order prints {_rs(rate.day)}", ("month", "day")))
     return out
 
 

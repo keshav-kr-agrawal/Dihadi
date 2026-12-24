@@ -88,3 +88,14 @@ def test_the_misprint_in_a_signed_order():
     assert checks.settles(r, found, nxt) == 21917
     c = checks.verify(nxt[0], nxt, now)[-1]
     assert (c.name, c.ok) == ("chain", True) and "prints ₹21,927" in c.says  # the newer order is not blamed
+
+
+def test_a_page_of_misreadings_is_still_checked():
+    from dihadi.rates import Rate
+
+    # Docling on two altered scans: with most rows misread, the daily rate used to go unchecked.
+    page = [Rate("unskilled", "", "2023-04-01", 663, 442), Rate("graduate", "", "2023-04-01", 8771, 22744, 22146, "2022-10-01", 598)]
+    assert checks.month_days(page) is None
+    assert not any(c.ok for r in page for c in checks.on_the_page(r, None) if c.name == "day")
+    page = [Rate("a", "", "2021-04-01", 8.75, 17537), Rate("b", "", "2021-04-01", 742, 19291)]
+    assert [c.ok for r in page for c in checks.on_the_page(r, checks.month_days(page))] == [False, True]
