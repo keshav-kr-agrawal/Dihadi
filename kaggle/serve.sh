@@ -16,5 +16,5 @@ VLLM_SITE=$SITE $ENV/bin/python $MODEL/vllm_patch/register_arch.py
 unset PYTORCH_CUDA_ALLOC_CONF PYTORCH_ALLOC_CONF; export NCCL_P2P_DISABLE=1
 GPUS=$(nvidia-smi -L | wc -l)
 exec $ENV/bin/vllm serve $MODEL --served-model-name patram --port 8000 --dtype half --tensor-parallel-size "$GPUS" --disable-custom-all-reduce \
-  --max-model-len 16384 --max-num-batched-tokens 8192 --max-num-seqs 8 --gpu-memory-utilization 0.92 --limit-mm-per-prompt '{"image": 1, "video": 0}' \
+  --max-model-len 11264 --max-num-batched-tokens 4096 --max-num-seqs 8 --gpu-memory-utilization 0.94 --limit-mm-per-prompt '{"image": 1, "video": 0}' \
   --chat-template $MODEL/vllm_patch/chat_template_trained.jinja --trust-remote-code
