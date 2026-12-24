@@ -67,7 +67,7 @@ class Vllm:
 
     def __init__(self, url: str | None = None, model: str = "patram", batch: int = 8):
         self.url, self.name, self.batch = (url or os.environ["DIHADI_VLLM_URL"]).rstrip("/"), model, batch
-        self.setup = "vllm"
+        self.setup = os.environ.get("DIHADI_SETUP", "vllm")
 
     def _one(self, call, n):
         import base64
@@ -76,7 +76,7 @@ class Vllm:
         prompt, image = call
         content = [{"type": "text", "text": prompt}]
         if image:
-            content.insert(0, {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(image).decode()}})
+            content.insert(0, {"type": "image_url", "image_url": {"url": ("data:image/png;base64," if image[:4] == b"\x89PNG" else "data:image/jpeg;base64,") + base64.b64encode(image).decode()}})
         body = json.dumps({"model": self.name, "messages": [{"role": "user", "content": content}], "temperature": 0, "max_tokens": n}).encode()
         req = urllib.request.Request(self.url + "/v1/chat/completions", body, {"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=900) as r:

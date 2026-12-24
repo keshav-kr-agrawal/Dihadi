@@ -16,7 +16,7 @@ from dihadi.patram import Reader  # noqa: E402
 from dihadi.rates import read_rates  # noqa: E402
 from dihadi.table import parse_tables  # noqa: E402
 
-READ = "Read this page. Write the running text as plain text and every table as HTML, in reading order. Keep every row, column and merged cell with rowspan and colspan. Return only the page."
+READ = "Extract all text from this page."  # one of the prompts the model was trained on; tables come back as HTML
 FIELDS = ("base", "da", "month", "day")
 
 
@@ -55,17 +55,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
+    ap.add_argument("--name", help="recording file, when it is not the published model at full precision")
+    ap.add_argument("--only", default="", help="comma-separated order ids")
     a = ap.parse_args()
     backend = None
     if a.live:
         from dihadi.live import connect
 
         backend = connect()
-    reader = Reader(a.recordings, backend)
+    reader = Reader(a.recordings, backend, name=a.name)
     facts = json.loads((ROOT / "data/labels/facts.json").read_text())
     R = T = X = 0
     bad = []
     for o in orders():
+        if a.only and o["id"] not in a.only.split(","):
+            continue
         r = t = x = 0
         for p in o["pages"]:
             text = reader.ask(READ, picture(o["id"], p), 6000, "order")
@@ -81,7 +85,7 @@ def main():
     for w in bad[:40]:
         print("  ", *w)
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results/orders.json").write_text(json.dumps(dict(right=R, total=T, extra=X, wrong=bad), indent=1))
+    (ROOT / f"results/orders{'_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(right=R, total=T, extra=X, wrong=bad), indent=1))
 
 
 if __name__ == "__main__":

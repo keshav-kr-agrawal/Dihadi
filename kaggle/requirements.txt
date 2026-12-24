@@ -1,7 +1,5 @@
-transformers==4.57.6
-accelerate
-einops
 pyarrow
 pymupdf
 pillow
+opencv-python-headless
 huggingface_hub

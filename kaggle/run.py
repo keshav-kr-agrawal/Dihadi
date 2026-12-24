@@ -1,9 +1,14 @@
-"""Runs the reading jobs in order and keeps the answers in a private dataset, <you>/dihadi-recordings."""
+"""Runs the reading jobs in order and keeps the answers in a private dataset, <you>/dihadi-recordings.
+
+Tries the fast server first. If it does not start, the same jobs run through Transformers, more slowly.
+"""
+import os
 import pathlib
 import subprocess
 import sys
 import threading
 import time
+import urllib.request
 
 from huggingface_hub import HfApi, snapshot_download
 
@@ -33,6 +38,32 @@ def keep_saving():
 
 
 threading.Thread(target=keep_saving, daemon=True).start()
+
+
+def start_server() -> bool:
+    log = open(REC / "log_server.txt", "w")
+    p = subprocess.Popen(["bash", str(ROOT / "kaggle/serve.sh")], stdout=log, stderr=subprocess.STDOUT)
+    print("Starting the model server. This takes 10 to 15 minutes the first time.", flush=True)
+    for _ in range(180):  # half an hour
+        if p.poll() is not None:
+            break
+        try:
+            urllib.request.urlopen("http://127.0.0.1:8000/health", timeout=5)
+            print("The server is up.", flush=True)
+            return True
+        except OSError:
+            time.sleep(10)
+    p.kill()
+    print("The server did not start, so this will use the slower route. Last lines of its log:")
+    print("".join(open(REC / "log_server.txt").readlines()[-25:]), flush=True)
+    return False
+
+
+if start_server():
+    os.environ["DIHADI_VLLM_URL"] = "http://127.0.0.1:8000"
+    os.environ["DIHADI_SETUP"] = "vllm 0.30.0, float16, 2x T4"
+else:
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.57.6", "accelerate", "einops"], check=False)
 for job in JOBS:
     name = pathlib.Path(job[0]).stem
     print("\n==", *job, flush=True)
