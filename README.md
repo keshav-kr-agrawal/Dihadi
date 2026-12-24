@@ -26,7 +26,21 @@ pip install -r requirements.txt
 python evaluate.py
 ```
 
-The summary table goes here once the last readings are in.
+| Test | Result | Blind? |
+|---|---|---|
+| 41 orders the code was written on, 1,171 figures in the right place | Patram 100%, Docling 86.6% | no |
+| Unseen English orders, 320 figures | read 100%, placed 26.2% | yes |
+| Unseen Hindi orders, 198 figures | read 100%, placed 3.0% | yes |
+| Rules corrected on those, then two new states, 75 figures | read 100%, placed 0% | yes |
+| Rules corrected on those, then the next issue of a known order, 34 figures | read 100%, placed 100% | yes |
+| The same four sets with today's rules | placed 99.4%, 98.0%, 100%, 100% | no |
+| Rules find nothing, so Patram lists the rates and the page checks them: two new states | 80% to the right class of worker, no wrong wage | no |
+| One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms | no |
+| 147 questions from workers | 147 right, no invented rates | no |
+
+"Placed" means the right worker, area, date and column. The blind scores run the old code from this repository's history, so clone it in full, not with `--depth 1`.
+
+The last rows, on public benchmarks, go here once the readings are in.
 
 ## Ask it something
 
@@ -61,6 +75,7 @@ To use the server from Patram's model card instead, run `bash kaggle/serve.sh` a
 | Read the page | Patram 1.5, "Extract all text from this page." Tables come back as HTML | `dihadi/patram.py` |
 | Rebuild the table | Code: merged cells, tables that run over the page, headings in English or Hindi | `dihadi/table.py`, `dihadi/hindi.py` |
 | Turn rows into rates | Code: worker, area, kind of work, start date, starting rate, allowance, total | `dihadi/rates.py`, `dihadi/whole.py` |
+| Unknown layout | When the rules find no rates, Patram lists them itself, and code keeps only the rows the page agrees with | `dihadi/second.py` |
 | Check them | Code: the page's own sums, then the orders before and after | `dihadi/checks.py` |
 | Understand the question | Code: place, work, pay and date, from Hindi, Hinglish or English | `dihadi/ask.py` |
 | Answer and mark the cell | Code: finds the ruled lines on the scan and draws around the cell | `dihadi/answer.py`, `dihadi/locate.py` |
