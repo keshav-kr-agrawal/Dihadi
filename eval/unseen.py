@@ -53,6 +53,20 @@ def compare(facts: list[dict], rates: list) -> tuple[int, int, int, list]:
     return right, total, sum(i not in used for i in range(len(rates))), wrong
 
 
+def compare_loosely(facts: list[dict], rows: list[tuple[str, set]]) -> int:
+    """Figures found on a row for the right worker class. The column, area, kind of work and date are all ignored,
+    so a reader loses nothing for leaving out a date the page does not print. One printed row can answer for one label."""
+    want = [{f[k] for k in FIELDS if f[k] is not None} for f in facts]
+    pairs = sorted((len(w - v), i, j) for i, (f, w) in enumerate(zip(facts, want)) for j, (c, v) in enumerate(rows) if c == f["category"])
+    done, used, right = set(), set(), 0
+    for miss, i, j in pairs:
+        if i not in done and j not in used:
+            done.add(i)
+            used.add(j)
+            right += sum(facts[i][k] in rows[j][1] for k in FIELDS if facts[i][k] is not None)
+    return right
+
+
 def figures(text: str) -> set[float]:
     import re
 
@@ -113,7 +127,7 @@ def main():
 
     out = {}
     for s, title in SETS.items():
-        R = T = X = P = N = missing = 0
+        R = T = X = P = N = L = missing = 0
         lines, bad = [], []
         for o in orders:
             if o["set"] != s:
@@ -130,6 +144,7 @@ def main():
             for p, page in got.items():
                 fs = [f for f in facts if f["doc"] == o["id"] and f["page"] == p]
                 a1, b1, c1, w = compare(fs, page.rates)
+                L += compare_loosely(fs, [(g.category, {getattr(g, k) for k in FIELDS}) for g in page.rates])
                 seen = figures(page.text)
                 n += sum(f[k] in seen for f in fs for k in FIELDS if f[k] is not None)
                 r, t, x, bad = r + a1, t + b1, x + c1, bad + w
@@ -139,11 +154,11 @@ def main():
         if missing:
             print(f"{title}: {missing} pages not read yet")
         if T:
-            print(f"\n{title}: {P} pages, {T} labelled figures\n  Read correctly somewhere on the page  {100 * N / T:.1f}%\n  In the right row, column and date     {100 * R / T:.1f}%")
+            print(f"\n{title}: {P} pages, {T} labelled figures\n  Read correctly somewhere on the page  {100 * N / T:.1f}%\n  In the right row, column and date     {100 * R / T:.1f}%\n  On a row for the right worker class   {100 * L / T:.1f}%")
             print("\n".join(lines))
             for w in bad[:a.show]:
                 print("     ", *w)
-            out[s] = dict(pages=P, figures=T, on_page=N, in_its_row=R, extra=X, wrong=bad)
+            out[s] = dict(pages=P, figures=T, on_page=N, in_its_row=R, right_worker=L, extra=X, wrong=bad)
     if out:
         name = a.save or "unseen" + ("_docling" if a.reader == "docling" else "")
         (ROOT / "results").mkdir(exist_ok=True)

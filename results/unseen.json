@@ -4,6 +4,7 @@
   "figures": 320,
   "on_page": 320,
   "in_its_row": 318,
+  "right_worker": 318,
   "extra": 0,
   "wrong": [
    [
@@ -33,6 +34,7 @@
   "figures": 183,
   "on_page": 183,
   "in_its_row": 183,
+  "right_worker": 183,
   "extra": 0,
   "wrong": []
  },
@@ -41,6 +43,7 @@
   "figures": 198,
   "on_page": 198,
   "in_its_row": 194,
+  "right_worker": 194,
   "extra": 0,
   "wrong": [
    [

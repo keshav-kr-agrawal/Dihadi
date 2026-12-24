@@ -4,6 +4,7 @@
   "figures": 320,
   "on_page": 320,
   "in_its_row": 126,
+  "right_worker": 308,
   "extra": 61,
   "wrong": [
    [
@@ -1953,6 +1954,7 @@
   "figures": 183,
   "on_page": 183,
   "in_its_row": 0,
+  "right_worker": 0,
   "extra": 0,
   "wrong": [
    [
@@ -3792,6 +3794,7 @@
   "figures": 198,
   "on_page": 197,
   "in_its_row": 0,
+  "right_worker": 0,
   "extra": 0,
   "wrong": [
    [
