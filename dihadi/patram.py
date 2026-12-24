@@ -20,9 +20,20 @@ class NotRecorded(LookupError):
     pass
 
 
+class Made(bytes):
+    """A picture made from another one. It is known by how it was made, because image libraries differ in the last bit."""
+    made = ""
+
+
+def made(data: bytes, how: str) -> Made:
+    x = Made(data)
+    x.made = how
+    return x
+
+
 def key(model: str, revision: str, prompt: str, image: bytes | None, max_new_tokens: int) -> str:
     h = hashlib.sha256()
-    for part in (model, revision, prompt, hashlib.sha256(image).hexdigest() if image else "", str(max_new_tokens)):
+    for part in (model, revision, prompt, getattr(image, "made", "") or hashlib.sha256(image).hexdigest() if image else "", str(max_new_tokens)):
         h.update(part.encode() + b"\0")
     return h.hexdigest()[:24]
 
