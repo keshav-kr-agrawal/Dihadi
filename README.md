@@ -70,7 +70,7 @@ python evaluate.py
 | Search: 59 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 30, Dihadi 59 | no |
 | The same with all 107 questions, right order first | matching words 17, Param 2 Embedding 17, Dihadi 107 | no |
 | Fourth test, 2026 orders, Docling only so far: 573 figures on 18 pages | Hindi and English pages read 98.7%, placed 25.4%, a wrong wage in 43 of 108 rows; Marathi and Kannada read 78.0%, placed 0%, 13 of 38 | yes |
-| TAT-DQA, a public set: 1,663 questions, find the right one of 271 report pages | From Tesseract's text the right page came first for 42.6%, in the first five for 69.6% (nDCG@5 57.2). Docling and Patram have not read these pages yet | public set |
+| TAT-DQA, a public set: 1,663 questions, find the right one of 271 report pages | Word search put the right page first for 42.9% on Docling's text and 42.6% on Tesseract's, in the first five for 69.9% and 69.6% (nDCG@5 57.4 and 57.2). Patram has not read these pages yet | public set |
 | TableVQA-Bench, all 1,500 questions, official scorer | Patram from the picture 70.7% ([2024 paper](https://arxiv.org/abs/2404.19205): GPT-4V 54.5%) | public set |
 | The same, first 300, answered by Patram from each reader's text | Patram's reading 64.0%, Docling's 61.0% (gap 3.0, 95% interval +0.3 to +6.0); on the first 100 the gap was 2.0 (−3 to +7), on 200 3.5 (0 to +7). 70.3% straight from the picture | public set |
 | TableVQA-Bench, first 100 questions, official scorer | Patram from the picture 63, Patram plus written queries 55, so the queries were dropped | used to decide |
