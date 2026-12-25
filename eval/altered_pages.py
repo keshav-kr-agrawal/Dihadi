@@ -1,6 +1,7 @@
 """Change one printed digit on a real scan, have Patram read the page, and see whether Dihadi notices.
 
   python eval/altered_pages.py            replay     python eval/altered_pages.py --live     read the pages now
+  python eval/altered_pages.py --first    the first run: the same readings, with the table code as it was then
 
 The pages are made by data/altered/build.py. An alteration is caught when Dihadi refuses to give that
 row's rate as sound. The untouched pages go through the same checks, to count false alarms.
@@ -9,12 +10,23 @@ from __future__ import annotations
 
 import argparse
 import json
+import io
 import pathlib
+import subprocess
 import sys
+import tarfile
+import tempfile
 from collections import Counter
 
 ROOT = pathlib.Path(__file__).parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
+CODE = ROOT
+if "--first" in sys.argv:
+    old = tempfile.TemporaryDirectory()
+    CODE = pathlib.Path(old.name)
+    tarfile.open(fileobj=io.BytesIO(subprocess.run(["git", "-C", str(ROOT), "archive", "f7d4bb1~1", "dihadi"], capture_output=True, check=True).stdout)).extractall(CODE, filter="data")
+    (CODE / "data").symlink_to(ROOT / "data")
+sys.path[:0] = [str(CODE), str(ROOT / "eval")]
+import dihadi  # noqa: E402, F401  (before the next line, so that the code chosen above is the code used)
 from orders import READ  # noqa: E402
 from rival import VERSION  # noqa: E402
 
@@ -30,6 +42,7 @@ FIELDS = ("base", "da", "month", "day")
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
+    ap.add_argument("--first", action="store_true", help="with the code of the first run, from the repository's history")
     ap.add_argument("--name", help="recording file, when it is not the published model at full precision")
     ap.add_argument("--reader", choices=["patram", "docling"], default="patram")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
@@ -86,7 +99,7 @@ def main():
             checked, unread = checked + right, unread + (not right)
             alarms, noticed = alarms + (right and not good), noticed + (not right and not good)
     n = out["pages"]
-    print(f"{a.reader.title()}, altered scans: one digit changed on each of {n} Delhi pages" + (f" ({waiting} more not read yet)" if waiting else ""))
+    print(f"{a.reader.title()}, altered scans: one digit changed on each of {n} Delhi pages{', first run' if a.first else ''}" + (f" ({waiting} more not read yet)" if waiting else ""))
     for k in ("read as altered", "read as it was before", "misread", "row not read", "caught by the page's own sums", "caught with the other orders too"):
         print(f"  {k:36} {out[k]:4} of {n}")
     print(f"Untouched pages: {alarms} false alarms on {checked} rows read correctly; {noticed} of {unread} misread rows caught")
@@ -94,7 +107,7 @@ def main():
         if not r["caught"]:
             print("  got through:", r["file"], r["field"], r["printed"], "->", r["altered"], "read", r["got"])
     if n:
-        (ROOT / f"results/altered_pages{'_docling' if a.reader == 'docling' else '_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(out, false_alarms=alarms, untouched_rows=checked, misread_rows=unread, misread_caught=noticed, rows=rows), indent=1))
+        (ROOT / f"results/altered_pages{'_first' if a.first else ''}{'_docling' if a.reader == 'docling' else '_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(out, false_alarms=alarms, untouched_rows=checked, misread_rows=unread, misread_caught=noticed, rows=rows), indent=1))
 
 
 if __name__ == "__main__":

@@ -1,56 +1,55 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Dihadi: the wage order, read and checked</title>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-@page{size:A4;margin:15mm 17mm}
-body{font:400 10.2pt/1.42 "Anek Devanagari",sans-serif;color:#1a1512;margin:0;font-variant-numeric:tabular-nums}
-h1{font-size:23pt;font-weight:800;line-height:1.1;margin:0 0 3mm}h2{font-size:12.5pt;font-weight:800;margin:5mm 0 1.2mm;break-after:avoid}
-p{margin:0 0 2mm}table{border-collapse:collapse;width:100%;margin:2mm 0 3mm;break-inside:avoid}
-td,th{text-align:left;padding:1.1mm 0 .6mm;border-bottom:.3mm solid #1a151226;font-weight:400}th{color:#6a5f55}
+@page{size:A4;margin:11mm 15mm}
+body{font:400 9.7pt/1.36 "Anek Devanagari",sans-serif;color:#1a1512;margin:0;font-variant-numeric:tabular-nums}
+h1{font-size:19pt;font-weight:800;line-height:1.1;margin:0 0 1.5mm}h2{font-size:12.5pt;font-weight:800;margin:2.8mm 0 .8mm;break-after:avoid}
+p{margin:0 0 1.4mm}.shot{float:right;width:61mm;margin:0 0 1mm 6mm}.find{border-left:1.2mm solid #ffc812;padding:.5mm 0 .2mm 3mm;font-size:11pt}table{border-collapse:collapse;width:100%;margin:1mm 0 1.8mm;break-inside:avoid}
+td,th{text-align:left;padding:.7mm 0 .3mm;border-bottom:.3mm solid #1a151226;font-weight:400}th{color:#6a5f55}
 td+td,th+th{text-align:right;padding-left:5mm;white-space:nowrap}b{font-weight:600}.wait{background:#ffe48a}
 </style></head><body>
 <h1>Dihadi: the wage order, read and checked</h1>
-<p>Track 2, Read, then retrieve. Code and readings: github.com/keshav-kr-agrawal/Dihadi. Try it: keshav-kr-agrawal.github.io/Dihadi</p>
+<p>Track 2. Code: github.com/keshav-kr-agrawal/Dihadi. Try it: keshav-kr-agrawal.github.io/Dihadi</p>
 
+<p class="find"><b>What we found.</b> Patram read all 1,991 figures we labelled on 96 scanned pages of government orders. What fails is the next step: putting each figure beside the right worker when the layout is new. And reading well does not reveal a forged page. The page's own arithmetic does.</p>
+
+<img class="shot" src="phone.png" alt="">
 <h2>Problem</h2>
-<p>A worker in Delhi is paid ₹600 a day. The legal rate is on a government order: a scanned page, in English, full of tables. All nine Delhi orders we collected, from 2020 to 2025, also warn that a "case of tampering with the order has come to our notice". So the worker needs two things: the right figure, and a reason to trust the page it came from.</p>
+<p>A worker in Delhi is paid ₹600 a day. The legal rate is on a government order: a scanned page, in English, full of tables. All nine Delhi orders we first collected, from 2020 to 2025, also warn that a "case of tampering with the order has come to our notice". So the worker needs two things: the right figure, and a reason to trust the page it came from.</p>
 
 <h2>Approach</h2>
-<p>Dihadi takes the question in Hindi, English, Bengali, Punjabi, Odia or Assamese, finds the order for that place and date, and answers "₹110 a day short" with the printed cell marked on the scan. It says "below the rate on this order", never "illegal". If it holds no order for a place, it says so and gives no rate.</p>
-<p><b>Patram 1.5 reads.</b> It turns each page into text with HTML tables. <b>Code does the rest.</b> It rebuilds merged cells, assigns each figure to a worker, area and start date, and then checks the page against itself: old rate + allowance = new rate, and month ÷ 26 = day. It also checks each order against the ones before and after it. A figure that fails is flagged, not vouched for.</p>
-<p>We first planned to have Patram write queries over the tables. On 100 public TableVQA-Bench questions that scored 55, against 63 when Patram answered from the picture (95% interval for the change −17 to +1; a first run in 8 bits gave 56 and 63). We had set +8 as the bar beforehand, so we dropped it.</p>
+<p>Dihadi takes the question in Hindi, English, Bengali, Punjabi, Odia or Assamese, finds the order for that place and date, and answers "₹110 a day short" with the printed cell marked on the scan. It says "below the rate on this order", never "illegal". Without an order for a place, it says so and gives no rate. It holds 51 orders, for 21 states and territories and the Centre.</p>
+<p><b>Patram 1.5 reads</b> each page into text with HTML tables. <b>Code does the rest:</b> it rebuilds merged cells, assigns each figure to a worker, area and start date, and checks the page against itself (old rate + allowance = new rate, month ÷ 26 = day) and against the orders before and after. A figure that fails is flagged, not vouched for. We first planned to have Patram write queries over the tables. On 100 public questions that scored 55, against 63 when Patram answered from the picture. We had set +8 as the bar beforehand, so we dropped it.</p>
 
 <h2>Results</h2>
-<table><tr><th>Orders the code was written on: 41 orders, 52 pages</th><th>Docling</th><th>Patram 1.5</th></tr>
-<tr><td>Printed figures found on the page (1,159)</td><td>99.5%</td><td>100%</td></tr>
-<tr><td>Figures given to the right worker, area and period (1,171)</td><td>86.6%</td><td>100%</td></tr></table>
-<p>These pages are not a blind test: the table code was corrected until every figure was right, using Patram's output. The second row therefore favours Patram. The fair test is the next one.</p>
-<p><b>Reading the figures was not the problem. Placing them was.</b> We labelled 44 more pages in three rounds. Each time the labels were committed and the code frozen before any reader saw the pages, and the rules were corrected only afterwards. Patram read all 832 figures. Whether a figure then reached the right worker, area, date and column depended on the layout:</p>
-<table><tr><th>Blind tests</th><th>Placed, Docling</th><th>Placed, Patram</th><th>Wrong wage given, Patram</th></tr>
-<tr><td>1. English orders, mostly new layouts (320 figures)</td><td>18.8%</td><td>26.2%</td><td>2 of 108</td></tr>
-<tr><td>1. Hindi orders (198)</td><td>0.0%</td><td>3.0%</td><td>6 of 35</td></tr>
-<tr><td>2. Next issue of a known order (34)</td><td>100%</td><td>100%</td><td>0 of 17</td></tr>
-<tr><td>2. Two new states (75)</td><td>0.0%</td><td>0.0%</td><td>none given</td></tr>
-<tr><td>3. Two more new states, with Patram's own list (205)</td><td>0.0%</td><td>12.7%</td><td>43 of 120</td></tr></table>
-<p><b>A layout has to be learned once.</b> After that, the next issue of the one order we could test came out right. With the rules corrected after each round, the same rows score 99.4, 98.0, 100, 100 and 95.6%, with no wrong wage in 375 rows, but that is no longer blind. After round 2 we let Patram list the rates itself whenever the rules find nothing, keeping only rows that the page agrees with. On the pages we had it made no mistakes. Round 3 showed that this was luck: our code took "S-Skilled" for skilled, and accepted basic pay as the whole wage. Both are fixed, and two different wages for the same work are now refused. But an order in a layout Dihadi has not met still needs a person to look at the marked cell, and Dihadi says so.</p>
-<table><tr><th>Altered scans: one digit changed on each of 44 Delhi pages</th><th>First run</th><th>After the fix</th></tr>
-<tr><td>Altered figure flagged</td><td>42 of 44</td><td>44 of 44</td></tr>
-<tr><td>False alarms on 59 untouched rows</td><td>0</td><td>0</td></tr></table>
-<p>Patram read all 44 false figures exactly as printed, so better reading would not help. The arithmetic does.</p>
-<p>The same check flags a genuine order. Delhi's October 2024 page prints ₹21,927 for matriculates. Its own sum gives ₹21,917, and the next order starts from ₹21,917.</p>
-<p><b>Patram on its own picks the wrong row.</b> We handed it the right page and 101 questions we wrote the way workers ask. It gave the right rate on 25 when it was allowed to say "I don't know", and on 48 when told to answer. Dihadi has to find the page itself and gave all 101, though its code was corrected on these questions.</p>
-<p><b>Hindi questions need more than search.</b> We ranked all 209 pages of the 41 orders, 192 of them in English, for 59 of our questions written in Hindi script. Matching words put the right state first 3 times, and Param 2 Embedding 30 times. Orders of one state look alike, so over all 107 questions both put the right order first only 17 times. Dihadi reads the place and date from the question instead, and found all 107. It was built with these questions in hand, and the other two were not tuned.</p>
-<table><tr><th>Poor copies of the 52 pages: figures read / placed, page by page</th><th>Docling</th><th>Patram 1.5</th></tr>
+<p><b>Reading was not the problem. Placing was.</b> We labelled 44 pages in three rounds. Each time the labels were committed and the code frozen before any reader saw the pages; the rules were corrected only afterwards. Patram read all 832 figures. Whether one then reached the right worker, area, date and column depended on the layout:</p>
+<table><tr><th>Blind tests (figures)</th><th>Placed, Docling</th><th>Placed, Patram</th><th>Rows with a wrong wage, Docling</th><th>Patram</th></tr>
+<tr><td>1. English orders, mostly new layouts (320)</td><td>18.8%</td><td>26.2%</td><td>2 of 98 rows</td><td>2 of 108</td></tr>
+<tr><td>1. Hindi orders (198)</td><td>0.0%</td><td>3.0%</td><td>4 of 17</td><td>6 of 35</td></tr>
+<tr><td>2. Next issue of a known order (34)</td><td>100%</td><td>100%</td><td>0 of 17</td><td>0 of 17</td></tr>
+<tr><td>2. Two new states (75)</td><td>0.0%</td><td>0.0%</td><td>0 of 4</td><td>none given</td></tr>
+<tr><td>3. Two more new states, with Patram's own list (205)</td><td>0.0%</td><td>12.7%</td><td>0 of 4</td><td>43 of 120</td></tr></table>
+<p><b>A layout has to be learned once.</b> After that, the next issue of the one order we could test came out right. With the rules corrected after each round, the same rows score 99.4, 98.0, 100, 100 and 95.6%, with no wrong wage in 375 rows, but that is no longer blind. After round 2 we let Patram list the rates itself when the rules find nothing. Round 3 showed the danger: it placed more than Docling and gave far more wrong wages, because our code took "S-Skilled" for skilled and accepted basic pay as the whole wage. Both are fixed, and two different wages for the same work are now refused. An order in an unknown layout still needs a person to look at the marked cell, and Dihadi says so.</p>
+<table><tr><th>Altered scans: one digit changed on each of 44 Delhi pages</th><th>Patram</th><th>Docling</th></tr>
+<tr><td>False figure read exactly as printed</td><td>44</td><td>37</td></tr>
+<tr><td>Altered page caught by its own arithmetic (first run: 42 with Patram)</td><td>44</td><td>44</td></tr>
+<tr><td>False alarms, on rows read correctly from untouched pages</td><td>0 of 59</td><td>0 of 47</td></tr></table>
+<p>So the check, not the reader, catches the change. It also flags a genuine order: Delhi's October 2024 page prints ₹21,927 for matriculates, its own sum gives ₹21,917, and the next order starts from ₹21,917.</p>
+<p><b>Where Patram beats Docling: poor scans.</b> We made copies of the 52 pages the code was written on. Our table code was written on Patram's output, so "placed" favours Patram; "read" does not.</p>
+<table><tr><th>Figures read / placed, page by page</th><th>Docling</th><th>Patram 1.5</th></tr>
 <tr><td>Full size</td><td>99.5 / 83.5%</td><td>100 / 94.5%</td></tr>
 <tr><td>1000 px, poor JPEG</td><td>97.2 / 68.3%</td><td>100 / 89.8%</td></tr>
 <tr><td>700 px, poor JPEG, like a photo forwarded a few times</td><td>91.0 / 25.9%</td><td>98.1 / 72.2%</td></tr></table>
-<p>Placing uses our own table code, written on Patram's output, so it favours Patram. <b>Send the whole page, not the table:</b> cropping cut placement from 94.5 to 76.1%. The whole loss is six Central orders that print the kind of work above the table. Full HTML placed as many figures as plain reading, Markdown 91.5%. JSON placed 44.4%, though 99.5% of figures were read: our code was written for tables.</p>
-<p><b>On clean public tables, Patram's lead is small.</b> Patram answered 70.7% of all 1,500 TableVQA-Bench questions from the picture (official scorer; the best model in the benchmark's 2024 paper, GPT-4V, had 54.5%). On the first 300 it answered 64.0% from its own reading and 61.0% from Docling's (95% interval for the gap +0.3 to +6.0), but 70.3% straight from the picture. The wider lead is on scans, and it grows as they get worse.</p>
+<p><b>On clean public tables the lead is small.</b> Patram answered 70.7% of all 1,500 TableVQA-Bench questions from the picture (official scorer; GPT-4V had 54.5% in the 2024 paper). Answering from each reader's text, Patram's led Docling's by 2.0 points on the first 100 questions (95% interval −3 to +7), 3.5 on 200 (0 to +7) and 3.0 on 300 (+0.3 to +6). We looked three times, so the last interval is weaker than it looks. On those 300 the picture itself gave 70.3%, better than either text.</p>
+<p><b>Asked directly, Patram picks the wrong row.</b> Handed the right page and 101 questions, it gave the right rate on 48, or 25 when it was allowed to say "I don't know". Dihadi finds the page itself and gave all 101, though its code was corrected on these questions.</p>
+<p><b>Strangers' questions.</b> An AI model that had not seen our code wrote 270 questions in Hindi, Hinglish and English, in two rounds. Run once on frozen code, Dihadi understood 196, asked for a missing detail in 65 and misread 9. <b>Search is not enough:</b> for 59 Hindi questions over 209 pages, matching words put the right state first 3 times and Param 2 Embedding 30 times. Reading the place from the question found all 59, on questions we built it with.</p>
+<p><b>Is the right cell marked?</b> A second program read the inside of every marked cell. The first time, 72 of 846 marks sat on the wrong row, beside merged cells. That is fixed: all 830 marks now hold the figure given, 594 by that program and 236 by eye. Another 62 figures are shown on the page without a mark.</p>
 
 <h2>Failures</h2>
-<p><b>No sums, no check.</b> Orders from the Andamans, Jammu and Kashmir, Mizoram and Sikkim print only final rates. A changed digit there goes unnoticed. Of all single-digit changes on the labels, every one is caught for Delhi, the Centre, Odisha, Meghalaya, Assam, Punjab and Daman, 82 to 88% for West Bengal, Chandigarh and Nagaland, and none for those four.</p>
-<p><b>A careful forger can pass.</b> Someone who changes the allowance, the total and the daily rate together leaves a page that adds up. Only the neighbouring orders can catch that: 9,320 of 11,454 on the Delhi labels, but none of 461 when only the newest allowance was changed, since no later order exists to compare with.</p>
-<p><b>Our labels were read by eye</b> from the page pictures, and most of the newest orders came from HR and news sites that repost them.</p>
+<p><b>No sums, no check.</b> Orders from the Andamans, Jammu and Kashmir, Mizoram and Sikkim print only final rates, so a changed digit there goes unnoticed. For West Bengal, Chandigarh and Nagaland 82 to 88% of single-digit changes are caught, and for the other seven places first tested, all of them.</p>
+<p><b>A careful forger can pass.</b> Changing the allowance, the total and the daily rate together leaves a page that adds up. The neighbouring orders catch 9,320 of 11,454 such changes on the Delhi labels, but none of 461 when only the newest allowance was changed.</p>
+<p><b>Our labels were read by eye</b> by the AI assistant that helped build this, not by a second person. Most of the newest orders came from HR and news sites that repost them, and some are old: Delhi's is from April 2025. The phone page warns when an order is over 200 days old. No worker has tested it yet.</p>
 
 <h2>Next steps</h2>
-<p>Learn the layouts of the remaining states, with a blind test for each. Get orders straight from each labour department, add the Hindi-language states to the phone page, and test the answers with workers.</p>
+<p>Get orders straight from each labour department. Learn the remaining states' layouts, with a blind test for each. Have Patram read the marked cell a second time, to catch wrong rows on new layouts. Test the answers with workers.</p>
 </body></html>

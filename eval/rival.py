@@ -92,7 +92,7 @@ def main():
             readers["Docling"].ask(READ, (ROOT / "data/altered" / m["file"]).read_bytes(), 6000, "altered")
     if not tot:
         return print("No page has been read by both yet.")
-    print(f"{tot} labelled figures on {n} pages read by both\n{'':14}{'in its row':>12}{'on the page':>13}")
+    print(f"{tot} labelled figures on {n} pages read by both, {on_page} of them printed there (the rest follow from others)\n{'':14}{'in its row':>12}{'on the page':>13}")
     for name in readers:
         print(f"{name:14}{100 * row[name] / tot:11.1f}%{100 * page[name] / on_page:12.1f}%   ({on_page - page[name]} missing or misread)")
     print("Pages where they differ, by figures found on the page:")

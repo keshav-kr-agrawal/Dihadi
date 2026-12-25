@@ -6,7 +6,9 @@
 >
 > **₹110 रोज़ कम मिल रहे हैं.** दिल्ली के आदेश में अकुशल काम की दर ₹710 रोज़ है, 1 अप्रैल 2025 से.
 
-**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** in Hindi, English, Bengali, Punjabi, Odia or Assamese. It answers from the 41 orders already read, so it needs no GPU. It is made for a small, cheap phone: ask by speaking or by choosing three things, hear the answer read out, send it on WhatsApp. After the first visit it works without a connection, and pages already seen stay readable.
+**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** in Hindi, English, Bengali, Punjabi, Odia or Assamese. It answers from 51 orders already read, for 21 states and territories and the Centre, so it needs no GPU. It is made for a small, cheap phone: ask by speaking or by choosing three things, hear the answer read out, send it on WhatsApp. After the first visit it works without a connection, and pages already seen stay readable.
+
+In Hindi, Hinglish and English, an AI model that had not seen the code wrote 270 questions in two rounds. Run once on frozen code, Dihadi understood 196, asked for a missing detail in 65 and misread 9. The rules were then corrected on them: 267, 3 and 0.
 
 The four newer languages were tested with questions written, by another AI model, without sight of the word lists. In the first 100, the page understood 78, asked for a missing detail in 17 and misread 5. After fixes, in 80 new ones it understood 50, asked in 29 and misread 1. All 180 are now in `tests/test_languages.py`. The text in these languages was checked by an AI model, not yet by native speakers, and a phone may lack a voice for Odia or Assamese; then the page hides the Listen button.
 
@@ -14,11 +16,25 @@ The four newer languages were tested with questions written, by another AI model
 
 ![The phone page: speak, or choose three things, and get the answer with the printed cell enlarged](docs/phone.png)
 
-Minimum wage orders are scans, mostly in English, and many states revise them twice a year. All nine Delhi orders here, from 2020 to 2025, warn that a "case of tampering with the order has come to our notice". So Dihadi does two jobs: it reads the rate, and it checks the page before trusting it.
+Minimum wage orders are scans, mostly in English, and many states revise them twice a year. All nine Delhi orders first collected, from 2020 to 2025, warn that a "case of tampering with the order has come to our notice". So Dihadi does two jobs: it reads the rate, and it checks the page before trusting it.
 
 - **Reads** each order page with [Patram 1.5](https://huggingface.co/bharatgenai/Patram1.5-7B).
 - **Checks** the figures against the page's own sums (old rate + allowance = new rate, month ÷ 26 = day) and against the orders before and after it. A figure that fails is not vouched for.
 - **Says so** when it has no order for a place or a date. It never guesses a rate, and it says "below the rate on this order", not "illegal".
+
+## What we found
+
+**Patram read all 1,991 figures we labelled on 96 scanned pages. What fails is the next step: putting each figure beside the right worker when the layout is new. And reading well does not reveal a forged page. The page's own arithmetic does.**
+
+| | Patram 1.5 | Docling |
+|---|---|---|
+| New layouts, blind, 798 figures: placed right | 14.5% | 7.5% |
+| Next issue of a known order, blind, 34 figures: placed right | 100% | 100% |
+| One digit altered on each of 44 scans: caught by the page's own sums | 44 | 44 |
+| Poor 700 px copies of 52 known pages: figures read | 98.1% | 91.0% |
+| Public TableVQA-Bench, first 300: right answers from each reader's text | 64.0% | 61.0% |
+
+"Placed right" means the right worker, area, date and column. So a new layout needs a person to look at the marked cell, and Dihadi says so. The two-page [write-up](docs/writeup.pdf) has the rest, including what went wrong.
 
 ## See the results
 
@@ -32,6 +48,8 @@ pip install -r requirements.txt
 python evaluate.py
 ```
 
+<details><summary>All results, one row per test</summary>
+
 | Test | Result | Blind? |
 |---|---|---|
 | 41 orders the code was written on, 1,171 figures in the right place | Patram 100%, Docling 86.6% | no |
@@ -39,20 +57,25 @@ python evaluate.py
 | Unseen Hindi orders, 198 figures | read 100%, placed 3.0% | yes |
 | Rules corrected on those, then the next issue of a known order, 34 figures | read 100%, placed 100% | yes |
 | Rules corrected on those, then two new states, 75 figures | read 100%, placed 0%, no wrong wage given | yes |
-| Rules corrected on those, then two more new states, 205 figures | read 100%, placed 12.7%, a wrong wage in 43 of 120 rows | yes |
+| Rules corrected on those, then two more new states, 205 figures | read 100%, placed 12.7%, a wrong wage in 43 of 120 rows (Docling placed 0%, 0 of 4) | yes |
 | The same five sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, no wrong wage | no |
-| One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms | no |
+| One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms. Docling: 44 caught, though it misread 7 of the 44 figures | no |
 | Patram asked directly, handed the right page, 101 questions | 48 right rates, or 25 when it may decline; Dihadi 101 | no |
 | The 52 pages as poor 700 px copies: figures read, placed | Patram 98.1%, 72.2%; Docling 91.0%, 25.9% | no |
 | Whole page against the table alone, placed | Patram 94.5% against 76.1% | no |
 | Search: 59 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 30, Dihadi 59 | no |
 | The same with all 107 questions, right order first | matching words 17, Param 2 Embedding 17, Dihadi 107 | no |
 | TableVQA-Bench, all 1,500 questions, official scorer | Patram from the picture 70.7% ([2024 paper](https://arxiv.org/abs/2404.19205): GPT-4V 54.5%) | public set |
-| The same, first 300, answered by Patram from each reader's text | Patram's reading 64.0%, Docling's 61.0% (gap +0.3 to +6.0); 70.3% straight from the picture | public set |
+| The same, first 300, answered by Patram from each reader's text | Patram's reading 64.0%, Docling's 61.0% (gap 3.0, 95% interval +0.3 to +6.0); on the first 100 the gap was 2.0 (−3 to +7), on 200 3.5 (0 to +7). 70.3% straight from the picture | public set |
 | TableVQA-Bench, first 100 questions, official scorer | Patram from the picture 63, Patram plus written queries 55, so the queries were dropped | used to decide |
 | 147 questions we wrote the way workers ask | 147 right, no invented rates | no |
+| 31 questions on the states added later | 31 right | no |
+| 270 questions by an outside AI model | understood 196, asked 65, misread 9 | yes |
+| Is the right cell marked? 892 figures | 72 of 846 marks were on the wrong row when first checked. Now 830 marked, all right: 594 confirmed by a second program (RapidOCR), 236 by eye. 62 shown without a mark | no |
 
-"Placed" means the right worker, area, date and column. So the next issue of a layout it knows worked, tested on one state's order, and a new layout needs a person to look at the marked cell. The blind scores run the old code from this repository's history, so clone it in full, not with `--depth 1`.
+</details>
+
+The blind scores run the old code from this repository's history, so clone it in full, not with `--depth 1`.
 
 ## Ask it something
 
@@ -100,8 +123,8 @@ Patram does all the reading. The arithmetic is done by code, because a sum eithe
 
 ## Data
 
-- `data/orders/`: public government orders, with the source and SHA-256 of each. Most of the newest came from HR and news sites that repost them, because the state sites could not be reached.
-- `data/labels/`: every rate, read by eye from the page pictures. `unseen.json` was committed before any reader saw those pages.
+- `data/orders/`: public government orders, with the source and SHA-256 of each. `served.json` lists the ten later orders Dihadi also answers from; the tests on 41 orders do not use them. Most of the newest came from HR and news sites that repost them, because the state sites could not be reached.
+- `data/labels/`: every rate, read by eye from the page pictures by the AI assistant that helped build this. No second person has checked them all. `unseen.json` was committed before any reader saw those pages.
 - `data/altered/`: 44 Delhi pages with one digit changed, made by `build.py`.
 - `eval/third_party/`: the TableVQA-Bench scorer, with its licence.
 

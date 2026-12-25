@@ -1,12 +1,14 @@
-"""Prints every table in the write-up from recorded readings. No GPU needed.
+"""Prints every table in the write-up and the README from recorded readings. No GPU needed, about half a minute.
 
   python evaluate.py                            the published model
   python evaluate.py --name Patram1.5-7B-8bit   the 8-bit run on a CPU
 """
 import argparse
+import os
 import pathlib
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).parent
 
@@ -23,24 +25,32 @@ def main():
         ("The same orders after the code was corrected: not blind", ["eval/unseen.py", "--show", "0"]),
         ("Unseen orders, listed by Patram itself", ["eval/flat.py"]),
         ("Patram and Docling on the same pages", ["eval/rival.py", *name]),
-        ("Altered scans", ["eval/altered_pages.py", *name]),
+        ("Altered scans, first run", ["eval/altered_pages.py", "--first"]),
+        ("Altered scans, after the fix", ["eval/altered_pages.py", *name]),
+        ("Altered scans, read by Docling", ["eval/altered_pages.py", "--reader", "docling"]),
         ("Every possible single-digit change, on the labels", ["eval/altered_digits.py"]),
-        ("Worker questions, from Patram's readings", ["eval/questions.py", "--from", "patram", *name]),
-        ("Worker questions, from hand-made labels", ["eval/questions.py", "--from", "labels"]),
+        ("Is the right cell marked?", ["eval/marks.py"]),
+        ("Outside questions: blind", ["eval/asked.py", "--blind"]),
+        ("Outside questions with today's rules: not blind", ["eval/asked.py"]),
+        ("Our questions, from Patram's readings", ["eval/questions.py", "--from", "patram", *name]),
+        ("Our questions, from hand-made labels", ["eval/questions.py", "--from", "labels"]),
+        ("Questions on the states added later", ["eval/questions.py", "--later"]),
         ("Dihadi against asking Patram directly", ["eval/direct.py"]),
         ("Ways of reading a page", ["eval/ways.py"]),
         ("The same pages and copies with Docling", ["eval/ways.py", "--reader", "docling"]),
         ("Finding the right order", ["eval/search.py"]),
         ("TableVQA-Bench, a public benchmark: all 1,500 questions", ["eval/tablevqa.py", "--n", "1500", "--alone"]),
         ("Its first 100 questions, three ways of answering", ["eval/tablevqa.py"]),
-        ("The same benchmark, answered from Patram's reading and from Docling's", ["eval/readers.py", "--n", "300"]),
+        *[(f"The same benchmark, answered from Patram's reading and from Docling's, first {n}", ["eval/readers.py", "--n", str(n)]) for n in (100, 200, 300)],
         ("Should Patram write queries?", ["eval/deciding_test.py"]),
     ]
+    run = lambda cmd: subprocess.run([sys.executable, *cmd], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})  # noqa: E731
     failed = []
-    for title, cmd in steps:
-        print(f"\n\n=== {title}\n", flush=True)
-        if subprocess.run([sys.executable, *cmd], cwd=ROOT).returncode:
-            failed.append(title)
+    with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+        for (title, _), p in zip(steps, pool.map(run, [cmd for _, cmd in steps])):
+            print(f"\n\n=== {title}\n\n{p.stdout}", end="", flush=True)
+            if p.returncode:
+                failed.append(title)
     print("\n\nEvery table printed." if not failed else f"\n\nNot printed: {', '.join(failed)}")
     sys.exit(bool(failed))
 
