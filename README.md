@@ -6,6 +6,8 @@
 >
 > **₹110 रोज़ कम मिल रहे हैं.** दिल्ली के आदेश में अकुशल काम की दर ₹710 रोज़ है, 1 अप्रैल 2025 से.
 
+**[Watch the film](docs/dihadi.mp4)** (1 min 51 s). Every frame is drawn by `docs/video/`, and the voice is synthetic, made with ElevenLabs.
+
 ![The answer on a phone, with the printed cell marked](docs/phone.png)
 
 Minimum wage orders are scans, mostly in English, and many states revise them twice a year. All nine Delhi orders here, from 2020 to 2025, warn that a "case of tampering with the order has come to our notice". So Dihadi does two jobs: it reads the rate, and it checks the page before trusting it.
