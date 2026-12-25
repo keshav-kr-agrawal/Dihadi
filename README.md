@@ -81,9 +81,9 @@ python evaluate.py
 | All four blind tests with Qwen3-VL 8B, a general model of about Patram's size | Read 76.7%, placed 15.2%, a wrong wage in 41 of 268 rows. On six pages it ran in circles until it was out of room, and on three it left the table out; the other 53 it read well, except one in Marathi. It got one prompt, spelled out in full, because it was not trained on Patram's | yes |
 | The first three tests by layout | Known layouts, 96 figures: placed 100%, Docling 75.0%. Layouts never seen, 736 figures: 7.3%, Docling 3.0% | yes |
 | The same sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, and 96.2% of the fourth test's Hindi and English figures, no wrong wage. Marathi and Kannada still 0% | no |
-| One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms. Docling: 44 caught, though it misread 7 of the 44 figures | no |
+| One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms. Docling: 44 caught, though it misread 4 of the 44 figures and 6 more could not be placed | no |
 | Patram asked directly, handed the right page, 99 questions | 48 right rates, or 24 when it may decline; Dihadi 99 | no |
-| The 52 pages as poor 700 px copies: figures read, placed | Patram 98.1%, 72.2%; Docling 91.0%, 25.9% | no |
+| The 52 pages as poor 700 px copies: figures read, placed | Patram 98.1%, 72.2%; Docling 91.0%, 24.6% | no |
 | Whole page against the table alone, placed | Patram 94.5% against 76.1% | no |
 | Search: 58 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 29, Dihadi 58 | no |
 | The same with all 105 questions, right order first | matching words 17, Param 2 Embedding 15, Dihadi 105 | no |

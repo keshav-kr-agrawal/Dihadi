@@ -69,6 +69,14 @@ def claims():
     a = res("asked_blind")
     k = {w: sum(v[w] for v in a.values()) for w in ("understood", "asked for a detail", "misread")}
     yield f"understood {k['understood']}, asked for a missing detail in {k['asked for a detail']} and misread {k['misread']}", "both"
+    w, d = res("ways"), res("ways_docling")
+    share = lambda x, k, of: f"{100 * x[k][of] / x[k]['total' if of == 'in_its_row' else 'printed']:.1f}"  # noqa: E731
+    for size, side in (("1000", "writeup"), ("700", "both")):
+        k = f"Small copy, {size} px"
+        yield f"{share(d, k, 'on_the_page')} / {share(d, k, 'in_its_row')}%", "writeup"
+        yield f"{share(w, k, 'on_the_page').replace('100.0', '100')} / {share(w, k, 'in_its_row')}%", "writeup"
+        if side == "both":
+            yield f"Patram {share(w, k, 'on_the_page')}%, {share(w, k, 'in_its_row')}%; Docling {share(d, k, 'on_the_page')}%, {share(d, k, 'in_its_row')}%", "readme"
     m = res("marks")
     yield f"{m['marked']} marked", "readme"
     yield f"all {m['marked']} hold the figure given, {m['by_ocr']} by that program and {m['by_eye']} by eye", "writeup"
