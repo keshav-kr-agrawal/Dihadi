@@ -2,6 +2,7 @@
 
   python eval/pieces.py                           replay
   python eval/pieces.py --live [--reader docling] read the strips now
+  python eval/pieces.py --set fifth               the same cut, on pages from states and kinds of order not seen when it was chosen
 
 Each strip has the page's full width at 3,000 pixels and overlaps the next one. A labelled figure counts as read when it
 stands anywhere in the text of the page, or of its strips. Decided before any strip was read: one way of cutting, no others.
@@ -48,11 +49,13 @@ def main():
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--reader", choices=["patram", "docling"], default="patram")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
+    ap.add_argument("--set", choices=["fourth", "fifth"], default="fourth")
     a = ap.parse_args()
-    todo = [(o, p) for o in json.loads((ROOT / "data/orders/unseen.json").read_text(encoding="utf-8")) if o["set"] == "fourth" for p in o["pages"]]
+    todo = [(o, p) for o in json.loads((ROOT / "data/orders/unseen.json").read_text(encoding="utf-8")) if o["set"] == a.set for p in o["pages"]]
     facts = json.loads((ROOT / "data/labels/unseen.json").read_text(encoding="utf-8"))
     docling = {k: Reader(a.recordings, model=f"docling-{n}", revision=VERSION) for k, n in (("devanagari", "hindi"), ("ka", "kannada"))}
-    readers = {"Patram 1.5": lambda o, r=Reader(a.recordings): r, "Docling": lambda o: docling[o["script"]]}
+    docling[""] = Reader(a.recordings, model="docling", revision=VERSION)
+    readers = {"Patram 1.5": lambda o, r=Reader(a.recordings): r, "Docling": lambda o: docling[o.get("script", "")]}
     if a.live and a.reader == "patram":
         from dihadi.live import connect
 
@@ -62,9 +65,9 @@ def main():
     elif a.live:
         for k, r in docling.items():
             r.backend = Docling(k)
-            r.ask_many([(READ, s) for o, p in todo if o["script"] == k for s in strips(o["id"], p, True)], 6000, "strips")
+            r.ask_many([(READ, s) for o, p in todo if o.get("script", "") == k for s in strips(o["id"], p, True)], 6000, "strips")
     out = {}
-    print(f"Labelled figures read on the Marathi and Kannada pages\n\n{'':12}{'page':28}{'figures':>8}{'whole page':>12}{'three strips':>14}")
+    print(f"Labelled figures read on the {'Marathi and Kannada pages' if a.set == 'fourth' else 'new states and kinds of order'}\n\n{'':12}{'page':28}{'figures':>8}{'whole page':>12}{'three strips':>14}")
     for name, of in readers.items():
         try:
             for o, p in todo:
@@ -75,7 +78,7 @@ def main():
                 print(f"{name:12}{o['id'] + ' p' + str(p):28}{n['figures']:8}{n['whole']:12}{n['strips']:14}")
         except NotRecorded as e:
             print(f"{name:12}not read yet: {str(e).split(' answers')[0]} strips missing")
-    (ROOT / "results/pieces.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (ROOT / "results" / ("pieces.json" if a.set == "fourth" else "pieces_fifth.json")).write_text(json.dumps(out, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

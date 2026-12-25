@@ -15,6 +15,7 @@ qwen eval/ways.py --reader qwen --live
 eval/unseen.py --live --show 0 --set fifth
 eval/unseen.py --live --show 0 --set fifth-known
 eval/second_look.py --live --show 0
+eval/pieces.py --live --set fifth
 qwen eval/unseen.py --reader qwen --live --show 0 --set fifth
 qwen eval/unseen.py --reader qwen --live --show 0 --set fifth-known
 qwen eval/unseen.py --reader qwen_own --live --show 0
