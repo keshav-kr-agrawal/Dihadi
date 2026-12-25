@@ -224,6 +224,7 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
         cat_col = _category_column(t)
         if cat_col is None:
             continue
+        first = len(out)
         work = work_above(t.before) or page_work
         heads = {c: english(t.header_path(c)) for c in range(t.n_cols) if c != cat_col}
         _dates_by_side(heads, cat_col)
@@ -368,6 +369,70 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
                     rate.total_only = False
                     rate.doubts.append("The order prints the parts of the wage but no total.")
                 out.append(rate)
+        if _misfit(out[first:], sums := _sums(t, cat_col)):
+            out[first:] = _by_adding(ti, t, cat_col, sums, near or page_eff, area, work)
+    for r in out:
+        if r.effective and r.effective[5:] in ("03-31", "06-30", "09-30", "12-31"):  # the last day of a half-year is when rates end
+            r.effective = str(page_eff) if page_eff and str(page_eff)[5:] != r.effective[5:] else None
+    return out
+
+
+def _sums(t: Table, cat_col: int) -> tuple[list[list[Cell]], list[tuple[int, int, int]], list[tuple[int, int]]]:
+    """What the figures themselves say about the columns: the rows of worker classes, every a + b = c that holds in
+    all of them, and every month and day of the same wage, 26 or 30 days apart."""
+    rows = [r for r in t.body if cat_col < len(r) and category(r[cat_col].text) and sum(amount(c.text) is not None for c in r) > 1]
+    if len(rows) < 3:
+        return rows, [], []
+    v = {c: x for c in range(t.n_cols) if c != cat_col and None not in (x := [amount(r[c].text) if c < len(r) else None for r in rows]) and len(set(x)) > 1}
+    for c in range(t.n_cols):  # an allowance can be the same for every class, so it need not differ
+        if c != cat_col and c not in v and all(c < len(r) and amount(r[c].text) for r in rows):
+            v[c] = [amount(r[c].text) for r in rows]
+    adds = [(a, b, c) for c in v for a in v for b in v if len({a, b, c}) == 3 and v[a][0] >= v[b][0] > 0 and all(abs(x + y - z) < 1 for x, y, z in zip(v[a], v[b], v[c]))]
+    pairs = [(m, d) for m in v for d in v if m != d and any(all(y and abs(x / k - y) < 1 for x, y in zip(v[m], v[d])) for k in (26, 30))]
+    return rows, adds, pairs
+
+
+def _misfit(rates: list[Rate], sums) -> bool:
+    """The headings do not sit over their columns: most wages found are no possible wage, or the table itself adds something to them."""
+    rows, adds, _ = sums
+    whole = {(r.refs[k].row, r.refs[k].col) for r in rates for k in ("day", "month") if k in r.refs}
+    part = {(r[x].row, r[x].col) for a, b, c in adds for r in rows if (r[c].row, r[c].col) not in whole for x in (a, b)}
+
+    def bad(r: Rate) -> bool:
+        if r.base and r.da and any(abs(r.base + r.da - v) < 1 for v in (r.day, r.month) if v):
+            return False  # its parts add up, so the headings fit, and a bad figure beside them is a misread digit
+        return (r.day is not None and not 40 <= r.day <= 3000 or r.month is not None and not 1000 <= r.month <= 90000 or bool(r.day and r.month) and not 20 <= r.month / r.day <= 31.5
+                or any((r.refs[k].row, r.refs[k].col) in part for k in ("day", "month") if k in r.refs) or r.day is None and r.month is None and bool(adds))
+    return not rates and bool(adds) or sum(map(bad, rates)) * 2 > len(rates)
+
+
+ADDED = "The headings of this table do not stand over their columns, so the wage was found by adding. Check the marked cell."
+
+
+def _by_adding(ti: int, t: Table, cat_col: int, sums, near, area: str, work: str) -> list[Rate]:
+    """The wages of a table whose headings cannot be used: the figures that others add up to. Only when it is clear
+    which date each belongs to, or there is one wage for each class."""
+    rows, adds, pairs = sums
+    ends = {c: (a, b) for a, b, c in adds}
+    starts = list(dict.fromkeys(d for r in t.grid[:t.n_header] for c in r for d in dates(english(c.text))[:1]))
+    days = {d for _, d in pairs}
+    last = [c for c in ends if c not in days and not any(c in (a, b) for a, b, _ in adds)] or [c for c in ends if not any(c in (a, b) for a, b, _ in adds)]
+    last.sort()
+    if len(last) > 1 and len(starts) != len(last) or not last:
+        return []
+    out = []
+    for i, c in enumerate(last):
+        when = starts[i] if len(last) > 1 else near or max(starts, default=None)
+        size = sorted(amount(r[c].text) for r in rows)[len(rows) // 2]
+        kind = "month" if size > 3000 else "day"
+        day = next((d for m, d in sorted(pairs, key=lambda p: (p[1] < c, abs(p[1] - c))) if m == c), None)
+        for r in rows:
+            a, b = ends[c]
+            rate = Rate(category(r[cat_col].text), r[cat_col].text, str(when) if when else None, base=amount(r[a].text), da=amount(r[b].text), base_period=kind,
+                        scope=work, zone=area, refs={"base": _ref(ti, r[a]), "da": _ref(ti, r[b]), kind: _ref(ti, r[c])}, doubts=[ADDED], **{kind: amount(r[c].text)})
+            if kind == "month" and day is not None:
+                rate.day, rate.refs["day"] = amount(r[day].text), _ref(ti, r[day])
+            out.append(rate)
     return out
 
 

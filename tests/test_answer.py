@@ -83,3 +83,17 @@ def test_an_assistant_is_not_taken_for_the_craftsman():
 
     assert understand("दिल्ली में सहायक मिस्त्री हूँ").category == understand("assistant electrician in Delhi").category == "semi-skilled"
     assert understand("दिल्ली में राजमिस्त्री हूँ").category == understand("electrician in Delhi").category == "skilled"
+
+
+def test_a_table_whose_headings_do_not_fit_is_read_by_adding():
+    from dihadi.rates import ADDED, read_rates
+    from dihadi.table import parse_tables
+
+    row = "<tr>" + "<td>{}</td>" * 4 + "</tr>"
+    rows = "".join(row.format(*x) for x in (("Unskilled", 5750, 5271, 11021), ("Semi-skilled", 6325, 5798, 12123), ("Skilled", 7085, 6495, 13580)))
+    odd = "Wages payable from 01.10.2025<table><tr><th>Category</th><th>Minimum wage</th><th>x</th><th>y</th></tr>" + rows + "</table>"
+    got = read_rates(parse_tables(odd), odd)
+    assert [(r.category, r.month, r.base, r.da, r.effective) for r in got] == [("unskilled", 11021, 5750, 5271, "2025-10-01"), ("semi-skilled", 12123, 6325, 5798, "2025-10-01"), ("skilled", 13580, 7085, 6495, "2025-10-01")]
+    assert all(r.doubts == [ADDED] for r in got)
+    wrong = odd.replace("5271", "271").replace("5798", "798").replace("6495", "1495")  # nothing adds up, and 5,750 is a possible wage
+    assert [r.month for r in read_rates(parse_tables(wrong), wrong)] == [5750, 6325, 7085]
