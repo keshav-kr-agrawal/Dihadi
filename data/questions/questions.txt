@@ -69,10 +69,10 @@ Assam highly skilled daily wage? | rate assam_2026-01 758.08
 assam me welder 500 roz | below assam_2026-01 589.34 89.34
 असम में अगस्त 2025 में अकुशल का महीने का वेतन | rate assam_2025-06 10354
 Assam unskilled monthly wage in August 2024 | rate assam_2024-06 10138.75
-कोलकाता में हेल्पर को 380 रोज़ मिलते हैं | choose west-bengal_2026-07
+कोलकाता में हेल्पर को 380 रोज़ मिलते हैं | below west-bengal_2026-07 406 26
 बंगाल में मज़दूर को 350 रुपये रोज़ | below west-bengal_2026-07 375 25
-Kolkata helper, 410 a day | meets west-bengal_2026-07 375
-howrah me skilled worker 470 roz | choose west-bengal_2026-07
+Kolkata helper, 410 a day | meets west-bengal_2026-07 406
+howrah me skilled worker 470 roz | below west-bengal_2026-07 491 21
 West Bengal Zone A unskilled 390 a day | below west-bengal_2026-07 406 16
 West Bengal zone B unskilled worker 390 a day | meets west-bengal_2026-07 375
 West Bengal Zone A semi-skilled daily wage in February 2026 | rate west-bengal_2026-01 439

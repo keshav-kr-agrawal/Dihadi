@@ -8,11 +8,13 @@
 
 **[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** in Hindi, English, Bengali, Punjabi, Odia or Assamese. It answers from 51 orders already read, for 21 states and territories and the Centre, so it needs no GPU. It is made for a small, cheap phone: ask by speaking or by choosing three things, hear the answer read out, send it on WhatsApp. After the first visit it works without a connection, and pages already seen stay readable.
 
+It asks instead of guessing: about pay by the hour, week or half day, about railway or mine work, which has rates of its own, and about the place when a state has several rates. When an order has ended and a newer one is out that Patram has not read yet (five states today), it never says the pay is enough. It names the end date and links the newer order.
+
 In Hindi, Hinglish and English, an AI model that had not seen the code wrote 270 questions in two rounds. Run once on frozen code, Dihadi understood 196, asked for a missing detail in 65 and misread 9. The rules were then corrected on them: 267, 3 and 0.
 
 The four newer languages were tested with questions written, by another AI model, without sight of the word lists. In the first 100, the page understood 78, asked for a missing detail in 17 and misread 5. After fixes, in 80 new ones it understood 50, asked in 29 and misread 1. All 180 are now in `tests/test_languages.py`. The text in these languages was checked by an AI model, not yet by native speakers, and a phone may lack a voice for Odia or Assamese; then the page hides the Listen button.
 
-**[Watch the film](docs/dihadi.mp4)** (1 min 47 s). Every page in it is a real order or one of our altered test copies, and every frame is drawn by the code in `docs/video/`. The voices, sounds and music are synthetic, made with ElevenLabs.
+**[Watch the film](docs/dihadi.mp4)** (1 min 50 s). Every page in it is a real order or one of our altered test copies, and every frame is drawn by the code in `docs/video/`. The voices, sounds and music are synthetic, made with ElevenLabs.
 
 ![The phone page: speak, or choose three things, and get the answer with the printed cell enlarged](docs/phone.png)
 
@@ -28,17 +30,18 @@ Minimum wage orders are scans, mostly in English, and many states revise them tw
 
 | | Patram 1.5 | Docling |
 |---|---|---|
-| New layouts, blind, 798 figures: placed right | 14.5% | 7.5% |
-| Next issue of a known order, blind, 34 figures: placed right | 100% | 100% |
+| Layouts the code had never seen, blind, 736 figures: placed right | 7.3% | 3.0% |
+| Another issue of an order it knows, blind, 96 figures: placed right | 100% | 75.0% |
+| Rows given a wrong wage in those blind tests | 51 of 280 | 6 of 140 |
 | One digit altered on each of 44 scans: caught by the page's own sums | 44 | 44 |
 | Poor 700 px copies of 52 known pages: figures read | 98.1% | 91.0% |
 | Public TableVQA-Bench, first 300: right answers from each reader's text | 64.0% | 61.0% |
 
-"Placed right" means the right worker, area, date and column. So a new layout needs a person to look at the marked cell, and Dihadi says so. The two-page [write-up](docs/writeup.pdf) has the rest, including what went wrong.
+"Placed right" means the right worker, area, date and column. Patram's text let the code place more, and also place more wrongly, 43 of the 51 in one test ([why](docs/writeup.pdf)). So a new layout needs a person to look at the marked cell, and Dihadi says so. The two-page [write-up](docs/writeup.pdf) has the rest, including what went wrong.
 
 ## See the results
 
-No GPU is needed. Every reading by the models is recorded in `recordings/`, and one command replays them and prints every table.
+No GPU is needed. Every reading by the models is recorded in `recordings/`, and one command replays them and prints every table. The first run also downloads the public benchmark, about 140 MB.
 
 ```bash
 pip install -r requirements.txt
@@ -53,7 +56,7 @@ python evaluate.py
 | Test | Result | Blind? |
 |---|---|---|
 | 41 orders the code was written on, 1,171 figures in the right place | Patram 100%, Docling 86.6% | no |
-| Unseen English orders, 320 figures | read 100%, placed 26.2% | yes |
+| Unseen English orders, 320 figures. Three of the 12 looked like orders it knew, and all 62 of theirs were placed right | read 100%, placed 26.2% | yes |
 | Unseen Hindi orders, 198 figures | read 100%, placed 3.0% | yes |
 | Rules corrected on those, then the next issue of a known order, 34 figures | read 100%, placed 100% | yes |
 | Rules corrected on those, then two new states, 75 figures | read 100%, placed 0%, no wrong wage given | yes |
@@ -65,11 +68,12 @@ python evaluate.py
 | Whole page against the table alone, placed | Patram 94.5% against 76.1% | no |
 | Search: 59 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 30, Dihadi 59 | no |
 | The same with all 107 questions, right order first | matching words 17, Param 2 Embedding 17, Dihadi 107 | no |
+| Fourth test, 2026 orders, Docling only so far: 573 figures on 18 pages | Hindi and English pages read 98.7%, placed 25.4%, a wrong wage in 43 of 108 rows; Marathi and Kannada read 78.0%, placed 0%, 13 of 38 | yes |
 | TableVQA-Bench, all 1,500 questions, official scorer | Patram from the picture 70.7% ([2024 paper](https://arxiv.org/abs/2404.19205): GPT-4V 54.5%) | public set |
 | The same, first 300, answered by Patram from each reader's text | Patram's reading 64.0%, Docling's 61.0% (gap 3.0, 95% interval +0.3 to +6.0); on the first 100 the gap was 2.0 (−3 to +7), on 200 3.5 (0 to +7). 70.3% straight from the picture | public set |
 | TableVQA-Bench, first 100 questions, official scorer | Patram from the picture 63, Patram plus written queries 55, so the queries were dropped | used to decide |
 | 147 questions we wrote the way workers ask | 147 right, no invented rates | no |
-| 31 questions on the states added later | 31 right | no |
+| 36 questions on the states added later | 36 right | no |
 | 270 questions by an outside AI model | understood 196, asked 65, misread 9 | yes |
 | Is the right cell marked? 892 figures | 72 of 846 marks were on the wrong row when first checked. Now 830 marked, all right: 594 confirmed by a second program (RapidOCR), 236 by eye. 62 shown without a mark | no |
 
@@ -123,7 +127,7 @@ Patram does all the reading. The arithmetic is done by code, because a sum eithe
 
 ## Data
 
-- `data/orders/`: public government orders, with the source and SHA-256 of each. `served.json` lists the ten later orders Dihadi also answers from; the tests on 41 orders do not use them. Most of the newest came from HR and news sites that repost them, because the state sites could not be reached.
+- `data/orders/`: public government orders, with the source and SHA-256 of each. `served.json` lists the ten later orders Dihadi also answers from; the tests on 41 orders do not use them. `places.json` lists the orders that have ended, and which area of its state's order a town is in. Most of the newest came from HR and news sites that repost them, because the state sites could not be reached.
 - `data/labels/`: every rate, read by eye from the page pictures by the AI assistant that helped build this. A second AI model labelled 14 random pages again from the pictures alone (`second.json`): 134 of 142 wages were the same, and the other 8 differ only in rounding. No person has checked them all. `unseen.json` was committed before any reader saw those pages.
 - `data/altered/`: 44 Delhi pages with one digit changed, made by `build.py`.
 - `eval/third_party/`: the TableVQA-Bench scorer, with its licence.

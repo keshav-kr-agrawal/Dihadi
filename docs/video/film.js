@@ -126,14 +126,15 @@ const count = n => { if (n == tn) return; tn = n; const x = tally.image.getConte
 // The poor copy, and what two readers make of copies like it: a hundred squares each.
 const KX = 470, copy = { s: new Sheet(poor, 14.2, 20) };
 const squares = (n, c, w = 9.4) => drawn(940, 940, (x) => { for (let i = 0; i < 100; i++) { const a = (i % 10) * 94 + 7, b = (i / 10 | 0) * 94 + 7; if (i < n) { x.fillStyle = c; x.fillRect(a, b, 80, 80); } else { x.strokeStyle = 'rgba(26,21,18,.4)'; x.lineWidth = 5; x.strokeRect(a + 3, b + 3, 74, 74); } } });
-const g72 = [...Array(73).keys()].filter(n => n % 4 == 0).map(n => squares(n, INK)), g26 = [...Array(27).keys()].filter(n => n % 2 == 0).map(n => squares(n, SOFT));
-const a72 = new Sheet(g72[0], 9.4, 9.4, { shade: 0 }), a26 = new Sheet(g26[0], 9.4, 9.4, { shade: 0 });
+// First the figures that were read fill the squares, then only those put in the right place stay.
+const steps = (a, b, c) => Array.from({ length: 15 }, (_, i) => squares(Math.round(a + (b - a) * i / 14), c)), g98 = steps(0, 98, INK), g72 = steps(98, 72, INK), g91 = steps(0, 91, SOFT), g26 = steps(91, 26, SOFT);
+const a72 = new Sheet(g98[0], 9.4, 9.4, { shade: 0 }), a26 = new Sheet(g91[0], 9.4, 9.4, { shade: 0 }), rate = (n, who, c) => print([[n, 3.6, 2.8, c], [who, 1.15, 4.35, c, 700]], 10, 5), t98 = rate('98%', 'Patram 1.5', INK), t91 = rate('91%', 'Docling', SOFT), rnote = print([['figures read, 52 known pages at 700 px', .92, 1, INK, 600]], 24, 1.4);
 const t72 = print([['72%', 3.6, 2.8], ['Patram 1.5', 1.15, 4.35, INK, 700]], 10, 5), t26 = print([['26%', 3.6, 2.8, SOFT], ['Docling', 1.15, 4.35, SOFT, 700]], 10, 5), tnote = print([['figures put in the right place, 52 known pages at 700 px', .92, 1, INK, 600]], 24, 1.4);
 order += 6; const ph2 = phone(scr[6]);
-// The weak spot: 205 figures on two unseen layouts, 26 in the right place.
-const LX = 590, dots = drawn(1640, 440, x => { for (let i = 0; i < 205; i++) { const c = i / 5 | 0, r = i % 5, hit = i % 8 == 3 && i < 208; x.fillStyle = hit ? INK : 'transparent'; x.strokeStyle = hit ? INK : MARK; x.lineWidth = 4; x.beginPath(); x.rect(c * 40 + 4, r * 84 + 6, 30, 66); x.fill(); x.stroke(); } });
+// The weak spot: 736 figures on layouts the code had never seen, 54 in the right place.
+const LX = 590, dots = drawn(1640, 440, x => { for (let i = 0; i < 736; i++) { const c = i / 9 | 0, r = i % 9, hit = i * 233 % 736 < 54; x.fillStyle = hit ? INK : 'transparent'; x.strokeStyle = hit ? INK : MARK; x.lineWidth = 2.6; x.beginPath(); x.rect(c * 19.9 + 3, r * 48 + 5, 13.5, 37); x.fill(); x.stroke(); } });
 const odd = await Promise.all((await J('build/odd.json')).map(n => load('build/' + n))), oddS = odd.map(m => { const h = 15, w = h * m.image.width / m.image.height; return new Sheet(m, w, h); });
-const dotS = new Sheet(dots, 24.6, 6.6, { shade: 0 }), t13 = print([['13%', 5.2, 4], ['in the right place, 26 of 205 figures', 1, 5.6, INK, 600]], 20, 6.2);
+const dotS = new Sheet(dots, 24.6, 6.6, { shade: 0 }), t13 = print([['7%', 5.2, 4], ['in the right place, 54 of 736 figures', 1, 5.6, INK, 600]], 20, 6.2);
 const H2 = paper(d25, LX + 33, -12, .012, 14.19, 20), penAgain = new Pen(H2, ring(1012, 975, 260, 39));
 order += 6; const fan = [0, 1, 2, 3, 4, 5].map(i => { order += 5; return phone(scr[[1, 2, 0, 3, 4, 5][i]], 13.4); });
 const EX = 722, big = print([['दिहाड़ी', 6.6, 7.4, INK, 800, 'center']], 26, 11), url = print([['keshav-kr-agrawal.github.io/Dihadi', 1.25, 1.2, INK, 700, 'center']], 26, 1.8), url2 = print([['Every result replays with one command: python evaluate.py', .82, .85, INK, 600, 'center']], 28, 1.4);
@@ -217,9 +218,11 @@ function draw(t) {
   // A forwarded photo.
   const inK = t > on('copy') - .5 && t < on('none') + .45, K = w => word('copy', w); inK ? copy.s.drop(t, on('copy') - .3, .45, KX, 0, { r: .03, z: 18, from: [0, -20] }) : copy.s.hide();
   if (inK && t > K('Even')) {
-    a72.put(KX + 15.3, 1.5); flick(a72, g72, (t - K('Patram’s')) / (K('72%') + .2 - K('Patram’s'))); t72.put(KX + 15.6, -6.4, { k: cl((t - K('72%') + .05) / .15), s: mix(1.25, 1, out((t - K('72%') + .05) / .25)) }); tnote.put(KX + 22.6, 8.1, { k: cl((t - K('figures') + .1) / .2) });
-    a26.put(KX + 30.3, 1.5, { k: cl((t - K('Docling’s') + .6) / .2) }); flick(a26, g26, (t - K('Docling’s')) / .7); t26.put(KX + 30.6, -6.4, { k: cl((t - K('26%') + .05) / .15), s: mix(1.25, 1, out((t - K('26%') + .05) / .25)) });
-  } else [a72, a26, t72, t26, tnote].forEach(x => x.hide());
+    const pop = (s, x, w, till) => s.put(x, -6.4, { k: t < till ? cl((t - K(w) + .05) / .15) : 0, s: mix(1.25, 1, out((t - K(w) + .05) / .25)) });
+    pop(t98, KX + 15.6, '98%', K('72%') - .05); pop(t91, KX + 30.6, '91%', K('26%') - .05); rnote.put(KX + 22.6, 8.1, { k: t < K('puts') ? cl((t - K('figures') + .1) / .2) : 0 });
+    a72.put(KX + 15.3, 1.5); t < K('puts') ? flick(a72, g98, (t - K('reads')) / (K('98%') + .2 - K('reads'))) : flick(a72, g72, (t - K('puts')) / (K('72%') + .3 - K('puts'))); t72.put(KX + 15.6, -6.4, { k: cl((t - K('72%') + .05) / .15), s: mix(1.25, 1, out((t - K('72%') + .05) / .25)) }); tnote.put(KX + 22.6, 8.1, { k: cl((t - K('puts')) / .2) });
+    a26.put(KX + 30.3, 1.5, { k: cl((t - K('Docling') + .5) / .2) }); t < K('Docling’s') - .1 ? flick(a26, g91, (t - K('Docling')) / .7) : flick(a26, g26, (t - K('Docling’s') + .1) / .8); t26.put(KX + 30.6, -6.4, { k: cl((t - K('26%') + .05) / .15), s: mix(1.25, 1, out((t - K('26%') + .05) / .25)) });
+  } else [a72, a26, t72, t26, tnote, t98, t91, rnote].forEach(x => x.hide());
 
   // No order, no rate.
   t > on('none') - .5 && t < on('limit') + .5 ? ph2.put(540, 0, { z: .8, r: mix(.16, .04, land((t - on('none') + .1) / .7)) }) : ph2.hide();
@@ -227,7 +230,7 @@ function draw(t) {
   // The weak spot.
   const inL = t > on('limit') - .5 && t < on('six') + .5, L = (w, k) => word('limit', w, k || 0);
   oddS.forEach((s, i) => inL ? s.drop(t, on('limit') - .1 + i * .3, .4, LX + (i ? 9.3 : -9.3), 1.6, { r: i ? -.04 : .03, z: 14, from: [i ? 14 : -14, 0] }) : s.hide());
-  inL ? (dotS.put(LX + 1.8, -11, { k: cl((t - L('only') + .3) / .2) }), t13.put(LX + .6, -18.4, { k: cl((t - L('13%') + .05) / .12), s: mix(1.2, 1, out((t - L('13%') + .05) / .25)) }), H2.s.put(H2.x, H2.y, { r: H2.r })) : [dotS, t13, H2.s].forEach(x => x.hide());
+  inL ? (dotS.put(LX + 1.8, -11, { k: cl((t - L('only') + .3) / .2) }), t13.put(LX + .6, -18.4, { k: cl((t - L('7%') + .05) / .12), s: mix(1.2, 1, out((t - L('7%') + .05) / .25)) }), H2.s.put(H2.x, H2.y, { r: H2.r })) : [dotS, t13, H2.s].forEach(x => x.hide());
   penAgain.draw(inL ? io((t - L('cell') + .1) / .45) : 0);
 
   // Six languages.

@@ -6,11 +6,16 @@ is all the page can show.
 from __future__ import annotations
 
 import datetime as dt
+import json
 from dataclasses import asdict, dataclass, field
 
 from . import checks
-from .ask import Ask, understand
+from .ask import _DIGITS, Ask, _find, _nfc, understand
+from .pages import ORDERS
 from .rates import Rate
+
+
+PLACES = json.loads((ORDERS / "places.json").read_text(encoding="utf-8"))  # which orders have ended, and which area a town is in
 
 
 @dataclass
@@ -27,7 +32,7 @@ class Order:
 
 @dataclass
 class Answer:
-    status: str  # below | meets | rate | need | not_found | doubtful
+    status: str  # below | meets | ended | rate | need | not_found | doubtful
     say: str
     say_en: str
     ask: dict
@@ -111,6 +116,9 @@ class Book:
         q = question if isinstance(question, Ask) else understand(question, today)
         base = dict(ask={**asdict(q), "on": str(q.on or today)})
         on = q.on or today
+        if q.state and q.state != "Central" and q.maybe_central:
+            return Answer("need", "क्या यह केंद्र सरकार का काम है? रेलवे, खदान और सेना जैसे काम की दर अलग होती है।",
+                          "Is this work for the central government? Railways, mines and the army, for example, have their own rates.", need=["sphere"], options=[dict(state="Central"), dict(state=q.state)], **base)
         if q.state and q.state not in self.states:
             cov, cov_en = ", ".join(HI_STATE.get(s, s) for s in self.states), ", ".join(self.states)
             return Answer("not_found", f"{HI_STATE.get(q.state, q.state)} का आदेश अभी दिहाड़ी के पास नहीं है, इसलिए कोई दर नहीं बताई जा सकती। अभी ये राज्य हैं: {cov}।",
@@ -129,8 +137,9 @@ class Book:
             return Answer("not_found", f"{sh} के जो आदेश दिहाड़ी ने पढ़े हैं, उनमें खेती के काम की दर नहीं है।", f"The orders Dihadi has read for {q.state} give no rate for farm work.", **base)
         notes = []
         pay = lambda r: r.month if q.period == "month" and r.month else r.day or (r.month or 0) / (r.days or 26)
+        town = next((z for z, w in PLACES["towns"].get(q.state, {}).items() if _find(_nfc(w), _nfc(q.text).translate(_DIGITS))), None) if not q.zone else None
         for k in ("scope", "zone", "label"):
-            want = getattr(q, k)
+            want = getattr(q, k) or (town if k == "zone" else None)
             if want:
                 rows = [x for x in rows if want.lower() in getattr(x[2], k).lower()] or rows
         same: dict[tuple, set] = {}
@@ -155,14 +164,18 @@ class Book:
             return Answer("need", f"{sh} के आदेश में {ch} काम की एक से ज़्यादा दरें हैं, {rs(lo)} से {rs(hi)} तक। आपकी कौन सी है?",
                           f"The {q.state} order has more than one rate for {q.category} work, from {rs(lo)} to {rs(hi)}. Which is yours?", need=list(by), options=opts, order=rows[0][0].id, page=rows[0][1], **base)
         order, page, rate = min(rows, key=lambda x: pay(x[2]))
-        if q.maybe_central:
-            notes.append(f"You said '{q.maybe_central}'. Work under the central government has its own, often higher, rates. Ask about 'central government' to see them.")
         if len({pay(x[2]) for x in rows}) > 1:
             notes.append(f"The order prints {len({pay(x[2]) for x in rows})} different rates for {q.category} work. This is the lowest, for {', '.join(x for x in (rate.scope, rate.zone) if x) or rate.label}.")
         if q.job:
             notes.append(f"'{q.job}' was taken as {q.category} work. If your work is graded differently, choose the grade.")
-        if (today - dt.date.fromisoformat(rate.effective)).days > 200 and on == today:
-            notes.append(f"This is the newest order Dihadi has for {q.state}. A newer one may exist.")
+        ended = PLACES["ended"].get(order.id)
+        ended = ended if ended and str(on) > ended["until"] else None
+        if ended:
+            notes.append(f"This order ended on {_en_date(ended['until'])}. A newer one, from {_en_date(ended['from'])}, is in data/orders/{ended['next']}.pdf, page {ended['page']}. Dihadi has not read it yet.")
+        elif (on - dt.date.fromisoformat(rate.effective)).days > 200:
+            notes.append(f"This is the newest order Dihadi has for {q.state} on that day. A newer one may exist.")
+        if q.hours:
+            notes.append(f"The rate is for a normal day's work, usually 8 hours. For {q.hours} hours more may be due.")
         kind = q.period if getattr(rate, q.period) is not None else ("month" if rate.month is not None else "day")
         due = getattr(rate, kind)
         found = self.verify(order, page, rate)
@@ -192,4 +205,7 @@ class Book:
         unit_hi, unit_en = ("रोज़", "a day") if q.period == "day" else ("महीना", "a month")
         if short > 0:
             return Answer("below", f"आपको {rs(short)} {unit_hi} कम मिल रहे हैं। " + head_hi, f"You are being paid {rs(short)} {unit_en} less than this order's rate. " + head_en, short_by=short, **common)
+        if ended:  # enough for an order that has ended says nothing about today
+            return Answer("ended", f"यह आदेश {_hi_date(ended['until'])} को ख़त्म हो गया। नया आदेश आ चुका है, जिसे दिहाड़ी ने अभी पढ़ा नहीं। " + head_hi,
+                          f"This order ended on {_en_date(ended['until'])}. There is a newer one, which Dihadi has not read yet. " + head_en, short_by=short, **common)
         return Answer("meets", "आपकी मज़दूरी इस आदेश की दर से कम नहीं है। " + head_hi, "Your pay is not below this order's rate. " + head_en, short_by=short, **common)

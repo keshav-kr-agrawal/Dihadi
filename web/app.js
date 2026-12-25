@@ -43,13 +43,14 @@
   const facts = a => ({ place: state(D.orders[a.order].state), work: job(a.row.c), due: rs(a.due), per: T[lang][a.kind], from: date(a.row.e), ...(a.status == 'below' && { paid: rs(a.q.paid), paidPer: T[lang][a.q.period], short: rs(a.short) }) });
 
   // A place or kind of work as the order names it, in Hindi where the page is not in English.
-  const named = (order, o) => ['zone', 'scope', 'label'].map(k => o[k]).filter(Boolean).map(x => lang != 'en' && D.orders[order].hi?.[x] || x);
+  const named = (order, o) => ['zone', 'scope', 'label'].map(k => o[k]).filter(Boolean).map(x => D.places.say[D.orders[order].state]?.[x]?.[lang == 'en' ? 'en' : 'hi'] || lang != 'en' && D.orders[order].hi?.[x] || x);
   function show(a, chosen = a.chosen) {
+    if (a.town) chosen = chosen || named(a.order, { zone: a.row.z })[0];
     shown = a; a.chosen = chosen;
     const t = T[lang], u = t[a.q.period], out = $('out'), proof = $('proof');
     document.body.dataset.view = 'answer'; $('askedq').textContent = a.q.text;
     const head = ([big, words], line, extra = '', mid = '') => {
-      out.innerHTML = `<p class="big${words ? ' words' : ''}">${big}</p>${mid}${line ? `<p class="line">${line}</p>` : ''}${extra}`;
+      out.innerHTML = `<p class="big${words ? ' words' : big.split('<')[0].length > 7 ? ' long' : ''}">${big}</p>${mid}${line ? `<p class="line">${line}</p>` : ''}${extra}`;
       spoken = [big.replace('<small>', ' ').replace('</small>', ''), line].filter(Boolean).join(lang == 'en' ? '. ' : '। ');
     };
     proof.innerHTML = '';
@@ -60,6 +61,11 @@
     if (a.status == 'need') {
       const k = a.need[0];
       if (k == 'pay') { head([t.need.pay, 1], t.payLine, `<div class="acts"><button type="button" id="again">${t.fix}</button></div>`); return $('again').onclick = () => { $('asked').click(); $('paid').focus(); }; }
+      if (k == 'sphere') {
+        head([t.sphere, 1], t.sphereLine, `<div class="picks"><button type="button" data-v="${esc(state('Central'))}"><span>${t.central}</span></button><button type="button" data-v="${esc(t.stateRate)}"><span>${t.sphereNo}<small>${esc(state(a.q.state))}</small></span></button></div>`);
+        for (const b of out.querySelectorAll('.picks button')) b.onclick = () => ask(a.q.text + ', ' + b.dataset.v);
+        return;
+      }
       const list = k == 'state' ? (a.q.among.length ? a.q.among : Dihadi.states).map(s => [s == 'Central' ? t.central : state(s), s]) : GRADES.map(c => [cap(job(c)), c, jobsOf(c).slice(0, 3).join(', ')]);
       head([t.need[k], 1], '', `<div class="picks">${list.map(([n, v, eg]) => `<button type="button" data-v="${esc(v)}"><span>${esc(n)}${eg ? `<small>${esc(eg)}</small>` : ''}</span></button>`).join('')}</div>`);
       // The choice is added to the question, so the link, the Back button and the answer all agree.
@@ -73,17 +79,18 @@
         if (c.eq) return `<li class="${c.ok ? '' : 'no'}">${c.ok ? TICK : CROSS}<span>${c.eq}${c.printed ? `<small>${t.prints(c.printed)}</small>` : ''}</span></li>`;
         return `<li class="${c.ok ? '' : 'no'}">${c.ok ? TICK : CROSS}<span><small>${t[(c.ok ? '' : 'no') + (c.link == 'before' ? (c.ok ? 'before' : 'Before') : c.ok ? 'after' : 'After')](c.rate)}</small></span></li>`;
       });
-      const notes = [a.converted != null && t.conv(a.row.n, rs(a.converted)), a.cannotCompare && t.cannot, a.q.maybeCentral && t.maybe, o.pages[a.row.p] && !a.row.b?.[a.kind] && t.unmarked].filter(Boolean);
-      const aged = a.q.on == today && (new Date(today) - new Date(a.row.e)) / 864e5 > 200, rates = a.options && a.options.map(x => x.rate);
-      const heed = [a.chosen && `<p class="for">${esc(a.chosen)}</p>`, (rates || aged && a.status != 'doubtful') && `<div class="heed">${aged && a.status != 'doubtful' ? `<p>${t.aged(date(a.row.e))}</p>` : ''}${rates ? `<p>${t.several(rs(rates.at(-1)), rs(rates[0]))}</p><button type="button" id="mine">${t.mine}</button>` : ''}</div>`].filter(Boolean).join('');
-      const due = a.converted ?? a.due, days = a.row.n || 26, compared = a.status == 'below' || a.status == 'meets';
+      const notes = [a.converted != null && t.conv(a.row.n, rs(a.converted)), a.cannotCompare && t.cannot, o.pages[a.row.p] && !a.row.b?.[a.kind] && t.unmarked].filter(Boolean);
+      const over = a.ended, late = over ? t.ended(date(over.until), date(over.from)) : (new Date(a.q.on) - new Date(a.row.e)) / 864e5 > 200 ? t.aged(date(a.row.e)) : '', extra = a.q.hours && a.q.paid ? t.hours(a.q.hours) : '';
+      const told = a.status == 'doubtful' ? [] : [late, extra].filter(Boolean), rates = a.options && a.options.map(x => x.rate);
+      const heed = [a.chosen && `<p class="for">${esc(a.chosen)}</p>`, (rates || told.length) && `<div class="heed">${told.map(x => `<p>${x}</p>`).join('')}${over && told.length ? `<a href="../data/orders/${over.next}.pdf#page=${over.page}" target="_blank" rel="noopener">${t.newer}</a>` : ''}${rates ? `<p>${t.several(rs(rates.at(-1)), rs(rates[0]))}</p><button type="button" id="mine">${t.mine}</button>` : ''}</div>`].filter(Boolean).join('');
+      const due = a.converted ?? a.due, days = a.q.days || a.row.n || 26, compared = ['below', 'meets', 'ended'].includes(a.status);
       const loss = a.status == 'below' && a.q.period == 'day' ? t.loss(days, rs(a.short * days)) : '';
       const bar = compared ? `<div class="bar" aria-hidden="true"${a.short > 0 ? ` style="--short:${(100 * a.short / due).toFixed(1)}%"><i></i>` : '>'}</div><p class="ends"><span>${t.get} <b>${rs(a.q.paid)}</b></span><span>${t.set} <b>${rs(due)}</b></span></p>` : '';
       const link = location.origin + location.pathname + '#' + encodeURIComponent(a.q.text), talks = canSpeak();
-      const big = { below: () => [rs(a.short) + `<small>${t.short(u)}</small>`], meets: () => [t.meets, 1], rate: () => [rs(a.due) + `<small>${u}</small>`], doubtful: () => [a.two ? t.two : t.odd, 1] }[a.status]();
+      const big = { below: () => [rs(a.short) + `<small>${t.short(u)}</small>`], meets: () => [t.meets, 1], ended: () => [t.old, 1], rate: () => [rs(a.due) + `<small>${u}</small>`], doubtful: () => [a.two ? t.two : t.odd, 1] }[a.status]();
       head(big, a.status != 'doubtful' ? t.line(facts(a)) : !a.two && a.row.right != null ? t.doubt(rs(printed(a)), rs(a.row.right)) : t.unsure, `${heed}${a.q.job ? `<p class="took">${t.jobNote(esc(a.q.job), job(a.q.category))} <button type="button" id="grade">${t.regrade}</button></p>` : ''}<div class="acts">${talks ? `<button type="button" id="speak">${MARKS.speak}${t.speak}</button>` : ''}${a.status == 'doubtful' ? '' : `<a class="send" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t.share(facts(a)) + ' ' + link)}">${MARKS.send}${t.send}</a>`}</div>`, bar + (loss && `<p class="loss">${loss}</p>`));
       if (loss) spoken += ' ' + loss;
-      if (aged && a.status != 'doubtful') spoken += ' ' + t.aged(date(a.row.e));
+      if (told.length) spoken += ' ' + told.join(' ');
       if ($('mine')) $('mine').onclick = () => { show({ status: 'choose', options: a.options, order: a.order, q: a.q }); settle(); };
       const known = a.row.k.every(c => c.ok);
       proof.innerHTML = `<h2>${t.proof}</h2><button type="button" class="scan" id="scan">${lens(a)}${page(a)}<span>${t.whole}</span></button><div class="why">${sums.length ? `<h2>${known ? t.sum : t.sumNo}</h2><ul class="sum">${sums.join('')}</ul>` : `<p class="note">${t.none}</p>`}${notes.length ? `<p class="note">${notes.join(' ')}</p>` : ''}<p class="src">${t.order} ${esc(o.title)}, ${date(o.signed)}. <a href="${esc(o.url)}" target="_blank" rel="noopener">${t.link}</a>. ${t.legal}</p></div>`;

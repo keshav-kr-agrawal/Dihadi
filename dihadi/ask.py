@@ -98,7 +98,9 @@ STATES = {s: "|".join(x for x in (w, CITIES.get(s), DISTRICTS.get(s)) if x) for 
 
 # Work under the central government has its own rates, whatever the state.
 CENTRAL = r"central gov\w*|central sphere|kendra? sarkar\w*|के[ंन्]+द्र सरकार|के[ंन्]+द्रीय|सेंट्रल गवर्नमेंट"
-MAYBE_CENTRAL = r"railways?|airport|major port|dock|mines?|coal ?field|रेलवे|एयरपोर्ट|हवाई अड्ड[\u0900-\u0963]*|बंदरगाह|खदान|कोयला खान"
+MAYBE_CENTRAL = (r"railways?|airport|major port|dock|mines?|coal ?field|collier(?:y|ies)|bsf|crpf|cisf|itbp|army|military|cantonment|cantt|ntpc|bhel|ongc|fci|post office|रेलवे|एयरपोर्ट|हवाई अड्ड[\u0900-\u0963]*|बंदरगाह|खदान|कोयला खान|कोलियरी|"
+                 r"बीएसएफ|सीआरपीएफ|सेना|आर्मी|छावनी|डाकघर")
+STATE_OWN = "state rate|राज्य की दर|রাজ্যের দর|ਸੂਬੇ ਦਾ ਰੇਟ|ରାଜ୍ୟ ଦର|ৰাজ্যৰ দৰ"  # the answer to "state or central?"
 # The annexure to the central orders puts these cities in area A.
 AREA_A = ("ahmedabad|bengaluru|bangalore|delhi|dilli|mumbai|kolkata|hyderabad|kanpur|chennai|nagpur|lucknow|pune|faridabad|ghaziabad|noida|secunderabad|gurgaon|gurugram|"
           "अहमदाबाद|बेंगलुरु|बैंगलोर|दिल्ली|मुंबई|कोलकाता|हैदराबाद|कानपुर|चेन्नई|नागपुर|लखनऊ|पुणे|फरीदाबाद|गाजियाबाद|नोएडा|सिकंदराबाद|गुड़गांव|गुरुग्राम")
@@ -166,12 +168,23 @@ CENTRAL, MAYBE_CENTRAL, AREA_A = _more(CENTRAL, "central"), _more(MAYBE_CENTRAL,
 WORK = [(k, _more(w, k)) for k, w in WORK]
 _MONTHLY, _DAILY, _MONEY = _more(_MONTHLY, "monthly"), _more(_DAILY, "daily"), _more(_MONEY, "money")
 
+_IN = r"\w\u0900-\u0963\u0966-\u0B7F"  # letters and signs of these scripts, but not the full stop between them
+_B0, _E0 = f"(?<![{_IN}])", f"(?![{_IN}])"
 OTHER, _WEAK, _N_DAYS, _N_HOURS, _HUNDRED, _THOUSAND, _AFTER = map(_nfc, (OTHER, _WEAK, _N_DAYS, _N_HOURS, _HUNDRED, _THOUSAND, _AFTER))
+# Money held back is not the pay: "500 a day, 100 is cut for food".
+_CUT = _nfc(r"(?:kat|kaat)(?:e|ta|te|ti|kar|ke|a|wa)?|काट(?:ते|ता|ती|कर|के|ा|े)?|कट(?:ते|ता|ती|कर|के|ा|े|ौती|वा)?|advance|एडवांस|কেটে|কাটে|কাটেন|কাটি|ਕੱਟ(?:ਦੇ|ਦਾ|ਕੇ)?|କାଟ(?:ନ୍ତି|ି|େ)?")
+_CUT_EN = r"cut(?:s|ting)?|deduct(?:s|ed|ing|ion)?"
+_STOP = _nfc(r"मिल|दे(?:ते|ता|ती)|लेकिन|मगर|mil|det[ae]|lekin|\bbut\b|\bget|\bpaid|পাই|ਮਿਲ|ମିଳ")
+CUT_AFTER = f"^[\\d,.]*(?:(?!{_STOP})[^\\d,;।]){{0,32}}?(?:{_B0}(?:{_CUT}){_E0}|{_B0}(?:{_CUT_EN}){_E0}(?!\\s*(?:rs\\.?|₹|of|rupees)?\\s*\\d))"
+CUT_BEFORE = f"{_B0}(?:{_CUT_EN}|advance)(?:\\s+(?:of|out|rs\\.?|rupees|₹))*\\s*₹?$"
+SURE_CUT = _nfc(r"(?:kaa?t|काट)\s*(?:le|ले)|cut|deduct|কেটে নে|ਕੱਟ ਲ|କାଟି ନେ")  # said so plainly that a lone amount beside it is not the pay either
+PART_DAY = _nfc(r"half[ -]day|part[ -]?time|aadha din|आधा दिन|आधे दिन|पार्ट[ -]?टाइम")
+MORE_HOURS = _nfc(r"over ?time|\bot\b|extra|ओवर ?टाइम|एक्स्ट्रा")  # "and two hours of overtime" does not make the day short
+DAYS_WORKED = _nfc(r"(?<!\d)(\d{1,2})[ -]*(?:days?|din|दिन)\s*(?:a|per|in a|in|every|of)?\s*(?:month|mah[ie]+n\w*|महीन[\u0900-\u0963]*)|(?:month|mah[ie]+n\w*|महीन[\u0900-\u0963]*)\s*(?:me|mein|में|के)?\s*(?:sirf|only|just|केवल|सिर्फ|सिर्फ़)?\s*(\d{1,2})[ -]*(?:days?|din|दिन)")
 _HALF, _WHOLE = ({_nfc(k): v for k, v in d.items()} for d in (_HALF, _WHOLE))
 _IN_MONTH = f"(?:{'|'.join(MONTHS.values())})(?:\\s+20\\d\\d)?\\s*(?:{_MONTHLY})"  # "in the month of March" says when, not how the pay is counted
 _DIGITS = str.maketrans("०१२३४५६७८९০১২৩৪৫৬৭৮৯੦੧੨੩੪੫੬੭੮੯୦୧୨୩୪୫୬୭୮୯", "0123456789" * 4, "\u200c\u200d")
-_IN = r"\w\u0900-\u0963\u0966-\u0B7F"  # letters and signs of these scripts, but not the full stop between them
-_B, _E = f"(?<![{_IN}])", f"(?![{_IN}])"
+_B, _E = _B0, _E0
 _E_ = _E
 
 _N = r"\d+(?:\.\d+)?|" + "|".join(sorted(NUMBERS, key=len, reverse=True))
@@ -204,6 +217,8 @@ class Ask:
     maybe_central: str | None = None
     among: list[str] = field(default_factory=list)  # places named, when it is not clear which one the work is in
     unclear_pay: bool = False  # pay was given, but not for a day or a month
+    hours: int | None = None  # a working day said to be longer than usual
+    days: int | None = None  # days worked in a month, when said
 
 
 LABOUR_AT = _nfc(r"(?:khet|site|factory|sadak|road|mill|खेत|साइट|फैक्ट्री|फैक्टरी|सड़क|मिल) (?:me|mein|par|pe|में|पर) ")  # "labour in a field", not "the wage in Delhi"
@@ -222,7 +237,7 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
     if _find(CENTRAL, t):
         a.state, a.among = "Central", []
         a.zone = "Area A" if _find(AREA_A, t) else None
-    elif m := _find(MAYBE_CENTRAL, t):
+    elif (m := _find(MAYBE_CENTRAL, t)) and not _find(STATE_OWN, t):
         a.maybe_central = m[0]
     a.scope = next((s for s, w in WORK if _find(w, t)), None)
     if m := re.search(r"\b(zone|area)[ -]?([a-d])\b", t, re.I):
@@ -240,6 +255,13 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
                 break
     a.on = _when(t, today)
     a.paid, a.period, a.unclear_pay = _pay(t)
+    long = [int(m[1]) for m in re.finditer(_N_HOURS, t, re.I) if 10 <= int(m[1]) <= 20]
+    a.hours = max(long, default=None)
+    if m := re.search(DAYS_WORKED, t, re.I):
+        n = int(m[1] or m[2])
+        a.days = n if 1 < n < 24 else None
+        if a.days and a.paid and a.period == "month":  # a month's pay for fewer days than the order counts
+            a.paid, a.unclear_pay = None, True
     return a
 
 
@@ -297,7 +319,7 @@ def _pay(t: str) -> tuple[float | None, str, bool]:
     s = re.sub(_SINCE, " ", t, flags=re.I)
     s = re.sub(_IN_MONTH, " ", re.sub(r"\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b", " ", s), flags=re.I)
     s = re.sub(f"{_B}({'|'.join(sorted(NUMBERS, key=len, reverse=True))})(?=[ -]*(?:days?|din|दिन))", lambda m: str(NUMBERS[m[1].lower()]), s, flags=re.I)
-    part = False
+    part, s = False, re.sub(DAYS_WORKED, lambda m: " " * len(m[0]) if int(m[1] or m[2]) < 24 else m[0], s, flags=re.I)
 
     def figure(m):
         nonlocal part
@@ -305,6 +327,7 @@ def _pay(t: str) -> tuple[float | None, str, bool]:
         return f"{_value(m):.10g}"
     s = re.sub(_WORDS, figure, s, flags=re.I)
     s = re.sub(_N_HOURS, lambda m: " " * len(m[0]) if int(m[1]) >= 6 else m[0], s, flags=re.I)  # the length of a day's work
+    short = re.search(PART_DAY, s, re.I) or not re.search(MORE_HOURS, s, re.I) and any(int(m[1]) < 6 for m in re.finditer(_N_HOURS, s, re.I))
     seen = lambda w: [m for m in re.finditer(w, s, re.I) if not (m[0][0].isascii() and m[0][0].isalpha() and s[:m.start()][-1:].isascii() and s[:m.start()][-1:].isalpha())]  # noqa: E731
     counted = [(m.start(), m.end(), "day" if int(m[1]) == 1 else "month" if 24 <= int(m[1]) <= 31 else "other") for m in re.finditer(_N_DAYS, s, re.I)]
     units = [*counted, *((m.start(), m.end(), "other") for m in seen(OTHER))]
@@ -314,8 +337,16 @@ def _pay(t: str) -> tuple[float | None, str, bool]:
     kinds, weaker = {u[2] for u in units}, {u[2] for u in weak}
     usual = "month" if "month" in kinds | weaker and "day" not in kinds | weaker else "day"
     nums = [(m.start(), m.end(), float(m[0].replace(",", ""))) for m in re.finditer(r"(?<!\d)(?<!\d\.)\d[\d,]*(?:\.\d+)?", s) if not any(x <= m.start() < y for x, y, _ in counted)]
-    money = [n for n in nums if re.search(r"(₹|rs\.?|रु\.?|रुपए?|inr|ਰੁ\.?|ਰੁਪਏ|টাকা|টকা|ଟଙ୍କା)\s*$", s[max(0, n[0] - 8):n[0]], re.I) or re.match(r"[\d,.]*\s*(/-|₹|" + _MONEY + ")", s[n[0]:], re.I)]
-    pick = money or [n for n in nums if 80 <= n[2] <= 60000 and not 2010 <= n[2] <= 2035]
+    def wage(nums):
+        money = [n for n in nums if re.search(r"(₹|rs\.?|रु\.?|रुपए?|inr|ਰੁ\.?|ਰੁਪਏ|টাকা|টকা|ଟଙ୍କା)\s*$", s[max(0, n[0] - 8):n[0]], re.I) or re.match(r"[\d,.]*\s*(/-|₹|" + _MONEY + ")", s[n[0]:], re.I)]
+        return money or [n for n in nums if 80 <= n[2] <= 60000 and not 2010 <= n[2] <= 2035]
+    pick, kept = wage(nums), [n for n in nums if not re.search(CUT_AFTER, s[n[0]:], re.I) and not re.search(CUT_BEFORE, s[:n[0]], re.I)]
+    if len(kept) < len(nums) and (wage(kept) or re.search(SURE_CUT, s, re.I)):
+        pick = wage(kept)
+        if not pick:
+            return None, usual, True
+    if pick and short:  # the printed rate is for a full day
+        return None, usual, True
     if not pick:  # an amount in words that were not understood is asked for again
         return None, usual, bool(re.search(f"{_B}(?:{_HUNDRED}|{_THOUSAND}|lakh|लाख){_E}", s, re.I)) or bool(nums) and "other" in kinds
     now = re.search(_NOW, s, re.I) if len(pick) > 1 else None

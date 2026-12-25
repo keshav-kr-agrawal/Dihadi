@@ -1,11 +1,11 @@
 # Questions about the later orders, with answers written by hand from the pages. Same form as questions.txt.
 नोएडा में हेल्पर हूँ, 400 रोज़ | below uttar-pradesh_2025-10 423.88 23.88
-Noida me welder, 700 roz | meets uttar-pradesh_2025-10 522.3
+Noida me welder, 700 roz | ended uttar-pradesh_2025-10 522.3
 लखनऊ में चौकीदार को 10000 महीना | below uttar-pradesh_2025-10 11021 1021
 Kanpur unskilled daily rate? | rate uttar-pradesh_2025-10 423.88
 UP me khet ka mazdoor 300 roz | nf
 बिहार में मजदूर को 400 रोज़ मिलते हैं | below bihar_2025-10 428 28
-पटना में राजमिस्त्री को 600 रुपये रोज़ | meets bihar_2025-10 541
+पटना में राजमिस्त्री को 600 रुपये रोज़ | ended bihar_2025-10 541
 Patna helper 10000 per month | below bihar_2025-10 428 1128
 जयपुर में मज़दूर की दिहाड़ी कितनी है | rate rajasthan_2023-01 285
 Rajasthan mason 300 a day | below rajasthan_2023-01 309 9
@@ -14,13 +14,13 @@ Rajasthan mason 300 a day | below rajasthan_2023-01 309 9
 indore me construction site par beldar 420 roz | below madhya-pradesh_2025-10 467 47
 indore me electrician 540 roz | choose madhya-pradesh_2025-10
 MP me kheti ka kaam, mazdoor, 300 roz | nf
-रांची में निर्माण का मज़दूर, 380 रोज़ | below jharkhand_2025-10 456 76
+रांची में निर्माण का मज़दूर, 380 रोज़ | below jharkhand_2025-10 502 122
 Jharkhand construction helper, 480 a day | choose jharkhand_2025-10
-Raipur unskilled worker 400 a day | choose chhattisgarh_2025-10
+Raipur unskilled worker 400 a day | below chhattisgarh_2025-10 430 30
 रायपुर में खेती में मज़दूर 280 रोज़ | below chhattisgarh_2025-10 306 26
-hyderabad me plumber 600 roz | below telangana_2026-06 16500 34.62
-Hyderabad helper 14500 month | choose telangana_2026-06
-Hyderabad mason 21000 a month | meets telangana_2026-06 16500
+hyderabad me plumber 600 roz | below telangana_2026-06 18500 111.54
+Hyderabad helper 14500 month | below telangana_2026-06 16000 1500
+Hyderabad mason 21000 a month | meets telangana_2026-06 18500
 Delhi mason 700 a day in November 2019 | meets delhi_2019-10 689
 main Bihar se hoon, Noida me helper, 420 roz | below uttar-pradesh_2025-10 423.88 3.88
 Bihar me ghar hai, Delhi me kaam, helper 600 roz | below delhi_2025-04 710 110
@@ -30,3 +30,8 @@ Delhi unskilled ₹80 per hour | need pay
 मुंबई में हेल्पर को 600 रोज़ मिलते हैं | nf
 सूरत में मज़दूर को 450 रोज़ | nf
 तिरुवनंतपुरम केरल में मज़दूर को 700 रोज़ | nf
+पटना रेलवे स्टेशन पर सफाई, 430 रोज़ | need sphere
+Patna railway station cleaner, 430 a day, state rate | ended bihar_2025-10 428
+Asansol coal mine loader 500 a day, Central government | choose central_2026-10
+Electrician in Hyderabad 550 daily | below telangana_2026-06 18500 161.54
+Siliguri helper 400 a day | below west-bengal_2026-07 406 6

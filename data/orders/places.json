@@ -1,0 +1,27 @@
+{
+ "about": "What a person took from the orders' other pages. ended: the last day an order answers for, and the newer order that is in this folder but that Patram has not read yet. towns: which area of its state's order a town is in. say: what an area's bare letter means.",
+ "ended": {
+  "uttar-pradesh_2025-10": {"until": "2026-03-31", "next": "uttar-pradesh_2026-10", "from": "2026-10-01", "page": 1},
+  "bihar_2025-10": {"until": "2026-03-31", "next": "bihar_2026-04", "from": "2026-04-01", "page": 2},
+  "madhya-pradesh_2025-10": {"until": "2026-03-31", "next": "madhya-pradesh_2026-10", "from": "2026-10-01", "page": 9},
+  "chhattisgarh_2025-10": {"until": "2026-03-31", "next": "chhattisgarh_2026-04", "from": "2026-04-01", "page": 2},
+  "jharkhand_2025-10": {"until": "2026-09-30", "next": "jharkhand_2026-10", "from": "2026-10-01", "page": 5}
+ },
+ "towns": {
+  "Telangana": {"City with a municipal corporation": "hyderabad|secunderabad|warangal|karimnagar|nizamabad|khammam|ramagundam|हैदराबाद|सिकंदराबाद|वारंगल|करीमनगर|निजामाबाद|खम्मम|হায়দ্রাবাদ|হায়দরাবাদ|হায়দ্ৰাবাদ|ਹੈਦਰਾਬਾਦ|ହାଇଦ୍ରାବାଦ|ହାଇଦରାବାଦ"},
+  "West Bengal": {"Zone A": "kolkata|calcutta|howrah|siliguri|asansol|durgapur|haldia|kharagpur|bardhaman|burdwan|malda|कोलकाता|कलकत्ता|हावड़ा|सिलीगुड़ी|आसनसोल|दुर्गापुर|हल्दिया|खड़गपुर|মালদা|কলকাতা|কলকাতায়|হাওড়া|হাওড়ায়|শিলিগুড়ি|শিলিগুড়িতে|আসানসোল|আসানসোলে|দুর্গাপুর|দুর্গাপুরে|হলদিয়া|হলদিয়ায়|ਕੋਲਕਾਤਾ|କୋଲକାତା|କଲିକତା|কলিকতা"},
+  "Jharkhand": {"Ranchi, Dhanbad": "ranchi|dhanbad|jamshedpur|tatanagar|deoghar|hazaribagh|adityapur|रांची|राँची|धनबाद|जमशेदपुर|टाटानगर|देवघर|हज़ारीबाग|हजारीबाग|आदित्यपुर|রাঁচি|রাঁচিতে|ধানবাদ|ধানবাদে|জামশেদপুর|জামশেদপুরে|ਰਾਂਚੀ|ରାଞ୍ଚି|ৰাঁচি"},
+  "Chhattisgarh": {"Raipur, Durg": "raipur|durg|bhilai|रायपुर|दुर्ग|भिलाई|রায়পুর|ਰਾਏਪੁਰ|ରାୟପୁର", "Bilaspur, Korba": "bilaspur|korba|raigarh|rajnandgaon|jagdalpur|ambikapur|dhamtari|बिलासपुर|कोरबा|रायगढ़|राजनांदगांव|जगदलपुर|अंबिकापुर|धमतरी"}
+ },
+ "say": {
+  "West Bengal": {
+   "Zone A": {"en": "Zone A: city, town or power plant area", "hi": "ज़ोन A: शहर, कस्बा या बिजलीघर का इलाका"},
+   "Zone B": {"en": "Zone B: rest of West Bengal", "hi": "ज़ोन B: पश्चिम बंगाल का बाकी इलाका"}
+  },
+  "Central": {
+   "Area A": {"en": "Area A: the largest cities", "hi": "क्षेत्र A: सबसे बड़े शहर"},
+   "Area B": {"en": "Area B: the other cities on the order's list", "hi": "क्षेत्र B: आदेश की सूची के बाकी शहर"},
+   "Area C": {"en": "Area C: everywhere else", "hi": "क्षेत्र C: बाकी सब जगह"}
+  }
+ }
+}

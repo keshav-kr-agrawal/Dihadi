@@ -82,11 +82,11 @@ def main():
         k = want.split()[0]
         total[k] += 1
         right[k] += ok
-        invented += k == "nf" and status in ("below", "meets", "rate")
-        wrong_rate += not ok and k != "nf" and status in ("below", "meets", "rate")
+        invented += k == "nf" and status in ("below", "meets", "ended", "rate")
+        wrong_rate += not ok and k != "nf" and status in ("below", "meets", "ended", "rate")
         if not ok:
             bad.append(dict(question=q, expected=want.strip(), got=got))
-    names = dict(below="paid less than the order", meets="paid enough", rate="asks for the rate", choose="must ask which rate", need="must ask for what is missing", nf="not covered")
+    names = dict(below="paid less than the order", meets="paid enough", ended="paid enough on an order that has ended", rate="asks for the rate", choose="must ask which rate", need="must ask for what is missing", nf="not covered")
     for k in total:
         print(f"{names[k]:30} {right[k]:3} of {total[k]:3}")
     print(f"\nAll {len(qs)} questions: {sum(right.values())} right. Rates invented for places not covered: {invented}. Wrong rates shown: {wrong_rate}.")
