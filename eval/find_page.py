@@ -81,6 +81,11 @@ def right(said: str, gold) -> bool:
     return Counter(map(plain, said.strip().split("||"))) == Counter(map(plain, map(str, gold)))
 
 
+def once(said: str) -> str:
+    """The same answer given twice, "0.3 || 0.3", counted once."""
+    return "||".join(dict.fromkeys(x.strip() for x in said.split("||")))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
@@ -149,8 +154,10 @@ def main():
             ok = {i: right(said.get((page(i), i), ""), questions[i][2]) for i in some}
             both = sum(ok[i] and page(i) == questions[i][0] for i in some)
             cells = [f"{100 * sum(ok[i] for i in w) / len(w):.1f}%" for w in (some, *([i for i in some if questions[i][3] in k] for k in kinds.values()))]
-            out["answers, " + name] = dict(right=sum(ok.values()), right_and_cited=both, n=len(some))
-            print(f"  {name:48}" + "".join(f"{c:>24}" for c in cells) + f"   right, with the right page cited: {both}")
+            again = sum(right(once(said.get((page(i), i), "")), questions[i][2]) for i in some)
+            out["answers, " + name] = dict(right=sum(ok.values()), right_and_cited=both, right_repeats_once=again, n=len(some))
+            print(f"  {name:48}" + "".join(f"{c:>24}" for c in cells) + f"   right, with the right page cited: {both}; repeats counted once: {100 * again / len(some):.1f}%")
+        print("  Our prompt offered || for several answers, and Patram often gave one answer twice. Counting repeats once was added after seeing the answers.")
     (ROOT / "results").mkdir(exist_ok=True)
     if out:
         (ROOT / "results/find_page.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

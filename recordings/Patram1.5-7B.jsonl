@@ -4964,3 +4964,893 @@
 {"key": "4c029eb198731877cf9e4355", "tag": "find_page answer", "text": "Shareholder distributions - dividends || Total employee expenditure", "tokens_in": 2890, "tokens_out": 10, "seconds": 3.475, "setup": "vllm 0.30.0, float16, 2x T4"}
 {"key": "ec752aef7430d208f930c849", "tag": "find_page answer", "text": "365.5 || 370.1", "tokens_in": 2887, "tokens_out": 9, "seconds": 3.475, "setup": "vllm 0.30.0, float16, 2x T4"}
 {"key": "1c4162771f9d064246f25563", "tag": "find_page answer", "text": "346,445||374,555", "tokens_in": 2890, "tokens_out": 8, "seconds": 3.475, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e0c349734042003c8f1576f6", "tag": "find_page answer", "text": "$33,206 || $33,862", "tokens_in": 2890, "tokens_out": 10, "seconds": 3.798, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "286658fb54f8d1558fb982ca", "tag": "find_page answer", "text": "8.1%", "tokens_in": 2891, "tokens_out": 5, "seconds": 3.798, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0c98117634ce6d43d3ea015d", "tag": "find_page answer", "text": "Not answerable", "tokens_in": 2891, "tokens_out": 4, "seconds": 3.798, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "991a1ffa19d815ce1773d739", "tag": "find_page answer", "text": "5.3%", "tokens_in": 2885, "tokens_out": 5, "seconds": 3.798, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9771a250b5180bd0a63d0988", "tag": "find_page answer", "text": "114 || 108", "tokens_in": 2888, "tokens_out": 5, "seconds": 3.798, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3b70a58ac9500a903139ccfa", "tag": "find_page answer", "text": "4,195||4,779", "tokens_in": 2894, "tokens_out": 8, "seconds": 3.798, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c1d70f738761df11a5d2771e", "tag": "find_page answer", "text": "30 to 60-day terms", "tokens_in": 2882, "tokens_out": 7, "seconds": 3.798, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "efdb7669d8809f43866107e8", "tag": "find_page answer", "text": "when amounts fall due", "tokens_in": 2863, "tokens_out": 5, "seconds": 3.798, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6435af13cc2dbe69eb613151", "tag": "find_page answer", "text": "1398||1398", "tokens_in": 2871, "tokens_out": 6, "seconds": 4.252, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "88b8c6d3eb634cf001c3c250", "tag": "find_page answer", "text": "by giving effect to all potential shares of common stock, stock options, restricted stock units, ESPP, and convertible senior notes, to the extent dilutive.||by giving effect to all potential shares of common stock, stock options, restricted stock units, ESPP, and convertible senior notes, to the extent dilutive.", "tokens_in": 2881, "tokens_out": 66, "seconds": 4.252, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0737fb86f877db62b2384b68", "tag": "find_page answer", "text": "using the treasury stock method, for dilutive stock options, restricted stock units, and convertible notes", "tokens_in": 2881, "tokens_out": 20, "seconds": 4.252, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "17a3cb583081a2a6a1bca2d1", "tag": "find_page answer", "text": "132", "tokens_in": 2886, "tokens_out": 2, "seconds": 4.252, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4c0985bb8cc32b0de785ca3a", "tag": "find_page answer", "text": "-198% || -198%", "tokens_in": 2895, "tokens_out": 8, "seconds": 4.252, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "48ba9bde0cdef264ae97af84", "tag": "find_page answer", "text": "119.5%", "tokens_in": 2895, "tokens_out": 5, "seconds": 4.252, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "97a923e27d0386ae766a469c", "tag": "find_page answer", "text": "4,650,000 shares", "tokens_in": 2883, "tokens_out": 7, "seconds": 4.252, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "835bb836960d179312afc47c", "tag": "find_page answer", "text": "12.45 || 12.45 || 12.45", "tokens_in": 2886, "tokens_out": 14, "seconds": 4.252, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6c4435085d955143af9bd230", "tag": "find_page answer", "text": "our share of equity in Egyptian Company for Gas Services S.A.E (\"ECGS\") and Avenir LNG Limited (\"Avenir\")", "tokens_in": 2883, "tokens_out": 27, "seconds": 3.561, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "328b43ae32d05325d8d46811", "tag": "find_page answer", "text": "32.0% || 31.8%", "tokens_in": 2892, "tokens_out": 11, "seconds": 3.561, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1ffa103d97278f0c71fb4bf2", "tag": "find_page answer", "text": "32.0% || 32.0%", "tokens_in": 2892, "tokens_out": 11, "seconds": 3.561, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "95b133585297fb632448d470", "tag": "find_page answer", "text": "100%", "tokens_in": 2885, "tokens_out": 3, "seconds": 3.561, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "638e9f4723dc1c5cded81328", "tag": "find_page answer", "text": "100%", "tokens_in": 2885, "tokens_out": 3, "seconds": 3.561, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0e505e67fcaf39923f123232", "tag": "find_page answer", "text": "cash on hand, demand deposits and short-term investments with original maturities of three months or less", "tokens_in": 2881, "tokens_out": 21, "seconds": 3.561, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "082136b41f9e08a011dbab0f", "tag": "find_page answer", "text": "Cash and cash equivalents held in U.S. dollars || Cash and cash equivalents held in foreign currencies", "tokens_in": 2881, "tokens_out": 20, "seconds": 3.561, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "53901d11a36aa29899a5c2ed", "tag": "find_page answer", "text": "None", "tokens_in": 2879, "tokens_out": 2, "seconds": 3.561, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c23b21a1329755f17b81e39d", "tag": "find_page answer", "text": "5", "tokens_in": 2879, "tokens_out": 2, "seconds": 4.653, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "935f5bd1befeccb4ccdb162e", "tag": "find_page answer", "text": "2", "tokens_in": 2886, "tokens_out": 2, "seconds": 4.653, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "154e40e5c12ec54fba182194", "tag": "find_page answer", "text": "2", "tokens_in": 2886, "tokens_out": 2, "seconds": 4.653, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "11b8f0c29828459a70cfc3e1", "tag": "find_page answer", "text": "6.3% || 6.3%", "tokens_in": 2897, "tokens_out": 11, "seconds": 4.653, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1d6b43ea638f78e688a8c3c5", "tag": "find_page answer", "text": "$ 999 || $ 708", "tokens_in": 2892, "tokens_out": 8, "seconds": 4.653, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1493563e5076e252dfb0752d", "tag": "find_page answer", "text": "2,529||2,529", "tokens_in": 2892, "tokens_out": 8, "seconds": 4.653, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e0f4dc41b92cbebaafd9cd99", "tag": "find_page answer", "text": "157,133", "tokens_in": 2865, "tokens_out": 4, "seconds": 4.653, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b38b779423a1bbc1bedb99b2", "tag": "find_page answer", "text": "$559,050", "tokens_in": 2884, "tokens_out": 5, "seconds": 4.653, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ba1e9a50fa3f36812e0d4122", "tag": "find_page answer", "text": "2019", "tokens_in": 2887, "tokens_out": 3, "seconds": 3.627, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6841d2cf93bcd52b75488d1e", "tag": "find_page answer", "text": "2018", "tokens_in": 2868, "tokens_out": 3, "seconds": 3.627, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c82e9ae0e9d87d261e10b710", "tag": "find_page answer", "text": "172,880", "tokens_in": 2870, "tokens_out": 4, "seconds": 3.627, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b369c3ab6d1f53d2aa31048d", "tag": "find_page answer", "text": "-1,000,000||-1,000,000", "tokens_in": 2889, "tokens_out": 14, "seconds": 3.627, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "72663d3881eeeab5e3d692ac", "tag": "find_page answer", "text": "performance and length of service", "tokens_in": 2882, "tokens_out": 6, "seconds": 3.627, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f4a97a2e0daf8a06686b6f0f", "tag": "find_page answer", "text": "employer's commitments || indirect commitments || voluntary pension benefits || post-employment benefit plans", "tokens_in": 2884, "tokens_out": 17, "seconds": 3.627, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e007e03849a40671d6d762c9", "tag": "find_page answer", "text": "70", "tokens_in": 2898, "tokens_out": 2, "seconds": 3.627, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a6b1f1829fea498965405d0f", "tag": "find_page answer", "text": "20.0%", "tokens_in": 2899, "tokens_out": 5, "seconds": 3.627, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9d265d21f7e59a9a49317b6b", "tag": "find_page answer", "text": "59.5m || 170m", "tokens_in": 2868, "tokens_out": 9, "seconds": 4.126, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e3274c0493c28e3327d16e41", "tag": "find_page answer", "text": "105,677,937 || 39,712,882", "tokens_in": 2869, "tokens_out": 13, "seconds": 4.126, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c578b85084d3805eba78f357", "tag": "find_page answer", "text": "83,692", "tokens_in": 2866, "tokens_out": 4, "seconds": 4.126, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5941824ddaa9808101b40703", "tag": "find_page answer", "text": "126,058 || 126,058", "tokens_in": 2885, "tokens_out": 9, "seconds": 4.126, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "51246d7512de7198cf15347f", "tag": "find_page answer", "text": "23,030||25,745", "tokens_in": 2885, "tokens_out": 8, "seconds": 4.126, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ed5960a16fc7480632f462e8", "tag": "find_page answer", "text": "4,293", "tokens_in": 2885, "tokens_out": 4, "seconds": 4.126, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2e485a11e3be4358c2b99039", "tag": "find_page answer", "text": "25,745", "tokens_in": 2885, "tokens_out": 4, "seconds": 4.126, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b04a35b9b0e3b26b0a44e64a", "tag": "find_page answer", "text": "-", "tokens_in": 2885, "tokens_out": 2, "seconds": 4.126, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cdcae5d0b7d92739ee2367e3", "tag": "find_page answer", "text": "9,064", "tokens_in": 2887, "tokens_out": 4, "seconds": 4.232, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3d03a66559c15846778f53b2", "tag": "find_page answer", "text": "407||4,766", "tokens_in": 2887, "tokens_out": 6, "seconds": 4.232, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "130d9908b3b88a4b5aeaf0c1", "tag": "find_page answer", "text": "392.5 || 4,421.8 || 4,029.3", "tokens_in": 2891, "tokens_out": 18, "seconds": 4.232, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bf9b455514609ce24d692853", "tag": "find_page answer", "text": "-1,211||-1,211", "tokens_in": 2891, "tokens_out": 10, "seconds": 4.232, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9447f1faf63c334457cc5cbe", "tag": "find_page answer", "text": "1,958.1", "tokens_in": 2897, "tokens_out": 6, "seconds": 4.232, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8553706958f815ddad7bcb6b", "tag": "find_page answer", "text": "$ 1,031 million || $ 1,031 million", "tokens_in": 2889, "tokens_out": 14, "seconds": 4.232, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f78c17bd321290d257855a26", "tag": "find_page answer", "text": "$2.1 million || $0.6 million", "tokens_in": 2889, "tokens_out": 12, "seconds": 4.232, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5c8ecded89514400c4ce1a5f", "tag": "find_page answer", "text": "historical return experience and estimates of future long-term performance with consideration to the expected investment mix of the plan.", "tokens_in": 2892, "tokens_out": 23, "seconds": 4.232, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c38628c9fd71bff4f3c6921b", "tag": "find_page answer", "text": "0.6%", "tokens_in": 2895, "tokens_out": 5, "seconds": 3.401, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d34bc7d4625d22bc30bed28b", "tag": "find_page answer", "text": "1,579||1,529", "tokens_in": 2889, "tokens_out": 8, "seconds": 3.401, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e0e78dfc3d5875999b9a31a4", "tag": "find_page answer", "text": "$0.3 million", "tokens_in": 2889, "tokens_out": 6, "seconds": 3.401, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6dcb220d943f96d133d7b851", "tag": "find_page answer", "text": "6.4 || 6.4", "tokens_in": 2889, "tokens_out": 9, "seconds": 3.401, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0cec25ca4f161c43386b1484", "tag": "find_page answer", "text": "Not enough information", "tokens_in": 2889, "tokens_out": 4, "seconds": 3.401, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "34fddfeafa80c1fa186fe0f5", "tag": "find_page answer", "text": "262,799.5", "tokens_in": 2888, "tokens_out": 6, "seconds": 3.401, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d30037284f822882e207f042", "tag": "find_page answer", "text": "45.1%", "tokens_in": 2890, "tokens_out": 5, "seconds": 3.401, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "24cf1e4502338e5bb94945cb", "tag": "find_page answer", "text": "2019", "tokens_in": 2892, "tokens_out": 3, "seconds": 3.401, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6d8c37f47f39253f86ed0a10", "tag": "find_page answer", "text": "SmartRG and Sumitomo acquisitions", "tokens_in": 2882, "tokens_out": 8, "seconds": 3.712, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9fa38776630fd70d423449b8", "tag": "find_page answer", "text": "the note extinguishment with TV Azteca, S.A. de C.V. in 2018.", "tokens_in": 2882, "tokens_out": 23, "seconds": 3.712, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6bedde90d3afd3a9f652656e", "tag": "find_page answer", "text": "352||352", "tokens_in": 2883, "tokens_out": 4, "seconds": 3.712, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e497bbc5aea79011a9b4cd3e", "tag": "find_page answer", "text": "712.1 || 712.1", "tokens_in": 2883, "tokens_out": 9, "seconds": 3.712, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "69bce33d695783a25c9169dd", "tag": "find_page answer", "text": "43.1%", "tokens_in": 2902, "tokens_out": 5, "seconds": 3.712, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "51d4c00433835a51195cc9fd", "tag": "find_page answer", "text": "not answerable", "tokens_in": 2894, "tokens_out": 4, "seconds": 3.712, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fe2be96d151f4eade1bef963", "tag": "find_page answer", "text": "0.83 || 0.09", "tokens_in": 2894, "tokens_out": 9, "seconds": 3.712, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2eb8c37540109330010d0926", "tag": "find_page answer", "text": "66.7", "tokens_in": 2886, "tokens_out": 4, "seconds": 3.712, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "765d05f00303fae8466d9ffa", "tag": "find_page answer", "text": "Not answerable", "tokens_in": 2886, "tokens_out": 4, "seconds": 4.212, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "02d558160a52c28b13a14264", "tag": "find_page answer", "text": "(8.0)", "tokens_in": 2887, "tokens_out": 6, "seconds": 4.212, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ddc362edec6babbd7f53c2c7", "tag": "find_page answer", "text": "(11,526)", "tokens_in": 2887, "tokens_out": 6, "seconds": 4.212, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "817eecfe0b9b7f43f3b37576", "tag": "find_page answer", "text": "personnel-related costs||personnel-related costs", "tokens_in": 2882, "tokens_out": 10, "seconds": 4.212, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0f345a711cf454bf9a25aaee", "tag": "find_page answer", "text": "Wages and salaries, Social security expenses, expenses for post-employment benefits and related employee benefits, thereof for post-employment benefits", "tokens_in": 2882, "tokens_out": 27, "seconds": 4.212, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "601500d03a427486e14e0667", "tag": "find_page answer", "text": "$2.6 million || $2.8 million", "tokens_in": 2893, "tokens_out": 12, "seconds": 4.212, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3fb9c362ec0fe8efbd918700", "tag": "find_page answer", "text": "91", "tokens_in": 2893, "tokens_out": 2, "seconds": 4.212, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a521fcb03af281d682bca3dd", "tag": "find_page answer", "text": "-0.5%", "tokens_in": 2894, "tokens_out": 6, "seconds": 4.212, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ae2dae1eb7720496be0325e4", "tag": "find_page answer", "text": "2.5%", "tokens_in": 2894, "tokens_out": 5, "seconds": 3.706, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a26c5e82f366ed248452f3d3", "tag": "find_page answer", "text": "$77,147 million || $79,591 million", "tokens_in": 2878, "tokens_out": 12, "seconds": 3.706, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "35f61ec309e857cf5aa9b4b7", "tag": "find_page answer", "text": "$530,061 || $9,186", "tokens_in": 2878, "tokens_out": 10, "seconds": 3.706, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b956ee1ed9f418354a7c07df", "tag": "find_page answer", "text": "(4.0) || (4.0)", "tokens_in": 2894, "tokens_out": 12, "seconds": 3.706, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d7f0c5cabe3e335550777d9f", "tag": "find_page answer", "text": "(1,452)", "tokens_in": 2894, "tokens_out": 6, "seconds": 3.706, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "90ac501be0b39911d0f913fd", "tag": "find_page answer", "text": "modified retrospective method", "tokens_in": 2889, "tokens_out": 4, "seconds": 3.706, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "348e252a7c45e34e20a5991d", "tag": "find_page answer", "text": "$0.5 million", "tokens_in": 2890, "tokens_out": 6, "seconds": 3.706, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c23b1425a19a1fa500e72bc0", "tag": "find_page answer", "text": "1,568.6 || 690.5", "tokens_in": 2896, "tokens_out": 11, "seconds": 3.706, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e439b403a08a208a874281b5", "tag": "find_page answer", "text": "17.4%", "tokens_in": 2890, "tokens_out": 5, "seconds": 2.178, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "97187fa66e4871250c383423", "tag": "find_page answer", "text": "The page does not show it.", "tokens_in": 2893, "tokens_out": 8, "seconds": 2.178, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d20cc2332da2bec87f8e0c54", "tag": "find_page answer", "text": "2.3", "tokens_in": 2893, "tokens_out": 4, "seconds": 2.178, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e579d6b9a2b9196a68913d1b", "tag": "find_page answer", "text": "primary components of the deferred tax assets and liabilities", "tokens_in": 2877, "tokens_out": 10, "seconds": 2.178, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c84ca0b16a62fbf4e90b3f90", "tag": "find_page answer", "text": "revenue by major source for the year ended December 31, 2019", "tokens_in": 2877, "tokens_out": 17, "seconds": 2.178, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "73be19beb9c07d06fb8a0ba1", "tag": "find_page answer", "text": "2019||2018", "tokens_in": 2881, "tokens_out": 6, "seconds": 2.178, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e12d484c439448f6defe4ca4", "tag": "find_page answer", "text": "2018 || 2017", "tokens_in": 2881, "tokens_out": 7, "seconds": 2.178, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c0987d70d94e169d3086ee4e", "tag": "find_page answer", "text": "investments made to upgrade our wireless network", "tokens_in": 2882, "tokens_out": 9, "seconds": 2.178, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "95579262b376ba5df2c0abaf", "tag": "find_page answer", "text": "lower purchases of customer premise equipment and lower investments related to the initial launch of Ignite TV", "tokens_in": 2885, "tokens_out": 19, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9c97a83940fbcbeac32d4a73", "tag": "find_page answer", "text": "1", "tokens_in": 2893, "tokens_out": 2, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0ec524f807fc32f3355fd589", "tag": "find_page answer", "text": "4.8%", "tokens_in": 2893, "tokens_out": 5, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bd9199a57048124b27ac53e6", "tag": "find_page answer", "text": "out-of-the-money and thus anti-dilutive", "tokens_in": 2873, "tokens_out": 11, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5a8028429b6829e23a41d174", "tag": "find_page answer", "text": "RSU share options", "tokens_in": 2860, "tokens_out": 5, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ee9c1cadc228e3d0ab8b91c3", "tag": "find_page answer", "text": "Revenue", "tokens_in": 2879, "tokens_out": 2, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "84b2d7e31c86f62b7f000a4e", "tag": "find_page answer", "text": "2018", "tokens_in": 2864, "tokens_out": 3, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "adaa0e0b71aea6cee552637e", "tag": "find_page answer", "text": "2019", "tokens_in": 2864, "tokens_out": 3, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "90d76936b694ebe19b5c8fb7", "tag": "find_page answer", "text": "131 || 995", "tokens_in": 2890, "tokens_out": 5, "seconds": 3.207, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ad69713c4d835cb21a72efa9", "tag": "find_page answer", "text": "$5.1 million || $5.1 million", "tokens_in": 2890, "tokens_out": 12, "seconds": 3.207, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e4e9b502b8207bd1e8197dcc", "tag": "find_page answer", "text": "93,596||93,596", "tokens_in": 2890, "tokens_out": 8, "seconds": 3.207, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8abf0e75ec30ba5a98bb0fee", "tag": "find_page answer", "text": "995||995", "tokens_in": 2890, "tokens_out": 4, "seconds": 3.207, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "67e037feb3a34d86c1626c35", "tag": "find_page answer", "text": "$5.0 million || $2.9 million", "tokens_in": 2890, "tokens_out": 12, "seconds": 3.207, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ca5cd85953970a0bf148c087", "tag": "find_page answer", "text": "the acquisition of Thermocox", "tokens_in": 2880, "tokens_out": 7, "seconds": 3.207, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e647a95a901fe6f9f96d85f6", "tag": "find_page answer", "text": "Annual Incentive Plan||Performance Share Plan", "tokens_in": 2881, "tokens_out": 10, "seconds": 3.207, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ecbb1956652f10579ce6b243", "tag": "find_page answer", "text": "11.4 || 11.4", "tokens_in": 2895, "tokens_out": 9, "seconds": 3.207, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c7e6bab675209a429d69ddcd", "tag": "find_page answer", "text": "1.01", "tokens_in": 2895, "tokens_out": 4, "seconds": 4.122, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "72233a5cbbfbc8c267fe0bba", "tag": "find_page answer", "text": "90 || 80", "tokens_in": 2895, "tokens_out": 5, "seconds": 4.122, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "163e18df7fed17ea3f86d2c9", "tag": "find_page answer", "text": "14,766 || 10,875", "tokens_in": 2890, "tokens_out": 9, "seconds": 4.122, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "14999d0cb5e3b972dfd2f7ea", "tag": "find_page answer", "text": "Gregory S. Clark", "tokens_in": 2883, "tokens_out": 6, "seconds": 4.122, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "591f7f7b78fb15163cc6344c", "tag": "find_page answer", "text": "1,000,000||1,000,000", "tokens_in": 2881, "tokens_out": 12, "seconds": 4.122, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8f3d6a5df141399810ee6d6e", "tag": "find_page answer", "text": "1,000,000", "tokens_in": 2881, "tokens_out": 6, "seconds": 4.122, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "864c555a7cbad6f9c322bbeb", "tag": "find_page answer", "text": "2,550,000", "tokens_in": 2880, "tokens_out": 6, "seconds": 4.122, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a7da3cf90453dd45140c9140", "tag": "find_page answer", "text": "2,550,000", "tokens_in": 2880, "tokens_out": 6, "seconds": 4.122, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e8f81ca5476ac710f276faf2", "tag": "find_page answer", "text": "550,000", "tokens_in": 2880, "tokens_out": 4, "seconds": 3.668, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "42867b12bbc604f6e5ffa9cc", "tag": "find_page answer", "text": "500,000", "tokens_in": 2880, "tokens_out": 4, "seconds": 3.668, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1965bd06091bd96a109352a6", "tag": "find_page answer", "text": "None", "tokens_in": 2896, "tokens_out": 2, "seconds": 3.668, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e42a12665579214aaf9d609c", "tag": "find_page answer", "text": "$0.1 million || $0.1 million", "tokens_in": 2896, "tokens_out": 12, "seconds": 3.668, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e002902bf8a84af6a7b1b516", "tag": "find_page answer", "text": "$ 1,000,000 || $ 1,000,000", "tokens_in": 2896, "tokens_out": 16, "seconds": 3.668, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3921d6005048d61dfb8bed2e", "tag": "find_page answer", "text": "Not stated", "tokens_in": 2882, "tokens_out": 3, "seconds": 3.668, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2e08fb968158a66b6ce93bbd", "tag": "find_page answer", "text": "701,356||517,975", "tokens_in": 2882, "tokens_out": 8, "seconds": 3.668, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5d6ba81a82017d79e2ef185e", "tag": "find_page answer", "text": "$32,060", "tokens_in": 2886, "tokens_out": 5, "seconds": 3.668, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ca16ed3698685f166ec32947", "tag": "find_page answer", "text": "36,836||104,001||3,742", "tokens_in": 2886, "tokens_out": 12, "seconds": 4.765, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "aacceb96dc33b3e5310178b3", "tag": "find_page answer", "text": "(49.7+129.6)/2", "tokens_in": 2887, "tokens_out": 11, "seconds": 4.765, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "92d3fe9306031037e2c022c0", "tag": "find_page answer", "text": "44,069 || 45,040 || 40,003", "tokens_in": 2887, "tokens_out": 14, "seconds": 4.765, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8efb57574b2b9112d35f893f", "tag": "find_page answer", "text": "-344", "tokens_in": 2888, "tokens_out": 3, "seconds": 4.765, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3a17018397163a3ed5e12355", "tag": "find_page answer", "text": "-1,326||-1,219", "tokens_in": 2888, "tokens_out": 10, "seconds": 4.765, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1fb8f9f2dcd424c00263456a", "tag": "find_page answer", "text": "908,192||908,192", "tokens_in": 2891, "tokens_out": 8, "seconds": 4.765, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "16abfa13a94e7d3d910d1b7a", "tag": "find_page answer", "text": "1,000,000||1,000,000", "tokens_in": 2891, "tokens_out": 12, "seconds": 4.765, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "072dda9b4d713a1cb570fa2d", "tag": "find_page answer", "text": "32.0% || 31.8%", "tokens_in": 2884, "tokens_out": 11, "seconds": 4.765, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "16c99bfe29e355417418ecc0", "tag": "find_page answer", "text": "1.0 million || 1.0 million", "tokens_in": 2888, "tokens_out": 11, "seconds": 3.819, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "30d22b45aa111abc8bb884cc", "tag": "find_page answer", "text": "2019", "tokens_in": 2884, "tokens_out": 3, "seconds": 3.819, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "008751e9fb8fb544a9a10fae", "tag": "find_page answer", "text": "2018", "tokens_in": 2884, "tokens_out": 3, "seconds": 3.819, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5698513146de0c20e1409981", "tag": "find_page answer", "text": "15.0%", "tokens_in": 2885, "tokens_out": 5, "seconds": 3.819, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "df7a8ffbf2855585a72e848f", "tag": "find_page answer", "text": "not stated", "tokens_in": 2885, "tokens_out": 3, "seconds": 3.819, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2b5ce9e3f2bafcc877488bb6", "tag": "find_page answer", "text": "(20,597)", "tokens_in": 2883, "tokens_out": 6, "seconds": 3.819, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7efbd9f07694c5458c8bcd97", "tag": "find_page answer", "text": "$ 1,703", "tokens_in": 2889, "tokens_out": 6, "seconds": 3.819, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "03bfbd14e564b4a0ed2a676e", "tag": "find_page answer", "text": "2019 || 2018", "tokens_in": 2886, "tokens_out": 7, "seconds": 3.819, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "792bd68cbff3375d2a439fbd", "tag": "find_page answer", "text": "July 27, 2019 || July 28, 2018 || July 29, 2017", "tokens_in": 2886, "tokens_out": 24, "seconds": 3.563, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b700c87cc6027dc2a3a6d5ce", "tag": "find_page answer", "text": "1,280||2,459", "tokens_in": 2887, "tokens_out": 8, "seconds": 3.563, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0d7dac39acc752188bec80c6", "tag": "find_page answer", "text": "$1,200,000 || $1,200,000", "tokens_in": 2887, "tokens_out": 14, "seconds": 3.563, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d59d3fd18b736345a6aa4322", "tag": "find_page answer", "text": "6,444||4,802", "tokens_in": 2888, "tokens_out": 8, "seconds": 3.563, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "19645eb9dccb7894ae4de994", "tag": "find_page answer", "text": "4,452 || 4,452", "tokens_in": 2888, "tokens_out": 9, "seconds": 3.563, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "63a25d2222993f1ab44fb8d2", "tag": "find_page answer", "text": "compensation information for our non-employee directors for fiscal year 2019", "tokens_in": 2877, "tokens_out": 16, "seconds": 3.563, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "358f5ec1d0a1657f6d18cb7b", "tag": "find_page answer", "text": "255,987||231,987", "tokens_in": 2892, "tokens_out": 8, "seconds": 3.563, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ecb75732b8f420c666db05ec", "tag": "find_page answer", "text": "Not answerable from this page.", "tokens_in": 2902, "tokens_out": 8, "seconds": 3.563, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b79eeead5845e7acdaac3431", "tag": "find_page answer", "text": "142,470,713.5", "tokens_in": 2902, "tokens_out": 8, "seconds": 3.46, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "16f908aeb0bbc89f7b8cadbc", "tag": "find_page answer", "text": "597,961||660,925||", "tokens_in": 2896, "tokens_out": 9, "seconds": 3.46, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "51476dc23f0c819e398e54d8", "tag": "find_page answer", "text": "Not answerable from this page.", "tokens_in": 2896, "tokens_out": 8, "seconds": 3.46, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8bfb133f0d3890c12421d2f3", "tag": "find_page answer", "text": "Not stated on this page.", "tokens_in": 2884, "tokens_out": 7, "seconds": 3.46, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "828384eedf0385069f78c60a", "tag": "find_page answer", "text": "(0.07)", "tokens_in": 2884, "tokens_out": 6, "seconds": 3.46, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "23fc8b0eff7ff030d82f8cde", "tag": "find_page answer", "text": "(0.64)", "tokens_in": 2884, "tokens_out": 6, "seconds": 3.46, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "57b0102b853ebe3ab8b71f05", "tag": "find_page answer", "text": "2019 and 2018", "tokens_in": 2885, "tokens_out": 7, "seconds": 3.46, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d0babda9b4e355cc46f90661", "tag": "find_page answer", "text": "2019||2018||2017", "tokens_in": 2885, "tokens_out": 9, "seconds": 3.46, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3b53507b20833a376fefd4a4", "tag": "find_page answer", "text": "price concessions and stock rotation rights", "tokens_in": 2878, "tokens_out": 7, "seconds": 4.068, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "03aa2c832905a4930e9dd0e1", "tag": "find_page answer", "text": "29,027 ||", "tokens_in": 2888, "tokens_out": 5, "seconds": 4.068, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1c67b3c151888bfa35864624", "tag": "find_page answer", "text": "19.4", "tokens_in": 2888, "tokens_out": 4, "seconds": 4.068, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d40ec9c039bf4392c2860064", "tag": "find_page answer", "text": "3,711||4,801", "tokens_in": 2890, "tokens_out": 8, "seconds": 4.068, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "29d049e139e4930e9f97e56f", "tag": "find_page answer", "text": "$44.1 million || $1.2 million", "tokens_in": 2887, "tokens_out": 12, "seconds": 4.068, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8c8ef851c980de07d68c022c", "tag": "find_page answer", "text": "-1.5% || 1.1%", "tokens_in": 2899, "tokens_out": 12, "seconds": 4.068, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9e66be091b3af0a1de515661", "tag": "find_page answer", "text": "36.67%", "tokens_in": 2899, "tokens_out": 5, "seconds": 4.068, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1134c7544567a4223f33f4e1", "tag": "find_page answer", "text": "67,994||29,700", "tokens_in": 2888, "tokens_out": 8, "seconds": 4.068, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "746c5418d18370735454051e", "tag": "find_page answer", "text": "$559,050||$702,573", "tokens_in": 2888, "tokens_out": 10, "seconds": 4.246, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8d3395f5af43197dcb331d45", "tag": "find_page answer", "text": "2019||2018", "tokens_in": 2900, "tokens_out": 6, "seconds": 4.246, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2115e2d09e28a9a68ff4573d", "tag": "find_page answer", "text": "2019, 2018 || 2019, 2018", "tokens_in": 2900, "tokens_out": 15, "seconds": 4.246, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3f9740cb2703abf36b35b479", "tag": "find_page answer", "text": "13%", "tokens_in": 2884, "tokens_out": 3, "seconds": 4.246, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c5c58b540619ff2242895c48", "tag": "find_page answer", "text": "2019", "tokens_in": 2890, "tokens_out": 3, "seconds": 4.246, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "de28fd43ddd480474f6ade98", "tag": "find_page answer", "text": "9.1%", "tokens_in": 2900, "tokens_out": 5, "seconds": 4.246, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "58c9da45c2770ae7f25ecf6b", "tag": "find_page answer", "text": "the net effect of temporary differences between the carrying amounts of assets and liabilities for financial reporting purposes and amounts used for income tax purposes", "tokens_in": 2879, "tokens_out": 26, "seconds": 4.246, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d030b3352d16df457e6ec296", "tag": "find_page answer", "text": "re-measurement of a deferred tax asset due to the future reduction of the UK tax rate || the activities being undertaken by the CFC relate to financing", "tokens_in": 2879, "tokens_out": 31, "seconds": 4.246, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bc9bc7b69e09b4033b8a4e41", "tag": "find_page answer", "text": "2019 || 2018", "tokens_in": 2880, "tokens_out": 7, "seconds": 4.03, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3b7cf9c828b23342533c406d", "tag": "find_page answer", "text": "2018", "tokens_in": 2880, "tokens_out": 3, "seconds": 4.03, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "abab27a29c09c2c6ea796e3a", "tag": "find_page answer", "text": "115.0 || 120.7", "tokens_in": 2882, "tokens_out": 9, "seconds": 4.03, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "184edde252abbd68ac096c9a", "tag": "find_page answer", "text": "$8.3 million || $8,280", "tokens_in": 2882, "tokens_out": 11, "seconds": 4.03, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b6296ee1cf534fe7d6f2d1d2", "tag": "find_page answer", "text": "3,264 || 2,945", "tokens_in": 2893, "tokens_out": 9, "seconds": 4.03, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "da24c26faa3c333a1fef4fef", "tag": "find_page answer", "text": "5,143.5 || (8,280) || 18,467", "tokens_in": 2893, "tokens_out": 17, "seconds": 4.03, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "433b660239c07385dd156dfb", "tag": "find_page answer", "text": "not indicative of our core operating performance", "tokens_in": 2888, "tokens_out": 8, "seconds": 4.03, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a4f8caee2b0c47c453636aa7", "tag": "find_page answer", "text": "because the amount of such expenses in any specific period may not directly correlate to the underlying performance of our business operations.", "tokens_in": 2888, "tokens_out": 24, "seconds": 4.03, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f427ed9ec6a2423c29843cfe", "tag": "find_page answer", "text": "51", "tokens_in": 2890, "tokens_out": 2, "seconds": 4.442, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f104b9ecc76d93abd42422ef", "tag": "find_page answer", "text": "The page does not show it.", "tokens_in": 2890, "tokens_out": 8, "seconds": 4.442, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "16e1b8b7cdc2ba9cafe1ff5b", "tag": "find_page answer", "text": "Company's 2020 definitive proxy statement which is incorporated herein by reference or by amendment to this Annual Report on Form 10-K", "tokens_in": 2900, "tokens_out": 27, "seconds": 4.442, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bfd7ee3d29d80fc699537408", "tag": "find_page answer", "text": "lower of cost (first-in, first-out or weighted average cost) or net realizable value", "tokens_in": 2877, "tokens_out": 20, "seconds": 4.442, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d1b82f4b55773a98555c9cae", "tag": "find_page answer", "text": "Purchased parts and assemblies||Work-in-process||Finished goods", "tokens_in": 2882, "tokens_out": 13, "seconds": 4.442, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "865d4fe44eb53dea54ed70c4", "tag": "find_page answer", "text": "Parts and raw materials||Work in process||Finished goods", "tokens_in": 2882, "tokens_out": 12, "seconds": 4.442, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bc573f19960248c679e6b9bd", "tag": "find_page answer", "text": "2019", "tokens_in": 2882, "tokens_out": 3, "seconds": 4.442, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a94985c7e72d2b0cedaf8da1", "tag": "find_page answer", "text": "2018", "tokens_in": 2882, "tokens_out": 3, "seconds": 4.442, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "42908cbee352caae0f4248ed", "tag": "find_page answer", "text": "13", "tokens_in": 2887, "tokens_out": 2, "seconds": 3.163, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a7fe889c6de14e4ca73b1de9", "tag": "find_page answer", "text": "-29453", "tokens_in": 2887, "tokens_out": 4, "seconds": 3.163, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "65d4b2d4bc9364c6b49198ee", "tag": "find_page answer", "text": "$2.43 billion", "tokens_in": 2894, "tokens_out": 6, "seconds": 3.163, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bbef1cd14c9f6fb48d68532f", "tag": "find_page answer", "text": "38442 || 38442", "tokens_in": 2891, "tokens_out": 7, "seconds": 3.163, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "800d7b1ced1babf8b7a76889", "tag": "find_page answer", "text": "Fiscal 2019 || Fiscal 2018", "tokens_in": 2889, "tokens_out": 11, "seconds": 3.163, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c5b7e430803ccfa4b7b60fd2", "tag": "find_page answer", "text": "43.24", "tokens_in": 2887, "tokens_out": 4, "seconds": 3.163, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e3734f4fdca925ac383ea762", "tag": "find_page answer", "text": "7.81", "tokens_in": 2893, "tokens_out": 4, "seconds": 3.163, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f390063050878ef3d71b636b", "tag": "find_page answer", "text": "Not enough information", "tokens_in": 2880, "tokens_out": 4, "seconds": 3.163, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9c47821418e3e7b7d7766fe3", "tag": "find_page answer", "text": "179,260", "tokens_in": 2880, "tokens_out": 4, "seconds": 4.029, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c5614ef5e197b3e88b4c01f6", "tag": "find_page answer", "text": "-21.5%", "tokens_in": 2888, "tokens_out": 6, "seconds": 4.029, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2964705712ecf2dfaf15979f", "tag": "find_page answer", "text": "10.5%", "tokens_in": 2888, "tokens_out": 5, "seconds": 4.029, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0711b97238b699135cafcb07", "tag": "find_page answer", "text": "$41.8 million", "tokens_in": 2900, "tokens_out": 6, "seconds": 4.029, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "03c552ba3cf82dd5fc1efd1d", "tag": "find_page answer", "text": "-91||$", "tokens_in": 2899, "tokens_out": 5, "seconds": 4.029, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0d500334197dad451c98e56e", "tag": "find_page answer", "text": "228.8||228.8", "tokens_in": 2899, "tokens_out": 8, "seconds": 4.029, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3a90ab937eb4625cfeaafe01", "tag": "find_page answer", "text": "457", "tokens_in": 2872, "tokens_out": 2, "seconds": 4.029, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7bf6d313e0b868e4dbbd4a3c", "tag": "find_page answer", "text": "£469.4 million || £469.4 million", "tokens_in": 2891, "tokens_out": 12, "seconds": 4.029, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "79d945ba71445f925dc72ee7", "tag": "find_page answer", "text": "0.1m||0.1m", "tokens_in": 2891, "tokens_out": 10, "seconds": 5.158, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "dc72488d7e3d4cd5c10a33fe", "tag": "find_page answer", "text": "0.2 || 0.2", "tokens_in": 2891, "tokens_out": 9, "seconds": 5.158, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6e94d2e5dda5db3b474b8bb4", "tag": "find_page answer", "text": "(1,000)", "tokens_in": 2872, "tokens_out": 6, "seconds": 5.158, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "67006e60f613e0169165947a", "tag": "find_page answer", "text": "2019", "tokens_in": 2884, "tokens_out": 3, "seconds": 5.158, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2dc8b2359954b3abf8e8ea63", "tag": "find_page answer", "text": "2019", "tokens_in": 2884, "tokens_out": 3, "seconds": 5.158, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "efe13e11aff581e6296fafbc", "tag": "find_page answer", "text": "2,447||2,447", "tokens_in": 2888, "tokens_out": 8, "seconds": 5.158, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3b33675f339690d32d51e992", "tag": "find_page answer", "text": "9,465.5 || 9,465.5", "tokens_in": 2888, "tokens_out": 13, "seconds": 5.158, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ce4b81a18dcbc57aadcdef28", "tag": "find_page answer", "text": "Not answerable", "tokens_in": 2888, "tokens_out": 4, "seconds": 5.158, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2e02210fb8432b886f609c11", "tag": "find_page answer", "text": "$19.2 million || 19.2", "tokens_in": 2890, "tokens_out": 11, "seconds": 2.809, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8cdd14997fa3eee840f39f39", "tag": "find_page answer", "text": "2019 || 2018", "tokens_in": 2886, "tokens_out": 7, "seconds": 2.809, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "00ce0bd55ad6ffaf46327984", "tag": "find_page answer", "text": "2019 || 2018 || 2017", "tokens_in": 2886, "tokens_out": 11, "seconds": 2.809, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "dcfca4fcbbb241e1eb1e24a9", "tag": "find_page answer", "text": "1", "tokens_in": 2886, "tokens_out": 2, "seconds": 2.809, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "523da7e63b4f547ce2e78454", "tag": "find_page answer", "text": "2", "tokens_in": 2886, "tokens_out": 2, "seconds": 2.809, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5806f3bd01906274786a3874", "tag": "find_page answer", "text": "73.2 || 0.3", "tokens_in": 2881, "tokens_out": 9, "seconds": 2.809, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f36b762d4fca1e6c8fc7f34b", "tag": "find_page answer", "text": "$559,050", "tokens_in": 2881, "tokens_out": 5, "seconds": 2.809, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4321742753d8c40fd41801b2", "tag": "find_page answer", "text": "$2.9 million", "tokens_in": 2892, "tokens_out": 6, "seconds": 2.809, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d46bf1cf375503401a37b620", "tag": "find_page answer", "text": "36.85||73.2||91.5", "tokens_in": 2897, "tokens_out": 12, "seconds": 3.458, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3e3f290e6cdcb40f4451287a", "tag": "find_page answer", "text": "100.1 || 50.9", "tokens_in": 2882, "tokens_out": 9, "seconds": 3.458, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "06a3b7a8b13e0c4fe51634aa", "tag": "find_page answer", "text": "—", "tokens_in": 2890, "tokens_out": 2, "seconds": 3.458, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d683768e0c7d6a040e80133f", "tag": "find_page answer", "text": "$284.9 million || $284.9 million", "tokens_in": 2890, "tokens_out": 12, "seconds": 3.458, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a6d2fb52f1d7d0f05db0d2f2", "tag": "find_page answer", "text": "21.5%", "tokens_in": 2897, "tokens_out": 5, "seconds": 3.458, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1a30728db52d55cf24201889", "tag": "find_page answer", "text": "43.5%", "tokens_in": 2889, "tokens_out": 5, "seconds": 3.458, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "29c1da22fdd6ffe6eec200c9", "tag": "find_page answer", "text": "Not stated on this page.", "tokens_in": 2889, "tokens_out": 7, "seconds": 3.458, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5a8cc4734e34f5a70a77217c", "tag": "find_page answer", "text": "27,069 || 27,069", "tokens_in": 2883, "tokens_out": 9, "seconds": 3.458, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d6e7884e065ac1e64d29a102", "tag": "find_page answer", "text": "4,293", "tokens_in": 2883, "tokens_out": 4, "seconds": 4.805, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4651c327d43752edd9eb9541", "tag": "find_page answer", "text": "2,450||2,450", "tokens_in": 2883, "tokens_out": 8, "seconds": 4.805, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6a0623003bb919785fc5d888", "tag": "find_page answer", "text": "12.72 || 12.47", "tokens_in": 2913, "tokens_out": 9, "seconds": 4.805, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e8e176c8bcc68d68101ee977", "tag": "find_page answer", "text": "80.8", "tokens_in": 2876, "tokens_out": 4, "seconds": 4.805, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "160e0a9e110ccb23dc38fef7", "tag": "find_page answer", "text": "Adjustment of previous year according to explanation in notes.", "tokens_in": 2883, "tokens_out": 12, "seconds": 4.805, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9a350eb52e7e654a81c8945e", "tag": "find_page answer", "text": "(133)", "tokens_in": 2883, "tokens_out": 4, "seconds": 4.805, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5e94c0104200fd835447d1fb", "tag": "find_page answer", "text": "the values of continuing operations in the previous year", "tokens_in": 2884, "tokens_out": 10, "seconds": 4.805, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "25a3a9651e0235f672015cfa", "tag": "find_page answer", "text": "Financial assets || Investments accounted for using the equity method || Deferred tax assets || Other", "tokens_in": 2884, "tokens_out": 17, "seconds": 4.805, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "789087057c518ef5b313c809", "tag": "find_page answer", "text": "Customer relationships, Developed technology, Licensed technology, Supplier relationship, Licensing agreements, Trade name", "tokens_in": 2884, "tokens_out": 18, "seconds": 4.583, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "163d648e439c3b0e8d13e377", "tag": "find_page answer", "text": "0%", "tokens_in": 2887, "tokens_out": 3, "seconds": 4.583, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fdcf811c5bbbdfb0360eeae1", "tag": "find_page answer", "text": "9%", "tokens_in": 2887, "tokens_out": 3, "seconds": 4.583, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "60c2732bdbb87c5eacdeb25e", "tag": "find_page answer", "text": "reduction in underlying earnings of £65.9 million and the early settlement of interest rate swaps of £52.4 million", "tokens_in": 2894, "tokens_out": 26, "seconds": 4.583, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4903c3a401c2429d54b55cd1", "tag": "find_page answer", "text": "timing of working capital", "tokens_in": 2894, "tokens_out": 5, "seconds": 4.583, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "862a9dbb9d493fcbd2d50a20", "tag": "find_page answer", "text": "83.5%", "tokens_in": 2894, "tokens_out": 5, "seconds": 4.583, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "495351881f9ccd67b53f69c7", "tag": "find_page answer", "text": "-302.5%", "tokens_in": 2894, "tokens_out": 6, "seconds": 4.583, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "940f77088e852d34afb3d175", "tag": "find_page answer", "text": "2019", "tokens_in": 2883, "tokens_out": 3, "seconds": 4.583, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "96ea6c707a6fea43212df47c", "tag": "find_page answer", "text": "0.3 || 0.3", "tokens_in": 2899, "tokens_out": 9, "seconds": 2.759, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b0899fa3a17ab7ef4c1ddb95", "tag": "find_page answer", "text": "0", "tokens_in": 2899, "tokens_out": 2, "seconds": 2.759, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "03d75b1848cf1c7f79238e96", "tag": "find_page answer", "text": "4.25", "tokens_in": 2907, "tokens_out": 4, "seconds": 2.759, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d5cdbf2827c7fc3e19d8f1c4", "tag": "find_page answer", "text": "1.62 || 1.62", "tokens_in": 2907, "tokens_out": 9, "seconds": 2.759, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ab496f8d66d8d80a5c65e331", "tag": "find_page answer", "text": "8.75", "tokens_in": 2897, "tokens_out": 4, "seconds": 2.759, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e6a4e3a2224e20c7802faf3d", "tag": "find_page answer", "text": "20 || 20", "tokens_in": 2897, "tokens_out": 5, "seconds": 2.759, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f7d75e2ab9e995e60f8818f0", "tag": "find_page answer", "text": "(12,688)", "tokens_in": 2883, "tokens_out": 6, "seconds": 2.759, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b9abf252a63e9f6778fd846f", "tag": "find_page answer", "text": "(78,681)", "tokens_in": 2883, "tokens_out": 6, "seconds": 2.759, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7f3bdf0a5844e9106db08517", "tag": "find_page answer", "text": "115.0 || 14.6", "tokens_in": 2882, "tokens_out": 9, "seconds": 4.536, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a36398f4ce2e0b16e96396aa", "tag": "find_page answer", "text": "1,171||1,171", "tokens_in": 2882, "tokens_out": 8, "seconds": 4.536, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "18051978db544e1d713ef335", "tag": "find_page answer", "text": "revenue and net loss attributable to SmartRG and Sumitomo since the date of acquisition", "tokens_in": 2878, "tokens_out": 19, "seconds": 4.536, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5466f851db645b08703d1e94", "tag": "find_page answer", "text": "The carrying amount of goodwill for the fiscal years ended June 30, 2019 and 2018, by reportable segments, is as follows:", "tokens_in": 2878, "tokens_out": 32, "seconds": 4.536, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "15d7f43114fd343d80f0a34b", "tag": "find_page answer", "text": "2019 || 2018", "tokens_in": 2882, "tokens_out": 7, "seconds": 4.536, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cf6548698eeb0e0252bbb1a4", "tag": "find_page answer", "text": "2019 || 2018", "tokens_in": 2882, "tokens_out": 7, "seconds": 4.536, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1b4669312024b3e65f81f10c", "tag": "find_page answer", "text": "22.2%", "tokens_in": 2895, "tokens_out": 5, "seconds": 4.536, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "006cdb806f3fad195f4e6a2f", "tag": "find_page answer", "text": "$0.4 million", "tokens_in": 2887, "tokens_out": 6, "seconds": 4.536, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b6dbef5091c2efee987ca165", "tag": "find_page answer", "text": "$2.2 million", "tokens_in": 2887, "tokens_out": 6, "seconds": 3.39, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f5574a95384334ecbf109faa", "tag": "find_page answer", "text": "$3.8 million", "tokens_in": 2892, "tokens_out": 6, "seconds": 3.39, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f24f6781e02ad7012fdaf1ec", "tag": "find_page answer", "text": "515||584", "tokens_in": 2886, "tokens_out": 4, "seconds": 3.39, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6a0ed69bfe47bfaa10e1beb4", "tag": "find_page answer", "text": "9,551 || 8,455", "tokens_in": 2886, "tokens_out": 9, "seconds": 3.39, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "811219217620f3c6a5d86015", "tag": "find_page answer", "text": "486", "tokens_in": 2887, "tokens_out": 2, "seconds": 3.39, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c331bbe50ad9d57e02f7e8b3", "tag": "find_page answer", "text": "15,157", "tokens_in": 2887, "tokens_out": 4, "seconds": 3.39, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4bb612d5bcc4bebdaae8b24c", "tag": "find_page answer", "text": "practical expedient", "tokens_in": 2883, "tokens_out": 5, "seconds": 3.39, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "81b6385f985079faf957002c", "tag": "find_page answer", "text": "0.25%", "tokens_in": 2888, "tokens_out": 5, "seconds": 3.39, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "77dbc8e48fc9ef9db9412e81", "tag": "find_page answer", "text": "22.1%", "tokens_in": 2888, "tokens_out": 5, "seconds": 1.041, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "940e257714b3b65ae1803bed", "tag": "find_page answer", "text": "-20.0%", "tokens_in": 2888, "tokens_out": 6, "seconds": 1.041, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9ff53bbd89bf7d0ff93702ab", "tag": "find_page answer", "text": "0.25%", "tokens_in": 2890, "tokens_out": 5, "seconds": 1.041, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c783bf41f0ef63f1eefdfdae", "tag": "find_page answer", "text": "15.0%", "tokens_in": 2890, "tokens_out": 5, "seconds": 1.041, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c0485b519b33b0d042976d28", "tag": "find_page answer", "text": "Customer Devices", "tokens_in": 2884, "tokens_out": 3, "seconds": 1.041, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5e3efcf023e1b8e52a5d664e", "tag": "find_page answer", "text": "maintaining an adequate cash balance, access to global funding sources and a committed revolving credit facility", "tokens_in": 2880, "tokens_out": 19, "seconds": 1.041, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "375cb2ada64b2f473a85bccc", "tag": "find_page answer", "text": "83.7%", "tokens_in": 2898, "tokens_out": 5, "seconds": 1.041, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e778effb7fd4956a9d413b81", "tag": "find_page answer", "text": "15.19%", "tokens_in": 2894, "tokens_out": 5, "seconds": 1.041, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4c3a47503564bd499d634812", "tag": "find_page answer", "text": "10,053||9,831", "tokens_in": 2888, "tokens_out": 8, "seconds": 3.871, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e6b298846eae33b74295e73b", "tag": "find_page answer", "text": "$9,186 || $(1,297)", "tokens_in": 2888, "tokens_out": 11, "seconds": 3.871, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "89f3b52a8c8c9a6bf7b8de34", "tag": "find_page answer", "text": "10,081||3,188", "tokens_in": 2888, "tokens_out": 8, "seconds": 3.871, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "196ccb2a9a3555fa922d2251", "tag": "find_page answer", "text": "41,694", "tokens_in": 2885, "tokens_out": 4, "seconds": 3.871, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a971b0a2100ab6b2a923dc61", "tag": "find_page answer", "text": "19,064||85.7%", "tokens_in": 2885, "tokens_out": 9, "seconds": 3.871, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "69fc79fb99e5a517ae6ba87e", "tag": "find_page answer", "text": "322,909||281,215", "tokens_in": 2886, "tokens_out": 8, "seconds": 3.871, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ef4bcd465088c57ee096b931", "tag": "find_page answer", "text": "41,305||22,241", "tokens_in": 2886, "tokens_out": 8, "seconds": 3.871, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8f292896307e630a2b829413", "tag": "find_page answer", "text": "94222 || 59,575", "tokens_in": 2888, "tokens_out": 8, "seconds": 3.871, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9b510fa489419f4a75280de3", "tag": "find_page answer", "text": "31,773 || 28%", "tokens_in": 2888, "tokens_out": 8, "seconds": 2.742, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5119002005812c2513bc1516", "tag": "find_page answer", "text": "-0.1% || -0.1%", "tokens_in": 2881, "tokens_out": 12, "seconds": 2.742, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9bd717a1363dfa62234c3390", "tag": "find_page answer", "text": "-0.1% || -0.1%", "tokens_in": 2881, "tokens_out": 12, "seconds": 2.742, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1d07c85366792f4496d7945b", "tag": "find_page answer", "text": "2%||2%||2%", "tokens_in": 2881, "tokens_out": 9, "seconds": 2.742, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "074da75021a2027156ddcffa", "tag": "find_page answer", "text": "2,326||2,576", "tokens_in": 2881, "tokens_out": 8, "seconds": 2.742, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "323d5a1cbcbcaca124a812c7", "tag": "find_page answer", "text": "47,774", "tokens_in": 2881, "tokens_out": 4, "seconds": 2.742, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "404e155e28756794863ea5e1", "tag": "find_page answer", "text": "9.9 || 24.5", "tokens_in": 2883, "tokens_out": 9, "seconds": 2.742, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "510c86df5fcd040bd79265cd", "tag": "find_page answer", "text": "$ 22,919 || $ 9,382", "tokens_in": 2883, "tokens_out": 12, "seconds": 2.742, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "17b8b7c6a14e75628c5e2e7a", "tag": "find_page answer", "text": "$289 million || $254 million || $35 million", "tokens_in": 2883, "tokens_out": 12, "seconds": 3.307, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d35e4312416cfa3127ee269a", "tag": "find_page answer", "text": "35,719 || 35,719", "tokens_in": 2883, "tokens_out": 9, "seconds": 3.307, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c8de195aff827ce39d0e01e1", "tag": "find_page answer", "text": "1,000", "tokens_in": 2891, "tokens_out": 4, "seconds": 3.307, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1dc2822f8914c0bd177caee8", "tag": "find_page answer", "text": "1720||5,625||4,805", "tokens_in": 2891, "tokens_out": 11, "seconds": 3.307, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a2eac10db1c6b0439fd474e2", "tag": "find_page answer", "text": "$0.1 million || $0.1 million", "tokens_in": 2891, "tokens_out": 12, "seconds": 3.307, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8caddaa04e7d7c15461c4377", "tag": "find_page answer", "text": "payroll and payroll-related benefits expenses, contracted research and development expenses, and facility costs", "tokens_in": 2881, "tokens_out": 18, "seconds": 3.307, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c502ca2a5d63274fbd2d4af9", "tag": "find_page answer", "text": "2018 || 2017", "tokens_in": 2879, "tokens_out": 7, "seconds": 3.307, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a4baedb51e6905ef933043ed", "tag": "find_page answer", "text": "2019 and 2018 || 2018 and 2017", "tokens_in": 2879, "tokens_out": 15, "seconds": 3.307, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "79d9cefae0b87a1a6b1c2165", "tag": "find_page answer", "text": "12,629||39,119", "tokens_in": 2905, "tokens_out": 8, "seconds": 3.073, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0599298ed267a00735a9e68a", "tag": "find_page answer", "text": "Finance costs||Data centre rent paid to APDC (included in Data centre facility costs)||APDC transaction costs (included in Professional fees)||Landholder duty on acquisition of APDC properties (included in Office and administrative expenses)", "tokens_in": 2893, "tokens_out": 46, "seconds": 3.073, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bb10d73029af9b8decc2a97e", "tag": "find_page answer", "text": "failure to comply with Nasdaq's Listing Rule 5550(b)(1)", "tokens_in": 2888, "tokens_out": 17, "seconds": 3.073, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "11157446eeb8cd2c58bb256f", "tag": "find_page answer", "text": "March, 2020", "tokens_in": 2882, "tokens_out": 6, "seconds": 3.073, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e39a3a9ec8bf8ae802352f72", "tag": "find_page answer", "text": "34.48%", "tokens_in": 2890, "tokens_out": 5, "seconds": 3.073, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fcb728c6857a3c23e7cfc6bd", "tag": "find_page answer", "text": "13.23%", "tokens_in": 2890, "tokens_out": 5, "seconds": 3.073, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "aadaf07664da2ed42f4013ef", "tag": "find_page answer", "text": "The page does not show it.", "tokens_in": 2887, "tokens_out": 8, "seconds": 3.073, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9eb79521bc7699036698fe35", "tag": "find_page answer", "text": "0.29 || 0.28 || 0.45 || 0.63 || 0.47", "tokens_in": 2887, "tokens_out": 24, "seconds": 3.073, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "175c386f335d61326a89a27f", "tag": "find_page answer", "text": "(20,392)", "tokens_in": 2893, "tokens_out": 6, "seconds": 5.095, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5a92215b961188138581bc32", "tag": "find_page answer", "text": "-6||460", "tokens_in": 2893, "tokens_out": 5, "seconds": 5.095, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7a0485934532e2c4fc4b65f5", "tag": "find_page answer", "text": "not stated", "tokens_in": 2893, "tokens_out": 3, "seconds": 5.095, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0f126acb7bffc93bc36b3816", "tag": "find_page answer", "text": "542,968||542,968", "tokens_in": 2880, "tokens_out": 8, "seconds": 5.095, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a51956be89048c00cec88e13", "tag": "find_page answer", "text": "54,114||27%", "tokens_in": 2887, "tokens_out": 7, "seconds": 5.095, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "da9a7306bfef7d1991e905da", "tag": "find_page answer", "text": "$69.9 million, or 15%||16%", "tokens_in": 2887, "tokens_out": 14, "seconds": 5.095, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0e69cbe3b57f105092b35a52", "tag": "find_page answer", "text": "decreased by $31.3 million, or 48%, in 2019 when compared to 2018.||48%", "tokens_in": 2888, "tokens_out": 29, "seconds": 5.095, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d15579f51a6db905482e501a", "tag": "find_page answer", "text": "471,078", "tokens_in": 2887, "tokens_out": 4, "seconds": 5.095, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "311c8acc3cecb81ca6d9dea0", "tag": "find_page answer", "text": "830,481 || (830,481)", "tokens_in": 2887, "tokens_out": 10, "seconds": 4.451, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5b069b6c5f1220a20056f4f3", "tag": "find_page answer", "text": "717474 || 733,807", "tokens_in": 2901, "tokens_out": 8, "seconds": 4.451, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "058b0b8d75c37961dd5e39ef", "tag": "find_page answer", "text": "Expenditure incurred in the R&D centers and innovation centers during FY 2019 and FY 2018 are given below:", "tokens_in": 2877, "tokens_out": 27, "seconds": 4.451, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "739d072f63ef5ca0d61e9601", "tag": "find_page answer", "text": "Department of Scientific & Industrial Research (DSIR)", "tokens_in": 2880, "tokens_out": 11, "seconds": 4.451, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "62754d50dff12051ab2924b4", "tag": "find_page answer", "text": "Pune, Chennai, Bengaluru, Delhi-NCR, Hyderabad, Kolkata and Mumbai", "tokens_in": 2881, "tokens_out": 18, "seconds": 4.451, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ad05a398941f0742c359736b", "tag": "find_page answer", "text": "15 years", "tokens_in": 2885, "tokens_out": 3, "seconds": 4.451, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b714413f1c77c3c2e8768103", "tag": "find_page answer", "text": "12.5 years", "tokens_in": 2885, "tokens_out": 5, "seconds": 4.451, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f52f648dcca3769562fb208a", "tag": "find_page answer", "text": "(0.40)", "tokens_in": 2891, "tokens_out": 6, "seconds": 4.451, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e304e20e9110369d3f09344d", "tag": "find_page answer", "text": "0.00", "tokens_in": 2891, "tokens_out": 4, "seconds": 5.18, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "568d462d8cd33bff2b7d925d", "tag": "find_page answer", "text": "Expected volatility||Risk-free interest rate||Dividend yield||Average expected life", "tokens_in": 2882, "tokens_out": 16, "seconds": 5.18, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d1d9ffa93b884598068320a7", "tag": "find_page answer", "text": "Discount rate || Rate of compensation increase || Cost of living indexation rate || Life expectancy at age 65", "tokens_in": 2882, "tokens_out": 22, "seconds": 5.18, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "48c608c156692aa6b840f7b0", "tag": "find_page answer", "text": "2019", "tokens_in": 2889, "tokens_out": 3, "seconds": 5.18, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "20e0f39fbbdb559604a3726e", "tag": "find_page answer", "text": "revenue from contracts with customers", "tokens_in": 2882, "tokens_out": 7, "seconds": 5.18, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4e8fed8f3a57245c874827ec", "tag": "find_page answer", "text": "Deferred tax assets and liabilities", "tokens_in": 2882, "tokens_out": 6, "seconds": 5.18, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8a4d82de8b3d6ceeac8bd4c7", "tag": "find_page answer", "text": "(11,353)", "tokens_in": 2888, "tokens_out": 6, "seconds": 5.18, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "19b25ea273203283ce9ce911", "tag": "find_page answer", "text": "8,153", "tokens_in": 2888, "tokens_out": 4, "seconds": 5.18, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "69783dce724315f92fdebc1c", "tag": "find_page answer", "text": "$392.5 million || $392.5 million", "tokens_in": 2892, "tokens_out": 12, "seconds": 2.922, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "59bedee477e0647e04dc98fa", "tag": "find_page answer", "text": "$826,000 || $826,000", "tokens_in": 2892, "tokens_out": 10, "seconds": 2.922, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5c5dd31d99032ddbc19a1ac9", "tag": "find_page answer", "text": "-9,275.5 || (15,085) || (5,534)", "tokens_in": 2886, "tokens_out": 19, "seconds": 2.922, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0f156ba6837d443644709973", "tag": "find_page answer", "text": "-9,007.5 || (8,216)", "tokens_in": 2886, "tokens_out": 13, "seconds": 2.922, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f551cbf2912ea3d84f8b428a", "tag": "find_page answer", "text": "(1,306)", "tokens_in": 2886, "tokens_out": 6, "seconds": 2.922, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0653d03dec3b9428040ab3fd", "tag": "find_page answer", "text": "-0.5 million || (10,469) || 9,042", "tokens_in": 2886, "tokens_out": 17, "seconds": 2.922, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a975e8fa7fc0b2ab0db67f8c", "tag": "find_page answer", "text": "8,943 || 6,832", "tokens_in": 2897, "tokens_out": 9, "seconds": 2.922, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "26c2416ca0704a7110f3a569", "tag": "find_page answer", "text": "32,750,727 || 32,472,406", "tokens_in": 2897, "tokens_out": 13, "seconds": 2.922, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c2e5e21acecd355996dceb30", "tag": "find_page answer", "text": "25,641 || 25,641", "tokens_in": 2897, "tokens_out": 9, "seconds": 2.961, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2a7235e3851dfa53e7e17107", "tag": "find_page answer", "text": "32,472,406 || 32,750,727", "tokens_in": 2897, "tokens_out": 13, "seconds": 2.961, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "87916f1851488f28c67d4cf0", "tag": "find_page answer", "text": "9,017.33", "tokens_in": 2896, "tokens_out": 6, "seconds": 2.961, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5f23a6a7e62b4c83a7bbcce5", "tag": "find_page answer", "text": "605,302 || 605,302", "tokens_in": 2896, "tokens_out": 9, "seconds": 2.961, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0ef0bb36fb2bcdb34b5e94c3", "tag": "find_page answer", "text": "$530,061", "tokens_in": 2882, "tokens_out": 5, "seconds": 2.961, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "87bc44eeb840aad28e3f8e38", "tag": "find_page answer", "text": "102.2 || 102.2", "tokens_in": 2882, "tokens_out": 9, "seconds": 2.961, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7d2ffceb9e98641da92ab312", "tag": "find_page answer", "text": "15.8 || 15.8", "tokens_in": 2896, "tokens_out": 9, "seconds": 2.961, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cf624fea0decf5a8047886b0", "tag": "find_page answer", "text": "-10.53%", "tokens_in": 2884, "tokens_out": 6, "seconds": 2.961, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d17a0470a36000b87b65f711", "tag": "find_page answer", "text": "32%", "tokens_in": 2898, "tokens_out": 3, "seconds": 3.036, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "87eea011e71ac1931064a6c4", "tag": "find_page answer", "text": "14%", "tokens_in": 2895, "tokens_out": 3, "seconds": 3.036, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "90287bc3852b8247afbeb1b4", "tag": "find_page answer", "text": "28%", "tokens_in": 2894, "tokens_out": 3, "seconds": 3.036, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "96e89ae20357270aee169f6c", "tag": "find_page answer", "text": "32%||32%", "tokens_in": 2897, "tokens_out": 6, "seconds": 3.036, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6779d960f93480b468afb4e5", "tag": "find_page answer", "text": "48973||23,449||25,424", "tokens_in": 2888, "tokens_out": 11, "seconds": 3.036, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "50eff5763c943381418fb183", "tag": "find_page answer", "text": "$ 47,615 || $ 47,615", "tokens_in": 2888, "tokens_out": 12, "seconds": 3.036, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ce8126b80b2a96a1de9df6a2", "tag": "find_page answer", "text": "$1,000,000 || $1,000,000", "tokens_in": 2888, "tokens_out": 14, "seconds": 3.036, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cfe919b95a6d8ce236c27ce3", "tag": "find_page answer", "text": "members of the OLT and the Non-Executive Directors || OLT and the Non-Executive Directors", "tokens_in": 2878, "tokens_out": 21, "seconds": 3.036, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9229fbffa10c718e812abca5", "tag": "find_page answer", "text": "management board and general assembly of members ||", "tokens_in": 2878, "tokens_out": 9, "seconds": 3.585, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "af3bcf0467fee643ab5d63fe", "tag": "find_page answer", "text": "88,527", "tokens_in": 2883, "tokens_out": 4, "seconds": 3.585, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "df75f404fc4613cfed27f31d", "tag": "find_page answer", "text": "1,091,055", "tokens_in": 2883, "tokens_out": 6, "seconds": 3.585, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "84ac0012ab3ea9857ddaa26f", "tag": "find_page answer", "text": "12,040||12,040", "tokens_in": 2889, "tokens_out": 8, "seconds": 3.585, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "079683666fdab5a43829fd90", "tag": "find_page answer", "text": "$1.9 million || $0.5 million", "tokens_in": 2889, "tokens_out": 12, "seconds": 3.585, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fa7d899cdf36914511afbddb", "tag": "find_page answer", "text": "$54,114||$4,825", "tokens_in": 2896, "tokens_out": 10, "seconds": 3.585, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3b1b48e6cb5807116ede8536", "tag": "find_page answer", "text": "485,257", "tokens_in": 2887, "tokens_out": 4, "seconds": 3.585, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c5211db48fdfd1ad4cccd91c", "tag": "find_page answer", "text": "$1,261,623 || $702,573 || $559,050", "tokens_in": 2887, "tokens_out": 17, "seconds": 3.585, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cc8e8b36ca19c37bfb4e1710", "tag": "find_page answer", "text": "$76.5 million || $76.5 million", "tokens_in": 2888, "tokens_out": 12, "seconds": 4.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b1a93d651c1ee9e1efd20b14", "tag": "find_page answer", "text": "$134.8 million and $112.9 million", "tokens_in": 2891, "tokens_out": 12, "seconds": 4.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "942b42b1b08b0193e8ef4a79", "tag": "find_page answer", "text": "212.1||260.8", "tokens_in": 2891, "tokens_out": 8, "seconds": 4.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ae789586fe4107b06b9a7945", "tag": "find_page answer", "text": "0.036||33.5 million", "tokens_in": 2891, "tokens_out": 9, "seconds": 4.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cd48593102c4e81c5264c61e", "tag": "find_page answer", "text": "49.1 million || 260.8", "tokens_in": 2891, "tokens_out": 10, "seconds": 4.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a899f3340e91fd3b086bcea4", "tag": "find_page answer", "text": "2019 || 2018", "tokens_in": 2895, "tokens_out": 7, "seconds": 4.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c644422efde7f1a21b31e82e", "tag": "find_page answer", "text": "2019", "tokens_in": 2895, "tokens_out": 3, "seconds": 4.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4d8a065e7304b3881f068e74", "tag": "find_page answer", "text": "7.50", "tokens_in": 2888, "tokens_out": 4, "seconds": 4.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ef49c5cefa40ffc529c896d9", "tag": "find_page answer", "text": "$55,906||$55,906", "tokens_in": 2886, "tokens_out": 10, "seconds": 3.408, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d04296f54fc8cf85eba91a8d", "tag": "find_page answer", "text": "$143,498", "tokens_in": 2886, "tokens_out": 5, "seconds": 3.408, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ac4beacdd88f7d1eebad7b4b", "tag": "find_page answer", "text": "51,000||8.5%", "tokens_in": 2888, "tokens_out": 9, "seconds": 3.408, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0b59a1ae183a025827fee0c3", "tag": "find_page answer", "text": "7.2%||11.6%", "tokens_in": 2887, "tokens_out": 10, "seconds": 3.408, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "358e51c31df7a4875866eacd", "tag": "find_page answer", "text": "23%", "tokens_in": 2887, "tokens_out": 3, "seconds": 3.408, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "13de664a8abfd2309b5baaa1", "tag": "find_page answer", "text": "$559,050||$702,573", "tokens_in": 2887, "tokens_out": 10, "seconds": 3.408, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "292dc882e70ae9762999cbe4", "tag": "find_page answer", "text": "Products and Licensing, Technology Development", "tokens_in": 2881, "tokens_out": 7, "seconds": 3.408, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1d86f9a911e91407bac85d52", "tag": "find_page answer", "text": "Africa property and Europe property", "tokens_in": 2881, "tokens_out": 6, "seconds": 3.408, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "90b773ddfb96180c2f06d08e", "tag": "find_page answer", "text": "33,170,365 || 33,170,365", "tokens_in": 2892, "tokens_out": 13, "seconds": 1.559, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f440b2a4e42bd89e3cb97710", "tag": "find_page answer", "text": "26,024,674||20,967,556", "tokens_in": 2887, "tokens_out": 12, "seconds": 1.559, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "db81d6089bc7e54177b45b93", "tag": "find_page answer", "text": "$289,980||$58,894", "tokens_in": 2887, "tokens_out": 10, "seconds": 1.559, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ddbaa13a3b7488824cea0567", "tag": "find_page answer", "text": "44,491,041||21,949,689", "tokens_in": 2888, "tokens_out": 12, "seconds": 1.559, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "54e172bcedbf716427810a15", "tag": "find_page answer", "text": "28,267 || 152,920", "tokens_in": 2888, "tokens_out": 9, "seconds": 1.559, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "294139b9ec4f11faee06de9c", "tag": "find_page answer", "text": "50,054", "tokens_in": 2896, "tokens_out": 4, "seconds": 1.559, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4c8aff510bcbc994aa1ece05", "tag": "find_page answer", "text": "$375,181 || $491,655", "tokens_in": 2896, "tokens_out": 10, "seconds": 1.559, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b90f51c2fc1b31ca1c2a962b", "tag": "find_page answer", "text": "22.2%", "tokens_in": 2888, "tokens_out": 5, "seconds": 1.559, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "09ddec5c4ca9009abfd5ee39", "tag": "find_page answer", "text": "11.7%", "tokens_in": 2888, "tokens_out": 5, "seconds": 4.092, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f58ce4b515191d1f046c1d92", "tag": "find_page answer", "text": "70,777", "tokens_in": 2886, "tokens_out": 4, "seconds": 4.092, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a3e755bf11c6c7cce4184ca5", "tag": "find_page answer", "text": "$3,994,758 || $77,829", "tokens_in": 2886, "tokens_out": 12, "seconds": 4.092, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c6c64b46f1b740f573f3cc87", "tag": "find_page answer", "text": "84||640||556", "tokens_in": 2888, "tokens_out": 6, "seconds": 4.092, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "21644e412e2ad34fdb2365fb", "tag": "find_page answer", "text": "$22,610 || 48.1%", "tokens_in": 2888, "tokens_out": 11, "seconds": 4.092, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ba25fc56e8e05ed7ff863360", "tag": "find_page answer", "text": "-0.1% || -0.1%", "tokens_in": 2892, "tokens_out": 12, "seconds": 4.092, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "66b187590ffaa3a6dd78de06", "tag": "find_page answer", "text": "41.5%", "tokens_in": 2892, "tokens_out": 5, "seconds": 4.092, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9e3c750a8183444f0096e161", "tag": "find_page answer", "text": "17.78%", "tokens_in": 2890, "tokens_out": 5, "seconds": 4.092, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "067f1e32eafd12529c5ee3bd", "tag": "find_page answer", "text": "69.6%", "tokens_in": 2890, "tokens_out": 5, "seconds": 4.028, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "af0587074055688573ab4721", "tag": "find_page answer", "text": "higher revenue at the Toronto Blue Jays, including a distribution from Major League Baseball, and higher Sportsnet and other network subscription revenue, partially offset by lower advertising revenue.", "tokens_in": 2883, "tokens_out": 34, "seconds": 4.028, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ff25bd7174f4a4bb7bed1170", "tag": "find_page answer", "text": "7%", "tokens_in": 2892, "tokens_out": 3, "seconds": 4.028, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6e5e9131810ee80aad5f68b6", "tag": "find_page answer", "text": "767||million", "tokens_in": 2882, "tokens_out": 4, "seconds": 4.028, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3b0369d7dcce90b17327b4a2", "tag": "find_page answer", "text": "5,803||5,036", "tokens_in": 2882, "tokens_out": 8, "seconds": 4.028, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ea17da44b97ede695889bca9", "tag": "find_page answer", "text": "$2,554 million || $2,280 million", "tokens_in": 2882, "tokens_out": 12, "seconds": 4.028, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "aa6ff63a5ad10eb596f02938", "tag": "find_page answer", "text": "2,352||2,152", "tokens_in": 2882, "tokens_out": 8, "seconds": 4.028, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7792c1e7132d8cf81ca7cb08", "tag": "find_page answer", "text": "$5,000,000 || $5,000,000", "tokens_in": 2889, "tokens_out": 14, "seconds": 4.028, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fc242c2afb391f0ec17b9ac4", "tag": "find_page answer", "text": "$2,025 million || $2,025 million", "tokens_in": 2889, "tokens_out": 12, "seconds": 3.889, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "aa905b3bbbf27034bdf4b26e", "tag": "find_page answer", "text": "6.5%", "tokens_in": 2889, "tokens_out": 5, "seconds": 3.889, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "338defcf02a878f4a51a5426", "tag": "find_page answer", "text": "(15)%", "tokens_in": 2889, "tokens_out": 4, "seconds": 3.889, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "934840d4acd2bdeb11aa68e2", "tag": "find_page answer", "text": "172 million pounds of copper, 122,000 troy ounces of gold, and 2.6 million troy ounces of silver || 172 million pounds of copper, 122,000 troy ounces of gold, and 2.6 million troy ounces of silver", "tokens_in": 2880, "tokens_out": 57, "seconds": 3.889, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d01b84d70bc02fced592532d", "tag": "find_page answer", "text": "Acquisitions || SPVSS business", "tokens_in": 2880, "tokens_out": 8, "seconds": 3.889, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7162604e7a5d660ad0d59110", "tag": "find_page answer", "text": "copper, gold, and silver", "tokens_in": 2883, "tokens_out": 8, "seconds": 3.889, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ee757becd57561c47096ab13", "tag": "find_page answer", "text": "2018", "tokens_in": 2882, "tokens_out": 3, "seconds": 3.889, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "efc1043dd5e847ab4708727d", "tag": "find_page answer", "text": "7.1%", "tokens_in": 2891, "tokens_out": 5, "seconds": 3.889, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "98931c79e6474870d59ede60", "tag": "find_page answer", "text": "property and equipment, net", "tokens_in": 2877, "tokens_out": 6, "seconds": 4.579, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5e78b902f084be2910b43073", "tag": "find_page answer", "text": "revenue by major source for the year ended December 31, 2019", "tokens_in": 2877, "tokens_out": 17, "seconds": 4.579, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9ebe941a9ea8c15424e672b5", "tag": "find_page answer", "text": "ice-packed, whole chicken", "tokens_in": 2880, "tokens_out": 6, "seconds": 4.579, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4cf723e2adad6f612a1c9da7", "tag": "find_page answer", "text": "6.4 || 6.4 || 6.4", "tokens_in": 2899, "tokens_out": 14, "seconds": 4.579, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "db6ea2278ebd8bbf99d8cb06", "tag": "find_page answer", "text": "Estimated amortization expenses relating to other intangible assets are as follows:", "tokens_in": 2858, "tokens_out": 15, "seconds": 4.579, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e586b225ddd99e0e03816955", "tag": "find_page answer", "text": "-4.83%", "tokens_in": 2874, "tokens_out": 6, "seconds": 4.579, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8217fab77cd896f63afa0547", "tag": "find_page answer", "text": "-100%", "tokens_in": 2893, "tokens_out": 4, "seconds": 4.579, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6ae9df19e985ecd5bdfa81bf", "tag": "find_page answer", "text": "$8.4 million || $9.2 million", "tokens_in": 2888, "tokens_out": 12, "seconds": 4.579, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3ee46889233aa68669721faa", "tag": "find_page answer", "text": "— || 752", "tokens_in": 2887, "tokens_out": 5, "seconds": 2.817, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6891f63e3e34ca253f9b22bc", "tag": "find_page answer", "text": "$142 million || $147 million", "tokens_in": 2887, "tokens_out": 8, "seconds": 2.817, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "45d8cfaebac2d9b8f5bdfe9a", "tag": "find_page answer", "text": "not stated", "tokens_in": 2888, "tokens_out": 3, "seconds": 2.817, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a69864bae9cd2ea20b9edb78", "tag": "find_page answer", "text": "9.2% || 8.4%", "tokens_in": 2888, "tokens_out": 11, "seconds": 2.817, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "04d3ce1aeb92537cf0a6c26d", "tag": "find_page answer", "text": "9,170||9,174", "tokens_in": 2889, "tokens_out": 8, "seconds": 2.817, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "93843c8b3b504b3e88bb1ae5", "tag": "find_page answer", "text": "30.75% || 32.55%", "tokens_in": 2894, "tokens_out": 11, "seconds": 2.817, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cdb52a91aa6d89b8475b1522", "tag": "find_page answer", "text": "15.05%", "tokens_in": 2894, "tokens_out": 5, "seconds": 2.817, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "45b998b758e83482802b611a", "tag": "find_page answer", "text": "-126||392||302", "tokens_in": 2902, "tokens_out": 7, "seconds": 2.817, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "815ee495b279ec42803e7eec", "tag": "find_page answer", "text": "transaction-based costs, bitcoin costs, deferred revenue adjustment||Starbucks transaction-based revenue, Starbucks transaction-based costs", "tokens_in": 2883, "tokens_out": 22, "seconds": 5.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "44bc937121c6af2db2f46347", "tag": "find_page answer", "text": "net refunds granted in the period", "tokens_in": 2883, "tokens_out": 7, "seconds": 5.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "dbc7a1c0247891c83666b937", "tag": "find_page answer", "text": "5.47 || 5.47", "tokens_in": 2890, "tokens_out": 9, "seconds": 5.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8de46632c94b4e24ba4111db", "tag": "find_page answer", "text": "at fair value on a nonrecurring basis", "tokens_in": 2880, "tokens_out": 10, "seconds": 5.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7dc7a54a67c643e3d0e76b54", "tag": "find_page answer", "text": "assets measured at fair value on a nonrecurring basis (no liabilities) subject to the requirements of ASC 820", "tokens_in": 2880, "tokens_out": 24, "seconds": 5.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ebb889f03aa0c342ef6a85c1", "tag": "find_page answer", "text": "Operating lease right-of-use-assets || Foreign exchange swap", "tokens_in": 2880, "tokens_out": 11, "seconds": 5.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "970c7230a4bd9fe46877db8c", "tag": "find_page answer", "text": "Property and equipment, net || Operating lease right-of-use assets", "tokens_in": 2888, "tokens_out": 13, "seconds": 5.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "557849a969ea8a8be32a613b", "tag": "find_page answer", "text": "37.0", "tokens_in": 2885, "tokens_out": 4, "seconds": 5.071, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b326530780860d4a795c3863", "tag": "find_page answer", "text": "2.8 || 2.8", "tokens_in": 2889, "tokens_out": 9, "seconds": 3.704, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "49b0267f2ef6118a24b1e6be", "tag": "find_page answer", "text": "207 || 894", "tokens_in": 2889, "tokens_out": 5, "seconds": 3.704, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d9127c15a7b665a0eda23ec7", "tag": "find_page answer", "text": "500,471", "tokens_in": 2885, "tokens_out": 4, "seconds": 3.704, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "755a64e6ac57bc1ccc2f7bc0", "tag": "find_page answer", "text": "(100.0%)", "tokens_in": 2890, "tokens_out": 6, "seconds": 3.704, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7ce70505fe436c753c7f969f", "tag": "find_page answer", "text": "1,593,078||234,369", "tokens_in": 2884, "tokens_out": 10, "seconds": 3.704, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e18ad7831d5950c9e2bef54d", "tag": "find_page answer", "text": "2019||2018||2017", "tokens_in": 2886, "tokens_out": 9, "seconds": 3.704, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "914d9a0832d253c3fe0f0849", "tag": "find_page answer", "text": "-7.1%", "tokens_in": 2889, "tokens_out": 6, "seconds": 3.704, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "12f0130c290e27b57b06993f", "tag": "find_page answer", "text": "2019||2018", "tokens_in": 2878, "tokens_out": 6, "seconds": 3.704, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "21b78083dfe3b13724345261", "tag": "find_page answer", "text": "2019||2018", "tokens_in": 2878, "tokens_out": 6, "seconds": 4.469, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "703aaa92766d8727f3a2d38f", "tag": "find_page answer", "text": "Received during the year || Released to the income statement", "tokens_in": 2905, "tokens_out": 11, "seconds": 4.469, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5baca1c47085cd78c42de1f5", "tag": "find_page answer", "text": "2019", "tokens_in": 2889, "tokens_out": 3, "seconds": 4.469, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4332cfb4becaf3d6412a090f", "tag": "find_page answer", "text": "-3.5%", "tokens_in": 2892, "tokens_out": 6, "seconds": 4.469, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6d56f1bd3e076577a3b6bd82", "tag": "find_page answer", "text": "December 17, 2020", "tokens_in": 2883, "tokens_out": 8, "seconds": 4.469, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3bae9d1580e7afba17d2bc0b", "tag": "find_page answer", "text": "35.1%", "tokens_in": 2889, "tokens_out": 5, "seconds": 4.469, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9b49b8bd9ad79550b730b1d2", "tag": "find_page answer", "text": "2019", "tokens_in": 2892, "tokens_out": 3, "seconds": 4.469, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4d54c329ab0fc7405b8649c5", "tag": "find_page answer", "text": "2019", "tokens_in": 2892, "tokens_out": 3, "seconds": 4.469, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a6d33c133a1c5e9503610858", "tag": "find_page answer", "text": "411405 || 472841", "tokens_in": 2888, "tokens_out": 7, "seconds": 4.356, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "581a7cd3174bc532a0f5b6e1", "tag": "find_page answer", "text": "411405 || 411405", "tokens_in": 2888, "tokens_out": 7, "seconds": 4.356, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a5db81a1d0a5496ac0968966", "tag": "find_page answer", "text": "An increase in cash income tax payments of $346 million; an increase in interest payments on debt of approximately $300 million, driven by incremental debt used to fund the acquisition of Red Hat; and performance-related declines within net income, including lower operating cash flows due to businesses divested in 2019; partially offset by an increase of $836 million in cash provided by financing receivables.", "tokens_in": 2883, "tokens_out": 80, "seconds": 4.356, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "25cadaf3ef5d4eb7f6451bfe", "tag": "find_page answer", "text": "$2.43 billion decrease in receivables due to a lower level of net sales and a $1.53 billion increase in inventory due to higher levels of work in process and raw materials inventories.||$1.73 billion increase in receivables due to a higher level of net sales.||$1.65 billion increase in receivables due to a higher level of net sales, $361 million of payments attributed to intercompany balances in connection with the Inotera Acquisition, and a $456 million increase in accounts payable and accrued expenses.", "tokens_in": 2883, "tokens_out": 115, "seconds": 4.356, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b7e1077f525434ef725bf9d7", "tag": "find_page answer", "text": "(455.6) || (4,685.3) || (442.9)", "tokens_in": 2887, "tokens_out": 20, "seconds": 4.356, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a13f6bd4686b3fbe1c7fc18a", "tag": "find_page answer", "text": "22,023 million||32,491 million", "tokens_in": 2887, "tokens_out": 10, "seconds": 4.356, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b9cee6fe5c209ac797112382", "tag": "find_page answer", "text": "9,506.5 million || (10,469)", "tokens_in": 2881, "tokens_out": 13, "seconds": 4.356, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "69651ee52d5270e72a6ef8cb", "tag": "find_page answer", "text": "0.0% || 0.0%", "tokens_in": 2889, "tokens_out": 11, "seconds": 4.356, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "86614315cedd4190036a3227", "tag": "find_page answer", "text": "The page does not show it.", "tokens_in": 2889, "tokens_out": 8, "seconds": 4.724, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "932badaddd287e34b17dbe21", "tag": "find_page answer", "text": "$1.5 million || $1.5 million", "tokens_in": 2894, "tokens_out": 12, "seconds": 4.724, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ed04e3a503b250173a242a59", "tag": "find_page answer", "text": "$1.2 million || $1.2 million", "tokens_in": 2894, "tokens_out": 12, "seconds": 4.724, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "55f7d385216c3028366c52de", "tag": "find_page answer", "text": "9,132||4,294", "tokens_in": 2885, "tokens_out": 8, "seconds": 4.724, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "68f93bf02882ace13e4c1cc0", "tag": "find_page answer", "text": "$ 88,684", "tokens_in": 2885, "tokens_out": 6, "seconds": 4.724, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3f6dac3b7dd9ba31364e04db", "tag": "find_page answer", "text": "7,165,473", "tokens_in": 2881, "tokens_out": 6, "seconds": 4.724, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bade7e84281faa5238914d87", "tag": "find_page answer", "text": "4,013||3,249||1,986", "tokens_in": 2881, "tokens_out": 12, "seconds": 4.724, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3cca33365c2058334ade05f3", "tag": "find_page answer", "text": "Restructuring expenses", "tokens_in": 2887, "tokens_out": 5, "seconds": 4.724, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "323e420b3c369b6cf8f2b0ec", "tag": "find_page answer", "text": "550 || 538", "tokens_in": 2888, "tokens_out": 5, "seconds": 4.949, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a33c66fd9b0073c6734d6160", "tag": "find_page answer", "text": "$1,000,000 || $1,000,000 || $1,000,000", "tokens_in": 2888, "tokens_out": 21, "seconds": 4.949, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a2cf96b2c01da3b4a3855749", "tag": "find_page answer", "text": "primarily due to a $158.3 million gain on an equity investment with readily determinable fair value in fiscal 2019, as compared to a loss of $6.4 million in fiscal 2018. Additionally, gain on sale of equity investments during fiscal 2019 was $17.7 million, compared to $54.2 million in fiscal 2018.||primarily due to a $54.2 million gain on the sale of our equity method investments in fiscal 2018, a $73.0 million impairment charge in fiscal 2017 in our 8point3 Energy Partners LP equity investment balance due to the adoption of ASC 606 which materially increased the investment balance and consequently, led to the recognition of an other-than-temporary impairment in the first quarter of fiscal 2017.", "tokens_in": 2890, "tokens_out": 167, "seconds": 4.949, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "19001b852b3a682014bd271a", "tag": "find_page answer", "text": "re-measurement of a deferred tax asset due to the future reduction of the UK tax rate", "tokens_in": 2890, "tokens_out": 19, "seconds": 4.949, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e3857991a610619222725a67", "tag": "find_page answer", "text": "2018", "tokens_in": 2882, "tokens_out": 3, "seconds": 4.949, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "dacaa02e00512fd8c25fe5df", "tag": "find_page answer", "text": "2019", "tokens_in": 2882, "tokens_out": 3, "seconds": 4.949, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "251df052fc9328368e5794e0", "tag": "find_page answer", "text": "-50.0%", "tokens_in": 2890, "tokens_out": 6, "seconds": 4.949, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "51f3f7d47dca94eff9109598", "tag": "find_page answer", "text": "157.5%", "tokens_in": 2890, "tokens_out": 5, "seconds": 4.949, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "294e831b06a7631e6305af4a", "tag": "find_page answer", "text": "9,834||10,519", "tokens_in": 2886, "tokens_out": 8, "seconds": 4.59, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "94e8ab9b3ccd8c0443458dca", "tag": "find_page answer", "text": "10,670 || 10,847", "tokens_in": 2886, "tokens_out": 9, "seconds": 4.59, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2edd1095eb93a000b5310048", "tag": "find_page answer", "text": "2,326||2,326", "tokens_in": 2884, "tokens_out": 8, "seconds": 4.59, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fa3c0244c83f9136087d8cef", "tag": "find_page answer", "text": "2,230||2,547", "tokens_in": 2884, "tokens_out": 8, "seconds": 4.59, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "76c056018345813cfa8d6d8e", "tag": "find_page answer", "text": "1", "tokens_in": 2886, "tokens_out": 2, "seconds": 4.59, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7d69ea7e9081d64c97317e89", "tag": "find_page answer", "text": "1", "tokens_in": 2886, "tokens_out": 2, "seconds": 4.59, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f7766afb00cf83cc10992be5", "tag": "find_page answer", "text": "interest on lease liabilities and interest on finance leases || interest on lease liabilities and interest on finance leases", "tokens_in": 2885, "tokens_out": 20, "seconds": 4.59, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8a8d041197a183407f9ed6d8", "tag": "find_page answer", "text": "Future interest on notes payable and long-term debt", "tokens_in": 2885, "tokens_out": 10, "seconds": 4.59, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d5a1df79cc552ba37991ba56", "tag": "find_page answer", "text": "property, plant and equipment", "tokens_in": 2882, "tokens_out": 6, "seconds": 3.431, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6f5a8bec507c67025b628e8c", "tag": "find_page answer", "text": "62.6%", "tokens_in": 2888, "tokens_out": 5, "seconds": 3.431, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2db8b58640b5f1453807d9c3", "tag": "find_page answer", "text": "12,873", "tokens_in": 2885, "tokens_out": 4, "seconds": 3.431, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b48eb0a7c6a05dd8511b4b54", "tag": "find_page answer", "text": "132,861||42||84,511", "tokens_in": 2897, "tokens_out": 10, "seconds": 3.431, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bddd536b569ab662388353fd", "tag": "find_page answer", "text": "551,214||478,210||124,100", "tokens_in": 2897, "tokens_out": 12, "seconds": 3.431, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9b9ab9ed92aad86f5d07a889", "tag": "find_page answer", "text": "76,384", "tokens_in": 2886, "tokens_out": 4, "seconds": 3.431, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4842d4f3c83ebc3540156fe5", "tag": "find_page answer", "text": "2017", "tokens_in": 2882, "tokens_out": 3, "seconds": 3.431, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "82993e61d1f10c71e59192be", "tag": "find_page answer", "text": "1", "tokens_in": 2884, "tokens_out": 2, "seconds": 3.431, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ab9bec496934255ef0031830", "tag": "find_page answer", "text": "2", "tokens_in": 2884, "tokens_out": 2, "seconds": 4.301, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b3dca088238717a76f5975c2", "tag": "find_page answer", "text": "2019||2018||2017", "tokens_in": 2880, "tokens_out": 9, "seconds": 4.301, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d2babc480c7d93039a44619d", "tag": "find_page answer", "text": "2018 || 2017", "tokens_in": 2880, "tokens_out": 7, "seconds": 4.301, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f4ebaf5778aca00e5a80f8bc", "tag": "find_page answer", "text": "33,324||$(19,342)", "tokens_in": 2890, "tokens_out": 10, "seconds": 4.301, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7849641110cd7c5d042f6d0a", "tag": "find_page answer", "text": "$67,168", "tokens_in": 2890, "tokens_out": 5, "seconds": 4.301, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2c4b8209cd1da31d5dc1b911", "tag": "find_page answer", "text": "30%", "tokens_in": 2895, "tokens_out": 3, "seconds": 4.301, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "053a80284af02c23484a7b24", "tag": "find_page answer", "text": "-270% || $0.40", "tokens_in": 2895, "tokens_out": 9, "seconds": 4.301, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4433f633658a020d6ead8cc4", "tag": "find_page answer", "text": "14.6 || 14.5", "tokens_in": 2883, "tokens_out": 9, "seconds": 4.301, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "65e2f5d6afe379a74d86d6f0", "tag": "find_page answer", "text": "19", "tokens_in": 2883, "tokens_out": 2, "seconds": 4.417, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "189e1286353b7e03f74c851d", "tag": "find_page answer", "text": "2019, 2018", "tokens_in": 2882, "tokens_out": 7, "seconds": 4.417, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "70665b2ebf15160b72a3871d", "tag": "find_page answer", "text": "616,215||616,215", "tokens_in": 2889, "tokens_out": 8, "seconds": 4.417, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "27cdce91e33f6a8dd393fb8d", "tag": "find_page answer", "text": "15,476||55%", "tokens_in": 2889, "tokens_out": 7, "seconds": 4.417, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7fc0fa7b4c7825a0b2692df1", "tag": "find_page answer", "text": "June 30", "tokens_in": 2886, "tokens_out": 4, "seconds": 4.417, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a963303ee03cfe52be521656", "tag": "find_page answer", "text": "May 31,", "tokens_in": 2886, "tokens_out": 5, "seconds": 4.417, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "afeb448cf7363cdd447ece71", "tag": "find_page answer", "text": "2019", "tokens_in": 2879, "tokens_out": 3, "seconds": 4.417, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "492994a642962651f7e2ac0b", "tag": "find_page answer", "text": "2019", "tokens_in": 2879, "tokens_out": 3, "seconds": 4.417, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "32ebb8268e8727789d9acf33", "tag": "find_page answer", "text": "-0.1 || -0.1", "tokens_in": 2887, "tokens_out": 10, "seconds": 3.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2b3c91e61c9c1f0fd47d0a31", "tag": "find_page answer", "text": "-24", "tokens_in": 2887, "tokens_out": 3, "seconds": 3.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "899721c1a737a86c4f42f417", "tag": "find_page answer", "text": "2%", "tokens_in": 2889, "tokens_out": 3, "seconds": 3.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d0ba0ecf00d6cbc38bb91a58", "tag": "find_page answer", "text": "40.0%", "tokens_in": 2889, "tokens_out": 5, "seconds": 3.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "607fde0eeb1c8d605361a19f", "tag": "find_page answer", "text": "$ 79,480", "tokens_in": 2882, "tokens_out": 6, "seconds": 3.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "011f26df64a6f96b730d593b", "tag": "find_page answer", "text": "115.0 || 120.7", "tokens_in": 2882, "tokens_out": 9, "seconds": 3.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "eaf77b62c1510b52c0d63f59", "tag": "find_page answer", "text": "117.5%", "tokens_in": 2887, "tokens_out": 5, "seconds": 3.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bcc957b52f1e0fd12fc4d7e3", "tag": "find_page answer", "text": "9%", "tokens_in": 2887, "tokens_out": 3, "seconds": 3.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7aa0b033b23195884a76f467", "tag": "find_page answer", "text": "10", "tokens_in": 2884, "tokens_out": 2, "seconds": 3.807, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c13a443bd8dd8ff7be2f4ab1", "tag": "find_page answer", "text": "5", "tokens_in": 2890, "tokens_out": 2, "seconds": 3.807, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "77ec695ce5e6e3f2a14e5bb5", "tag": "find_page answer", "text": "2,149", "tokens_in": 2881, "tokens_out": 4, "seconds": 3.807, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "647302bfe96f504979476f1a", "tag": "find_page answer", "text": "$33,206", "tokens_in": 2881, "tokens_out": 5, "seconds": 3.807, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a64eb5da06d05ebab24454fd", "tag": "find_page answer", "text": "324", "tokens_in": 2888, "tokens_out": 2, "seconds": 3.807, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2d3d77dc9dce519933a71424", "tag": "find_page answer", "text": "$1.1 million || $1.1 million", "tokens_in": 2888, "tokens_out": 12, "seconds": 3.807, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4155c9bd48956bbf704976e2", "tag": "find_page answer", "text": "13%", "tokens_in": 2887, "tokens_out": 3, "seconds": 3.807, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5d97440e01d136556880e25b", "tag": "find_page answer", "text": "28%", "tokens_in": 2887, "tokens_out": 3, "seconds": 3.807, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "abf2b7de6197bd6746616cba", "tag": "find_page answer", "text": "13,424,236||15,011,605", "tokens_in": 2889, "tokens_out": 12, "seconds": 2.822, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "29d81858af09ba6f46ec3544", "tag": "find_page answer", "text": "2,325.7||2,453.2", "tokens_in": 2889, "tokens_out": 12, "seconds": 2.822, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "389432da6fb7f49bc2e3b0d9", "tag": "find_page answer", "text": "€1.0 million || €1.0 million", "tokens_in": 2888, "tokens_out": 12, "seconds": 2.822, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fdd7b2e58d1fa24e11c584e8", "tag": "find_page answer", "text": "3,229,551 || 3,687,901", "tokens_in": 2888, "tokens_out": 13, "seconds": 2.822, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "501f1d1c18287633e3c542e3", "tag": "find_page answer", "text": "10.1%", "tokens_in": 2896, "tokens_out": 5, "seconds": 2.822, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2a636a40f4e9c2d06d71b41f", "tag": "find_page answer", "text": "0%", "tokens_in": 2893, "tokens_out": 3, "seconds": 2.822, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "75765443724bcfd2ea009a6e", "tag": "find_page answer", "text": "0%", "tokens_in": 2893, "tokens_out": 3, "seconds": 2.822, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "33000b8fb410746ad3d8e3c3", "tag": "find_page answer", "text": "886,931", "tokens_in": 2893, "tokens_out": 4, "seconds": 2.822, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "672ec80c3f37693912a77a5a", "tag": "find_page answer", "text": "$0.2 million || $0.2 million", "tokens_in": 2893, "tokens_out": 12, "seconds": 3.906, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0256e451ee55733871bc54df", "tag": "find_page answer", "text": "$9.6 million || $12.6 million", "tokens_in": 2887, "tokens_out": 12, "seconds": 3.906, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "03ac7de61523da5427d1052d", "tag": "find_page answer", "text": "19%", "tokens_in": 2891, "tokens_out": 3, "seconds": 3.906, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ac1ee6536ec0c039e54c9ea7", "tag": "find_page answer", "text": "1.1", "tokens_in": 2882, "tokens_out": 4, "seconds": 3.906, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0ae521628360d9c01055b706", "tag": "find_page answer", "text": "Not answerable", "tokens_in": 2882, "tokens_out": 4, "seconds": 3.906, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "622e5871bf4ccc64cefaeb15", "tag": "find_page answer", "text": "16.75%", "tokens_in": 2894, "tokens_out": 5, "seconds": 3.906, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8472ed74c7402816a1543eed", "tag": "find_page answer", "text": "$ 1,000 million || $ 1,000 million", "tokens_in": 2898, "tokens_out": 14, "seconds": 3.906, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8d83d6a46d9cdcf11210f8b8", "tag": "find_page answer", "text": "17||17", "tokens_in": 2898, "tokens_out": 4, "seconds": 3.906, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e299c32acf7f928f3a94b3d6", "tag": "find_page answer", "text": "as revenue in the future", "tokens_in": 2883, "tokens_out": 6, "seconds": 3.885, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "82ba562078dff82fac2502c3", "tag": "find_page answer", "text": "18.3 || 15.5", "tokens_in": 2884, "tokens_out": 9, "seconds": 3.885, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8c760e05cfb29faef007fc54", "tag": "find_page answer", "text": "18.3 || 15.5", "tokens_in": 2885, "tokens_out": 9, "seconds": 3.885, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a1c0517fb09eff65e1aee5af", "tag": "find_page answer", "text": "APJC || (1)%", "tokens_in": 2889, "tokens_out": 7, "seconds": 3.885, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5a0bdc7076d390c06b81fba9", "tag": "find_page answer", "text": "(28%)", "tokens_in": 2889, "tokens_out": 4, "seconds": 3.885, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "caf383381cc2eba3a424ca5f", "tag": "find_page answer", "text": "26.2%", "tokens_in": 2888, "tokens_out": 5, "seconds": 3.885, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9ee760fa6b6d409a94bea137", "tag": "find_page answer", "text": "(82) || (359)", "tokens_in": 2892, "tokens_out": 8, "seconds": 3.885, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a46f32c587de81730cf65061", "tag": "find_page answer", "text": "-178,239||32,750,727", "tokens_in": 2892, "tokens_out": 11, "seconds": 3.885, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "aaab1a945bcab10f03882472", "tag": "find_page answer", "text": "91%", "tokens_in": 2890, "tokens_out": 3, "seconds": 4.595, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7858338353bcba936c48753d", "tag": "find_page answer", "text": "1,123,572 || 1,098,615 || 858,537", "tokens_in": 2885, "tokens_out": 18, "seconds": 4.595, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ca7d6aaf020aa1983db38edb", "tag": "find_page answer", "text": "397.5 million || 354.2 million", "tokens_in": 2883, "tokens_out": 11, "seconds": 4.595, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e91c316f8b738f3b93751a81", "tag": "find_page answer", "text": "843,097 || 664,709 || 503,316", "tokens_in": 2883, "tokens_out": 14, "seconds": 4.595, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "891c366af5967d8d86df1fbf", "tag": "find_page answer", "text": "(13) || (13) || (79)", "tokens_in": 2891, "tokens_out": 12, "seconds": 4.595, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "83af4c03290cb9bdf6b8dc0c", "tag": "find_page answer", "text": "$1.2 million || $1.2 million || $1.2 million", "tokens_in": 2891, "tokens_out": 18, "seconds": 4.595, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "83d2dc85b15b1ef9c80beb23", "tag": "find_page answer", "text": "$10,616 || 2.9%", "tokens_in": 2895, "tokens_out": 11, "seconds": 4.595, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cd1173e63104d2c2d8a42a2e", "tag": "find_page answer", "text": "7.5%", "tokens_in": 2890, "tokens_out": 5, "seconds": 4.595, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "faad110c9f6bf9d455fd2140", "tag": "find_page answer", "text": "100.0%", "tokens_in": 2890, "tokens_out": 5, "seconds": 4.722, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8a04166cc1e1add6936f07bd", "tag": "find_page answer", "text": "10.5%", "tokens_in": 2889, "tokens_out": 5, "seconds": 4.722, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2958db69f147292c9bfda6c6", "tag": "find_page answer", "text": "1.7%", "tokens_in": 2889, "tokens_out": 5, "seconds": 4.722, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a021d4be9ddc109bdcd22783", "tag": "find_page answer", "text": "1,267", "tokens_in": 2886, "tokens_out": 4, "seconds": 4.722, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "98b5611848799bfb110b525e", "tag": "find_page answer", "text": "Not present", "tokens_in": 2875, "tokens_out": 3, "seconds": 4.722, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "12c5f942f80c3949c3adbdd2", "tag": "find_page answer", "text": "distributions of the Group's profit after tax before significant items to its shareholders and represent one of the ways the Group distributes returns to its shareholders.", "tokens_in": 2875, "tokens_out": 30, "seconds": 4.722, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6862069df0f4b44514c0a27b", "tag": "find_page answer", "text": "higher returns on plan assets and plan remeasurements", "tokens_in": 2880, "tokens_out": 12, "seconds": 4.722, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a435acc8b5e636b95cc1fa9b", "tag": "find_page answer", "text": "Impairment charges", "tokens_in": 2880, "tokens_out": 5, "seconds": 4.722, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1fcfe29421b3ab849493f573", "tag": "find_page answer", "text": "6.7%", "tokens_in": 2899, "tokens_out": 5, "seconds": 3.951, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3902ed2188d21a24784cd046", "tag": "find_page answer", "text": "uses an expected dividend yield of zero in the option pricing model", "tokens_in": 2880, "tokens_out": 13, "seconds": 3.951, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5379d87044842ff853cc23c4", "tag": "find_page answer", "text": "0% expected dividend yield as the Company has not paid dividends to date and does not anticipate declaring dividends in the near future.||0.00%", "tokens_in": 2880, "tokens_out": 31, "seconds": 3.951, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3546578f873f041900f4e1d7", "tag": "find_page answer", "text": "None", "tokens_in": 2880, "tokens_out": 2, "seconds": 3.951, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f73bca9b95e280b099dec962", "tag": "find_page answer", "text": "423,241", "tokens_in": 2880, "tokens_out": 4, "seconds": 3.951, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "22b4b658d3fbd6cdd666ac36", "tag": "find_page answer", "text": "5,092||5,078", "tokens_in": 2886, "tokens_out": 8, "seconds": 3.951, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a9f84a04c015fa6458bdc594", "tag": "find_page answer", "text": "468||543", "tokens_in": 2886, "tokens_out": 4, "seconds": 3.951, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "38210bf8c0a0dbca2248e491", "tag": "find_page answer", "text": "204||213", "tokens_in": 2887, "tokens_out": 4, "seconds": 3.951, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b4bc9c2efce234a2b0c1cf69", "tag": "find_page answer", "text": "68,309||76,376", "tokens_in": 2887, "tokens_out": 8, "seconds": 5.198, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b7b59c0d1dbd097b49394d18", "tag": "find_page answer", "text": "$0.3 million, or 1%, and approximately $1.1 million, or 9%||$7.4 million, or 36%, and approximately $0.2 million, or 2%", "tokens_in": 2887, "tokens_out": 46, "seconds": 5.198, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b650947efd82c51aa4ddf77c", "tag": "find_page answer", "text": "hosting services and sales and marketing programs", "tokens_in": 2878, "tokens_out": 9, "seconds": 5.198, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fa1bbd1c0261c824ca6af3dd", "tag": "find_page answer", "text": "The amount of cash that we have committed to pay for the acquisition of SmartRG and Sumitomo || $1,000,000", "tokens_in": 2878, "tokens_out": 28, "seconds": 5.198, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d71b0cf4ef43c5a50ee56374", "tag": "find_page answer", "text": "2.1%", "tokens_in": 2905, "tokens_out": 5, "seconds": 5.198, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3ec99243815d2c05e4a9a930", "tag": "find_page answer", "text": "0.0%", "tokens_in": 2905, "tokens_out": 5, "seconds": 5.198, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0e46e90d2abbc7c76a0ea1a5", "tag": "find_page answer", "text": "exclusively to us through supply agreements", "tokens_in": 2896, "tokens_out": 9, "seconds": 5.198, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "30e20f5a44e339e7313999ae", "tag": "find_page answer", "text": "a term loan of 80 billion New Taiwan dollars", "tokens_in": 2891, "tokens_out": 11, "seconds": 5.198, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1fff6538f3f8d43903053b60", "tag": "find_page answer", "text": "10,069||$", "tokens_in": 2886, "tokens_out": 6, "seconds": 3.254, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a28725e44854d673a2e63e62", "tag": "find_page answer", "text": "Not available", "tokens_in": 2886, "tokens_out": 3, "seconds": 3.254, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c427564ec411ba6ad88deb7c", "tag": "find_page answer", "text": "$ 12,026,565 || $ 19,133,139", "tokens_in": 2891, "tokens_out": 16, "seconds": 3.254, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "27d418c9ff61b0c0bdad00d4", "tag": "find_page answer", "text": "The page does not show this information.", "tokens_in": 2891, "tokens_out": 9, "seconds": 3.254, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "267d2cffd4833598cf929c63", "tag": "find_page answer", "text": "0.01% || 0.01%", "tokens_in": 2890, "tokens_out": 11, "seconds": 3.254, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "87ea67a09700db3e26847cf9", "tag": "find_page answer", "text": "178,934 || 11.3%", "tokens_in": 2885, "tokens_out": 10, "seconds": 3.254, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7b6abcf953b805f6b4d00e09", "tag": "find_page answer", "text": "88,762", "tokens_in": 2885, "tokens_out": 4, "seconds": 3.254, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "83660eff62c7dd965b299431", "tag": "find_page answer", "text": "$92,581 || $92,581", "tokens_in": 2888, "tokens_out": 10, "seconds": 3.254, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "463bb3f379e749de85a235b4", "tag": "find_page answer", "text": "95,740.5 || 101,789", "tokens_in": 2888, "tokens_out": 11, "seconds": 3.486, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "64bd79754f093b6e0b21c901", "tag": "find_page answer", "text": "58.7%||66.5%", "tokens_in": 2897, "tokens_out": 10, "seconds": 3.486, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9467ec0859acbcf27ee98e0d", "tag": "find_page answer", "text": "2,682||34,874", "tokens_in": 2897, "tokens_out": 8, "seconds": 3.486, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e8bfefffcf4b03a942bf1856", "tag": "find_page answer", "text": "8% || 37%", "tokens_in": 2891, "tokens_out": 7, "seconds": 3.486, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b9d7858c424737a982a58b4c", "tag": "find_page answer", "text": "integration of acquisitions in higher rate jurisdictions are completed", "tokens_in": 2884, "tokens_out": 10, "seconds": 3.486, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9dfaa60c7cf12045b7275fe0", "tag": "find_page answer", "text": "0.53% || 0.53%", "tokens_in": 2897, "tokens_out": 11, "seconds": 3.486, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "88bca2ab1107f9b2cfe66414", "tag": "find_page answer", "text": "0.11 || 0.11", "tokens_in": 2897, "tokens_out": 9, "seconds": 3.486, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a57e45c1f20b1b54caf4ff41", "tag": "find_page answer", "text": "$0.36", "tokens_in": 2898, "tokens_out": 5, "seconds": 3.486, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fd64b2f2802914061e95a3c0", "tag": "find_page answer", "text": "0.27", "tokens_in": 2898, "tokens_out": 4, "seconds": 4.61, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6a6e718310b74f600e715c1e", "tag": "find_page answer", "text": "2", "tokens_in": 2886, "tokens_out": 2, "seconds": 4.61, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d825af28772d577792d43238", "tag": "find_page answer", "text": "our consolidated financial statements, the notes to our consolidated financial statements and Item 7 “Management’s Discussion and Analysis of Financial Condition and Results of Operations.”", "tokens_in": 2883, "tokens_out": 31, "seconds": 4.61, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ca10d808b1e57a10dafd941d", "tag": "find_page answer", "text": "75,662", "tokens_in": 2888, "tokens_out": 4, "seconds": 4.61, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "263b42a12d3c1c34d68a7cf2", "tag": "find_page answer", "text": "$ 5,077 || $ 5,077", "tokens_in": 2888, "tokens_out": 12, "seconds": 4.61, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4530685d65317116edc047ac", "tag": "find_page answer", "text": "217,732||211,136", "tokens_in": 2891, "tokens_out": 8, "seconds": 4.61, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1f88c0e02183a5ffd4fea3b1", "tag": "find_page answer", "text": "823,385 || 35,245", "tokens_in": 2891, "tokens_out": 9, "seconds": 4.61, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5156b48d288eb93cd29a1792", "tag": "find_page answer", "text": "Fiscal Year 2018", "tokens_in": 2883, "tokens_out": 7, "seconds": 4.61, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "080c1cf2f4dd2a42e486accf", "tag": "find_page answer", "text": "2019", "tokens_in": 2883, "tokens_out": 3, "seconds": 4.076, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "aed8ff174e473cd759a4a3d9", "tag": "find_page answer", "text": "32.7%||33.9%", "tokens_in": 2888, "tokens_out": 10, "seconds": 4.076, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e064906f7833fc4f503b3232", "tag": "find_page answer", "text": "-13%", "tokens_in": 2888, "tokens_out": 4, "seconds": 4.076, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b1d878e9bf0de3a00fd6286b", "tag": "find_page answer", "text": "7,376||32%", "tokens_in": 2885, "tokens_out": 7, "seconds": 4.076, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9f7b82805ff3ddf511afce46", "tag": "find_page answer", "text": "The page does not show it.", "tokens_in": 2885, "tokens_out": 8, "seconds": 4.076, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2efe30fdad3f23248e29221a", "tag": "find_page answer", "text": "235,314,306||241,996,125", "tokens_in": 2893, "tokens_out": 12, "seconds": 4.076, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4e5939d15f4a24865740d7a6", "tag": "find_page answer", "text": "23", "tokens_in": 2890, "tokens_out": 2, "seconds": 4.076, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "10310bedd9833fb951d66feb", "tag": "find_page answer", "text": "58,033||204,732", "tokens_in": 2895, "tokens_out": 8, "seconds": 4.076, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8fabe30d0f89bd13e593a10c", "tag": "find_page answer", "text": "51.5%", "tokens_in": 2895, "tokens_out": 5, "seconds": 4.404, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "29bb3f53211be2816199ced1", "tag": "find_page answer", "text": "70.9 million || 41.5 million", "tokens_in": 2893, "tokens_out": 11, "seconds": 4.404, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e5dbe2419a242c54bf16ff8c", "tag": "find_page answer", "text": "115.0 || 120.7", "tokens_in": 2882, "tokens_out": 9, "seconds": 4.404, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9fe1d8fcf6dcf98bfcd7bfb2", "tag": "find_page answer", "text": "201 || 201", "tokens_in": 2882, "tokens_out": 5, "seconds": 4.404, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e3af6c96dc6eeffcda9ce859", "tag": "find_page answer", "text": "net derivative gains (losses) from economic hedges of forecasted commodity consumption and the foreign currency risk of certain forecasted transactions associated with continuing operations, under this methodology:", "tokens_in": 2877, "tokens_out": 36, "seconds": 4.404, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4dd642d9f09ac020fc3bf753", "tag": "find_page answer", "text": "-100%", "tokens_in": 2902, "tokens_out": 4, "seconds": 4.404, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6314ef3ed0da647216156f03", "tag": "find_page answer", "text": "(0.7) || (0.6)", "tokens_in": 2894, "tokens_out": 12, "seconds": 4.404, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c90b23de8f5ed03fbdaea8ad", "tag": "find_page answer", "text": "6.33||6.33", "tokens_in": 2903, "tokens_out": 8, "seconds": 4.404, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2882e02dbbf9c91c2bc877e5", "tag": "find_page answer", "text": "(2,879)", "tokens_in": 2890, "tokens_out": 6, "seconds": 4.446, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9db513a213ef0952df7c883d", "tag": "find_page answer", "text": "0", "tokens_in": 2888, "tokens_out": 2, "seconds": 4.446, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0aa181f2b723d3ad61673f74", "tag": "find_page answer", "text": "weaker Australian Dollar and Indian Rupee against the Singapore Dollar from a year ago when translating the Group's investments in Optus and Airtel", "tokens_in": 2878, "tokens_out": 30, "seconds": 4.446, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "15789c1c3153fd45cf8484e1", "tag": "find_page answer", "text": "-5.45", "tokens_in": 2904, "tokens_out": 5, "seconds": 4.446, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b47e24b054fccf324891a3e2", "tag": "find_page answer", "text": "June 13, 2019", "tokens_in": 2881, "tokens_out": 8, "seconds": 4.446, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "621a652d5593ea7c73d4f592", "tag": "find_page answer", "text": "41.3%, 34.9% and 39.0%", "tokens_in": 2899, "tokens_out": 16, "seconds": 4.446, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2311b715366f008f27e5cef1", "tag": "find_page answer", "text": "56.0%", "tokens_in": 2885, "tokens_out": 5, "seconds": 4.446, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "614fb5f214e7d4e1dbbd77df", "tag": "find_page answer", "text": "2018 || 2017", "tokens_in": 2887, "tokens_out": 7, "seconds": 4.446, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a645aab2d4ad212a315c1085", "tag": "find_page answer", "text": "44.2%", "tokens_in": 2895, "tokens_out": 5, "seconds": 4.503, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b2c8407cda346f5eca56d81e", "tag": "find_page answer", "text": "5.7%", "tokens_in": 2895, "tokens_out": 5, "seconds": 4.503, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "48ea78a471676b7691ecc8ff", "tag": "find_page answer", "text": "8.6 million", "tokens_in": 2883, "tokens_out": 5, "seconds": 4.503, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "342e0f49fe182c3a829bc74f", "tag": "find_page answer", "text": "59.2 million", "tokens_in": 2883, "tokens_out": 5, "seconds": 4.503, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f86c8af06f9d35d4ba62cbbc", "tag": "find_page answer", "text": "4.5%", "tokens_in": 2900, "tokens_out": 5, "seconds": 4.503, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4e4a97971998475c4819d437", "tag": "find_page answer", "text": "at the beginning of each annual coverage period", "tokens_in": 2880, "tokens_out": 9, "seconds": 4.503, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "01e49505e5b6aafb238abd73", "tag": "find_page answer", "text": "at the beginning of each annual coverage period", "tokens_in": 2880, "tokens_out": 9, "seconds": 4.503, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "764a49af4a72cc1f3ed33d66", "tag": "find_page answer", "text": "3.5%", "tokens_in": 2893, "tokens_out": 5, "seconds": 4.503, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a76abddf64039cc754cf0d3a", "tag": "find_page answer", "text": "nan", "tokens_in": 2893, "tokens_out": 2, "seconds": 4.193, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c307be2d0dc4772bb40d22ba", "tag": "find_page answer", "text": "(48,274) || (39,460)", "tokens_in": 2896, "tokens_out": 12, "seconds": 4.193, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "850715a57fbd864859947c55", "tag": "find_page answer", "text": "(49.2) || (49.2)", "tokens_in": 2896, "tokens_out": 12, "seconds": 4.193, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "15137aa651e2c966ea50b836", "tag": "find_page answer", "text": "2019 || 2018 || 2017", "tokens_in": 2880, "tokens_out": 11, "seconds": 4.193, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "29f0359597160675d60594dd", "tag": "find_page answer", "text": "July 27, 2019 || July 28, 2018 || July 29, 2017", "tokens_in": 2880, "tokens_out": 24, "seconds": 4.193, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "19117df0b2a7c300320beb83", "tag": "find_page answer", "text": "2019 || 2018 || 2017", "tokens_in": 2880, "tokens_out": 11, "seconds": 4.193, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "86726d2c8d663e062a9b89c2", "tag": "find_page answer", "text": "26||764||22", "tokens_in": 2885, "tokens_out": 6, "seconds": 4.193, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "09507c5549cf54f79196ec08", "tag": "find_page answer", "text": "3.5", "tokens_in": 2885, "tokens_out": 4, "seconds": 4.193, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a4b7c917d91a500eb26640e0", "tag": "find_page answer", "text": "$4.3 million || $4.3 million", "tokens_in": 2895, "tokens_out": 12, "seconds": 4.656, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "19d68a90a9313284f6812c7f", "tag": "find_page answer", "text": "10.5%", "tokens_in": 2896, "tokens_out": 5, "seconds": 4.656, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4bd29e16e9d8e17b7380912c", "tag": "find_page answer", "text": "trade and other receivables, assets recognised from costs to obtain a contract, defined benefit pension plan surplus and deferred tax asset", "tokens_in": 2878, "tokens_out": 26, "seconds": 4.656, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3891bbb3adc5eb482b70faa3", "tag": "find_page answer", "text": "non-cash related charges, such as stock-based compensation and amortization of intangible assets || discontinued operations and other non-recurring items such as acquisition-related costs and restructuring expenses", "tokens_in": 2878, "tokens_out": 36, "seconds": 4.656, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ad45e583afddce6c0d643f8f", "tag": "find_page answer", "text": "69.09%", "tokens_in": 2884, "tokens_out": 5, "seconds": 4.656, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "43abba105a8b880daed98418", "tag": "find_page answer", "text": "-1.1% || -1.1%", "tokens_in": 2884, "tokens_out": 12, "seconds": 4.656, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "49ce43edb32f4050f6966c28", "tag": "find_page answer", "text": "2", "tokens_in": 2888, "tokens_out": 2, "seconds": 4.656, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bdae70751319f22883307696", "tag": "find_page answer", "text": "21.1%", "tokens_in": 2867, "tokens_out": 5, "seconds": 4.656, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1651be87b50ef44f2a5757d4", "tag": "find_page answer", "text": "9.1%", "tokens_in": 2886, "tokens_out": 5, "seconds": 4.947, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2f960cc2fa3adc5c6f578a3e", "tag": "find_page answer", "text": "Service cost", "tokens_in": 2890, "tokens_out": 3, "seconds": 4.947, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a1dd37eeb07f28a8f117cd9b", "tag": "find_page answer", "text": "Lease liabilities", "tokens_in": 2871, "tokens_out": 4, "seconds": 4.947, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f56b53572a48082db9d3353b", "tag": "find_page answer", "text": "702,573", "tokens_in": 2881, "tokens_out": 4, "seconds": 4.947, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c47d99b64591ef71ac09869d", "tag": "find_page answer", "text": "463,049", "tokens_in": 2881, "tokens_out": 4, "seconds": 4.947, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fcdcbe82c4a27bf18d6366d1", "tag": "find_page answer", "text": "2017, 2018, 2019", "tokens_in": 2884, "tokens_out": 11, "seconds": 4.947, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2c265acd2bac2fbef41c3bcb", "tag": "find_page answer", "text": "2019 || 2018 || 2017", "tokens_in": 2884, "tokens_out": 11, "seconds": 4.947, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a694ee07d65763262e1406d2", "tag": "find_page answer", "text": "-3,855||208,751", "tokens_in": 2890, "tokens_out": 9, "seconds": 4.947, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "47609a639b42518744fb3890", "tag": "find_page answer", "text": "Not answerable", "tokens_in": 2891, "tokens_out": 4, "seconds": 3.954, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6537d747258798402c1277ba", "tag": "find_page answer", "text": "-95.5%", "tokens_in": 2891, "tokens_out": 6, "seconds": 3.954, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "45e7ebef9825c1e6ad14317a", "tag": "find_page answer", "text": "$4,436", "tokens_in": 2893, "tokens_out": 5, "seconds": 3.954, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "efe0f6fa1d302b1c59625763", "tag": "find_page answer", "text": "physical examinations and related travel || KPMG Conference || NACD Global Board Leaders' Summit || G100 Conference", "tokens_in": 2883, "tokens_out": 24, "seconds": 3.954, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6b08964bb07a101f4098cb7d", "tag": "find_page answer", "text": "Share-based compensation, bonuses, and incentive payments ||", "tokens_in": 2883, "tokens_out": 11, "seconds": 3.954, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8a58292f2c68425de612eae2", "tag": "find_page answer", "text": "5678", "tokens_in": 2889, "tokens_out": 3, "seconds": 3.954, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "588f491da93b4fb1ecbd25c5", "tag": "find_page answer", "text": "1,611,695", "tokens_in": 2889, "tokens_out": 6, "seconds": 3.954, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c6c18dbaeeb3367f1b069511", "tag": "find_page answer", "text": "75,084", "tokens_in": 2889, "tokens_out": 4, "seconds": 3.954, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a614ed7cb27d68f543f8c49f", "tag": "find_page answer", "text": "Deferred charges and other assets", "tokens_in": 2885, "tokens_out": 6, "seconds": 3.454, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f29622e295cdb1444ee3c986", "tag": "find_page answer", "text": "$ 50,648", "tokens_in": 2894, "tokens_out": 6, "seconds": 3.454, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c696a0031b7b37810668c396", "tag": "find_page answer", "text": "65.0%", "tokens_in": 2895, "tokens_out": 5, "seconds": 3.454, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cf45557bb658de3a61ffa227", "tag": "find_page answer", "text": "executives, non-management directors and certain other members of management and employees", "tokens_in": 2890, "tokens_out": 16, "seconds": 3.454, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fafa6d0588f76d01de70822f", "tag": "find_page answer", "text": "85.8", "tokens_in": 2890, "tokens_out": 4, "seconds": 3.454, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "21af1c5f9b2224b54b85d46a", "tag": "find_page answer", "text": "69,238", "tokens_in": 2890, "tokens_out": 4, "seconds": 3.454, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1213973d13c70b2455fee18d", "tag": "find_page answer", "text": "at the lower of cost and net realizable value using the first-in, first-out method", "tokens_in": 2880, "tokens_out": 19, "seconds": 3.454, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e91f35957e3b891d2a3f2a8c", "tag": "find_page answer", "text": "LIFO method || FIFO method", "tokens_in": 2880, "tokens_out": 7, "seconds": 3.454, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "af69e7ec757b29f571a4ffe4", "tag": "find_page answer", "text": "at the lower of cost or net realizable value", "tokens_in": 2880, "tokens_out": 11, "seconds": 3.468, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "301c82719144f5dab75b4091", "tag": "find_page answer", "text": "Deferred tax assets || Deferred tax liabilities", "tokens_in": 2883, "tokens_out": 8, "seconds": 3.468, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a5843577a3010c0cc86b57fd", "tag": "find_page answer", "text": "Deferred income tax assets in relation to: || Deferred income tax liabilities in relation to:", "tokens_in": 2883, "tokens_out": 18, "seconds": 3.468, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2b316dcb0cbe9288e23dd164", "tag": "find_page answer", "text": "Number of options || Exercise price in €", "tokens_in": 2864, "tokens_out": 9, "seconds": 3.468, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9abcfdb1f7e6cc10feca07e0", "tag": "find_page answer", "text": "2", "tokens_in": 2888, "tokens_out": 2, "seconds": 3.468, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bba372411ad0add4fb7dc6b6", "tag": "find_page answer", "text": "3", "tokens_in": 2888, "tokens_out": 2, "seconds": 3.468, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6013a7d197063cb05c998094", "tag": "find_page answer", "text": "4.3%", "tokens_in": 2886, "tokens_out": 5, "seconds": 3.468, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5efce66e1d284bbdabe92b66", "tag": "find_page answer", "text": "The page does not show it.", "tokens_in": 2886, "tokens_out": 8, "seconds": 3.468, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6a6b1ab8b02b5d540660bda9", "tag": "find_page answer", "text": "$6.5 million || $7.7 million", "tokens_in": 2885, "tokens_out": 12, "seconds": 4.551, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8f2feb40a36f6a69d945a8dc", "tag": "find_page answer", "text": "38,466", "tokens_in": 2885, "tokens_out": 4, "seconds": 4.551, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a47a77909541aad2e9bde720", "tag": "find_page answer", "text": "36.5%", "tokens_in": 2895, "tokens_out": 5, "seconds": 4.551, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "093ed6e0f34e42bec4bdaa36", "tag": "find_page answer", "text": "0.75%", "tokens_in": 2896, "tokens_out": 5, "seconds": 4.551, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f3514e4b42ac666deb1011ed", "tag": "find_page answer", "text": "Shares granted whose related performance conditions were not finalized at December 31, 2019", "tokens_in": 2882, "tokens_out": 18, "seconds": 4.551, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "210306ac850ce5ea8d1bc91f", "tag": "find_page answer", "text": "Granted || Vested || Forfeited", "tokens_in": 2886, "tokens_out": 9, "seconds": 4.551, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "34b98d9f226be2ce60281573", "tag": "find_page answer", "text": "the generation of future taxable income", "tokens_in": 2885, "tokens_out": 7, "seconds": 4.551, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0cae965aa7a337567325eb35", "tag": "find_page answer", "text": "(279,059)", "tokens_in": 2881, "tokens_out": 6, "seconds": 4.551, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0030c7c07c899b390dad496e", "tag": "find_page answer", "text": "Not listed on this page.", "tokens_in": 2881, "tokens_out": 7, "seconds": 3.702, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6cc32e571cdd81b692ee5575", "tag": "find_page answer", "text": "7,804 || 8,525", "tokens_in": 2881, "tokens_out": 9, "seconds": 3.702, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "eeb6c1e63658957f90340f92", "tag": "find_page answer", "text": "Not listed on this page.", "tokens_in": 2881, "tokens_out": 7, "seconds": 3.702, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "528aa7a152dd5d5cf3b027bf", "tag": "find_page answer", "text": "388||362||430", "tokens_in": 2904, "tokens_out": 6, "seconds": 3.702, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c71cf285db85aa3153f3449a", "tag": "find_page answer", "text": "product failure rates, material usage, service delivery costs", "tokens_in": 2882, "tokens_out": 11, "seconds": 3.702, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6d40aaf231cfd0e57796ce26", "tag": "find_page answer", "text": "accrued liabilities", "tokens_in": 2879, "tokens_out": 5, "seconds": 3.702, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d1438ebb738f6988b5262901", "tag": "find_page answer", "text": "2,134", "tokens_in": 2888, "tokens_out": 4, "seconds": 3.702, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "752842e25279c7e60d942464", "tag": "find_page answer", "text": "(204,969) || (95,306)", "tokens_in": 2886, "tokens_out": 12, "seconds": 3.702, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "38932a7da8b54437d4ec5eed", "tag": "find_page answer", "text": "$33,206 || $(33,862)", "tokens_in": 2886, "tokens_out": 11, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "67cfa29d5b8bd642dfad8b07", "tag": "find_page answer", "text": "(150,137.5)", "tokens_in": 2886, "tokens_out": 8, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d1c62eb28e2aadf18e9bc3d6", "tag": "find_page answer", "text": "-2489||33,206", "tokens_in": 2886, "tokens_out": 8, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f7155ae26ff1d1ee7a78b3da", "tag": "find_page answer", "text": "10.7%", "tokens_in": 2889, "tokens_out": 5, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "95fa8dd0117c80cb0de9e5ab", "tag": "find_page answer", "text": "100%", "tokens_in": 2889, "tokens_out": 3, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d2ba7975cf436fb496c329ed", "tag": "find_page answer", "text": "$49,560||$49,560", "tokens_in": 2890, "tokens_out": 10, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "41ce3b30b88d5bcdc721091a", "tag": "find_page answer", "text": "239,000", "tokens_in": 2890, "tokens_out": 4, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0c2c831719a344a4126f1a61", "tag": "find_page answer", "text": "(59.9)%", "tokens_in": 2890, "tokens_out": 6, "seconds": 2.16, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "81f843e3556a18bb5def5ff5", "tag": "find_page answer", "text": "-13.1%", "tokens_in": 2890, "tokens_out": 6, "seconds": 2.766, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2a006aa3abf4f6e12152bc7d", "tag": "find_page answer", "text": "52.2%", "tokens_in": 2884, "tokens_out": 5, "seconds": 2.766, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a2303f42ed635f00dfc02389", "tag": "find_page answer", "text": "36.4%", "tokens_in": 2884, "tokens_out": 5, "seconds": 2.766, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b80fefddfbe088f97a959863", "tag": "find_page answer", "text": "-2.1%", "tokens_in": 2894, "tokens_out": 6, "seconds": 2.766, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0c46f9d52c292d4c0dc51593", "tag": "find_page answer", "text": "5,260,968 || 5,260,968", "tokens_in": 2887, "tokens_out": 13, "seconds": 2.766, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "30528c91813e5f90005392e6", "tag": "find_page answer", "text": "69,129", "tokens_in": 2887, "tokens_out": 4, "seconds": 2.766, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "969ed0ca71501b5f54e513a6", "tag": "find_page answer", "text": "10.5%", "tokens_in": 2895, "tokens_out": 5, "seconds": 2.766, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f566b936778f3b7fb2b58230", "tag": "find_page answer", "text": "0.04%", "tokens_in": 2895, "tokens_out": 5, "seconds": 2.766, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3526e878a3de4d7f1ad9104e", "tag": "find_page answer", "text": "1,139 || 1,092", "tokens_in": 2879, "tokens_out": 9, "seconds": 3.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "58906432e89ee9d88093132c", "tag": "find_page answer", "text": "31.5", "tokens_in": 2888, "tokens_out": 4, "seconds": 3.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9fa736b2c9b15a9d55a00ba7", "tag": "find_page answer", "text": "464||$464", "tokens_in": 2884, "tokens_out": 5, "seconds": 3.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f2ec09eeb8a1b5a235bfb6af", "tag": "find_page answer", "text": "685", "tokens_in": 2884, "tokens_out": 2, "seconds": 3.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "71f79b38c911cef16546fd0c", "tag": "find_page answer", "text": "licensing and service fees charged between segments", "tokens_in": 2878, "tokens_out": 9, "seconds": 3.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "af9b42c87807631638ccc316", "tag": "find_page answer", "text": "$672||$672", "tokens_in": 2881, "tokens_out": 6, "seconds": 3.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4aa4c0eab4a5d0ff691454ce", "tag": "find_page answer", "text": "Not stated", "tokens_in": 2881, "tokens_out": 3, "seconds": 3.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cecaca588d491de901c7982e", "tag": "find_page answer", "text": "814 || (800)", "tokens_in": 2881, "tokens_out": 6, "seconds": 3.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "22872cf60ca1397b4f01fd8e", "tag": "find_page answer", "text": "2", "tokens_in": 2884, "tokens_out": 2, "seconds": 3.828, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b8fcfec6810d7559c829ecc2", "tag": "find_page answer", "text": "0", "tokens_in": 2884, "tokens_out": 2, "seconds": 3.828, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "aea6a6d6d2f4b4c72f462abc", "tag": "find_page answer", "text": "Not answerable", "tokens_in": 2890, "tokens_out": 4, "seconds": 3.828, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2193012a33c49364483755b3", "tag": "find_page answer", "text": "213||635", "tokens_in": 2890, "tokens_out": 4, "seconds": 3.828, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6c331557bc1233616d4b5b56", "tag": "find_page answer", "text": "1.61", "tokens_in": 2898, "tokens_out": 4, "seconds": 3.828, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a26781b520390b5df3b53623", "tag": "find_page answer", "text": "$ 90,882 || $ 90,882", "tokens_in": 2891, "tokens_out": 12, "seconds": 3.828, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4dd56873fda53f2a7ad27ce4", "tag": "find_page answer", "text": "10,773||5,709", "tokens_in": 2891, "tokens_out": 8, "seconds": 3.828, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "23e459f54fea0c2deeedb9f6", "tag": "find_page answer", "text": "8,751", "tokens_in": 2891, "tokens_out": 4, "seconds": 3.828, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "66a561e466b8f1068798e09c", "tag": "find_page answer", "text": "2019||2018||2017", "tokens_in": 2897, "tokens_out": 9, "seconds": 4.774, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b2a0abf472af758746755834", "tag": "find_page answer", "text": "2019||2018", "tokens_in": 2897, "tokens_out": 6, "seconds": 4.774, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e07e7a01804627b66ef07ebd", "tag": "find_page answer", "text": "176.0 || 390.3 || 214.3", "tokens_in": 2892, "tokens_out": 14, "seconds": 4.774, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0ea12b804ed839ade56f271e", "tag": "find_page answer", "text": "608 || (608)", "tokens_in": 2892, "tokens_out": 6, "seconds": 4.774, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a39f3641f24ed50abc171df5", "tag": "find_page answer", "text": "0.92 || 0.92", "tokens_in": 2896, "tokens_out": 9, "seconds": 4.774, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e82b0ca2a51ec6cdd90682cf", "tag": "find_page answer", "text": "0.9", "tokens_in": 2888, "tokens_out": 4, "seconds": 4.774, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "fb0f4a3ae520c1076f2e32d2", "tag": "find_page answer", "text": "2,754||2,754", "tokens_in": 2884, "tokens_out": 8, "seconds": 4.774, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c8e28f6a4e671eb5367fb70c", "tag": "find_page answer", "text": "100||4%", "tokens_in": 2890, "tokens_out": 5, "seconds": 4.774, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "508dc94617818962cbfdb510", "tag": "find_page answer", "text": "103,145", "tokens_in": 2890, "tokens_out": 4, "seconds": 4.478, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e7e38e82935f748b1d2560d3", "tag": "find_page answer", "text": "2", "tokens_in": 2887, "tokens_out": 2, "seconds": 4.478, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "039ccf31048610df19596128", "tag": "find_page answer", "text": "2", "tokens_in": 2887, "tokens_out": 2, "seconds": 4.478, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d73b32051dd13bc157892e40", "tag": "find_page answer", "text": "named executive officer || named executive officers", "tokens_in": 2877, "tokens_out": 8, "seconds": 4.478, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "01a99d71e958a0e302cb51c4", "tag": "find_page answer", "text": "None", "tokens_in": 2877, "tokens_out": 2, "seconds": 4.478, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e0cf4cec622bd962550bb4b0", "tag": "find_page answer", "text": "the number of wearable devices that are sold during a period, net of expected returns", "tokens_in": 2879, "tokens_out": 17, "seconds": 4.478, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8fce31380dae8ff8f21bf514", "tag": "find_page answer", "text": "-619 || 29,566", "tokens_in": 2890, "tokens_out": 8, "seconds": 4.478, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9c6884d4a63fd62358e89fa3", "tag": "find_page answer", "text": "under standard supply agreements", "tokens_in": 2877, "tokens_out": 5, "seconds": 4.478, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7c6495d1d6df26f5f495f8ba", "tag": "find_page answer", "text": "6%", "tokens_in": 2891, "tokens_out": 3, "seconds": 4.153, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5178c221bced33e99f71ca4b", "tag": "find_page answer", "text": "14%||16%", "tokens_in": 2891, "tokens_out": 6, "seconds": 4.153, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "09212e4fcebf3d3558cd33ee", "tag": "find_page answer", "text": "not less than 50% of the outstanding voting power of the Company || 50%", "tokens_in": 2885, "tokens_out": 19, "seconds": 4.153, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a5528382f695c08d9a01a0f8", "tag": "find_page answer", "text": "market conditions, share price and other considerations || open market transactions or negotiated purchases", "tokens_in": 2885, "tokens_out": 16, "seconds": 4.153, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7956ed025af975b82c5cc796", "tag": "find_page answer", "text": "maintain minimum levels of working capital (ratio of not less than 1.25 to 1) and net worth (minimum of $90.0 million tangible net worth, plus 45% of cumulative net income); limit dividends paid in any given quarter to not exceed an amount equal to one third of the previous quarter's consolidated net income (allowed if no events of default); maintain minimum total funded debt to total capitalization (debt to total tangible capitalization not to exceed 55%); maintain various current and cash-flow coverage ratios (1.25 to 1)", "tokens_in": 2886, "tokens_out": 118, "seconds": 4.153, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ee046b0aabf9a6896f171d75", "tag": "find_page answer", "text": "No information", "tokens_in": 2886, "tokens_out": 3, "seconds": 4.153, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3264b4712cd7cd925381d04c", "tag": "find_page answer", "text": "(415,772)", "tokens_in": 2885, "tokens_out": 6, "seconds": 4.153, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "ddc324e38b64f982c11ebbc7", "tag": "find_page answer", "text": "(2,438)", "tokens_in": 2885, "tokens_out": 6, "seconds": 4.153, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "208b604872c0486c51f43b45", "tag": "find_page answer", "text": "-10.5%", "tokens_in": 2897, "tokens_out": 6, "seconds": 4.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f0eaf75d63d013650807c653", "tag": "find_page answer", "text": "—", "tokens_in": 2897, "tokens_out": 2, "seconds": 4.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d049287f7ebc53c3ab8d37cd", "tag": "find_page answer", "text": "1,000", "tokens_in": 2888, "tokens_out": 4, "seconds": 4.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "17b32f7532b75c284ff118fb", "tag": "find_page answer", "text": "4,624 || 6,244 || 2,890", "tokens_in": 2888, "tokens_out": 14, "seconds": 4.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bed2aeed40a8058454d45d64", "tag": "find_page answer", "text": "615,000||300,900", "tokens_in": 2890, "tokens_out": 8, "seconds": 4.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1d8f1b4c5852e278707e599b", "tag": "find_page answer", "text": "2,475,650||2,475,650", "tokens_in": 2892, "tokens_out": 12, "seconds": 4.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "082d7025fa26e21c4f2f8643", "tag": "find_page answer", "text": "1,000,000||650,000||440,000||450,000||600,000", "tokens_in": 2892, "tokens_out": 22, "seconds": 4.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8b22c21a142df0fbbde684dc", "tag": "find_page answer", "text": "2019, 2018", "tokens_in": 2888, "tokens_out": 7, "seconds": 4.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f05d7bdb5282759558adbe44", "tag": "find_page answer", "text": "2019, 2018", "tokens_in": 2888, "tokens_out": 7, "seconds": 2.603, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e97e48d46d606409d4a85c68", "tag": "find_page answer", "text": "231,619", "tokens_in": 2884, "tokens_out": 4, "seconds": 2.603, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cc72606ba7c84f7f2f941496", "tag": "find_page answer", "text": "2,129.0 || 2,129.0", "tokens_in": 2884, "tokens_out": 13, "seconds": 2.603, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "95697ed2b8f1b895453f160e", "tag": "find_page answer", "text": "-1,172||68,350", "tokens_in": 2892, "tokens_out": 9, "seconds": 2.603, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6eae6e4869b1a0d3fa9571db", "tag": "find_page answer", "text": "6.5%", "tokens_in": 2895, "tokens_out": 5, "seconds": 2.603, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a6c96bb2ab4fed62fa1ce566", "tag": "find_page answer", "text": "27.1%", "tokens_in": 2895, "tokens_out": 5, "seconds": 2.603, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f52bdf717c7112a3488a1279", "tag": "find_page answer", "text": "53,819 || 88,205", "tokens_in": 2895, "tokens_out": 9, "seconds": 2.603, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "91125e4f0e15cf92ed73b81e", "tag": "find_page answer", "text": "16,016 || 326,584", "tokens_in": 2890, "tokens_out": 9, "seconds": 2.603, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cbf0d2efda79d2234cbb0ac6", "tag": "find_page answer", "text": "36,888 || 117,031", "tokens_in": 2891, "tokens_out": 9, "seconds": 2.067, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "85f8abd87506f3755b3f3845", "tag": "find_page answer", "text": "171300 || 171300", "tokens_in": 2890, "tokens_out": 7, "seconds": 2.067, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "61d9010d5fde444f89af6fe8", "tag": "find_page answer", "text": "impact of a maturing Fibre TV market, slower new service footprint growth and greater substitution of traditional TV services with OTT services, partly offset by higher Alt TV activations.||71.9%", "tokens_in": 2889, "tokens_out": 41, "seconds": 2.067, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4ab7f0c590afb11460004a73", "tag": "find_page answer", "text": "6,053||0.2%", "tokens_in": 2881, "tokens_out": 9, "seconds": 2.067, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3d0f70d1337f86c82debca40", "tag": "find_page answer", "text": "decreased cost of sales by $0.0 million during fiscal year 2019 and $0.6 million during fiscal year 2018 and $0.0 million during fiscal year 2017.", "tokens_in": 2885, "tokens_out": 44, "seconds": 2.067, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a67d6cff5b477637957786c2", "tag": "find_page answer", "text": "2019", "tokens_in": 2881, "tokens_out": 3, "seconds": 2.067, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "17d17b29a723876725ed073e", "tag": "find_page answer", "text": "if their effect is anti-dilutive", "tokens_in": 2888, "tokens_out": 9, "seconds": 2.067, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "892b5c5dbc549ee85aecf856", "tag": "text", "text": "True", "tokens_in": 621, "tokens_out": 2, "seconds": 1.074, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2f632136cd1d73b53c03d644", "tag": "text", "text": "6", "tokens_in": 1267, "tokens_out": 2, "seconds": 1.074, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3a14d6e4c59ca8e99d8a6304", "tag": "text", "text": "Andy Stanfield", "tokens_in": 1449, "tokens_out": 4, "seconds": 1.074, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8f180df5e9855c755f6b86a7", "tag": "text", "text": "0", "tokens_in": 1328, "tokens_out": 2, "seconds": 1.074, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "042eb3d83d0550a5951e8a93", "tag": "text", "text": "False", "tokens_in": 1085, "tokens_out": 2, "seconds": 0.56, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "bca810b621e51a17427a6767", "tag": "text", "text": "7", "tokens_in": 647, "tokens_out": 2, "seconds": 0.56, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "17dea5b1311421f4434e5ab9", "tag": "text", "text": "False", "tokens_in": 387, "tokens_out": 2, "seconds": 0.56, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9dfa294b46b2c7ead6936410", "tag": "text", "text": "2005-2010", "tokens_in": 1162, "tokens_out": 6, "seconds": 0.56, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5a88dc2dbe3df12e8daa5b07", "tag": "text", "text": "3.1", "tokens_in": 357, "tokens_out": 4, "seconds": 0.67, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cc9389bb5d31f2b8e3bc4cdd", "tag": "text", "text": "False", "tokens_in": 935, "tokens_out": 2, "seconds": 0.67, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7609c9269c487e8ec96060e7", "tag": "text", "text": "6", "tokens_in": 1944, "tokens_out": 2, "seconds": 0.67, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b7fecdebf398fc693daa99be", "tag": "text", "text": "False", "tokens_in": 460, "tokens_out": 2, "seconds": 0.67, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5ada509825308d3b39ea8924", "tag": "text", "text": "3", "tokens_in": 595, "tokens_out": 2, "seconds": 0.586, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5ac6bed50da605090bdd5fa5", "tag": "text", "text": "16", "tokens_in": 573, "tokens_out": 2, "seconds": 0.586, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "35fdd317faa79c6dafa9ebe0", "tag": "text", "text": "True", "tokens_in": 936, "tokens_out": 2, "seconds": 0.586, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e33d7f112c0a19618586800d", "tag": "text", "text": "1", "tokens_in": 1566, "tokens_out": 2, "seconds": 0.586, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c9366dbf23b4f17c455efcea", "tag": "text", "text": "2", "tokens_in": 1936, "tokens_out": 2, "seconds": 0.782, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "88aeaefbde0f2a2c77074f28", "tag": "text", "text": "$121.93", "tokens_in": 488, "tokens_out": 5, "seconds": 0.782, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "acd025c6c00511bc1d29a74a", "tag": "text", "text": "2", "tokens_in": 1080, "tokens_out": 2, "seconds": 0.782, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "73cf4807974ee14e8083e3fe", "tag": "text", "text": "273,387", "tokens_in": 847, "tokens_out": 4, "seconds": 0.782, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8bc743b454a01c907d6024e5", "tag": "text", "text": "1905", "tokens_in": 1407, "tokens_out": 3, "seconds": 0.547, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "316e069b44874e0fe784ae87", "tag": "text", "text": "Brian Urlacher", "tokens_in": 483, "tokens_out": 4, "seconds": 0.547, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "38748a0e2011f87aad482e25", "tag": "text", "text": "$1,115,594 million", "tokens_in": 445, "tokens_out": 8, "seconds": 0.547, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d864cff397bb7427bebcf382", "tag": "text", "text": "6", "tokens_in": 845, "tokens_out": 2, "seconds": 0.547, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "acaa259e1f0ec75a8196fce1", "tag": "text", "text": "2", "tokens_in": 568, "tokens_out": 2, "seconds": 0.363, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "53bfe7e241e9697ae5367e6b", "tag": "text", "text": "$735.8 million", "tokens_in": 857, "tokens_out": 6, "seconds": 0.363, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9d8226aee138e2e8671c72cb", "tag": "text", "text": "Lord High Steward", "tokens_in": 543, "tokens_out": 5, "seconds": 0.363, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3f5bfcac419a8435f61d2d38", "tag": "text", "text": "$435,515 thousand", "tokens_in": 417, "tokens_out": 6, "seconds": 0.363, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "237a23cdfa2ac299d8a3683d", "tag": "text", "text": "less", "tokens_in": 971, "tokens_out": 2, "seconds": 0.438, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8b09bb81cbb5168e13c8917d", "tag": "text", "text": "Tranche E", "tokens_in": 459, "tokens_out": 4, "seconds": 0.438, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "af5a53988203f3edb6aa5fb6", "tag": "text", "text": "5", "tokens_in": 596, "tokens_out": 2, "seconds": 0.438, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8074d1d2dc9f2b9789bad492", "tag": "text", "text": "8", "tokens_in": 915, "tokens_out": 2, "seconds": 0.438, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "93881744085b1bf5a0cd2f52", "tag": "text", "text": "False", "tokens_in": 520, "tokens_out": 2, "seconds": 0.834, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "51613e860dde2ab453479580", "tag": "text", "text": "None", "tokens_in": 1450, "tokens_out": 2, "seconds": 0.834, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c5f13152008fdf16b8151f99", "tag": "text", "text": "1", "tokens_in": 1116, "tokens_out": 2, "seconds": 0.834, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8c96f17101b93c9ed4259e8b", "tag": "text", "text": "True", "tokens_in": 1610, "tokens_out": 2, "seconds": 0.834, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4c88b2c067fb9c6bf9f9c51f", "tag": "text", "text": "9", "tokens_in": 497, "tokens_out": 2, "seconds": 0.602, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "20cfffae62defd0774b1a9d6", "tag": "text", "text": "1936", "tokens_in": 1369, "tokens_out": 3, "seconds": 0.602, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "975783917b82a7ce12b5d6ba", "tag": "text", "text": "Carroll||Humphries||Sharkey", "tokens_in": 937, "tokens_out": 10, "seconds": 0.602, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b0f1315d83d5e5d76fd8e0cc", "tag": "text", "text": "False", "tokens_in": 445, "tokens_out": 2, "seconds": 0.602, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9940114e4c32f8cba4c679c6", "tag": "text", "text": "United States", "tokens_in": 1445, "tokens_out": 3, "seconds": 0.786, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2bf0853853dba1f394cfb870", "tag": "text", "text": "NSW", "tokens_in": 879, "tokens_out": 3, "seconds": 0.786, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "298173d084f111c17e1ed364", "tag": "text", "text": "Sopot, Poland", "tokens_in": 657, "tokens_out": 5, "seconds": 0.786, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7720e2a5cf7a3b050927683c", "tag": "text", "text": "Ole Lilloe-Olsen", "tokens_in": 2148, "tokens_out": 8, "seconds": 0.786, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "330ef003805146ba41588f40", "tag": "text", "text": "Kuuga", "tokens_in": 1476, "tokens_out": 4, "seconds": 1.553, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "4268564a6ba4e62632670c46", "tag": "text", "text": "False", "tokens_in": 1402, "tokens_out": 2, "seconds": 1.553, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "e549445a6f59c3ba784184cf", "tag": "text", "text": "Fernández Racing", "tokens_in": 1326, "tokens_out": 5, "seconds": 1.553, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "7ee0a24f29af990a913fed3b", "tag": "text", "text": "1928", "tokens_in": 2916, "tokens_out": 3, "seconds": 1.553, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "53bab8567436f37c740ca731", "tag": "text", "text": "True", "tokens_in": 739, "tokens_out": 2, "seconds": 1.199, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "9effddf1c47d614ad232290b", "tag": "text", "text": "False", "tokens_in": 661, "tokens_out": 2, "seconds": 1.199, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2816a133d70c85b6182a212b", "tag": "text", "text": "True", "tokens_in": 833, "tokens_out": 2, "seconds": 1.199, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d3fcdf6cdc0560b29b506601", "tag": "text", "text": "3", "tokens_in": 3227, "tokens_out": 2, "seconds": 1.199, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b7e939b6a3790fd325424d14", "tag": "text", "text": "Baltimore Bullets", "tokens_in": 1218, "tokens_out": 5, "seconds": 0.623, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "38255da9a31f57020f39e3ea", "tag": "text", "text": "False", "tokens_in": 532, "tokens_out": 2, "seconds": 0.623, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "77da1e1b04886e4a04224a92", "tag": "text", "text": "False", "tokens_in": 994, "tokens_out": 2, "seconds": 0.623, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a16e559487532068f7df3b63", "tag": "text", "text": "Three month LIBO rate of 2.5%", "tokens_in": 470, "tokens_out": 12, "seconds": 0.623, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "786f12a866d1b2d52dae298d", "tag": "text", "text": "False", "tokens_in": 1635, "tokens_out": 2, "seconds": 1.131, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d6f8b19bbb32186dcddedb0a", "tag": "text", "text": "Nigel Mansell", "tokens_in": 2329, "tokens_out": 5, "seconds": 1.131, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "75c20606ce8adfb53d6c1527", "tag": "text", "text": "1991", "tokens_in": 881, "tokens_out": 3, "seconds": 1.131, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "c6cce2762224133cbdd3be54", "tag": "text", "text": "False", "tokens_in": 850, "tokens_out": 2, "seconds": 1.131, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "469137fa39354da95ea1107b", "tag": "text", "text": "2", "tokens_in": 481, "tokens_out": 2, "seconds": 0.4, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "736480be73c4499c2a4e581d", "tag": "text", "text": "2", "tokens_in": 680, "tokens_out": 2, "seconds": 0.4, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "07669c36bf509f00072ebc22", "tag": "text", "text": "A1", "tokens_in": 770, "tokens_out": 3, "seconds": 0.4, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "faff419dbd2682b11694c8a4", "tag": "text", "text": "Balestier Khalsa", "tokens_in": 547, "tokens_out": 7, "seconds": 0.4, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6d8defba5f7504bb67176c80", "tag": "text", "text": "2nd || 1st", "tokens_in": 587, "tokens_out": 7, "seconds": 1.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "8eaca5ddb1cc1b10db5e722d", "tag": "text", "text": "3/2/2009", "tokens_in": 1911, "tokens_out": 7, "seconds": 1.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6a85497f14bb0d093b61d7a8", "tag": "text", "text": "$1,086.6 million", "tokens_in": 1602, "tokens_out": 8, "seconds": 1.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "a672b7da11366d3683eb80e6", "tag": "text", "text": "Minnesota Vikings", "tokens_in": 913, "tokens_out": 3, "seconds": 1.003, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0a6b01af458456d536b8d400", "tag": "text", "text": "$217,306 thousand", "tokens_in": 594, "tokens_out": 6, "seconds": 0.398, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "0e6bb2ba9bdb0c33fcd0fd1b", "tag": "text", "text": "11%", "tokens_in": 888, "tokens_out": 3, "seconds": 0.398, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "46b0370bdcbfcfa143f95c2c", "tag": "text", "text": "$21.28", "tokens_in": 597, "tokens_out": 5, "seconds": 0.398, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "acd31bbd610fae5661d49e7a", "tag": "text", "text": "False", "tokens_in": 488, "tokens_out": 2, "seconds": 0.398, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d4a6eb3fab7ab3ec84fc0e61", "tag": "text", "text": "$47.9 million", "tokens_in": 555, "tokens_out": 6, "seconds": 0.473, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d16228da8231e62f193170b1", "tag": "text", "text": "1,470", "tokens_in": 503, "tokens_out": 4, "seconds": 0.473, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2b28a08aa5d01d78bfd56d55", "tag": "text", "text": "118", "tokens_in": 610, "tokens_out": 2, "seconds": 0.473, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "f3191fb130aa76fbb9f82131", "tag": "text", "text": "1936-1962", "tokens_in": 1246, "tokens_out": 6, "seconds": 0.473, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2d25926e0dfedaf64e05f7df", "tag": "text", "text": "$389 million", "tokens_in": 381, "tokens_out": 4, "seconds": 0.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "340afe02876e1a99100f6932", "tag": "text", "text": "84.9%", "tokens_in": 1404, "tokens_out": 5, "seconds": 0.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3807f59bd40ef670bcd91fb1", "tag": "text", "text": "Ralph Guldahl", "tokens_in": 711, "tokens_out": 6, "seconds": 0.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b010b2a633b16e4ff7374557", "tag": "text", "text": "Douglas Mackinnon", "tokens_in": 933, "tokens_out": 6, "seconds": 0.578, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "37e743693ca881b6154ab26e", "tag": "text", "text": "5", "tokens_in": 683, "tokens_out": 2, "seconds": 0.64, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b55ae830fe8993475f770fe2", "tag": "text", "text": "False", "tokens_in": 1709, "tokens_out": 2, "seconds": 0.64, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "622ccb970e242cc2dbfedd24", "tag": "text", "text": "True", "tokens_in": 816, "tokens_out": 2, "seconds": 0.64, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5d63f8edd0c877b79f3f89d2", "tag": "text", "text": "National Basketball League", "tokens_in": 550, "tokens_out": 4, "seconds": 0.64, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "2f14032840e8a511f514aba4", "tag": "text", "text": "$36 million", "tokens_in": 358, "tokens_out": 4, "seconds": 0.783, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d751a9f6e2ab45eeaf60ea40", "tag": "text", "text": "1", "tokens_in": 1482, "tokens_out": 2, "seconds": 0.783, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "54eee43173d76eee3490d156", "tag": "text", "text": "$11,611,124", "tokens_in": 1769, "tokens_out": 7, "seconds": 0.783, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "644fa27e99478d9debcef384", "tag": "text", "text": "2", "tokens_in": 641, "tokens_out": 2, "seconds": 0.783, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1cfc03b918bf258740307ebd", "tag": "text", "text": "4", "tokens_in": 1261, "tokens_out": 2, "seconds": 0.748, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3ad7bce1935cad72df31ecea", "tag": "text", "text": "Justin Holiday", "tokens_in": 943, "tokens_out": 3, "seconds": 0.748, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "5b3cf688b7a0a6b111ffe79b", "tag": "text", "text": "Aboomoslem", "tokens_in": 1330, "tokens_out": 5, "seconds": 0.748, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "74f281d54f434d51544372c4", "tag": "text", "text": "Timmy Hansen", "tokens_in": 898, "tokens_out": 4, "seconds": 0.748, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "cce1951ba1316ba40f6d6e0d", "tag": "text", "text": "Rome", "tokens_in": 2007, "tokens_out": 3, "seconds": 0.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "764a95a9329d83cb5289d1de", "tag": "text", "text": "less", "tokens_in": 1000, "tokens_out": 2, "seconds": 0.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1afaf43e2490e6bfab2891bd", "tag": "text", "text": "A-", "tokens_in": 705, "tokens_out": 3, "seconds": 0.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "1a237c83a4e0d8076f709b02", "tag": "text", "text": "Frances Domond", "tokens_in": 830, "tokens_out": 5, "seconds": 0.836, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "013c62927edc34ac5dcfb739", "tag": "text", "text": "Fullback", "tokens_in": 680, "tokens_out": 3, "seconds": 0.7, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d6cda54f13430d0d9a3a71ea", "tag": "text", "text": "$ 1.30", "tokens_in": 1132, "tokens_out": 6, "seconds": 0.7, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "d615e24593016c7ecfd18ff0", "tag": "text", "text": "Memphis, Tennessee, USA", "tokens_in": 1665, "tokens_out": 7, "seconds": 0.7, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "b5bb2741d229a78f27b33f97", "tag": "text", "text": "12.7 million", "tokens_in": 399, "tokens_out": 5, "seconds": 0.7, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "aab38d34c0aa8c73a2aed34e", "tag": "text", "text": "$24.41", "tokens_in": 412, "tokens_out": 5, "seconds": 0.394, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "93cf69add09a75e4b3487c13", "tag": "text", "text": "False", "tokens_in": 581, "tokens_out": 2, "seconds": 0.394, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "3b09fd373a01ca6b7d413117", "tag": "text", "text": "True", "tokens_in": 936, "tokens_out": 2, "seconds": 0.394, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "696e40ae205c9d6b96cad12b", "tag": "text", "text": "4", "tokens_in": 776, "tokens_out": 2, "seconds": 0.394, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "06ec3be1651071dfa3d221f6", "tag": "text", "text": "True", "tokens_in": 562, "tokens_out": 2, "seconds": 0.497, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "101b365fd2345dd805bbe3eb", "tag": "text", "text": "18,690", "tokens_in": 1261, "tokens_out": 4, "seconds": 0.497, "setup": "vllm 0.30.0, float16, 2x T4"}
+{"key": "6f14af16264eb04fc54f19f8", "tag": "text", "text": "$4,174 thousand", "tokens_in": 417, "tokens_out": 6, "seconds": 0.497, "setup": "vllm 0.30.0, float16, 2x T4"}

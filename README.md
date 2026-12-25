@@ -37,7 +37,7 @@ Minimum wage orders are scans, mostly in English, and many states revise them tw
 | Wrong among the wages given, before and after Patram's second look | 20.7%, then 5.0% | | |
 | One digit altered on each of 44 scans: caught by the page's own sums | 44 | 44 | |
 | Poor 700 px copies of 52 known pages: figures read | 98.1% | 91.0% | 8.8% |
-| Public TableVQA-Bench, first 300: right answers from each reader's text | 64.0% | 61.0% | |
+| Public TableVQA-Bench, first 500: right answers from each reader's text | 64.8% | 62.2% | |
 
 "Placed right" means the right worker, area, date and column. The code was written on Patram's text, which helps Patram there; "read" does not depend on our code. On one Marathi page Patram repeated empty cells until it ran out of room, and on the other it misread clear Devanagari digits. A new layout needs a person to look at the marked cell, and Dihadi says so. The two-page [write-up](docs/writeup.pdf) has the rest, including what went wrong.
 
@@ -76,8 +76,9 @@ python evaluate.py
 | Search: 59 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 30, Dihadi 59 | no |
 | The same with all 107 questions, right order first | matching words 17, Param 2 Embedding 17, Dihadi 107 | no |
 | TAT-DQA, a public set: 1,663 questions, find the right one of 271 report pages | No real difference between readers. Word search put the right page first for 43.2% on Patram's text, 42.9% on Docling's and 42.6% on Tesseract's, in the first five for 69.9%, 69.9% and 69.6% (nDCG@5 57.5, 57.4 and 57.2) | public set |
+| The same, 500 questions answered by Patram from the picture of the page that was found | 18.8% exactly right, or 35.0% when handed the right page: 51.1% where the answer is copied from the page, 16.1% where it has to be worked out. Patram often gave one answer twice, because our prompt allowed several; counting repeats once, which we added afterwards, gives 21.4% and 40.6% | public set |
 | TableVQA-Bench, all 1,500 questions, official scorer | Patram from the picture 70.7% ([2024 paper](https://arxiv.org/abs/2404.19205): GPT-4V 54.5%) | public set |
-| The same, first 300, answered by Patram from each reader's text | Patram's reading 64.0%, Docling's 61.0% (gap 3.0, 95% interval +0.3 to +6.0); on the first 100 the gap was 2.0 (−3 to +7), on 200 3.5 (0 to +7). 70.3% straight from the picture | public set |
+| The same, first 500, answered by Patram from each reader's text | Patram's reading 64.8%, Docling's 62.2% (gap 2.6, 95% interval +0.4 to +4.8); on the first 100 the gap was 2.0 (−3 to +7), on 200 3.5 (0 to +7), on 300 3.0 (+0.3 to +6). 71.6% straight from the picture | public set |
 | TableVQA-Bench, first 100 questions, official scorer | Patram from the picture 63, Patram plus written queries 55, so the queries were dropped | used to decide |
 | 147 questions we wrote the way workers ask | 147 right, no invented rates | no |
 | 40 questions on the states added later | 40 right | no |

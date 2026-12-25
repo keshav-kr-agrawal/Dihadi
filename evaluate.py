@@ -48,7 +48,7 @@ def main():
         ("TAT-DQA, a public benchmark: finding the page, and answering from it", ["eval/find_page.py"]),
         ("TableVQA-Bench, a public benchmark: all 1,500 questions", ["eval/tablevqa.py", "--n", "1500", "--alone"]),
         ("Its first 100 questions, three ways of answering", ["eval/tablevqa.py"]),
-        *[(f"The same benchmark, answered from Patram's reading and from Docling's, first {n}", ["eval/readers.py", "--n", str(n)]) for n in (100, 200, 300)],
+        *[(f"The same benchmark, answered from Patram's reading and from Docling's, first {n}", ["eval/readers.py", "--n", str(n)]) for n in (100, 200, 300, 500)],
         ("Should Patram write queries?", ["eval/deciding_test.py"]),
     ]
     run = lambda cmd: subprocess.run([sys.executable, *cmd], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})  # noqa: E731

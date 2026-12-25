@@ -1,0 +1,13 @@
+{
+ "n": 500,
+ "right": {
+  "Patram from the picture, no reading step": 358,
+  "From Docling's reading": 311,
+  "From Patram's reading": 324
+ },
+ "gain": 2.6,
+ "interval": [
+  0.4,
+  4.8
+ ]
+}

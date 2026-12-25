@@ -13,5 +13,23 @@
   "first": 0.4263379434756464,
   "in5": 0.6957306073361396,
   "ndcg5": 0.5715898216716089
+ },
+ "answers, page found by Patram 1.5": {
+  "right": 94,
+  "right_and_cited": 85,
+  "right_repeats_once": 107,
+  "n": 500
+ },
+ "answers, page found by Tesseract": {
+  "right": 93,
+  "right_and_cited": 83,
+  "right_repeats_once": 106,
+  "n": 500
+ },
+ "answers, the right page given": {
+  "right": 175,
+  "right_and_cited": 175,
+  "right_repeats_once": 203,
+  "n": 500
  }
 }
