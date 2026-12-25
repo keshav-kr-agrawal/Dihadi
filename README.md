@@ -45,7 +45,7 @@ Minimum wage orders are mostly scans, mostly in English, and many states revise 
 
 ### How well it understands questions
 
-In Hindi, Hinglish and English, an AI model that had not seen the code wrote 270 questions in two rounds. Run once on frozen code, Dihadi understood 195, asked for a missing detail in 65 and misread 10 (one of them, "since January 2023" read as a question about 2023, was found later by a test judge, because the date had not been scored). The rules were then corrected on them: 267, 3 and 0.
+In Hindi, Hinglish and English, an AI model that had not seen the code wrote 390 questions in three rounds. Run once on frozen code, Dihadi understood 279, asked for a missing detail in 85 and misread 26. The third round was asked to be hard: old and new wages in one sentence, amounts taken back, "not in Patna, in Dhanbad". It alone gave 15 of the 26 misread. The rules were corrected after each round, and now read 384 of them right, ask in 5 and misread 1. That is not a blind score.
 
 The four newer languages were tested with questions written, by another AI model, without sight of the word lists. In the first 100, the page understood 78, asked for a missing detail in 17 and misread 5. After fixes, in 80 new ones it understood 50, asked in 29 and misread 1. All 180 are now in `tests/test_languages.py`. The text in these languages was checked by an AI model, not yet by native speakers, and a phone may lack a voice for Odia or Assamese; then the page hides the Listen button.
 
@@ -94,7 +94,7 @@ python evaluate.py
 | TableVQA-Bench, first 100 questions, official scorer | Patram from the picture 63, Patram plus written queries 55, so the queries were dropped | used to decide |
 | 147 questions we wrote the way workers ask | 147 right, no invented rates | no |
 | 40 questions on the states added later | 40 right | no |
-| 270 questions by an outside AI model | understood 195, asked 65, misread 10 | yes |
+| 390 questions by an outside AI model, three rounds | understood 279, asked 85, misread 26 (rounds: 6 of 150, 5 of 120, 15 of 120) | yes |
 | Is the right cell marked? 1,003 figures | 72 of 846 marks were on the wrong row when first checked. Now 913 marked, all right: 675 confirmed by a second program (RapidOCR), 238 by eye. 90 shown without a mark | no |
 
 </details>

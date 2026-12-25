@@ -57,7 +57,7 @@ CITIES = {
     "Odisha": "rourkela|sambalpur|berhampur|राउरकेला|संबलपुर|कटक", "Assam": "dibrugarh|silchar|jorhat|डिब्रूगढ़|सिलचर",
     "Punjab": "patiala|bathinda", "Haryana": "sonipat|manesar|rohtak|hisar|karnal|ambala|bahadurgarh|rewari|रोहतक|हिसार|करनाल|अंबाला|बहादुरगढ़|रेवाड़ी|गुडगांव|फ़रीदाबाद",
     "Uttar Pradesh": "greater noida|meerut|allahabad|prayagraj|gorakhpur|bareilly|aligarh|moradabad|jhansi|mathura|ayodhya|banaras|saharanpur|firozabad|मेरठ|इलाहाबाद|प्रयागराज|गोरखपुर|बरेली|अलीगढ़|मुरादाबाद|झांसी|मथुरा|आगरा|वाराणसी|बनारस|अयोध्या|ग़ाज़ियाबाद|गाज़ियाबाद|सहारनपुर|फिरोजाबाद|फ़िरोज़ाबाद",
-    "Bihar": "gaya|muzaffarpur|bhagalpur|darbhanga|purnia|begusarai|chhapra|siwan|गया जिला|मुजफ्फरपुर|मुज़फ़्फ़रपुर|भागलपुर|दरभंगा|पूर्णिया|बेगूसराय|छपरा|सीवान",
+    "Bihar": "gaya(?= (?:me|mein|bihar|dist|zil|jil))|muzaffarpur|bhagalpur|darbhanga|purnia|begusarai|chhapra|siwan|गया जिला|मुजफ्फरपुर|मुज़फ़्फ़रपुर|भागलपुर|दरभंगा|पूर्णिया|बेगूसराय|छपरा|सीवान",
     "Rajasthan": "udaipur|ajmer|bikaner|bhilwara|alwar|bhiwadi|jaisalmer|उदयपुर|अजमेर|बीकानेर|भीलवाड़ा|अलवर|भिवाड़ी|जोधपुर|जैसलमेर",
     "Madhya Pradesh": "gwalior|jabalpur|ujjain|pithampur|rewa|satna|ग्वालियर|जबलपुर|उज्जैन|पीथमपुर|रीवा|सतना|एमपी|इन्दौर",
     "Maharashtra": "thane|nashik|navi mumbai|aurangabad|kolhapur|solapur|bhiwandi|pimpri|ठाणे|नासिक|नाशिक|नागपुर|भिवंडी|कोल्हापुर", "Gujarat": "bhavnagar|jamnagar|vapi|morbi|gandhinagar|ankleshwar|राजकोट|वडोदरा|वापी|मोरबी|भावनगर|जामनगर",
@@ -94,7 +94,36 @@ DISTRICTS = {
     "Delhi": "mayapuri|wazirpur|najafgarh|rohini|मायापुरी|वजीरपुर|नजफगढ़",
     "Dadra and Nagar Haveli and Daman and Diu": "diu",
 }
-STATES = {s: "|".join(x for x in (w, CITIES.get(s), DISTRICTS.get(s)) if x) for s, w in STATES.items()}
+MORE_TOWNS = {
+    "Uttar Pradesh": "amroha|sambhal|shamli|baghpat|pilibhit|hardoi|barabanki|faizabad|ambedkar nagar|amethi|kaushambi|chandauli|maharajganj|siddharthnagar|shravasti|farrukhabad|kannauj|auraiya|jalaun|mahoba|chitrakoot|kasganj|khurja|modinagar|dadri|loni|renukoot|अमरोहा|संभल|शामली|बागपत|पीलीभीत|हरदोई|बाराबंकी|फैजाबाद|फ़ैज़ाबाद|अमेठी|चंदौली|महाराजगंज|सिद्धार्थनगर|फर्रुखाबाद|कन्नौज|औरैया|जालौन|उरई|महोबा|चित्रकूट|कासगंज|खुर्जा|सोनभद्र|ग़ाज़ीपुर|मुज़फ़्फ़रनगर|फ़तेहपुर|बस्ती ज़िल[\u0900-\u0963]*",
+    "Bihar": "bodh ?gaya|aurangabad bihar|bhojpur|arrah|supaul|madhepura|khagaria|lakhisarai|sheikhpura|jamui|banka|kaimur|bhabua|rohtas|vaishali|bihar ?sharif|raxaul|barauni|गया ज़िल[\u0900-\u0963]*|गया में मज[\u0900-\u0963]*|बोधगया|भोजपुर|आरा शहर|सुपौल|मधेपुरा|खगड़िया|लखीसराय|शेखपुरा|जमुई|बांका|कैमूर|भभुआ|रोहतास|वैशाली|बिहार शरीफ|रक्सौल|बरौनी",
+    "Rajasthan": "pali rajasthan|jalore|jhalawar|baran|dholpur|karauli|sawai madhopur|kishangarh|beawar|makrana|balotra|nathdwara|behror|kotputli|जालौर|जालोर|झालावाड़|बारां|धौलपुर|करौली|सवाई माधोपुर|किशनगढ़|ब्यावर|मकराना|बालोतरा|बहरोड़|कोटपूतली|श्रीगंगानगर",
+    "Madhya Pradesh": "sagar mp|damoh|panna|tikamgarh|sidhi|shahdol|anuppur|umaria|mandla|dindori|seoni|narsinghpur|hoshangabad|narmadapuram|itarsi|harda|burhanpur|barwani|jhabua|alirajpur|shajapur|rajgarh|raisen|mandideep|ashoknagar|datia|sheopur|nagda|malanpur|दमोह|पन्ना|टीकमगढ़|सीधी ज़िल[\u0900-\u0963]*|शहडोल|अनूपपुर|उमरिया|मंडला|डिंडोरी|सिवनी|नरसिंहपुर|होशंगाबाद|इटारसी|बुरहानपुर|बड़वानी|झाबुआ|शाजापुर|राजगढ़|रायसेन|मंडीदीप|अशोकनगर|दतिया|श्योपुर|नागदा|मालनपुर",
+    "Jharkhand": "koderma|lohardaga|latehar|garhwa|khunti|pakur|sahibganj|jamtara|seraikela|saraikela|adityapur|ghatshila|bermo|कोडरमा|लोहरदगा|लातेहार|गढ़वा|खूंटी|पाकुड़|साहिबगंज|सरायकेला|आदित्यपुर|घाटशिला|बेरमो",
+    "Chhattisgarh": "rajnandgaon|kawardha|bemetara|balod|kondagaon|bijapur chhattisgarh|sukma|narayanpur|jashpur|surajpur|baikunthpur|manendragarh|siltara|bhatapara|कवर्धा|बेमेतरा|बालोद|कोंडागांव|सुकमा|जशपुर|सूरजपुर|बैकुंठपुर|सिलतरा|भाटापारा",
+    "Haryana": "fatehabad|charkhi dadri|mahendragarh|nuh|mewat|rai sonipat|kharkhoda|bawal|ballabgarh|ballabhgarh|manesar|hansi|jagadhri|फतेहाबाद|चरखी दादरी|महेंद्रगढ़|नूंह|मेवात|खरखौदा|बावल|बल्लभगढ़|हांसी|जगाधरी|अम्बाला|बहादुरगढ",
+    "Punjab": "fatehgarh sahib|mandi gobindgarh|gobindgarh|muktsar|faridkot|mansa|malerkotla|ropar|rupnagar|nawanshahr|tarn taran|fazilka|abohar|batala|phagwara|lalru|kharar|फतेहगढ़ साहिब|गोबिंदगढ़|मुक्तसर|फरीदकोट|मानसा|मलेरकोटला|रोपड़|रूपनगर|नवांशहर|तरनतारन|फाजिल्का|अबोहर|बटाला|फगवाड़ा|लालड़ू|खरड़|ज़ीरकपुर|डेराबस्सी|फिरोजपुर|फ़िरोज़पुर",
+    "Maharashtra": "lonavala|lonavla|khandala|ulhasnagar|ambernath|badlapur|mira road|bhayandar|andheri|dharavi|kurla|navi ?mumbai|bhosari|hinjewadi|hinjawadi|ranjangaon|baramati|ahmednagar|ahilyanagar|shirdi|latur|osmanabad|dharashiv|beed|parbhani|hingoli|jalna|buldhana|buldana|washim|yavatmal|wardha|bhandara|gondia|gadchiroli|nandurbar|malegaon|sindhudurg|boisar|tarapur|bhusawal|butibori|लोनावला|खंडाला|उल्हासनगर|अंबरनाथ|बदलापुर|अंधेरी|धारावी|कुर्ला|नवी मुंबई|भोसरी|बारामती|अहमदनगर|शिर्डी|लातूर|उस्मानाबाद|बीड ज़िल[\u0900-\u0963]*|परभणी|हिंगोली|जालना|बुलढाणा|वाशिम|यवतमाल|वर्धा|भंडारा|गोंदिया|गढ़चिरौली|नंदुरबार|मालेगांव|डोंबिवली|बोईसर|भुसावल|धुले",
+    "Gujarat": "ahmdabad|amdavad|ahemdabad|ahemadabad|baroda|nadiad|kheda|godhra|panchmahal|himmatnagar|sabarkantha|palanpur|banaskantha|patan gujarat|surendranagar|wankaner|porbandar|veraval|somnath|amreli|botad|alang|jetpur|gondal|chhota udaipur|narmada district|tapi district|vyara|bardoli|silvasa road|umbergaon|sarigam|hazira|kadi gujarat|बड़ौदा|नडियाद|खेड़ा ज़िल[\u0900-\u0963]*|गोधरा|पालनपुर|सुरेंद्रनगर|वांकानेर|पोरबंदर|वेरावल|सोमनाथ|अमरेली|बोटाद|अलंग|जेतपुर|गोंडल|बारडोली|हजीरा|गांधीनगर|आणंद",
+    "Tamil Nadu": "thanjavur|tanjore|tiruchirappalli|tiruchirapalli|kumbakonam|nagapattinam|tiruvarur|cuddalore|neyveli|villupuram|viluppuram|chengalpattu|tambaram|avadi|ambattur|tiruvannamalai|krishnagiri|dharmapuri|pudukkottai|sivaganga|ramanathapuram|virudhunagar|rajapalayam|theni|tenkasi|kovilpatti|pollachi|mettupalayam|perambalur|ariyalur|kallakurichi|tirupattur|karaikudi|gummidipoondi|तंजावुर|तिरुवल्लूर|कांचीपुरम|डिंडीगुल|करूर|नामक्कल|तूतीकोरिन|तिरुनेलवेली|कन्याकुमारी|नागरकोइल",
+    "Karnataka": "vijayapura|bijapur|bagalkot|gadag|haveri|koppal|yadgir|bidar|chitradurga|chikkaballapur|chikmagalur|chikkamagaluru|chamarajanagar|ramanagara|belagavi|hubballi|shivamogga|whitefield|electronic city|bommasandra|doddaballapur|nelamangala|hospet|karwar|manipal|बीदर|रायचूर|शिमोगा|दावणगेरे|हासन|मांड्या|विजयपुरा",
+    "Kerala": "kasaragod|kasargod|pathanamthitta|thrissur|trichur|calicut|quilon|kottakkal|aluva|angamaly|thalassery|कासरगोड|कोट्टायम|इडुक्की|वायनाड|मलप्पुरम|कोचीन|मुन्नार",
+    "Andhra Pradesh": "vijaywada|vizag|srikakulam|vizianagaram|machilipatnam|bhimavaram|tadepalligudem|proddatur|adoni|hindupur|nandyal|tenali|narasaraopet|chirala|anakapalle|visakhapatanam|अनंतपुर|कडप्पा|चित्तूर|राजमुंदरी|श्रीकाकुलम|ओंगोल|तेनाली",
+    "Telangana": "mahbubnagar|mahabubnagar|adilabad|siddipet|suryapet|mancherial|jagtial|kamareddy|vikarabad|zaheerabad|bhongir|miryalaguda|shamshabad|kukatpally|jeedimetla|महबूबनगर|आदिलाबाद|नलगोंडा|सिद्दीपेट|जहीराबाद|पटनचेरु",
+    "West Bengal": "barasat|barrackpore|kalyani|krishnanagar|nadia district|ranaghat|serampore|chandannagar|midnapore|medinipur|contai|tamluk|birbhum|bolpur|suri birbhum|raniganj|kulti|baharampur|berhampore|jangipur|balurghat|alipurduar|kalimpong|kurseong|salt lake|bidhannagar|बर्दवान|बर्धमान|मुर्शिदाबाद|जलपाईगुड़ी|कूचबिहार|मेदिनीपुर|रानीगंज|बांकुड़ा|पुरुलिया|कल्याणी",
+    "Odisha": "bhubneswar|bhubaneshwar|bbsr|bhadrak|kendrapara|jagatsinghpur|dhenkanal|keonjhar|kendujhar|mayurbhanj|baripada|sundargarh|bargarh|balangir|bolangir|kalahandi|bhawanipatna|nuapada|ganjam|gajapati district|kandhamal|phulbani|malkangiri|nabarangpur|talcher|kalinganagar|भद्रक|केंद्रपाड़ा|ढेंकनाल|क्योंझर|मयूरभंज|बारीपदा|सुंदरगढ़|बरगढ़|बलांगीर|कालाहांडी|गंजाम|कोरापुट|तालचेर|ब्रह्मपुर ओडिशा",
+    "Assam": "gauhati|guahati|dhubri|goalpara|barpeta|nalbari|sivasagar|sibsagar|golaghat|karimganj|hailakandi|lakhimpur assam|dhemaji|haflong|diphu|rangia|duliajan|digboi|numaligarh|धुबरी|बरपेटा|नलबाड़ी|शिवसागर|गोलाघाट|करीमगंज|नगांव असम",
+    "Uttarakhand": "almora|bageshwar|champawat|pauri|kotdwar|tehri|uttarkashi|rudraprayag|joshimath|udham singh nagar|vikasnagar|अल्मोड़ा|बागेश्वर|चंपावत|पौड़ी|कोटद्वार|टिहरी|उत्तरकाशी|रुद्रप्रयाग|जोशीमठ|ऊधमसिंह नगर|उधम सिंह नगर|सेलाकुई|देहरादून",
+    "Himachal Pradesh": "mandi himachal|bilaspur himachal|hamirpur himachal|una himachal|sirmaur|nahan|kala ?amb|barotiwala|parwanoo|palampur|keylong|lahaul|kinnaur|सिरमौर|नाहन|काला ?अंब|बरोटीवाला|परवाणू|पालमपुर|पांवटा|किन्नौर",
+    "Jammu and Kashmir": "pulwama|shopian|kulgam|budgam|kupwara|ganderbal|bandipora|poonch|rajouri|doda|kishtwar|ramban|reasi|gulmarg|pahalgam|पुलवामा|कुपवाड़ा|पुंछ|राजौरी|डोडा|किश्तवाड़|रामबन|रियासी|सांबा",
+    "Delhi": "dwarka|karol bagh|chandni chowk|shahdara|mundka|patparganj|jhilmil|badli delhi|nangloi|uttam nagar|seelampur|mustafabad|gandhi nagar delhi|lajpat nagar|nehru place|connaught place|saket|द्वारका|करोल बाग|चांदनी चौक|शाहदरा|मुंडका|पटपड़गंज|नांगलोई|उत्तम नगर|सीलमपुर|रोहिणी",
+    "Goa": "verna|calangute|bicholim|sanquelim|पोंडा|वास्को", "Tripura": "dharmanagar|udaipur tripura|kailashahar|kailasahar|ambassa|belonia|धर्मनगर",
+    "Manipur": "thoubal|bishnupur|churachandpur|ukhrul|senapati|थौबल|इम्फाल", "Meghalaya": "jowai|nongstoin|byrnihat", "Mizoram": "lunglei|champhai|kolasib|लुंगलेई",
+    "Nagaland": "mokokchung|tuensang|wokha|zunheboto|दीमापुर|मोकोकचुंग", "Arunachal Pradesh": "naharlagun|pasighat|tawang|bomdila|tezu|तवांग|पासीघाट", "Sikkim": "namchi|gyalshing|rangpo|singtam|नामची|रंगपो",
+    "Puducherry": "pondy|karaikal|yanam|पांडिचेरी|पॉन्डिचेरी|कराईकल", "Andaman and Nicobar Islands": "havelock|car nicobar|diglipur|mayabunder|bamboo flat|डिगलीपुर",
+    "Chandigarh": "manimajra|mani majra|मनीमाजरा", "Dadra and Nagar Haveli and Daman and Diu": "silvasa|vapi daman|khanvel|सिल्वासा|दादरा", "Lakshadweep": "kavaratti|agatti|minicoy|कवरत्ती", "Ladakh": "nubra|zanskar|drass|जांस्कर",
+}
+STATES = {s: "|".join(x for x in (w, CITIES.get(s), DISTRICTS.get(s), MORE_TOWNS.get(s)) if x) for s, w in STATES.items()}
 
 # Work under the central government has its own rates, whatever the state.
 CENTRAL = r"central gov\w*|central sphere|kendra? sarkar\w*|के[ंन्]+द्र सरकार|के[ंन्]+द्रीय|सेंट्रल गवर्नमेंट"
@@ -128,10 +157,10 @@ CLASSES = [
 # Job words. The class is the one both job lists give, or the lower one where they differ.
 JOBS = [  # looked for from the last to the first, so that an assistant electrician is not taken for an electrician
     ("unskilled", r"mazdoor|majdoor|mazdur|majdur|labour|labourer|laborer|beldar|coolie|khalasi|sweeper|safai|cleaner|chowkidar|watchman|peon|mali|gardener|loader|packer|"
-                  r"guard|security guard|securityguard|office boy|house ?keeping|loading|unloading|packing|palledar\w*|beldari|labourers|labours|mazdoors|helpers|ofc boy|cleaning|sweeping|(?:jhadu|jharu)(?: ?pocha)?|bartan|load(?:ing)? (?:the )?trucks?|load kar\w*|bori(?:yan)? uth\w*|tea garden|chai bag[aeh]*n|patti tod\w*|"
+                  r"guard|security guard|securityguard|office boy|ga?u?a?rd|gaurd|security gard|swee?per|sw[ei]+per|clean(?:s|ing)? (?:the )?(?:toilets?|rooms?|floors?|house|offices?)|khet (?:ka|me|mein|par|pe) ka+m|dhulai|dhone|dhota|dhoti|(?:coal|sand|brick|cement) (?:loading|unloading|carry\w*)|manrega|mgnrega|nrega|(?:mitti|matti) (?:ka|dhone ka) ka+m|pluck\w*|harvest\w*|house ?keeping|loading|unloading|packing|palledar\w*|beldari|labourers|labours|mazdoors|helpers|ofc boy|cleaning|sweeping|(?:jhadu|jharu)(?: ?pocha)?|bartan|load(?:ing)? (?:the )?trucks?|load kar\w*|bori(?:yan)? uth\w*|tea garden|chai bag[aeh]*n|patti tod\w*|"
                   r"सामान (?:चढ़|उतार|उठा)[\u0900-\u0963]*|बोरी उठा[\u0900-\u0963]*|लोड कर[\u0900-\u0963]*|बर्तन|पोछा|चाय बागान|पत्ती तोड़[\u0900-\u0963]*|majduri|majdoori|mazduri|mazdoori|"
-                  r"गार्ड|सिक्योरिटी|सिक्यूरिटी|ऑफिस बॉय|हाउसकीपिंग|लोडिंग|लोडर|पैकिंग|पल्लेदारी|बेलदारी|मज़दूर|मजदूर|मज़दूरी|मजदूरी|लेबर|बेलदार|कुली|खलासी|सफाई|सफ़ाई|झाड़ू|चौकीदार|चपरासी|माली|दिहाड़ीदार|पल्लेदार|हम्माल|ईंट ढो"),
-    ("skilled", r"mason|raj ?mistri|rajmistri|electrician|carpenter|welder|painter|plumber|driver|turner|fitter|mechanic|bar ?bender|(?:raj|bijli|tile|plumber)? ?mist[er]*[iy]|राजमिस्त्री|राज मिस्त्री|मिस्त्री|बिजली मिस्त्री|इलेक्ट्रीशियन|बढ़ई|वेल्डर|पेंटर|प्लंबर|प्लम्बर|ड्राइवर|ड्राईवर|कारपेंटर|कारपेन्टर|फिटर|फ़िटर|मैकेनिक|मिस्तरी|बार बेंडर|सरिया बाँध[\u0900-\u0963]*|carpentr\w*|welding|plumbing|tiles? lag\w*|(?:truck|tractor|car|auto|bus|gaa?di|tempo) chala\w*|वेल्डिंग|टाइल लगा[\u0900-\u0963]*|(?:ट्रक|ट्रैक्टर|कार|ऑटो|बस|गाड़ी|टेम्पो) चला[\u0900-\u0963]*"),
+                  r"गार्ड|गॉर्ड|सिक्योरिटी|मनरेगा|मिट्टी (?:का काम|ढो[\u0900-\u0963]*)|ढोने|ढोता|ढोती|ढुलाई|तुड़ाई|तोड़ने|तोड़ता|तोड़ती|खेत (?:का|में|पर) काम|कप[ -]?प्लेट|सिक्यूरिटी|ऑफिस बॉय|हाउसकीपिंग|लोडिंग|लोडर|पैकिंग|पल्लेदारी|बेलदारी|मज़दूर|मजदूर|मज़दूरी|मजदूरी|लेबर|बेलदार|कुली|खलासी|सफाई|सफ़ाई|झाड़ू|चौकीदार|चपरासी|माली|दिहाड़ीदार|पल्लेदार|हम्माल|ईंट ढो"),
+    ("skilled", r"mason|raj ?mistri|rajmistri|electrician|carpenter|welder|painter|plumber|driver|turner|fitter|mechanic|bar ?bender|(?:raj|bijli|tile|plumber)? ?mist[er]*[iy]|राजमिस्त्री|राज मिस्त्री|मिस्त्री|बिजली मिस्त्री|इलेक्ट्रीशियन|बढ़ई|वेल्डर|पेंटर|प्लंबर|प्लम्बर|ड्राइवर|ड्राईवर|कारपेंटर|कारपेन्टर|फिटर|फ़िटर|मैकेनिक|मिस्तरी|बार बेंडर|सरिया बाँध[\u0900-\u0963]*|carpentr\w*|welding|plumbing|painting|tiles? lag\w*|(?:truck|tractor|car|auto|bus|gaa?di|tempo) chala\w*|वेल्डिंग|पेंटिंग|पुताई|प्लंबिंग|बिजली का काम|वायरिंग|फिटर का काम|(?:ट्रक|ट्रैक्टर|गाड़ी|ऑटो|बस) चला[\u0900-\u0963]*|टाइल लगा[\u0900-\u0963]*|(?:ट्रक|ट्रैक्टर|कार|ऑटो|बस|गाड़ी|टेम्पो) चला[\u0900-\u0963]*"),
     ("semi-skilled", "assistant electrician|assistant fitter|assistant welder|gate ?keeper|sales ?man|store ?keeper|सेल्समैन|सहायक मिस्त्री"),
     ("unskilled", "helper|हेल्पर"),  # a mason's helper is a helper
 ]
@@ -161,7 +190,7 @@ _HUNDRED = "सौ|sau|soo|hundred|শো|শত|শ|ਸੌ|ଶହ"
 _THOUSAND = "हज़ार|हजार|hazaar|hazar|hajar|hajaar|thousand|k|হাজার|হাজাৰ|ਹਜ਼ਾਰ|ਹਜਾਰ|ହଜାର"
 _HALF = {"सवा": .25, "sava": .25, "sawa": .25, "पौने": -.25, "paune": -.25, "साढ़े": .5, "साढे": .5, "sadhe": .5, "saadhe": .5, "sadhey": .5}
 _WHOLE = {"सवा": 1.25, "sava": 1.25, "sawa": 1.25, "डेढ़": 1.5, "डेढ": 1.5, "dedh": 1.5, "ढाई": 2.5, "dhai": 2.5}
-_AFTER = r"\s*(?:$|[,.;:?!।/₹)\-]|(?:pehle|pahle|tha|the|aur|and|cash|हाथ|पहले|था|थे|और|नकद|rs|rupa?y?e\w*|रु|टका|টাকা|টকা|ਰੁ|ଟଙ୍କା|per|a|an|every|each|for|in|only|day|daily|month|salary|pagar|tankh|wage|ro[zj]|din|dihadi|mahin|haft|ghant|ka|ke|ki|hi|he|hai|mil|det|de|pa|tak|me|mein|प्रति|हर|रोज|दिन|दिहाड़ी|दिहाडी|सैलरी|तनख|पगार|वेतन|मही|माह|हफ|हफ़|सप्ता|घंट|का|के|की|ही|है|हैं|मिल|दे|पा|तक|में|मे|एक|[\u0980-\u0B7F]))"  # what may follow an amount that is complete
+_AFTER = r"\s*(?:$|[,.;:?!।/₹)\-]|(?:plus|advance|ho|kar|kat|kaat|one|se|हो|कर|काट|कट|से|प्लस|एडवांस|pehle|pahle|tha|the|aur|and|cash|हाथ|पहले|था|थे|और|नकद|rs|rupa?y?e\w*|रु|टका|টাকা|টকা|ਰੁ|ଟଙ୍କା|per|a|an|every|each|for|in|only|day|daily|month|salary|pagar|tankh|wage|ro[zj]|din|dihadi|mahin|haft|ghant|ka|ke|ki|hi|he|hai|mil|det|de|pa|tak|me|mein|प्रति|हर|रोज|दिन|दिहाड़ी|दिहाडी|सैलरी|तनख|पगार|वेतन|मही|माह|हफ|हफ़|सप्ता|घंट|का|के|की|ही|है|हैं|मिल|दे|पा|तक|में|मे|एक|[\u0980-\u0B7F]))"  # what may follow an amount that is complete
 
 # The same lists, with the other languages' words. Letters are put in one form, since a phone may send either.
 _nfc = lambda s: normalize("NFC", s)
@@ -198,28 +227,57 @@ _E_ = _E
 
 _N = r"\d+(?:\.\d+)?|" + "|".join(sorted(NUMBERS, key=len, reverse=True))
 _SINCE = _B + f"(?:{_N}) ?(?:mah[ie]+n\\w*|months?|saal|sal|years?|yrs?|महीन[\u0900-\u0963]*|साल[\u0900-\u0963]*|वर्ष)\\s*(?:se|ago|pehle|experience|ka experience|से|पहले|का अनुभव){_E}"  # how long someone has worked there
-_NOW = r"\b(?:ab|abhi|now)\b|अब|अभी"  # "earlier 400, now 450"
+_NOW = r"\b(?:ab|abhi|now|aaj|today)\b|अब|अभी|आज(?![\u0900-\u0963])"  # "earlier 400, now 450"
 _WORDS = _B + f"(?:(?:({'|'.join(_HALF)})\\s+)?({_N})|({'|'.join(_WHOLE)}))\\s*({_THOUSAND}|{_HUNDRED}){_E}(?:\\s*({_N})(?:\\s*({_HUNDRED}){_E}(?:\\s*({_N}){_E})?|{_E}))?"
 
 # "Since 2019", "joined in March 2021": when the work began, not the day asked about. "In 2019", "last year": the day asked about.
 _L = "\u0900-\u0963\u0980-\u09E3\u09F0-\u09FF\u0A00-\u0A65\u0A70-\u0A7F\u0B00-\u0B65"  # letters of these scripts, without digits and full stops
-_DATE = f"(?:(?:\\d{{1,2}}(?:st|nd|rd|th)?[ ./-]+)?(?:{'|'.join(MONTHS.values())}|\\d{{1,2}})[{_L}]*[ ,./'-]+)?(?<!\\d)20[12]\\d(?!\\d)"
+_DATE = f"(?:20[12]\\d\\s*(?:(?:की|के|ki|ke|me|mein)\\s+)?(?:{'|'.join(MONTHS.values())})(?![a-z])|(?:(?:\\d{{1,2}}(?:st|nd|rd|th)?[ ./-]+)?(?:{'|'.join(MONTHS.values())}|\\d{{1,2}})[{_L}]*[ ,./'-]+)?(?<!\\d)20[12]\\d(?!\\d))"
 _BEGAN = _nfc(r"join\w*|start\w*|lag[aei]\b|laga|lagi|shuru|bharti|aaya|aayi|aaye|shift\w*|जॉइन|ज्वाइन|ज्वॉइन|जॉयन|लगा|लगी|लगे|शुरू|भर्ती|आया|आई|आए|যোগ|শুরু|ঢুকে|ঢুকি|এসে|সোমাই|আৰম্ভ|আহিছ|ਲੱਗਾ|ਲੱਗਿਆ|ਲੱਗੀ|ਸ਼ੁਰੂ|ਆਇਆ|ଯୋଗ|ଆରମ୍ଭ|ଆସି")
 _SINCE_AFTER = _nfc(r"se|से|থেকে|পৰা|ਤੋਂ|ਤੋ|ଠାରୁ|ରୁ")
 _EARLIER = _nfc("pehle|pahle|phle|पहले|আগে|আগৰ|ਪਹਿਲਾਂ|ଆଗରୁ|ପୂର୍ବରୁ")
 BEGAN = _nfc(f"{_B}(?:joined|joining|started|began|hired|appointed|recruited|employed|came|moved|shifted)(?:\\s+[^\\s\\d,.।]+){{0,4}}?\\s+{_DATE}"
-             f"|{_DATE}[{_L}]*(?:\\s+[^\\s\\d,.।]+){{0,4}}?\\s+(?:{_BEGAN})")
-SINCE = _nfc(f"{_B}(?:since|from)\\s+(?:the\\s+)?(?:year\\s+)?{_DATE}|{_DATE}[{_L}]*?(?:\\s+(?:ke|ka|sal|saal|year|month|mahine|{'|'.join(MONTHS.values())}|के|साल|सन|महीने|বছর|সাল|সালের|চনৰ|চন|মাস|মাসের|মাহৰ|ਸਾਲ|ਦੇ|ਮਹੀਨੇ|ମସିହା|ସାଲ))*\\s*(?:hi\\s+|ही\\s+)?(?:{_SINCE_AFTER}){_E}(?!\\s*(?:{_EARLIER}))")
+             f"|{_DATE}[{_L}]*(?:\\s+[^\\s\\d,.।]+){{0,7}}?\\s+(?:{_BEGAN})")
+SINCE = _nfc(f"{_B}(?:after|since) the {_DATE} lockdown|{_DATE}(?:\\s+[^\\s\\d,.।]+){{0,2}}\\s+(?:ke|के)\\s+(?:baad|bad|बाद)\\s+(?:se|से){_E}|{_B}(?:since|from)\\s+(?:the\\s+)?(?:year\\s+)?{_DATE}|{_DATE}[{_L}]*?(?:\\s+(?:ke|ka|sal|saal|year|month|mahine|{'|'.join(MONTHS.values())}|के|साल|सन|महीने|বছর|সাল|সালের|চনৰ|চন|মাস|মাসের|মাহৰ|ਸਾਲ|ਦੇ|ਮਹੀਨੇ|ମସିହା|ସାଲ))*\\s*(?:hi\\s+|ही\\s+)?(?:{_SINCE_AFTER}){_E}(?!\\s*(?:{_EARLIER}))")
 _YEARS = _nfc(r"saal|sal|years?|yrs?|साल|वर्ष|বছর|বছৰ|ਸਾਲ|ବର୍ଷ")
 YEARS_AGO = _nfc(f"{_B}({_N})\\s*(?:{_YEARS})\\s*(?:ago|back|{_EARLIER}|আগতে|ਪਹਿਲੇ|ତଳେ){_E}")
 LAST_YEAR = _nfc(f"{_B}(?:pichh?h?le (?:saal|sal|varsh)|last year|पिछले (?:साल|वर्ष|बरस)|गत वर्ष|গত ?বছর|গত ?বছৰ|যোৱা ?বছৰ|ਪਿਛਲੇ (?:ਸਾਲ|ਵਰ੍ਹੇ)|ଗତ ?ବର୍ଷ){_E}(?!\\s*(?:{_SINCE_AFTER}){_E})")
+LAST_MONTH = _nfc(f"{_B}(?:pichh?h?le mah[ie]+n\\w*|last month|previous month|पिछले मह[\u0900-\u0963]*|गत माह|গত মাসে|যোৱা মাহত|ਪਿਛਲੇ ਮਹੀਨੇ|ଗତ ମାସରେ){_E}(?!\\s*(?:{_SINCE_AFTER}){_E})(?!.*(?:{_NOW}|join|start|{_BEGAN}))")
 OVER = _nfc(f"{_B}(?:था|थी|थे|थीं|tha|thi|was|were|used to|did|ਸੀ|ਸਨ){_E}|ছিল|আছিল|ଥିଲ|{_B}(?:দিত|পেতাম){_E}")  # told as something past
-STILL = _nfc(f"{_B}(?:hu|hun|hoon|hai|hain|h|am|is|are|gets?|getting|now|ab|abhi|हूँ|हूं|हु|है|हैं|अब|अभी|এখন|পাই|পাচ্ছি|দেয়|এতিয়া|পাওঁ|দিয়ে|ਹਾਂ|ਹੈ|ਹਨ|ਹੁਣ|ଏବେ|ଅଛି){_E}|ମିଳୁଛି|କରୁଛି|ଦେଉଛନ୍ତି")  # but still so
+STILL = _nfc(f"{_B}(?:hu|hun|hoon|hai|hain|h|am|is|are|gets?|getting|now|ab|abhi|aaj|today|आज|हूँ|हूं|हु|है|हैं|अब|अभी|এখন|পাই|পাচ্ছি|দেয়|এতিয়া|পাওঁ|দিয়ে|ਹਾਂ|ਹੈ|ਹਨ|ਹੁਣ|ଏବେ|ଅଛି){_E}|ମିଳୁଛି|କରୁଛି|ଦେଉଛନ୍ତି")  # but still so
 
 # "Not a helper, a mason": the work that is denied is not the work.
 _NOT = _nfc(r"nahi|nahin|nhi|nahee|नहीं|नही|না|নই|নয়|নহয়|নহওঁ|ਨਹੀਂ|ନୁହେଁ|ନୁହେ")
 NOT_AFTER = _nfc(f"{_E}(?:\\s+(?:ka kaam|worker|का काम|କାମ|কাজ|কাম|ਦਾ ਕੰਮ))?\\s+(?:{_NOT}){_E}(?!\\s*(?:mil|मिल|de\\b|de[tn]|दे|दिय|di[ya]|পা|দি|দে|ਮਿਲ|ਦਿ|ਦੇ|ମିଳ|ଦେ))")
 NOT_BEFORE = r"\bnot (?:an? |the )?"
+# "With a mason", "under an electrician": the helper, not the tradesman.
+WITH = _nfc(r"\s+(?:ke|के)\s+(?:sa+th|साथ|ni+che|neeche|नीचे|under|अंडर|अन्डर)")
+WITH_BEFORE = r"(?:helping|assist(?:ing)?|under|along ?with|helper (?:to|of|for)) (?:an? |the )?"
+_NOT_PLACE = f"\\bnot\\b|{_NOT}"
+PLACE_NOT = _nfc(f"\\s*(?:(?:me|mein|main|mei|में|मे|ka|ke|का|के|se|से)\\s+)?(?:{_NOT}){_E}(?!\\s*(?:mil|मिल|de\\b|de[tn]|दे|दिय|di[ya]|পা|দি|দে|ਮਿਲ|ਦਿ|ਦੇ|ମିଳ|ଦେ))")
+PLACE_NOT_BEFORE = r"\bnot (?:in |at |from )?"
+
+# Years and counts said in words: "दो हज़ार अठारह से" is since 2018, "बारह घंटे" is 12 hours.
+YEAR_WORDS = _nfc(f"{_B}(?:do ha[zj]a+r|दो हज़ार|दो हजार|two thousand)\\s+(?:and\\s+)?({'|'.join(w for w, n in NUMBERS.items() if 10 <= n <= 30)})(?=\\s+(?:se|से|me|mein|में|ke|के|ki|की|since|{'|'.join(MONTHS.values())}){_E})")
+COUNT_WORDS = _nfc(f"{_B}({'|'.join(sorted(NUMBERS, key=len, reverse=True))})(?=[ -]*(?:days?|din|दिन|hours?|hrs?|ghant|घंट|घण्ट))")
+
+# When several amounts are named, the words around one often say that it is not the pay asked about.
+_A, _RS, _GAP = r"(?<![\d,.])(\d[\d,]*(?:\.\d+)?)", r"(?:\s*(?:rs\.?|rupa?y?e?\w*|₹|/-|रुपये|रुपए|रुपया|रु\.?|टका))?", r"[^\d,;।.?]"
+KEEP = [_nfc(x) for x in (  # this one is the pay: the whole wage before anything is cut
+    f"{_A}{_RS}\\s*(?:में से|me se|mein se|mai se)(?=.*(?:{_CUT}|{_CUT_EN}|\\bpf\\b|पीएफ))",
+    f"\\bgross{_GAP}{{0,14}}{_A}", f"{_A}{_RS}\\s*(?:gross|before (?:pf|esi|tax|deduct\\w*|cut\\w*))",
+    f"(?:pagar|salary|tankh\\w*|पगार|वेतन|सैलरी|तनख[\u0900-\u0963]*)\\s*(?:is|hai|है|:)?\\s*(?:rs\\.?|₹)?\\s*{_A}(?!.*(?:{_NOW}))")]
+DROP = [_nfc(x) for x in (  # this one is not, if another is named: an old wage, one taken back, one that is only written down
+    f"{_A}{_GAP}{{0,28}}?{_B}(?:tha|thi|was|were|था|थी|थे|थीं|ਸੀ|ਸਨ|ছিল|আছিল|ଥିଲା){_E}",
+    f"{_B}(?:pehle|pahle|phle|earlier|previously|was|used to (?:get|pay|be|earn)|पहले|আগে|ਪਹਿਲਾਂ|ଆଗରୁ){_E}(?:(?!{_NOW}){_GAP}){{0,20}}{_A}",
+    f"{_A}{_RS}\\s*(?:se|से)\\s*(?:ba[dr]h?|बढ़)", f"\\bfrom\\s*(?:rs\\.?|₹)?\\s*{_A}\\s*to\\s*(?:rs\\.?|₹)?\\s*\\d",
+    f"{_A}{_RS}\\s*(?:{_NOT}){_E}(?=\\s*(?:[,;।]|\\S*\\s*\\d|balki|बल्कि))", f"\\bnot\\s*(?:rs\\.?|₹)?\\s*{_A}",
+    f"{_A}{_GAP}{{0,14}}(?:by mistake|mistakenly|wrong|galti|galat|गलती|ग़लती|गलत|ग़लत)", f"(?:by mistake|mistakenly|galti se|गलती से|ग़लती से){_GAP}{{0,14}}{_A}",
+    f"{_A}{_GAP}{{0,14}}(?:likh|लिख|on paper|in (?:the )?register|on (?:the )?slip)", f"(?:register|रजिस्टर|on paper|paper p[ae]r?|kaga[zj]|कागज|काग़ज़|slip){_GAP}{{0,22}}{_A}")]
+_TIME = r"din|roz|roj|day|mah|month|दिन|रोज|मह|माह|दिहाड़ी|dihadi|ha[zj]ri|हाजिरी|हाज़िरी|aadmi|admi|band|ma[jz]d|labou?r|helper|person|आदमी|बंद|मज|लेबर|हेल्पर|जन"
+UNSURE = [_nfc(x) for x in (  # an amount that changes from day to day, or is paid for a piece of work
+    r"(?:kabhi|कभी|sometimes|some days|kisi din|किसी दिन)[^\d;।?]{0,16}\d{2,}[^\d;।?]{0,16}(?:kabhi|कभी|sometimes|some days|other days|kisi din|किसी दिन)[^\d;।?]{0,16}\d{2,}",
+    f"{_B}(?:एक|ek|har|हर|प्रति|each|per)\\s+(?!{_TIME})[^\\s\\d,;।?]{{2,}}\\s+(?:के|का|पर|पे|ke|ka|pe|par)\\s+(?:rs\\.?|₹)?\\s*\\d")]
 
 # Where someone comes from is not where they work. What stands beside a place's name tells the two apart.
 HOME_AFTER = _nfc(r"(?:\s*(?:के|ke|,)\s*[^\s,]+)?\s*(?:(?:ka|ke|ki|se|का|के|की|से)\s+(?:hu|hun|hoon|hoo|hai|hain|aaya|aya|aaye|aye|rehne|rahne|हूँ|हूं|हु|हैं|है|आया|आये|आए|आई|रहने|रहनेवाला|निवासी)" + _E_ + r"|(?:me|mein|main|में|मे)\s+(?:mera |मेरा )?(?:ghar|gaon|घर|गाँव|गांव)" + _E_ + r"|\s*(?:ਤੋਂ|ਦਾ ਰਹਿਣ|থেকে|ৰ পৰা|র বাসিন্দা|ରୁ ଆସି))")
@@ -252,7 +310,7 @@ class Ask:
     days: int | None = None  # days worked in a month, when said
 
 
-LABOUR_AT = _nfc(r"(?:khet|site|factory|sadak|road|mill|खेत|साइट|फैक्ट्री|फैक्टरी|सड़क|मिल) (?:me|mein|par|pe|में|पर) ")  # "labour in a field", not "the wage in Delhi"
+LABOUR_AT = _nfc(r"(?:khet|site|factory|sadak|road|mill|bhatt?h?[ae]|भट्ठे|भट्टे|खेत|साइट|फैक्ट्री|फैक्टरी|सड़क|मिल) (?:me|mein|par|pe|में|पर) ")  # "labour in a field", not "the wage in Delhi"
 WAGES = _nfc("मज़दूरी|मजदूरी|ma[jz]d(?:u|oo)ri")
 
 
@@ -264,11 +322,13 @@ def _denied(t: str) -> str:
     """The sentence without the work it denies. What an order calls "not matriculate" is a class of its own and stays."""
     for _, w in [*JOBS, *(c for c in CLASSES if c[0].endswith("skilled"))]:
         t = re.sub(f"{_B}(?:{w}){NOT_AFTER}|{NOT_BEFORE}(?:{w}){_E}", " ", t, flags=re.I)
-    return t
+    w = next(w for c, w in JOBS if c == "skilled")
+    return re.sub(f"{_B}(?:{w}){WITH}{_E}|{_B}{WITH_BEFORE}(?:{w}){_E}", " helper ", t, flags=re.I)
 
 
 def understand(text: str, today: dt.date | None = None) -> Ask:
-    t = _nfc(text).translate(_DIGITS)
+    t = re.sub(YEAR_WORDS, lambda m: str(2000 + NUMBERS[m[1].lower()]), _nfc(text).translate(_DIGITS), flags=re.I)
+    t = re.sub(COUNT_WORDS, lambda m: str(NUMBERS[m[1].lower()]), t, flags=re.I)
     a = Ask(text, on=today)
     a.lang = next((k for k, r in SCRIPTS if re.search(r, t)), None) or ("hi" if _find("kya|mein|hai|milta|milte|roz|rupaye|dihadi|mujhe|kitn[aie]", t) else "en")
     a.state, a.among = _place(t)
@@ -289,9 +349,11 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
     else:
         # A named trade wins over 'majdoori', which is also just the word for wages.
         for cls, w in reversed(JOBS):
-            m = _find(w, w_)
-            if m and (not re.fullmatch(WAGES, m[0], re.I) or re.search(re.escape(m[0]) + r" (?:का काम|कर|kar|kr|ka kaam)", w_, re.I) or re.search(LABOUR_AT + re.escape(m[0]), w_, re.I)):
-                a.category, a.job = cls, m[0].strip()
+            for m in re.finditer(f"{_B}(?:{w}){_E}", w_, re.I):
+                if not re.fullmatch(WAGES, m[0], re.I) or re.search(re.escape(m[0]) + r" (?:का काम|कर|kar|kr|ka kaam)", w_, re.I) or re.search(LABOUR_AT + re.escape(m[0]), w_, re.I):
+                    a.category, a.job = cls, m[0].strip()
+                    break
+            if a.category:
                 break
     a.on = _when(t, today)
     a.paid, a.period, a.unclear_pay = _pay(t)
@@ -323,7 +385,7 @@ def _when(t: str, today: dt.date | None) -> dt.date | None:
             return today
     y = re.search(r"(?<!\d)(20[12]\d)(?!\d)", t)
     if not y:
-        return today
+        return today.replace(day=1) - dt.timedelta(1) if today and re.search(LAST_MONTH, t, re.I) else today
     for n, w in MONTHS.items():
         if _find(w, t):
             d = re.search(r"(?<!\d)([0-3]?\d)(?:st|nd|rd|th)?\s*(?:" + w + ")", t, re.I)
@@ -338,6 +400,8 @@ def _place(t: str) -> tuple[str | None, list[str]]:
     """The state someone works in, and the ones to choose from when several are named and nothing says which."""
     def meant(m):
         return m and not (m[0].lower() == "up" and "UP" not in t)
+    for w in STATES.values() if re.search(_NOT_PLACE, t, re.I) else ():  # "not in Hyderabad, in Warangal"
+        t = re.sub(f"{_B}(?:{w}){_E}{PLACE_NOT}|{PLACE_NOT_BEFORE}(?:{w}){_E}", " ", t, flags=re.I)
     for part in reversed(re.split(r"\s*[,।]\s*", t)):  # a place on its own between commas is a choice, and the last one stands
         alone = [s for s, w in STATES.items() if re.fullmatch("(?:" + w + ")", part.strip(), re.I)]
         if alone and part.strip() != "up":
@@ -367,7 +431,6 @@ def _pay(t: str) -> tuple[float | None, str, bool]:
     """What was paid, whether for a day or a month, and whether the amount was given in a way that must be asked about."""
     s = re.sub(_SINCE, " ", t, flags=re.I)
     s = re.sub(_IN_MONTH, " ", re.sub(r"\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b", " ", s), flags=re.I)
-    s = re.sub(f"{_B}({'|'.join(sorted(NUMBERS, key=len, reverse=True))})(?=[ -]*(?:days?|din|दिन))", lambda m: str(NUMBERS[m[1].lower()]), s, flags=re.I)
     part, s = False, re.sub(DAYS_WORKED, lambda m: " " * len(m[0]) if int(m[1] or m[2]) < 26 else m[0], s, flags=re.I)
 
     def figure(m):
@@ -376,6 +439,8 @@ def _pay(t: str) -> tuple[float | None, str, bool]:
         return f"{_value(m):.10g}"
     s = re.sub(_WORDS, figure, s, flags=re.I)
     s = re.sub(_N_HOURS, lambda m: " " * len(m[0]) if int(m[1]) >= 6 else m[0], s, flags=re.I)  # the length of a day's work
+    if any(re.search(x, s, re.I) for x in UNSURE):
+        return None, "day", True
     short = re.search(PART_DAY, s, re.I) or not re.search(MORE_HOURS, s, re.I) and any(int(m[1]) < 6 for m in re.finditer(_N_HOURS, s, re.I))
     seen = lambda w: [m for m in re.finditer(w, s, re.I) if not (m[0][0].isascii() and m[0][0].isalpha() and s[:m.start()][-1:].isascii() and s[:m.start()][-1:].isalpha())]  # noqa: E731
     counted = [(m.start(), m.end(), "day" if int(m[1]) == 1 else "month" if 26 <= int(m[1]) <= 31 else "other") for m in re.finditer(_N_DAYS, s, re.I)]
@@ -389,7 +454,14 @@ def _pay(t: str) -> tuple[float | None, str, bool]:
     def wage(nums):
         money = [n for n in nums if re.search(r"(₹|rs\.?|रु\.?|रुपए?|inr|ਰੁ\.?|ਰੁਪਏ|টাকা|টকা|ଟଙ୍କା)\s*$", s[max(0, n[0] - 8):n[0]], re.I) or re.match(r"[\d,.]*\s*(/-|₹|" + _MONEY + ")", s[n[0]:], re.I)]
         return money or [n for n in nums if 80 <= n[2] <= 60000 and not 2010 <= n[2] <= 2035]
-    pick, kept = wage(nums), [n for n in nums if not re.search(CUT_AFTER, s[n[0]:], re.I) and not re.search(CUT_BEFORE, s[:n[0]], re.I)]
+    first = next((n for x in KEEP if (m := re.search(x, s, re.I)) for n in nums if n[0] == m.start(1) and n[2] >= 80), None)
+    if first:
+        nums = [first]
+    for x in DROP:
+        for m in re.finditer(x, s, re.I):
+            if len(wage([n for n in nums if n[0] != m.start(1)])):
+                nums = [n for n in nums if n[0] != m.start(1)]
+    pick, kept = wage(nums), [n for n in nums if not re.search(CUT_AFTER, s[n[0]:], re.I) and not re.search(CUT_BEFORE, s[:n[0]], re.I)] if not first else nums
     if len(kept) < len(nums) and (wage(kept) or re.search(SURE_CUT, s, re.I)):
         pick = wage(kept)
         if not pick:

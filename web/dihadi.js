@@ -21,7 +21,7 @@ const Dihadi = (D => {
     let m = t.match(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d\d)\b/);
     if (m) return iso(+m[3], +m[2], +m[1]) || today;
     const y = t.match(/(?<!\d)(20[12]\d)(?!\d)/);
-    if (!y) return today;
+    if (!y) return new RegExp(c.lastmonth, 'i').test(t) ? new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, 0)).toISOString().slice(0, 10) : today;
     for (const [n, w] of Object.entries(D.months)) if (find(w, t)) {
       const d = t.match(new RegExp('(?<!\\d)([0-3]?\\d)(?:st|nd|rd|th)?\\s*(?:' + w + ')', 'i'));
       return iso(+y[1], +n, d && +d[1] >= 1 && +d[1] <= 31 ? +d[1] : 28) || iso(+y[1], +n, 28);
@@ -32,16 +32,16 @@ const Dihadi = (D => {
   // How pay is counted, and amounts in words: _pay in dihadi/ask.py, step by step.
   const C = D.count, [MONTHLY, DAILY] = D.pay, all = w => new RegExp(w, 'gi'), starts = w => new RegExp('^(?:' + w + ')', 'i'), latin = c => /^[a-z]$/i.test(c || '');
   const MONEY = new RegExp('^[\\d,.]*\\s*(\\/-|₹|' + D.pay[2] + ')', 'i'), SIGN = /(₹|rs\.?|रु\.?|रुपए?|inr|ਰੁ\.?|ਰੁਪਏ|টাকা|টকা|ଟଙ୍କା)\s*$/i, HUNDRED = new RegExp('^(?:' + C.hundred + ')$', 'i');
-  const COUNTED = new RegExp(B + '(' + Object.keys(C.numbers).sort((x, y) => y.length - x.length).join('|') + ')(?=[ -]*(?:days?|din|दिन))', 'gi'), WAGES = new RegExp('^(?:' + C.wages + ')$', 'i');
+  const WAGES = new RegExp('^(?:' + C.wages + ')$', 'i');
   function pay(t) {
     let s = t.replace(all(C.since), ' ').replace(/\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b/g, ' ').replace(all(D.pay[3]), ' '), part = false;
     s = s.replace(all(C.worked), (m, a, b) => +(a || b) < 26 ? ' '.repeat(m.length) : m);
     const n = w => !w ? 0 : /^\d/.test(w) ? +w : C.numbers[w.toLowerCase()];
-    s = s.replace(COUNTED, (m, w) => C.numbers[w.toLowerCase()]);
     s = s.replace(all(C.words), (m, half, first, whole, big, second, hundred, last, p, str) => {
       part ||= !starts(C.after).test(str.slice(p + m.length));
       return +((whole ? C.whole[whole.toLowerCase()] : n(first) + (half ? C.half[half.toLowerCase()] : 0)) * (HUNDRED.test(big) ? 100 : 1000) + n(second) * (hundred ? 100 : 1) + n(last)).toPrecision(10) + '';
     });
+    if (C.unsure.some(x => new RegExp(x, 'i').test(s))) return [null, 'day', true];
     const short = new RegExp(C.partday, 'i').test(s) || !new RegExp(C.morehours, 'i').test(s) && [...s.matchAll(all(C.hours))].some(m => +m[1] < 6);
     s = s.replace(all(C.hours), (m, h) => +h >= 6 ? ' '.repeat(m.length) : m);
     const seen = w => [...s.matchAll(all(w))].filter(m => m[0] && !(latin(m[0][0]) && latin(s[m.index - 1]))).map(m => [m.index, m.index + m[0].length]);
@@ -50,9 +50,14 @@ const Dihadi = (D => {
     for (const [w, k] of [[DAILY, 'day'], [MONTHLY, 'month']]) units.push(...seen(w).filter(u => !inside(u[0])).map(u => [...u, k]));
     const weak = units.filter(u => starts(C.weak).test(s.slice(u[0]))); units = units.filter(u => !weak.includes(u));
     const has = k => units.some(u => u[2] == k) || weak.some(u => u[2] == k), usual = has('month') && !has('day') ? 'month' : 'day';
-    const nums = [...s.matchAll(/(?<!\d)(?<!\d\.)\d[\d,]*(?:\.\d+)?/g)].map(m => [m.index, m.index + m[0].length, +m[0].replace(/,/g, '')]).filter(x => !inside(x[0]));
+    let nums = [...s.matchAll(/(?<!\d)(?<!\d\.)\d[\d,]*(?:\.\d+)?/g)].map(m => [m.index, m.index + m[0].length, +m[0].replace(/,/g, '')]).filter(x => !inside(x[0]));
+    const from = m => m.index + m[0].indexOf(m[1]);  // where the amount named in a match begins
     const wage = nums => { const money = nums.filter(([p]) => SIGN.test(s.slice(Math.max(0, p - 8), p)) || MONEY.test(s.slice(p))); return money.length ? money : nums.filter(([, , v]) => v >= 80 && v <= 60000 && !(v >= 2010 && v <= 2035)); };
-    const kept = nums.filter(([p]) => !new RegExp(C.cut[0], 'i').test(s.slice(p)) && !new RegExp(C.cut[1], 'i').test(s.slice(0, p))); let pick = wage(nums);
+    let first = null;
+    for (const x of C.keep) { const m = s.match(new RegExp(x, 'i')); if (m && (first = nums.find(n => n[0] == from(m) && n[2] >= 80))) break; }
+    if (first) nums = [first];
+    for (const x of C.drop) for (const m of s.matchAll(all(x))) { const left = nums.filter(n => n[0] != from(m)); if (wage(left).length) nums = left; }
+    const kept = first ? nums : nums.filter(([p]) => !new RegExp(C.cut[0], 'i').test(s.slice(p)) && !new RegExp(C.cut[1], 'i').test(s.slice(0, p))); let pick = wage(nums);
     if (kept.length < nums.length && (wage(kept).length || new RegExp(C.cut[2], 'i').test(s)) && !(pick = wage(kept)).length) return [null, usual, true];
     if (pick.length && short) return [null, usual, true];
     if (!pick.length) return [null, usual, !!find(C.hundred + '|' + C.thousand + '|lakh|लाख', s) || nums.length > 0 && units.some(u => u[2] == 'other')];
@@ -66,11 +71,13 @@ const Dihadi = (D => {
 
   // The state someone works in, which is not always the one they come from: _place in dihadi/ask.py.
   const [HOME_AFTER, HOME_BEFORE, WORK_AFTER, WORK_BEFORE] = D.where;
+  const NOWHERE = Object.values(D.states).map(w => new RegExp(`${B}(?:${w})${E}${C.notplace[1]}|${C.notplace[2]}(?:${w})${E}`, 'gi'));  // "not in Hyderabad, in Warangal"
   function place(t) {
     for (const part of t.split(/\s*[,।]\s*/).reverse()) {
       const w = part.trim(), alone = w && w != 'up' && Object.keys(D.states).find(s => new RegExp('^(?:' + D.states[s] + ')$', 'i').test(w));
       if (alone) return [alone, []];
     }
+    if (new RegExp(C.notplace[0], 'i').test(t)) for (const r of NOWHERE) t = t.replace(r, ' ');
     let hits = Object.entries(D.states).map(([s, w]) => [find(w, t), s]).filter(([m]) => m && !(m[0].toLowerCase() == 'up' && !t.includes('UP'))).map(([m, s]) => [m.index, m.index + m[0].length, s]);
     hits.sort((x, y) => x[0] - y[0] || y[1] - x[1]);
     hits = hits.filter((h, i) => !hits.slice(0, i).some(g => g[0] <= h[0] && h[0] < g[1]));
@@ -85,8 +92,11 @@ const Dihadi = (D => {
   // The sentence without the work it denies, "not a helper, a mason": _denied in dihadi/ask.py.
   const DENIED = [...D.jobs, ...D.classes.filter(c => c[0].endsWith('skilled'))].map(([, w]) => new RegExp(`${B}(?:${w})${C.denied[0]}|${C.denied[1]}(?:${w})${E}`, 'gi'));
 
+  const SKILLED = D.jobs.find(([c]) => c == 'skilled')[1], HELPS = new RegExp(`${B}(?:${SKILLED})${C.helps[0]}${E}|${B}${C.helps[1]}(?:${SKILLED})${E}`, 'gi');
+  const digits = more => (m, x) => more + C.numbers[x.toLowerCase()];
+
   function understand(text, today) {
-    const t = plain(text), a = { text, state: null, category: null, job: null, zone: null, scope: null, label: null };
+    const t = plain(text).replace(all(C.yearwords), digits(2000)).replace(all(C.countwords), digits(0)), a = { text, state: null, category: null, job: null, zone: null, scope: null, label: null };
     [a.state, a.among] = place(t);
     if (find(D.central[0], t)) {
       a.state = 'Central'; a.among = [];
@@ -96,11 +106,11 @@ const Dihadi = (D => {
     for (const [k, w] of D.trades) { const m = find(w, t); if (m) { a.trade = k; a.tradeWord = m[0]; break; } }
     const z = t.match(/\b(zone|area)[ -]?([a-d])\b/i);
     if (z) a.zone = z[1][0].toUpperCase() + z[1].slice(1).toLowerCase() + ' ' + z[2].toUpperCase();
-    const said = DENIED.reduce((s, r) => s.replace(r, ' '), t), cls = D.classes.find(([, w]) => find(w, said));
+    const said = DENIED.reduce((s, r) => s.replace(r, ' '), t).replace(HELPS, ' helper '), cls = D.classes.find(([, w]) => find(w, said));
     if (cls) a.category = cls[0];
     else for (const [c, w] of [...D.jobs].reverse()) {
-      const m = find(w, said);
-      if (m && (!WAGES.test(m[0]) || new RegExp(m[0] + ' (?:का काम|कर|kar|kr|ka kaam)', 'i').test(said) || new RegExp(D.count.labour + m[0], 'i').test(said))) { a.category = c; a.job = m[0].trim(); break; }
+      const m = [...said.matchAll(new RegExp(`${B}(?:${w})${E}`, 'gi'))].find(m => !WAGES.test(m[0]) || new RegExp(m[0] + ' (?:का काम|कर|kar|kr|ka kaam)', 'i').test(said) || new RegExp(D.count.labour + m[0], 'i').test(said));
+      if (m) { a.category = c; a.job = m[0].trim(); break; }
     }
     a.on = when(t, today);
     [a.paid, a.period, a.unclear, a.cut] = pay(t);

@@ -22,7 +22,7 @@ KINDS = "understood", "asked for a detail", "misread"
 TODAY = dt.date(2026, 12, 24)
 # The questions about a day in the past, and the month asked about; every other question is about today. The date was not
 # scored at first. A judge's test showed that "since January 2023" was read as January 2023, so it was added afterwards.
-PAST = {"2022 में मैं दिल्ली में पेंटर": "2022-12", "2021 me bhopal": "2021-12", "in 2020 i was working": "2020-12"}
+PAST = {"2022 में मैं दिल्ली में पेंटर": "2022-12", "2021 me bhopal": "2021-12", "in 2020 i was working": "2020-12", "pichle mahine 26 din": "2026-11"}
 
 
 def understand(commit: str | None):

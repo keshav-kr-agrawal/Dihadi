@@ -38,7 +38,7 @@ for (const l of dates) {
 }
 console.log(`${dates.length - bad + before} of ${dates.length} questions that name a date or deny a job understood`);
 // Questions by outsiders in Hindi, Hinglish and English: eval/asked.py scores them, and here the browser must not misread any.
-const asked = ['asked.tsv', 'asked_2.tsv'].map(f => path.join(__dirname, '../data/questions', f)).filter(fs.existsSync).flatMap(f => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean)); let same = 0;
+const asked = ['asked.tsv', 'asked_2.tsv', 'asked_3.tsv'].map(f => path.join(__dirname, '../data/questions', f)).filter(fs.existsSync).flatMap(f => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean)); let same = 0;
 for (const l of asked) {
   const [, q, ...want] = l.split('\t'), a = D.understand(q, '2026-12-24'), got = [a.state || '-', a.category || '-', a.unclear ? 'ASK' : String(a.paid || '-'), a.paid ? a.period : '-'];
   if (want[1].endsWith('?')) want[1] = got[1]; if (+want[2]) want[2] = String(+want[2]);
