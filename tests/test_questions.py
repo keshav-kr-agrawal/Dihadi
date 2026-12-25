@@ -1,7 +1,8 @@
 """The questions outsiders wrote, and the orders added after the tests were frozen."""
 import datetime as dt, json, pathlib, sys
 ROOT = pathlib.Path(__file__).parents[1]
-sys.path[:0] = [str(ROOT)]
+sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
+from questions import with_later
 from dihadi.answer import Book
 from dihadi.ask import understand
 from dihadi.patram import Reader
@@ -81,13 +82,35 @@ def test_an_order_that_has_ended_never_says_the_pay_is_enough():
     book = Book(served(Reader(str(ROOT / "recordings"), None, name="Patram1.5-7B")))
     for q in ("helper in Noida, 450 a day", "Patna helper 450 roz", "Raipur helper 460 a day", "भोपाल में बेलदार 900 रोज़", "Ranchi construction helper 600 a day"):
         x = book.answer(q, TODAY)
-        assert x.status == "ended" and "newer one" in x.say_en, q
+        assert x.status == "ended" and "not below" not in x.say_en, q
     assert book.answer("helper in Noida, 450 a day in January 2026", TODAY).status == "meets"
     for o in json.loads((ROOT / "data/orders/places.json").read_text())["ended"].values():
-        assert (ROOT / f"data/orders/{o['next']}.pdf").exists()
+        assert "next" not in o or (ROOT / f"data/orders/{o['next']}.pdf").exists()
 
 
 def test_railway_or_mine_work_is_asked_about():
     book = Book(served(Reader(str(ROOT / "recordings"), None, name="Patram1.5-7B")))
     assert book.answer("railway station cleaner, Patna, 430", TODAY).need == ["sphere"]
     assert book.answer("railway station cleaner, Patna, 430, state rate", TODAY).status == "ended"
+
+
+def test_work_an_order_leaves_out_gets_no_rate():
+    book = with_later(str(ROOT / "recordings"))
+    for q in ("Punjab khet majdoor 530 roz", "Assam chai bagan mazdoor 250 roz", "Kolkata bidi worker 410 roz", "कोलकाता में राजमिस्त्री, 500 रोज़", "Haryana eent bhatta mazdoor 590 roz", "MP bidi mazdoor 300 roz"):
+        x = book.answer(q, TODAY)
+        assert x.status == "not_found" and "page" in x.say_en, q
+    assert book.answer("Haryana mahangai bhatta milta hai kya, helper 500 roz", TODAY).status == "below"  # an allowance, not a kiln
+    assert book.answer("Assam brick kiln helper 380 a day", TODAY).status == "below"  # this order names brick kilns
+
+
+def test_half_a_day_however_it_is_said():
+    for q in ("delhi helper adhe din ke 350 milte hain", "aadhe din ka 300 delhi helper", "adha din 300 delhi helper", "half day ka 300 delhi helper", "25 din kaam kiya 15000 delhi helper"):
+        assert ask(q).unclear_pay, q
+
+
+def test_a_graduate_in_punjab_and_a_rate_that_was_replaced():
+    book = with_later(str(ROOT / "recordings"))
+    x = book.answer("Ludhiana graduate clerk 600 a day", TODAY)
+    assert (x.status, x.rate["day"]) == ("below", 673.46)
+    assert book.answer("Delhi helper December 2022 640 a day", TODAY).status == "ended"
+    assert book.answer("chandigarh helper 14800 month", TODAY).status == "ended"

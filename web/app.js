@@ -43,7 +43,7 @@
   const facts = a => ({ place: state(D.orders[a.order].state), work: job(a.row.c), due: rs(a.due), per: T[lang][a.kind], from: date(a.row.e), ...(a.status == 'below' && { paid: rs(a.q.paid), paidPer: T[lang][a.q.period], short: rs(a.short) }) });
 
   // A place or kind of work as the order names it, in Hindi where the page is not in English.
-  const named = (order, o) => ['zone', 'scope', 'label'].map(k => o[k]).filter(Boolean).map(x => D.places.say[D.orders[order].state]?.[x]?.[lang == 'en' ? 'en' : 'hi'] || lang != 'en' && D.orders[order].hi?.[x] || x);
+  const named = (order, o) => ['zone', 'scope', 'label'].map(k => o[k]).filter(Boolean).map(x => D.places.say[D.orders[order].state]?.[x]?.[lang] || D.places.say[D.orders[order].state]?.[x]?.[lang == 'en' ? 'en' : 'hi'] || lang != 'en' && D.orders[order].hi?.[x] || x);
   function show(a, chosen = a.chosen) {
     if (a.town) chosen = chosen || named(a.order, { zone: a.row.z })[0];
     shown = a; a.chosen = chosen;
@@ -55,7 +55,7 @@
     };
     proof.innerHTML = '';
     if (a.status == 'nf') {
-      const [x, y] = a.why == 'farm' ? [t.farm(state(a.q.state)), t.farmLine] : a.why == 'state' ? [t.nfState(state(a.q.state)), t.nfList(Dihadi.states.map(state).join(', '))] : [t.nfDate, t.nfDateLine(state(a.q.state), date(a.q.on), job(a.q.category))]; head([x, 1], y, `<div class="acts"><button type="button" id="again">${t.other}</button></div>`);
+      const [x, y] = a.why == 'trade' ? [t.trade(esc(a.q.tradeWord), state(a.q.state)), t.tradeLine] : a.why == 'farm' ? [t.farm(state(a.q.state)), t.farmLine] : a.why == 'state' ? [t.nfState(state(a.q.state)), t.nfList(Dihadi.states.map(state).join(', '))] : [t.nfDate, t.nfDateLine(state(a.q.state), date(a.q.on), job(a.q.category))]; head([x, 1], y, `<div class="acts">${a.see ? `<a class="send" target="_blank" rel="noopener" href="../data/orders/${a.see[0]}.pdf#page=${a.see[1]}">${t.whole}</a>` : ''}<button type="button" id="again">${t.other}</button></div>`);
       return $('again').onclick = () => $('asked').click();
     }
     if (a.status == 'need') {
@@ -80,12 +80,12 @@
         return `<li class="${c.ok ? '' : 'no'}">${c.ok ? TICK : CROSS}<span><small>${t[(c.ok ? '' : 'no') + (c.link == 'before' ? (c.ok ? 'before' : 'Before') : c.ok ? 'after' : 'After')](c.rate)}</small></span></li>`;
       });
       const notes = [a.converted != null && t.conv(a.row.n, rs(a.converted)), a.cannotCompare && t.cannot, o.pages[a.row.p] && !a.row.b?.[a.kind] && t.unmarked].filter(Boolean);
-      const over = a.ended, late = over ? t.ended(date(over.until), date(over.from)) : (new Date(a.q.on) - new Date(a.row.e)) / 864e5 > 200 ? t.aged(date(a.row.e)) : '', extra = a.q.hours && a.q.paid ? t.hours(a.q.hours) : '';
+      const over = a.ended, late = over ? over.next ? t.ended(date(over.until), date(over.from)) : t.endedLast(date(over.until)) : (new Date(a.q.on) - new Date(a.row.e)) / 864e5 > 200 ? t.aged(date(a.row.e)) : '', extra = a.q.hours && a.q.paid ? t.hours(a.q.hours) : '';
       const told = a.status == 'doubtful' ? [] : [late, extra].filter(Boolean), rates = a.options && a.options.map(x => x.rate);
-      const heed = [a.chosen && `<p class="for">${esc(a.chosen)}</p>`, (rates || told.length) && `<div class="heed">${told.map(x => `<p>${x}</p>`).join('')}${over && told.length ? `<a href="../data/orders/${over.next}.pdf#page=${over.page}" target="_blank" rel="noopener">${t.newer}</a>` : ''}${rates ? `<p>${t.several(rs(rates.at(-1)), rs(rates[0]))}</p><button type="button" id="mine">${t.mine}</button>` : ''}</div>`].filter(Boolean).join('');
+      const heed = [a.chosen && `<p class="for">${esc(a.chosen)}</p>`, (rates || told.length) && `<div class="heed">${told.map(x => `<p>${x}</p>`).join('')}${over?.next && told.length ? `<a href="../data/orders/${over.next}.pdf#page=${over.page}" target="_blank" rel="noopener">${t.newer}</a>` : ''}${rates ? `<p>${t.several(rs(rates.at(-1)), rs(rates[0]))}</p><button type="button" id="mine">${t.mine}</button>` : ''}</div>`].filter(Boolean).join('');
       const due = a.converted ?? a.due, days = a.q.days || a.row.n || 26, compared = ['below', 'meets', 'ended'].includes(a.status);
-      const loss = a.status == 'below' && a.q.period == 'day' ? t.loss(days, rs(a.short * days)) : '';
-      const bar = compared ? `<div class="bar" aria-hidden="true"${a.short > 0 ? ` style="--short:${(100 * a.short / due).toFixed(1)}%"><i></i>` : '>'}</div><p class="ends"><span>${t.get} <b>${rs(a.q.paid)}</b></span><span>${t.set} <b>${rs(due)}</b></span></p>` : '';
+      const loss = a.status == 'below' && a.q.period == 'day' ? t.loss(days, rs(a.converted != null && days == a.row.n ? a.row.m - a.q.paid * days : a.short * days)) : '';
+      const bar = compared ? `<div class="bar" aria-hidden="true"${a.short > 0 ? ` style="--short:${(100 * a.short / due).toFixed(1)}%"><i></i>` : '>'}</div><p class="ends"><span>${t.get} <b>${rs(a.q.paid)}</b></span><span>${a.converted != null ? t.setBy : t.set} <b>${rs(due)}</b></span></p>` : '';
       const link = location.origin + location.pathname + '#' + encodeURIComponent(a.q.text), talks = canSpeak();
       const big = { below: () => [rs(a.short) + `<small>${t.short(u)}</small>`], meets: () => [t.meets, 1], ended: () => [t.old, 1], rate: () => [rs(a.due) + `<small>${u}</small>`], doubtful: () => [a.two ? t.two : t.odd, 1] }[a.status]();
       head(big, a.status != 'doubtful' ? t.line(facts(a)) : !a.two && a.row.right != null ? t.doubt(rs(printed(a)), rs(a.row.right)) : t.unsure, `${heed}${a.q.job ? `<p class="took">${t.jobNote(esc(a.q.job), job(a.q.category))} <button type="button" id="grade">${t.regrade}</button></p>` : ''}<div class="acts">${talks ? `<button type="button" id="speak">${MARKS.speak}${t.speak}</button>` : ''}${a.status == 'doubtful' ? '' : `<a class="send" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t.share(facts(a)) + ' ' + link)}">${MARKS.send}${t.send}</a>`}</div>`, bar + (loss && `<p class="loss">${loss}</p>`));

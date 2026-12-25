@@ -106,6 +106,14 @@ AREA_A = ("ahmedabad|bengaluru|bangalore|delhi|dilli|mumbai|kolkata|hyderabad|ka
           "अहमदाबाद|बेंगलुरु|बैंगलोर|दिल्ली|मुंबई|कोलकाता|हैदराबाद|कानपुर|चेन्नई|नागपुर|लखनऊ|पुणे|फरीदाबाद|गाजियाबाद|नोएडा|सिकंदराबाद|गुड़गांव|गुरुग्राम")
 WORK = [("construction", r"construction|site|building|road|निर्माण|साइट|सड़क|बिल्डिंग|इमारत"), ("agriculture", r"agricultur\w*|farm\w*|khet\w*|खेत[\u0900-\u0963]*|खेती|कृषि")]
 
+# Work that some orders leave out, or give a rate of its own. data/orders/places.json says which.
+TRADES = [("kiln", r"brick ?kilns?|kilns?|(?:eent|int|it) ?bhat+h?[ae]?|bhat+h?[ae] (?:me|mein|par|pe|ma[jz]door|worker|labou?r)|भट्ट[\u0900-\u0963]*|भट्ठ[\u0900-\u0963]*|ইট ?ভাটা\w*|ভাটা\w*|ইটা ?ভাটা\w*|ਭੱਠ[\u0A00-\u0A65]*|ଇଟା ?ଭାଟି"),
+          ("tea", r"tea (?:garden|estate|plantation)s?|chai (?:ke )?bag[aeh]*n\w*|patti tod\w*|चाय (?:के )?बाग[\u0900-\u0963]*|पत्ती तोड़[\u0900-\u0963]*|চা ?বাগান\w*|চাহ ?বাগিচা\w*|ਚਾਹ (?:ਦੇ )?ਬਾਗ[\u0A00-\u0A65]*|ଚା ?ବଗିଚା"),
+          ("bidi", r"bidis?|beedis?|biri|बीड़ी|बीडी|বিড়ি|বিড়ি|ਬੀੜੀ|ବିଡ଼ି|ବିଡି"),
+          ("home", r"domestic (?:help|worker|work|maid)s?|house ?maids?|maid|gharelu\w*|घरेलू|गृह ?कर्मी|গৃহকর্মী|কাজের মাসি|ਘਰੇਲੂ|ଘରୋଇ"),
+          ("agriculture", r"agricultur\w*|farm\w*|khet\w*|खेत[\u0900-\u0963]*|खेती|कृषि"),
+          ("building", r"construction|raj ?mistri|rajmistri|masons?|निर्माण|राज ?मिस्त्री")]
+
 # (class, words that name it outright)
 CLASSES = [
     ("highly skilled", r"highly[ -]?skilled|अति[ -]?कुशल|अत्यधिक कुशल|उच्च कुशल|हाईली स्किल्ड"),
@@ -166,6 +174,7 @@ JOBS = [(c, w + _nfc(f"|(?:assistant|asst\\.?|असिस्टेंट|अस
 MONTHS = {n: _more(w, f"month {n}") for n, w in MONTHS.items()}
 CENTRAL, MAYBE_CENTRAL, AREA_A = _more(CENTRAL, "central"), _more(MAYBE_CENTRAL, "maybe"), _more(AREA_A, "area a")
 WORK = [(k, _more(w, k)) for k, w in WORK]
+TRADES = [(k, _nfc(w) if k not in ("agriculture", "building") else "|".join((_nfc(w), words("agriculture" if k == "agriculture" else "construction")))) for k, w in TRADES]
 _MONTHLY, _DAILY, _MONEY = _more(_MONTHLY, "monthly"), _more(_DAILY, "daily"), _more(_MONEY, "money")
 
 _IN = r"\w\u0900-\u0963\u0966-\u0B7F"  # letters and signs of these scripts, but not the full stop between them
@@ -178,7 +187,7 @@ _STOP = _nfc(r"मिल|दे(?:ते|ता|ती)|लेकिन|मग�
 CUT_AFTER = f"^[\\d,.]*(?:(?!{_STOP})[^\\d,;।]){{0,32}}?(?:{_B0}(?:{_CUT}){_E0}|{_B0}(?:{_CUT_EN}){_E0}(?!\\s*(?:rs\\.?|₹|of|rupees)?\\s*\\d))"
 CUT_BEFORE = f"{_B0}(?:{_CUT_EN}|advance)(?:\\s+(?:of|out|rs\\.?|rupees|₹))*\\s*₹?$"
 SURE_CUT = _nfc(r"(?:kaa?t|काट)\s*(?:le|ले)|cut|deduct|কেটে নে|ਕੱਟ ਲ|କାଟି ନେ")  # said so plainly that a lone amount beside it is not the pay either
-PART_DAY = _nfc(r"half[ -]day|part[ -]?time|aadha din|आधा दिन|आधे दिन|पार्ट[ -]?टाइम")
+PART_DAY = _nfc(r"half[ -]?day|half din|part[ -]?time|a+dh?[aei]y? din|adh[aei]y? day|आधा दिन|आधे दिन|पार्ट[ -]?टाइम")
 MORE_HOURS = _nfc(r"over ?time|\bot\b|extra|ओवर ?टाइम|एक्स्ट्रा")  # "and two hours of overtime" does not make the day short
 DAYS_WORKED = _nfc(r"(?<!\d)(\d{1,2})[ -]*(?:days?|din|दिन)\s*(?:a|per|in a|in|every|of)?\s*(?:month|mah[ie]+n\w*|महीन[\u0900-\u0963]*)|(?:month|mah[ie]+n\w*|महीन[\u0900-\u0963]*)\s*(?:me|mein|में|के)?\s*(?:sirf|only|just|केवल|सिर्फ|सिर्फ़)?\s*(\d{1,2})[ -]*(?:days?|din|दिन)")
 _HALF, _WHOLE = ({_nfc(k): v for k, v in d.items()} for d in (_HALF, _WHOLE))
@@ -214,6 +223,8 @@ class Ask:
     zone: str | None = None
     scope: str | None = None  # the kind of work or workplace, when the order has more than one rate
     label: str | None = None  # the exact row, once chosen
+    trade: str | None = None  # work that some orders do not cover, and the word it was named with
+    trade_word: str | None = None
     maybe_central: str | None = None
     among: list[str] = field(default_factory=list)  # places named, when it is not clear which one the work is in
     unclear_pay: bool = False  # pay was given, but not for a day or a month
@@ -240,6 +251,7 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
     elif (m := _find(MAYBE_CENTRAL, t)) and not _find(STATE_OWN, t):
         a.maybe_central = m[0]
     a.scope = next((s for s, w in WORK if _find(w, t)), None)
+    a.trade, a.trade_word = next(((k, m[0]) for k, w in TRADES if (m := _find(w, t))), (None, None))
     if m := re.search(r"\b(zone|area)[ -]?([a-d])\b", t, re.I):
         a.zone = f"{m[1].title()} {m[2].upper()}"
     for cls, w in CLASSES:
@@ -259,7 +271,7 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
     a.hours = max(long, default=None)
     if m := re.search(DAYS_WORKED, t, re.I):
         n = int(m[1] or m[2])
-        a.days = n if 1 < n < 24 else None
+        a.days = n if 1 < n < 26 else None
         if a.days and a.paid and a.period == "month":  # a month's pay for fewer days than the order counts
             a.paid, a.unclear_pay = None, True
     return a
@@ -319,7 +331,7 @@ def _pay(t: str) -> tuple[float | None, str, bool]:
     s = re.sub(_SINCE, " ", t, flags=re.I)
     s = re.sub(_IN_MONTH, " ", re.sub(r"\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b", " ", s), flags=re.I)
     s = re.sub(f"{_B}({'|'.join(sorted(NUMBERS, key=len, reverse=True))})(?=[ -]*(?:days?|din|दिन))", lambda m: str(NUMBERS[m[1].lower()]), s, flags=re.I)
-    part, s = False, re.sub(DAYS_WORKED, lambda m: " " * len(m[0]) if int(m[1] or m[2]) < 24 else m[0], s, flags=re.I)
+    part, s = False, re.sub(DAYS_WORKED, lambda m: " " * len(m[0]) if int(m[1] or m[2]) < 26 else m[0], s, flags=re.I)
 
     def figure(m):
         nonlocal part
@@ -329,7 +341,7 @@ def _pay(t: str) -> tuple[float | None, str, bool]:
     s = re.sub(_N_HOURS, lambda m: " " * len(m[0]) if int(m[1]) >= 6 else m[0], s, flags=re.I)  # the length of a day's work
     short = re.search(PART_DAY, s, re.I) or not re.search(MORE_HOURS, s, re.I) and any(int(m[1]) < 6 for m in re.finditer(_N_HOURS, s, re.I))
     seen = lambda w: [m for m in re.finditer(w, s, re.I) if not (m[0][0].isascii() and m[0][0].isalpha() and s[:m.start()][-1:].isascii() and s[:m.start()][-1:].isalpha())]  # noqa: E731
-    counted = [(m.start(), m.end(), "day" if int(m[1]) == 1 else "month" if 24 <= int(m[1]) <= 31 else "other") for m in re.finditer(_N_DAYS, s, re.I)]
+    counted = [(m.start(), m.end(), "day" if int(m[1]) == 1 else "month" if 26 <= int(m[1]) <= 31 else "other") for m in re.finditer(_N_DAYS, s, re.I)]
     units = [*counted, *((m.start(), m.end(), "other") for m in seen(OTHER))]
     units += [(m.start(), m.end(), k) for w, k in ((_DAILY, "day"), (_MONTHLY, "month")) for m in seen(w) if not any(x <= m.start() < y for x, y, _ in counted)]
     weak = [u for u in units if re.match(_WEAK, s[u[0]:], re.I)]

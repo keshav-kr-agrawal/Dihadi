@@ -25,7 +25,7 @@ const Dihadi = (D => {
   const COUNTED = new RegExp(B + '(' + Object.keys(C.numbers).sort((x, y) => y.length - x.length).join('|') + ')(?=[ -]*(?:days?|din|दिन))', 'gi'), WAGES = new RegExp('^(?:' + C.wages + ')$', 'i');
   function pay(t) {
     let s = t.replace(all(C.since), ' ').replace(/\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b/g, ' ').replace(all(D.pay[3]), ' '), part = false;
-    s = s.replace(all(C.worked), (m, a, b) => +(a || b) < 24 ? ' '.repeat(m.length) : m);
+    s = s.replace(all(C.worked), (m, a, b) => +(a || b) < 26 ? ' '.repeat(m.length) : m);
     const n = w => !w ? 0 : /^\d/.test(w) ? +w : C.numbers[w.toLowerCase()];
     s = s.replace(COUNTED, (m, w) => C.numbers[w.toLowerCase()]);
     s = s.replace(all(C.words), (m, half, first, whole, big, second, hundred, last, p, str) => {
@@ -35,7 +35,7 @@ const Dihadi = (D => {
     const short = new RegExp(C.partday, 'i').test(s) || !new RegExp(C.morehours, 'i').test(s) && [...s.matchAll(all(C.hours))].some(m => +m[1] < 6);
     s = s.replace(all(C.hours), (m, h) => +h >= 6 ? ' '.repeat(m.length) : m);
     const seen = w => [...s.matchAll(all(w))].filter(m => m[0] && !(latin(m[0][0]) && latin(s[m.index - 1]))).map(m => [m.index, m.index + m[0].length]);
-    const counted = [...s.matchAll(all(C.days))].map(m => [m.index, m.index + m[0].length, +m[1] == 1 ? 'day' : +m[1] >= 24 && +m[1] <= 31 ? 'month' : 'other']), inside = x => counted.some(u => u[0] <= x && x < u[1]);
+    const counted = [...s.matchAll(all(C.days))].map(m => [m.index, m.index + m[0].length, +m[1] == 1 ? 'day' : +m[1] >= 26 && +m[1] <= 31 ? 'month' : 'other']), inside = x => counted.some(u => u[0] <= x && x < u[1]);
     let units = [...counted, ...seen(C.other).map(u => [...u, 'other'])];
     for (const [w, k] of [[DAILY, 'day'], [MONTHLY, 'month']]) units.push(...seen(w).filter(u => !inside(u[0])).map(u => [...u, k]));
     const weak = units.filter(u => starts(C.weak).test(s.slice(u[0]))); units = units.filter(u => !weak.includes(u));
@@ -80,6 +80,7 @@ const Dihadi = (D => {
       a.zone = find(D.central[2], t) ? 'Area A' : null;
     } else a.maybeCentral = find(D.central[3], t) ? null : at(find(D.central[1], t));
     a.scope = (D.work.find(([, w]) => find(w, t)) || [null])[0];
+    for (const [k, w] of D.trades) { const m = find(w, t); if (m) { a.trade = k; a.tradeWord = m[0]; break; } }
     const z = t.match(/\b(zone|area)[ -]?([a-d])\b/i);
     if (z) a.zone = z[1][0].toUpperCase() + z[1].slice(1).toLowerCase() + ' ' + z[2].toUpperCase();
     const cls = D.classes.find(([, w]) => find(w, t));
@@ -92,7 +93,7 @@ const Dihadi = (D => {
     [a.paid, a.period, a.unclear] = pay(t);
     a.hours = [...t.matchAll(all(C.hours))].map(m => +m[1]).filter(h => h >= 10 && h <= 20).reduce((m, h) => Math.max(m, h), 0) || null;
     const w = t.match(new RegExp(C.worked, 'i')), n = w && +(w[1] || w[2]);
-    a.days = n > 1 && n < 24 ? n : null;
+    a.days = n > 1 && n < 26 ? n : null;
     if (a.days && a.paid && a.period == 'month') { a.paid = null; a.unclear = true; }
     return a;
   }
@@ -107,9 +108,12 @@ const Dihadi = (D => {
     if (typeof q == 'string') q = understand(q, today);
     if (q.state && q.state != 'Central' && q.maybeCentral) return { status: 'need', need: ['sphere'], q };
     if (q.state && !states.includes(q.state)) return { status: 'nf', why: 'state', q };
+    const out = D.places.outside[q.state];
+    if (out && out[q.trade]) return { status: 'nf', why: 'trade', q, see: [out.order, out[q.trade]] };
     const need = [...['state', 'category'].filter(k => !q[k]), ...q.unclear ? ['pay'] : []];
     if (need.length) return { status: 'need', need, q };
-    let rows = D.rows.filter(r => D.orders[r.o].state == q.state && r.e <= q.on && (r.c == q.category || / (i|ii|a|b)$/.test(r.c) && r.c.replace(/ \w+$/, '') == q.category));
+    const also = D.places.classes[q.state]?.[q.category], mine = also ? D.rows.map(r => r.c == also ? { ...r, c: q.category } : r) : D.rows;
+    let rows = mine.filter(r => D.orders[r.o].state == q.state && r.e <= q.on && (r.c == q.category || / (i|ii|a|b)$/.test(r.c) && r.c.replace(/ \w+$/, '') == q.category));
     if (!rows.length) return { status: 'nf', why: 'date', q };
     const last = rows.reduce((m, r) => r.e > m ? r.e : m, '');
     rows = rows.filter(r => r.e == last);

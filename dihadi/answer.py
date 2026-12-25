@@ -97,6 +97,7 @@ class Book:
 
     def find(self, state: str, category: str, on: dt.date) -> list[tuple[Order, int, Rate]]:
         """Rows of the newest order in force on that day, for the class asked about."""
+        category = PLACES["classes"].get(state, {}).get(category, category)
         rows = [x for x in self.rows if x[0].state == state and x[2].effective <= on.isoformat() and (x[2].day or x[2].month)]
         rows = [x for x in rows if x[2].category == category or x[2].category.rsplit(" ", 1)[0] == category and x[2].category.split()[-1] in ("i", "ii", "a", "b")]
         if not rows:
@@ -123,6 +124,10 @@ class Book:
             cov, cov_en = ", ".join(HI_STATE.get(s, s) for s in self.states), ", ".join(self.states)
             return Answer("not_found", f"{HI_STATE.get(q.state, q.state)} का आदेश अभी दिहाड़ी के पास नहीं है, इसलिए कोई दर नहीं बताई जा सकती। अभी ये राज्य हैं: {cov}।",
                           f"Dihadi has no order for {q.state} yet, so it will not give a rate. It covers: {cov_en}.", **base)
+        out = PLACES["outside"].get(q.state, {})
+        if q.trade in out:
+            return Answer("not_found", f"“{q.trade_word}” के लिए {HI_STATE.get(q.state, q.state)} में दर नहीं मिली। आदेश में इस काम की दर अलग है, या इसका नाम नहीं है। पन्ना देखें।",
+                          f"No rate was found for '{q.trade_word}' in {q.state}. The order gives this work a rate of its own, or does not name it. Look at data/orders/{out['order']}.pdf, page {out[q.trade]}.", **base)
         need = [k for k in ("state", "category") if getattr(q, k) is None] + ["pay"] * q.unclear_pay
         if need:
             hi = {"state": "आप किस राज्य में काम करते हैं?", "category": "काम कैसा है: अकुशल, अर्ध-कुशल या कुशल?", "pay": "एक दिन के कितने मिलते हैं, या एक महीने के?"}
@@ -171,7 +176,7 @@ class Book:
         ended = PLACES["ended"].get(order.id)
         ended = ended if ended and str(on) > ended["until"] else None
         if ended:
-            notes.append(f"This order ended on {_en_date(ended['until'])}. A newer one, from {_en_date(ended['from'])}, is in data/orders/{ended['next']}.pdf, page {ended['page']}. Dihadi has not read it yet.")
+            notes.append(f"This order ended on {_en_date(ended['until'])}. " + ("Dihadi does not have the one after it." if "next" not in ended else f"A newer one, from {_en_date(ended['from'])}, is in data/orders/{ended['next']}.pdf, page {ended['page']}. Dihadi has not read it yet."))
         elif (on - dt.date.fromisoformat(rate.effective)).days > 200:
             notes.append(f"This is the newest order Dihadi has for {q.state} on that day. A newer one may exist.")
         if q.hours:
@@ -206,6 +211,6 @@ class Book:
         if short > 0:
             return Answer("below", f"आपको {rs(short)} {unit_hi} कम मिल रहे हैं। " + head_hi, f"You are being paid {rs(short)} {unit_en} less than this order's rate. " + head_en, short_by=short, **common)
         if ended:  # enough for an order that has ended says nothing about today
-            return Answer("ended", f"यह आदेश {_hi_date(ended['until'])} को ख़त्म हो गया। नया आदेश आ चुका है, जिसे दिहाड़ी ने अभी पढ़ा नहीं। " + head_hi,
-                          f"This order ended on {_en_date(ended['until'])}. There is a newer one, which Dihadi has not read yet. " + head_en, short_by=short, **common)
+            return Answer("ended", f"यह आदेश {_hi_date(ended['until'])} को ख़त्म हो गया। उसके बाद का आदेश दिहाड़ी ने अभी पढ़ा नहीं। " + head_hi,
+                          f"This order ended on {_en_date(ended['until'])}. Dihadi has not read the one after it yet. " + head_en, short_by=short, **common)
         return Answer("meets", "आपकी मज़दूरी इस आदेश की दर से कम नहीं है। " + head_hi, "Your pay is not below this order's rate. " + head_en, short_by=short, **common)

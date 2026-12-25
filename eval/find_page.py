@@ -84,16 +84,17 @@ def right(said: str, gold) -> bool:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
-    ap.add_argument("--reader", choices=["patram", "docling"], help="which one to run live")
+    ap.add_argument("--reader", choices=["patram", "docling", "tesseract"], help="which one to run live")
     ap.add_argument("--part", type=int, nargs=2, default=(0, 1), help="read only every n-th page: which, of how many")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
     ap.add_argument("--data", default=str(ROOT / "data/benchmarks"))
     a = ap.parse_args()
+    from plain_ocr import TESSERACT, Tesseract
     from rival import VERSION, Docling
 
     d = json.loads((ROOT / "data/questions/tatdqa.json").read_text(encoding="utf-8"))
     pages, questions = d["pages"], d["questions"]
-    readers = {"Patram 1.5": Reader(a.recordings), "Docling": Reader(a.recordings, model="docling", revision=VERSION)}
+    readers = {"Patram 1.5": Reader(a.recordings), "Docling": Reader(a.recordings, model="docling", revision=VERSION), "Tesseract": Reader(a.recordings, model="tesseract", revision=TESSERACT)}
     raw = {}
     if a.live:
         pathlib.Path(a.data).mkdir(parents=True, exist_ok=True)
@@ -101,9 +102,11 @@ def main():
     picture = {p: made(raw.get(p, b"-"), f"tatdqa:{p}") for p in pages}
     calls = [(READ, picture[p]) for p in pages]
     if a.live:
-        rd = readers["Docling" if a.reader == "docling" else "Patram 1.5"]
+        rd = readers[{"docling": "Docling", "tesseract": "Tesseract"}.get(a.reader, "Patram 1.5")]
         if a.reader == "docling":
             rd.backend = Docling()
+        elif a.reader == "tesseract":
+            rd.backend = Tesseract()
         else:
             from dihadi.live import connect
 

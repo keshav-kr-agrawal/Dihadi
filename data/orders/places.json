@@ -1,12 +1,25 @@
 {
- "about": "What a person took from the orders' other pages. ended: the last day an order answers for, and the newer order that is in this folder but that Patram has not read yet. towns: which area of its state's order a town is in. say: what an area's bare letter means.",
+ "about": "What a person took from the orders' other pages. ended: the last day an order answers for, and the newer order that is in this folder but that Patram has not read yet; without a next one, the newer order is not here (Delhi's order of April 2023 prints another rate as on 1.10.2022). outside: work a state's newest order gives a rate of its own or does not name, and the page that shows it. classes: the row that holds a class under another name. towns: which area of its state's order a town is in. say: what an area's bare letter means.",
  "ended": {
   "uttar-pradesh_2025-10": {"until": "2026-03-31", "next": "uttar-pradesh_2026-10", "from": "2026-10-01", "page": 1},
   "bihar_2025-10": {"until": "2026-03-31", "next": "bihar_2026-04", "from": "2026-04-01", "page": 2},
   "madhya-pradesh_2025-10": {"until": "2026-03-31", "next": "madhya-pradesh_2026-10", "from": "2026-10-01", "page": 9},
   "chhattisgarh_2025-10": {"until": "2026-03-31", "next": "chhattisgarh_2026-04", "from": "2026-04-01", "page": 2},
-  "jharkhand_2025-10": {"until": "2026-09-30", "next": "jharkhand_2026-10", "from": "2026-10-01", "page": 5}
+  "jharkhand_2025-10": {"until": "2026-09-30", "next": "jharkhand_2026-10", "from": "2026-10-01", "page": 5},
+  "chandigarh_2026-04": {"until": "2026-09-30"},
+  "delhi_2022-04": {"until": "2022-09-30"}
  },
+ "outside": {
+  "Punjab": {"order": "punjab_2026-05", "agriculture": 2, "kiln": 2},
+  "Haryana": {"order": "haryana_2026-04", "kiln": 1},
+  "Uttar Pradesh": {"order": "uttar-pradesh_2025-10", "kiln": 1},
+  "Madhya Pradesh": {"order": "madhya-pradesh_2025-10", "bidi": 3},
+  "Assam": {"order": "assam_2026-01", "tea": 1},
+  "West Bengal": {"order": "west-bengal_2026-07", "agriculture": 1, "kiln": 1, "tea": 1, "bidi": 1, "building": 1, "home": 1},
+  "Sikkim": {"order": "sikkim_2022-07", "agriculture": 8, "tea": 8, "home": 8},
+  "Mizoram": {"order": "mizoram_2023-04", "agriculture": 1, "tea": 1, "home": 1}
+ },
+ "classes": {"Punjab": {"graduate": "staff b"}},
  "towns": {
   "Telangana": {"City with a municipal corporation": "hyderabad|secunderabad|warangal|karimnagar|nizamabad|khammam|ramagundam|हैदराबाद|सिकंदराबाद|वारंगल|करीमनगर|निजामाबाद|खम्मम|হায়দ্রাবাদ|হায়দরাবাদ|হায়দ্ৰাবাদ|ਹੈਦਰਾਬਾਦ|ହାଇଦ୍ରାବାଦ|ହାଇଦରାବାଦ"},
   "West Bengal": {"Zone A": "kolkata|calcutta|howrah|siliguri|asansol|durgapur|haldia|kharagpur|bardhaman|burdwan|malda|कोलकाता|कलकत्ता|हावड़ा|सिलीगुड़ी|आसनसोल|दुर्गापुर|हल्दिया|खड़गपुर|মালদা|কলকাতা|কলকাতায়|হাওড়া|হাওড়ায়|শিলিগুড়ি|শিলিগুড়িতে|আসানসোল|আসানসোলে|দুর্গাপুর|দুর্গাপুরে|হলদিয়া|হলদিয়ায়|ਕੋਲਕਾਤਾ|କୋଲକାତା|କଲିକତା|কলিকতা"},
@@ -15,8 +28,8 @@
  },
  "say": {
   "West Bengal": {
-   "Zone A": {"en": "Zone A: city, town or power plant area", "hi": "ज़ोन A: शहर, कस्बा या बिजलीघर का इलाका"},
-   "Zone B": {"en": "Zone B: rest of West Bengal", "hi": "ज़ोन B: पश्चिम बंगाल का बाकी इलाका"}
+   "Zone A": {"en": "Zone A: city, town or power plant area", "hi": "ज़ोन A: शहर, कस्बा या बिजलीघर का इलाका", "bn": "জোন A: শহর বা বিদ্যুৎকেন্দ্রের এলাকা"},
+   "Zone B": {"en": "Zone B: rest of West Bengal", "hi": "ज़ोन B: पश्चिम बंगाल का बाकी इलाका", "bn": "জোন B: পশ্চিমবঙ্গের বাকি এলাকা"}
   },
   "Central": {
    "Area A": {"en": "Area A: the largest cities", "hi": "क्षेत्र A: सबसे बड़े शहर"},

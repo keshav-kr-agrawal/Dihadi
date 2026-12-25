@@ -405,15 +405,6 @@
   "firm_ok": false
  },
  {
-  "q": "Chandigarh helper 14737 per month",
-  "want": "meets chandigarh_2026-04 14737",
-  "patram": "14737\n0",
-  "patram_ok": true,
-  "dihadi_ok": true,
-  "firm": "14737\n0",
-  "firm_ok": true
- },
- {
   "q": "चंडीगढ़ में अकुशल की दिहाड़ी कितनी?",
   "want": "rate chandigarh_2026-04 567",
   "patram": "I don't know",
@@ -438,15 +429,6 @@
   "patram_ok": false,
   "dihadi_ok": true,
   "firm": "The order does not list a \"500 a day\" rate for any skilled worker, so there is no printed daily figure that matches that description. The skilled categories that do appear have daily minimum rates of 577.00, 586.00, 601.00, 584.00 and 593.00, and none of these equals 500.",
-  "firm_ok": false
- },
- {
-  "q": "चंडीगढ़ में कुशल मज़दूर को 600 रोज़",
-  "want": "meets chandigarh_2026-04 584",
-  "patram": "I don't know",
-  "patram_ok": false,
-  "dihadi_ok": true,
-  "firm": "586.00\n14.00",
   "firm_ok": false
  },
  {

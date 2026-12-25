@@ -27,6 +27,7 @@ def main():
         ("The blind scores, split into known and new layouts", ["eval/layouts.py"]),
         ("Unseen orders, listed by Patram itself", ["eval/flat.py"]),
         ("Patram and Docling on the same pages", ["eval/rival.py", *name]),
+        ("Figures read, with a plain OCR program beside them", ["eval/plain_ocr.py"]),
         ("Altered scans, first run", ["eval/altered_pages.py", "--first"]),
         ("Altered scans, after the fix", ["eval/altered_pages.py", *name]),
         ("Altered scans, read by Docling", ["eval/altered_pages.py", "--reader", "docling"]),

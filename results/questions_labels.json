@@ -2,17 +2,19 @@
  "source": "labels",
  "right": {
   "below": 47,
-  "meets": 24,
+  "meets": 22,
   "rate": 32,
   "nf": 30,
+  "ended": 2,
   "choose": 4,
   "need": 10
  },
  "total": {
   "below": 47,
-  "meets": 24,
+  "meets": 22,
   "rate": 32,
   "nf": 30,
+  "ended": 2,
   "choose": 4,
   "need": 10
  },

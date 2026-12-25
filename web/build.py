@@ -104,7 +104,7 @@ def main():
 
 
 def write(path, out, used):
-    data = dict(rows=out, orders=used, states=ask.STATES, classes=ask.CLASSES, jobs=ask.JOBS, months=ask.MONTHS, pay=[ask._MONTHLY, ask._DAILY, ask._MONEY, ask._IN_MONTH], central=[ask.CENTRAL, ask.MAYBE_CENTRAL, ask.AREA_A, ask.STATE_OWN], work=ask.WORK,
+    data = dict(rows=out, orders=used, states=ask.STATES, classes=ask.CLASSES, jobs=ask.JOBS, months=ask.MONTHS, pay=[ask._MONTHLY, ask._DAILY, ask._MONEY, ask._IN_MONTH], central=[ask.CENTRAL, ask.MAYBE_CENTRAL, ask.AREA_A, ask.STATE_OWN], work=ask.WORK, trades=ask.TRADES,
                 names=names(), count=dict(other=ask.OTHER, weak=ask._WEAK, days=ask._N_DAYS, hours=ask._N_HOURS, words=ask._WORDS, hundred=ask._HUNDRED, thousand=ask._THOUSAND, after=ask._AFTER, numbers=ask.NUMBERS, half=ask._HALF, whole=ask._WHOLE, now=ask._NOW, wages=ask.WAGES, since=ask._SINCE, labour=ask.LABOUR_AT, cut=[ask.CUT_AFTER, ask.CUT_BEFORE, ask.SURE_CUT], partday=ask.PART_DAY, morehours=ask.MORE_HOURS, worked=ask.DAYS_WORKED),
                 places={k: v if k != "towns" else {s: {z: ask._nfc(w) for z, w in x.items()} for s, x in v.items()} for k, v in answer.PLACES.items() if k != "about"},
                 where=[ask.HOME_AFTER, ask.HOME_BEFORE, ask.WORK_AFTER, ask.WORK_BEFORE])

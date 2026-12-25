@@ -46,12 +46,12 @@ Punjab semi-skilled worker gets 12000 a month | below punjab_2026-05 14383 2383
 Punjab unskilled daily wage in April 2025 | rate punjab_2025-03 438.06
 पंजाब में अति कुशल की महीने की दर | rate punjab_2026-05 16601
 चंडीगढ़ में मज़दूर हूँ, 500 रुपये रोज़ | below chandigarh_2026-04 567 67
-Chandigarh helper 14737 per month | meets chandigarh_2026-04 14737
+Chandigarh helper 14737 per month | ended chandigarh_2026-04 14737
 चंडीगढ़ में अकुशल की दिहाड़ी कितनी? | rate chandigarh_2026-04 567
 chandigarh me highly skilled 590 roz | below chandigarh_2026-04 608 18
 चंडीगढ़ में राजमिस्त्री को 590 रोज़ मिलते हैं | choose chandigarh_2026-04
 Chandigarh skilled worker, 500 a day | below chandigarh_2026-04 584 84
-चंडीगढ़ में कुशल मज़दूर को 600 रोज़ | meets chandigarh_2026-04 584
+चंडीगढ़ में कुशल मज़दूर को 600 रोज़ | ended chandigarh_2026-04 584
 चंडीगढ़ में जनवरी 2026 में हेल्पर को 560 रोज़ | meets chandigarh_2025-10 560
 Chandigarh semi-skilled 574 per day | choose chandigarh_2026-04
 ओडिशा में मज़दूर हूँ, 450 रोज़ मिलते हैं | below odisha_2026-10 478 28

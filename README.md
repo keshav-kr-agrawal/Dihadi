@@ -8,7 +8,7 @@
 
 **[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** in Hindi, English, Bengali, Punjabi, Odia or Assamese. It answers from 51 orders already read, for 21 states and territories and the Centre, so it needs no GPU. It is made for a small, cheap phone: ask by speaking or by choosing three things, hear the answer read out, send it on WhatsApp. After the first visit it works without a connection, and pages already seen stay readable.
 
-It asks instead of guessing: about pay by the hour, week or half day, about railway or mine work, which has rates of its own, and about the place when a state has several rates. When an order has ended and a newer one is out that Patram has not read yet (five states today), it never says the pay is enough. It names the end date and links the newer order.
+It asks instead of guessing: about pay by the hour, week or half day, about railway or mine work, which has rates of its own, and about the place when a state has several rates. When an order has ended and a newer one is out that Patram has not read yet (five states today), or Dihadi does not have the newer one, it never says the pay is enough. It names the end date and links the newer order if it has it. Work that an order leaves out or gives a rate of its own, like brick kilns in Haryana or farm work in Punjab, gets no rate, only the page to look at.
 
 In Hindi, Hinglish and English, an AI model that had not seen the code wrote 270 questions in two rounds. Run once on frozen code, Dihadi understood 196, asked for a missing detail in 65 and misread 9. The rules were then corrected on them: 267, 3 and 0.
 
@@ -26,16 +26,17 @@ Minimum wage orders are scans, mostly in English, and many states revise them tw
 
 ## What we found
 
-**Patram read all 1,991 figures we labelled on 96 scanned pages. What fails is the next step: putting each figure beside the right worker when the layout is new. And reading well does not reveal a forged page. The page's own arithmetic does.**
+**Patram read all 1,991 figures we labelled on 96 scanned pages. What fails is the next step: putting each figure beside the right worker when the layout is new. And reading well does not reveal a changed figure. The page's own sums do, when it prints them: they caught one altered digit on all 44 Delhi scans.**
 
-| | Patram 1.5 | Docling |
-|---|---|---|
-| Layouts the code had never seen, blind, 736 figures: placed right | 7.3% | 3.0% |
-| Another issue of an order it knows, blind, 96 figures: placed right | 100% | 75.0% |
-| Rows given a wrong wage in those blind tests | 51 of 280 | 6 of 140 |
-| One digit altered on each of 44 scans: caught by the page's own sums | 44 | 44 |
-| Poor 700 px copies of 52 known pages: figures read | 98.1% | 91.0% |
-| Public TableVQA-Bench, first 300: right answers from each reader's text | 64.0% | 61.0% |
+| | Patram 1.5 | Docling | Tesseract |
+|---|---|---|---|
+| Layouts the code had never seen, blind, 736 figures: placed right | 7.3% | 3.0% | no tables |
+| Another issue of an order it knows, blind, 96 figures: placed right | 100% | 75.0% | no tables |
+| Rows given a wrong wage in those blind tests | 51 of 280 | 6 of 140 | |
+| The same 832 figures: read | 100% | 98.2% | 88.8% |
+| One digit altered on each of 44 scans: caught by the page's own sums | 44 | 44 | |
+| Poor 700 px copies of 52 known pages: figures read | 98.1% | 91.0% | 8.8% |
+| Public TableVQA-Bench, first 300: right answers from each reader's text | 64.0% | 61.0% | |
 
 "Placed right" means the right worker, area, date and column. Patram's text let the code place more, and also place more wrongly, 43 of the 51 in one test ([why](docs/writeup.pdf)). So a new layout needs a person to look at the marked cell, and Dihadi says so. The two-page [write-up](docs/writeup.pdf) has the rest, including what went wrong.
 
@@ -69,6 +70,7 @@ python evaluate.py
 | Search: 59 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 30, Dihadi 59 | no |
 | The same with all 107 questions, right order first | matching words 17, Param 2 Embedding 17, Dihadi 107 | no |
 | Fourth test, 2026 orders, Docling only so far: 573 figures on 18 pages | Hindi and English pages read 98.7%, placed 25.4%, a wrong wage in 43 of 108 rows; Marathi and Kannada read 78.0%, placed 0%, 13 of 38 | yes |
+| TAT-DQA, a public set: 1,663 questions, find the right one of 271 report pages | From Tesseract's text the right page came first for 42.6%, in the first five for 69.6% (nDCG@5 57.2). Docling and Patram have not read these pages yet | public set |
 | TableVQA-Bench, all 1,500 questions, official scorer | Patram from the picture 70.7% ([2024 paper](https://arxiv.org/abs/2404.19205): GPT-4V 54.5%) | public set |
 | The same, first 300, answered by Patram from each reader's text | Patram's reading 64.0%, Docling's 61.0% (gap 3.0, 95% interval +0.3 to +6.0); on the first 100 the gap was 2.0 (−3 to +7), on 200 3.5 (0 to +7). 70.3% straight from the picture | public set |
 | TableVQA-Bench, first 100 questions, official scorer | Patram from the picture 63, Patram plus written queries 55, so the queries were dropped | used to decide |
@@ -127,9 +129,11 @@ Patram does all the reading. The arithmetic is done by code, because a sum eithe
 
 ## Data
 
-- `data/orders/`: public government orders, with the source and SHA-256 of each. `served.json` lists the ten later orders Dihadi also answers from; the tests on 41 orders do not use them. `places.json` lists the orders that have ended, and which area of its state's order a town is in. Most of the newest came from HR and news sites that repost them, because the state sites could not be reached.
+- `data/orders/`: public government orders, with the source and SHA-256 of each. `served.json` lists the ten later orders Dihadi also answers from; the tests on 41 orders do not use them. `places.json` lists the orders that have ended, the work each one leaves out, and which area of its state's order a town is in. Most of the newest came from HR and news sites that repost them, because the state sites could not be reached.
 - `data/labels/`: every rate, read by eye from the page pictures by the AI assistant that helped build this. A second AI model labelled 14 random pages again from the pictures alone (`second.json`): 134 of 142 wages were the same, and the other 8 differ only in rounding. No person has checked them all. `unseen.json` was committed before any reader saw those pages.
 - `data/altered/`: 44 Delhi pages with one digit changed, made by `build.py`.
 - `eval/third_party/`: the TableVQA-Bench scorer, with its licence.
+
+The report pages of the page-finding test come from [TAT-DQA](https://github.com/NExTplusplus/TAT-DQA) (CC BY 4.0) and are downloaded only when a model reads them.
 
 Nothing was used to train a model.

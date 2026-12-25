@@ -1,0 +1,32 @@
+{
+ "Known orders, full size": {
+  "Tesseract": 1028,
+  "Docling": 1153,
+  "Patram 1.5": 1159,
+  "figures": 1159
+ },
+ "Known orders, 1000 px": {
+  "Tesseract": 639,
+  "Docling": 1127,
+  "Patram 1.5": 1159,
+  "figures": 1159
+ },
+ "Known orders, 700 px": {
+  "Tesseract": 102,
+  "Docling": 1055,
+  "Patram 1.5": 1137,
+  "figures": 1159
+ },
+ "Blind tests 1 to 3": {
+  "Tesseract": 739,
+  "Docling": 817,
+  "Patram 1.5": 832,
+  "figures": 832
+ },
+ "Blind test 4": {
+  "Tesseract": 339,
+  "Docling": 513,
+  "Patram 1.5": null,
+  "figures": 573
+ }
+}
