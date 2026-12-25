@@ -6,6 +6,8 @@
 >
 > **₹110 रोज़ कम मिल रहे हैं.** दिल्ली के आदेश में अकुशल काम की दर ₹710 रोज़ है, 1 अप्रैल 2025 से.
 
+**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** in Hindi, Hinglish or English. It answers from the 41 orders already read, so it needs no GPU.
+
 **[Watch the film](docs/dihadi.mp4)** (1 min 51 s). Every frame is drawn by `docs/video/`, and the voice is synthetic, made with ElevenLabs.
 
 ![The answer on a phone, with the printed cell marked](docs/phone.png)
@@ -56,7 +58,7 @@ python evaluate.py
 python -m dihadi "दिल्ली में हेल्पर हूँ, ₹600 रोज़ मिलते हैं"
 ```
 
-The page with the cell marked is saved as `marked.png`. To use the phone page, serve the folder and open http://localhost:8000/web/
+The page with the cell marked is saved as `marked.png`. The phone page is [live here](https://keshav-kr-agrawal.github.io/Dihadi/). To run it yourself, serve the folder and open http://localhost:8000/web/
 
 ```bash
 python -m http.server
