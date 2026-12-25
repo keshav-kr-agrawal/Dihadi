@@ -12,6 +12,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).parents[1]
 KNOWN = {"delhi_2019-10", "assam_2024-12", "meghalaya_2025-04"}
 FIELDS = ("base", "da", "month", "day")
+READERS = (("Patram", ""), ("Docling", "_docling"), ("Qwen3-VL", "_qwen"))
 
 
 def main():
@@ -20,13 +21,14 @@ def main():
     print("Four blind tests together, every order\n")
     print(f"  {'':9}{'figures read':>26}{'placed right':>26}{'rows with a wrong wage':>26}")
     of = lambda a, b: f"{a} of {b}, {100 * a / b:.1f}%"  # noqa: E731
-    for reader, tail in (("Patram", ""), ("Docling", "_docling")):
+    for reader, tail in READERS:
         rs = [r for s in ("english", "hindi", "new_layout", "next_issue", "third", "known_again", "fourth") for r in json.loads((ROOT / f"results/unseen_blind_{s}{tail}.json").read_text(encoding="utf-8")).values()]
         t = {k: sum(r[k] for r in rs) for k in ("figures", "on_page", "in_its_row", "rows", "wrong_wage")}
+        assert t["figures"] == 1405, t
         print(f"  {reader:9}{of(t['on_page'], t['figures']):>26}{of(t['in_its_row'], t['figures']):>26}{of(t['wrong_wage'], t['rows']):>26}")
     print("\nThe first three, by layout\n")
     print(f"  {'':9}{'known layouts, placed':>26}{'new layouts, placed':>26}{'rows with a wrong wage':>26}")
-    for reader, tail in (("Patram", ""), ("Docling", "_docling")):
+    for reader, tail in READERS:
         got = {True: [0, 0], False: [0, 0]}
         rows = wrong = 0
         for s in ("english", "hindi", "new layout", "next issue", "third"):

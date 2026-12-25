@@ -1,0 +1,74 @@
+{
+ "next issue": {
+  "pages": 5,
+  "figures": 34,
+  "on_page": 28,
+  "in_its_row": 28,
+  "right_worker": 28,
+  "rows": 14,
+  "wrong_wage": 0,
+  "extra": 0,
+  "wrong": [
+   [
+    "tripura_2026-10",
+    15,
+    "skilled",
+    "",
+    "2026-10-01",
+    "base",
+    7836,
+    null
+   ],
+   [
+    "tripura_2026-10",
+    15,
+    "skilled",
+    "",
+    "2026-10-01",
+    "month",
+    8930,
+    null
+   ],
+   [
+    "tripura_2026-10",
+    15,
+    "semi-skilled",
+    "",
+    "2026-10-01",
+    "base",
+    7428,
+    null
+   ],
+   [
+    "tripura_2026-10",
+    15,
+    "semi-skilled",
+    "",
+    "2026-10-01",
+    "month",
+    8465,
+    null
+   ],
+   [
+    "tripura_2026-10",
+    15,
+    "unskilled",
+    "",
+    "2026-10-01",
+    "base",
+    7021,
+    null
+   ],
+   [
+    "tripura_2026-10",
+    15,
+    "unskilled",
+    "",
+    "2026-10-01",
+    "month",
+    8002,
+    null
+   ]
+  ]
+ }
+}

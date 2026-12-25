@@ -28,16 +28,16 @@ Minimum wage orders are scans, mostly in English, and many states revise them tw
 
 **Patram read all 2,366 figures we labelled on 112 scanned pages, but only 41 of the 198 on two pages in Marathi. What fails next is putting each figure beside the right worker: in four blind tests that worked for one figure in five. Asked a second time about each wage our code gave there, Patram held back 69 of the 78 wrong ones, and 128 of the 299 right ones. And reading well does not reveal a changed figure. The page's own sums do, when it prints them: they caught one altered digit on all 44 Delhi scans.**
 
-| | Patram 1.5 | Docling | Tesseract |
-|---|---|---|---|
-| Four blind tests, 1,405 figures on 62 pages: read | 88.8% | 94.7% | 76.7% |
-| The same without the two Marathi pages, 1,207 figures: read | 100% | 96.8% | |
-| The same 1,405 figures: placed right | 19.6% | 12.5% | no tables |
-| Rows given a wrong wage in those tests | 78 of 378 | 62 of 286 | |
-| Wrong among the wages given, before and after Patram's second look | 20.7%, then 5.0% | | |
-| One digit altered on each of 44 scans: caught by the page's own sums | 44 | 44 | |
-| Poor 700 px copies of 52 known pages: figures read | 98.1% | 91.0% | 8.8% |
-| Public TableVQA-Bench, first 500: right answers from each reader's text | 64.8% | 62.2% | |
+| | Patram 1.5 | Docling | Qwen3-VL 8B | Tesseract |
+|---|---|---|---|---|
+| Four blind tests, 1,405 figures on 62 pages: read | 88.8% | 94.7% | 76.7% | 76.7% |
+| The same without the two Marathi pages, 1,207 figures: read | 100% | 96.8% | 86.4% | |
+| The same 1,405 figures: placed right | 19.6% | 12.5% | 15.2% | no tables |
+| Rows given a wrong wage in those tests | 78 of 378 | 62 of 286 | 41 of 268 | |
+| Wrong among the wages given, before and after Patram's second look | 20.7%, then 5.0% | | | |
+| One digit altered on each of 44 scans: caught by the page's own sums | 44 | 44 | | |
+| Poor 700 px copies of 52 known pages: figures read | 98.1% | 91.0% | | 8.8% |
+| Public TableVQA-Bench, first 500: right answers from each reader's text | 64.8% | 62.2% | | |
 
 "Placed right" means the right worker, area, date and column. The code was written on Patram's text, which helps Patram there; "read" does not depend on our code. On one Marathi page Patram repeated empty cells until it ran out of room, and on the other it misread clear Devanagari digits. A new layout needs a person to look at the marked cell, and Dihadi says so. The two-page [write-up](docs/writeup.pdf) has the rest, including what went wrong.
 
@@ -67,6 +67,7 @@ python evaluate.py
 | Fourth test, Marathi and Kannada, 254 figures on 4 pages | Patram read 38.2% (Marathi 41 of 198, Kannada 56 of 56), placed 0%, 0 of 1. Docling 78.0% (162 and 36), 0%, 13 of 38 | yes |
 | Patram asked a second time about each of the 377 wages the frozen code gave in the blind tests: whose is it, and is it the whole wage? | Held back 69 of 78 wrong wages, and also 128 of 299 right ones. Of the 180 left, 9 are wrong. Shown only the heading and the row, it did worse: 24 of 43 wrong ones held back | the rule was fixed before the answers |
 | Marathi and Kannada pages cut into three strips, 254 figures: read | Patram 38.2%, in strips 69.7% (Marathi 41, then 121 of 198). Docling 78.0%, in strips 82.3% | one way of cutting, fixed before |
+| All four blind tests with Qwen3-VL 8B, a general model of about Patram's size | Read 76.7%, placed 15.2%, a wrong wage in 41 of 268 rows. On six pages it ran in circles until it was out of room, and on three it left the table out; the other 53 it read well, except one in Marathi. It got one prompt, spelled out in full, because it was not trained on Patram's | yes |
 | The first three tests by layout | Known layouts, 96 figures: placed 100%, Docling 75.0%. Layouts never seen, 736 figures: 7.3%, Docling 3.0% | yes |
 | The same sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, and 96.2% of the fourth test's Hindi and English figures, no wrong wage. Marathi and Kannada still 0% | no |
 | One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms. Docling: 44 caught, though it misread 7 of the 44 figures | no |
