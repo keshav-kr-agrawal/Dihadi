@@ -73,6 +73,20 @@ scene('sun', `${phone(K)}<div class="ask t" style="left:760px;top:330px;width:10
 });
 root.lastChild.id = 'none';
 
+scene('white', `${page('copy.jpg', 497, 700)}<div style="position:absolute;right:0;top:0;width:760px;height:1080px;background:#fff;padding:190px 0 0 70px">
+  <div class="m" style="position:static;font-size:40px;color:var(--soft)">Figures read, 52 pages at 700 px</div>
+  <div class="t" style="position:static;font-size:200px;margin-top:40px;line-height:1">98.1%</div><div class="m" style="position:static;font-size:44px">Patram 1.5</div>
+  <div class="t" style="position:static;font-size:120px;margin-top:56px;line-height:1;color:var(--soft)">91.0%</div><div class="m" style="position:static;font-size:44px;color:var(--soft)">Docling</div></div>`, (s, t, d, L) => {
+  const k = at(t, L[1] - 300, 900), b = s.e.lastElementChild; cam(s.$('.cam'), 248, mix(230, 300, at(t, 0, d)), mix(2.6, 3, at(t, 0, d)), mix(960, 580, k), 540);
+  b.style.transform = `translateX(${(1 - k) * 800}px)`; [...b.children].forEach((e, i) => { e.style.opacity = at(t, L[1] + (i < 3 ? 500 : 5600), 500, out); });
+});
+root.lastChild.id = 'copy';
+
+scene('sun', `<div class="t" style="left:150px;top:200px;font-size:130px;line-height:1.05">A new layout<br>needs a person</div><div class="t" style="left:150px;top:540px;font-size:260px;line-height:1">13%</div><div class="m" style="left:160px;top:810px;font-size:44px">placed right in a blind test: 26 of 205 figures</div>`, (s, t, d, L) => {
+  come(s.$('.t'), at(t, 150, 600, out)); [s.$$('.t')[1], s.$('.m')].forEach((e, i) => come(e, at(t, L[1] + 1500 + i * 250, 600, out)));
+});
+root.lastChild.id = 'limit';
+
 scene('sun', `<div class="t" style="left:150px;top:300px;font-size:260px;line-height:1">दिहाड़ी</div><div class="m" style="left:160px;top:610px;font-size:56px">python evaluate.py</div><div class="m" style="left:160px;top:706px;font-size:40px;font-weight:400">github.com/keshav-kr-agrawal/Dihadi</div>`, (s, t) => { come(s.$('.t'), at(t, 100, 600, out)); s.$$('.m').forEach((e, i) => come(e, at(t, 600 + i * 200, 600, out))); });
 root.lastChild.id = 'end';
 
