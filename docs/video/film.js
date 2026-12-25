@@ -128,7 +128,7 @@ const KX = 470, copy = { s: new Sheet(poor, 14.2, 20) };
 const squares = (n, c, w = 9.4) => drawn(940, 940, (x) => { for (let i = 0; i < 100; i++) { const a = (i % 10) * 94 + 7, b = (i / 10 | 0) * 94 + 7; if (i < n) { x.fillStyle = c; x.fillRect(a, b, 80, 80); } else { x.strokeStyle = 'rgba(26,21,18,.4)'; x.lineWidth = 5; x.strokeRect(a + 3, b + 3, 74, 74); } } });
 const g72 = [...Array(73).keys()].filter(n => n % 4 == 0).map(n => squares(n, INK)), g26 = [...Array(27).keys()].filter(n => n % 2 == 0).map(n => squares(n, SOFT));
 const a72 = new Sheet(g72[0], 9.4, 9.4, { shade: 0 }), a26 = new Sheet(g26[0], 9.4, 9.4, { shade: 0 });
-const t72 = print([['72%', 3.6, 2.8], ['Patram 1.5', 1.15, 4.35, INK, 700]], 10, 5), t26 = print([['26%', 3.6, 2.8, SOFT], ['Docling', 1.15, 4.35, SOFT, 700]], 10, 5), tnote = print([['figures put in the right place, 52 pages at 700 px', .92, 1, INK, 600]], 24, 1.4);
+const t72 = print([['72%', 3.6, 2.8], ['Patram 1.5', 1.15, 4.35, INK, 700]], 10, 5), t26 = print([['26%', 3.6, 2.8, SOFT], ['Docling', 1.15, 4.35, SOFT, 700]], 10, 5), tnote = print([['figures put in the right place, 52 known pages at 700 px', .92, 1, INK, 600]], 24, 1.4);
 order += 6; const ph2 = phone(scr[6]);
 // The weak spot: 205 figures on two unseen layouts, 26 in the right place.
 const LX = 590, dots = drawn(1640, 440, x => { for (let i = 0; i < 205; i++) { const c = i / 5 | 0, r = i % 5, hit = i % 8 == 3 && i < 208; x.fillStyle = hit ? INK : 'transparent'; x.strokeStyle = hit ? INK : MARK; x.lineWidth = 4; x.beginPath(); x.rect(c * 40 + 4, r * 84 + 6, 30, 66); x.fill(); x.stroke(); } });

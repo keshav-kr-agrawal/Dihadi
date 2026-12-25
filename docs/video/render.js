@@ -1,7 +1,7 @@
 // Draws the film frame by frame into docs/dihadi.mp4. Serve the repository first: python -m http.server 8123
 //   python docs/video/materials.py                the pictures it needs
 //   node docs/video/render.js [voice.wav]        PARTS=4 draws four stretches at once
-// The published file was then made smaller: ffmpeg -i dihadi.mp4 -c:v libx264 -crf 26 -maxrate 5M -bufsize 10M -c:a copy -movflags +faststart small.mp4
+// The published file was then made smaller: ffmpeg -i film.mp4 -c:v libx264 -preset veryfast -crf 26 -maxrate 5M -bufsize 10M -c:a copy -movflags +faststart dihadi.mp4
 const { chromium } = require('playwright'), { spawn, execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
 const FPS = 30, OUT = process.env.OUT || path.join(__dirname, '..', 'dihadi.mp4'), voice = process.argv[2], PARTS = +process.env.PARTS || 4;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'film'));
