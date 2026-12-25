@@ -137,3 +137,7 @@ Patram does all the reading. The arithmetic is done by code, because a sum eithe
 The report pages of the page-finding test come from [TAT-DQA](https://github.com/NExTplusplus/TAT-DQA) (CC BY 4.0) and are downloaded only when a model reads them.
 
 Nothing was used to train a model.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). These parts are not ours and keep their own terms: the government orders and their page pictures, the TAT-DQA questions in `data/questions/tatdqa.json` (CC BY 4.0), the TableVQA-Bench scorer (`eval/third_party/LICENSE.tablevqabench`) and the Anek fonts (`web/fonts/OFL.txt`).
