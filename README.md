@@ -6,27 +6,17 @@
 >
 > **₹110 रोज़ कम मिल रहे हैं.** दिल्ली के आदेश में अकुशल काम की दर ₹710 रोज़ है, 1 अप्रैल 2025 से.
 
-**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** in Hindi, English, Bengali, Punjabi, Odia or Assamese. It answers from 57 orders already read, for 21 states and territories and the Centre, so it needs no GPU. It is made for a small, cheap phone: ask by speaking or by choosing three things, hear the answer read out, send it on WhatsApp. After the first visit it works without a connection, and pages already seen stay readable.
-
-It asks instead of guessing: about pay by the hour, week or half day, about railway or mine work, which has rates of its own, and about the place when a state has several rates. When an order has ended and Dihadi does not have the newer one (Bihar, Chhattisgarh and Chandigarh today), it never says the pay is enough, and names the end date. Work that an order leaves out or gives a rate of its own, like brick kilns in Haryana or farm work in Punjab, gets no rate, only the page to look at.
-
-In Hindi, Hinglish and English, an AI model that had not seen the code wrote 270 questions in two rounds. Run once on frozen code, Dihadi understood 196, asked for a missing detail in 65 and misread 9. The rules were then corrected on them: 267, 3 and 0.
-
-The four newer languages were tested with questions written, by another AI model, without sight of the word lists. In the first 100, the page understood 78, asked for a missing detail in 17 and misread 5. After fixes, in 80 new ones it understood 50, asked in 29 and misread 1. All 180 are now in `tests/test_languages.py`. The text in these languages was checked by an AI model, not yet by native speakers, and a phone may lack a voice for Odia or Assamese; then the page hides the Listen button.
-
-**[Watch the film](docs/dihadi.mp4)** (1 min 50 s). Every page in it is a real order or one of our altered test copies, and every frame is drawn by the code in `docs/video/`. The voices, sounds and music are synthetic, made with ElevenLabs.
+**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** · **[Watch the film](docs/dihadi.mp4)** (1 min 50 s) · **[Read the two-page write-up](docs/writeup.pdf)**
 
 ![The phone page: speak, or choose three things, and get the answer with the printed cell enlarged](docs/phone.png)
 
-Minimum wage orders are scans, mostly in English, and many states revise them twice a year. All nine Delhi orders first collected, from 2020 to 2025, warn that a "case of tampering with the order has come to our notice". So Dihadi does two jobs: it reads the rate, and it checks the page before trusting it.
-
-- **Reads** each order page with [Patram 1.5](https://huggingface.co/bharatgenai/Patram1.5-7B).
-- **Checks** the figures against the page's own sums (old rate + allowance = new rate, month ÷ 26 = day) and against the orders before and after it. A figure that fails is not vouched for.
-- **Says so** when it has no order for a place or a date. It never guesses a rate, and it says "below the rate on this order", not "illegal".
-
 ## What we found
 
-**Patram read all 2,366 figures we labelled on 112 scanned pages, but only 41 of the 198 on two pages in Marathi. What fails next is putting each figure beside the right worker: in four blind tests that worked for one figure in five. Asked a second time about each wage our code gave there, Patram held back 69 of the 78 wrong ones, and 128 of the 299 right ones. And reading well does not reveal a changed figure. The page's own sums do, when it prints them: they caught one altered digit on all 44 Delhi scans.**
+**Patram reads the figures. The danger is giving one to the wrong worker.** On orders our code had never seen, one wage in five was wrong (20.7%). We asked Patram a second time, "whose wage is this?", without telling it our answer. **That brought wrong wages down to one in twenty (5.0%).** The price: it also held back 43% of the right ones.
+
+- **Reading real scans:** 742 figures on 36 scanned pages of the blind tests, in Hindi, English and Kannada. Patram read all of them, Docling 95.1%, Qwen3-VL 78.4%, Tesseract 77.8%. In Marathi Patram fails: 41 of 198, where Docling read 162.
+- **Putting each figure beside the right worker:** in four blind tests that worked for one figure in five (Patram 19.6%, Docling 12.5%). A layout has to be learned once: the 96 figures on layouts it knew were all placed right.
+- **A changed digit:** reading well does not reveal it. The page's own sums do, when it prints them: they caught one altered digit on all 44 Delhi scans.
 
 | | Patram 1.5 | Docling | Qwen3-VL 8B | Tesseract |
 |---|---|---|---|---|
@@ -40,6 +30,26 @@ Minimum wage orders are scans, mostly in English, and many states revise them tw
 | Public TableVQA-Bench, first 500: right answers from each reader's text | 64.8% | 62.2% | | |
 
 "Placed right" means the right worker, area, date and column. The code was written on Patram's text, which helps Patram there; "read" does not depend on our code. On one Marathi page Patram repeated empty cells until it ran out of room, and on the other it misread clear Devanagari digits. A new layout needs a person to look at the marked cell, and Dihadi says so. The two-page [write-up](docs/writeup.pdf) has the rest, including what went wrong.
+
+## What the page does
+
+It works in Hindi, English, Bengali, Punjabi, Odia and Assamese, and answers from 57 orders already read, for 21 states and territories and the Centre, so it needs no GPU. It is made for a small, cheap phone: ask by speaking or by choosing three things, hear the answer read out, send it on WhatsApp. After the first visit it works without a connection, and pages already seen stay readable.
+
+It asks instead of guessing: about pay by the hour, week or half day, about railway or mine work, which has rates of its own, and about the place when a state has several rates. When an order has ended and Dihadi does not have the newer one (Bihar, Chhattisgarh and Chandigarh today), it never says the pay is enough, and names the end date. Work that an order leaves out or gives a rate of its own, like brick kilns in Haryana or farm work in Punjab, gets no rate, only the page to look at. When an order is more than 200 days old, the page calls it the old order and says a newer rate may be out.
+
+Minimum wage orders are mostly scans, mostly in English, and many states revise them twice a year. (Of the 113 pages we labelled, 85 are scans and 28 were typed. Every reader gets the picture, never the text inside a PDF.) All nine Delhi orders first collected, from 2020 to 2025, warn that a "case of tampering with the order has come to our notice". So Dihadi does two jobs: it reads the rate, and it checks the page before trusting it.
+
+- **Reads** each order page with [Patram 1.5](https://huggingface.co/bharatgenai/Patram1.5-7B).
+- **Checks** the figures against the page's own sums (old rate + allowance = new rate, month ÷ 26 = day) and against the orders before and after it. A figure that fails is not vouched for.
+- **Says so** when it has no order for a place or a date. It never guesses a rate, and it says "below the rate on this order", not "illegal".
+
+### How well it understands questions
+
+In Hindi, Hinglish and English, an AI model that had not seen the code wrote 270 questions in two rounds. Run once on frozen code, Dihadi understood 195, asked for a missing detail in 65 and misread 10 (one of them, "since January 2023" read as a question about 2023, was found later by a test judge, because the date had not been scored). The rules were then corrected on them: 267, 3 and 0.
+
+The four newer languages were tested with questions written, by another AI model, without sight of the word lists. In the first 100, the page understood 78, asked for a missing detail in 17 and misread 5. After fixes, in 80 new ones it understood 50, asked in 29 and misread 1. All 180 are now in `tests/test_languages.py`. The text in these languages was checked by an AI model, not yet by native speakers, and a phone may lack a voice for Odia or Assamese; then the page hides the Listen button.
+
+Every page in the film is a real order or one of our altered test copies, and every frame is drawn by the code in `docs/video/`. The voices, sounds and music are synthetic, made with ElevenLabs.
 
 ## See the results
 
@@ -67,23 +77,24 @@ python evaluate.py
 | Fourth test, Marathi and Kannada, 254 figures on 4 pages | Patram read 38.2% (Marathi 41 of 198, Kannada 56 of 56), placed 0%, 0 of 1. Docling 78.0% (162 and 36), 0%, 13 of 38 | yes |
 | Patram asked a second time about each of the 377 wages the frozen code gave in the blind tests: whose is it, and is it the whole wage? | Held back 69 of 78 wrong wages, and also 128 of 299 right ones. Of the 180 left, 9 are wrong. Shown only the heading and the row, it did worse: 24 of 43 wrong ones held back | the rule was fixed before the answers |
 | Marathi and Kannada pages cut into three strips, 254 figures: read | Patram 38.2%, in strips 69.7% (Marathi 41, then 121 of 198). Docling 78.0%, in strips 82.3% | one way of cutting, fixed before |
+| Real scans in the blind tests, 940 figures on 38 pages | Patram 83.3%, Docling 92.3%, Qwen3-VL 65.5%, Tesseract 75.0%. Without the two Marathi pages 100%, 95.1%, 78.4% and 77.8%. On the 23 typed pages, 465 figures: 100%, 99.4%, 99.1% and 80.2%, and 100% by copying the PDF's own text, which gives no table | yes |
 | All four blind tests with Qwen3-VL 8B, a general model of about Patram's size | Read 76.7%, placed 15.2%, a wrong wage in 41 of 268 rows. On six pages it ran in circles until it was out of room, and on three it left the table out; the other 53 it read well, except one in Marathi. It got one prompt, spelled out in full, because it was not trained on Patram's | yes |
 | The first three tests by layout | Known layouts, 96 figures: placed 100%, Docling 75.0%. Layouts never seen, 736 figures: 7.3%, Docling 3.0% | yes |
 | The same sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, and 96.2% of the fourth test's Hindi and English figures, no wrong wage. Marathi and Kannada still 0% | no |
 | One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms. Docling: 44 caught, though it misread 7 of the 44 figures | no |
-| Patram asked directly, handed the right page, 101 questions | 49 right rates, or 25 when it may decline; Dihadi 101 | no |
+| Patram asked directly, handed the right page, 99 questions | 48 right rates, or 24 when it may decline; Dihadi 99 | no |
 | The 52 pages as poor 700 px copies: figures read, placed | Patram 98.1%, 72.2%; Docling 91.0%, 25.9% | no |
 | Whole page against the table alone, placed | Patram 94.5% against 76.1% | no |
-| Search: 59 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 30, Dihadi 59 | no |
-| The same with all 107 questions, right order first | matching words 17, Param 2 Embedding 17, Dihadi 107 | no |
-| TAT-DQA, a public set: 1,663 questions, find the right one of 271 report pages | No real difference between readers. Word search put the right page first for 43.2% on Patram's text, 42.9% on Docling's and 42.6% on Tesseract's, in the first five for 69.9%, 69.9% and 69.6% (nDCG@5 57.5, 57.4 and 57.2) | public set |
+| Search: 58 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 29, Dihadi 58 | no |
+| The same with all 105 questions, right order first | matching words 17, Param 2 Embedding 15, Dihadi 105 | no |
+| TAT-DQA, a public set: 1,663 questions, find the right one of 271 report pages | No real difference between readers. Word search put the right page first for 43.2% on Patram's text, 42.9% on Docling's and 42.6% on Tesseract's, in the first five for 69.9%, 69.9% and 69.6% (nDCG@5 57.5, 57.4 and 57.2; the ColPali paper reports 62.7 for word search on this set, perhaps with other pages or word splitting) | public set |
 | The same, 500 questions answered by Patram from the picture of the page that was found | 18.8% exactly right, or 35.0% when handed the right page: 51.1% where the answer is copied from the page, 16.1% where it has to be worked out. Patram often gave one answer twice, because our prompt allowed several; counting repeats once, which we added afterwards, gives 21.4% and 40.6% | public set |
 | TableVQA-Bench, all 1,500 questions, official scorer | Patram from the picture 70.7% ([2024 paper](https://arxiv.org/abs/2404.19205): GPT-4V 54.5%) | public set |
 | The same, first 500, answered by Patram from each reader's text | Patram's reading 64.8%, Docling's 62.2% (gap 2.6, 95% interval +0.4 to +4.8); on the first 100 the gap was 2.0 (−3 to +7), on 200 3.5 (0 to +7), on 300 3.0 (+0.3 to +6). 71.6% straight from the picture | public set |
 | TableVQA-Bench, first 100 questions, official scorer | Patram from the picture 63, Patram plus written queries 55, so the queries were dropped | used to decide |
 | 147 questions we wrote the way workers ask | 147 right, no invented rates | no |
 | 40 questions on the states added later | 40 right | no |
-| 270 questions by an outside AI model | understood 196, asked 65, misread 9 | yes |
+| 270 questions by an outside AI model | understood 195, asked 65, misread 10 | yes |
 | Is the right cell marked? 1,003 figures | 72 of 846 marks were on the wrong row when first checked. Now 913 marked, all right: 675 confirmed by a second program (RapidOCR), 238 by eye. 90 shown without a mark | no |
 
 </details>

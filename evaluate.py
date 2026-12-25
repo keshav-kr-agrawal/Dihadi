@@ -31,6 +31,7 @@ def main():
         ("Marathi and Kannada pages in three strips", ["eval/pieces.py"]),
         ("Patram and Docling on the same pages", ["eval/rival.py", *name]),
         ("Figures read, with a plain OCR program beside them", ["eval/plain_ocr.py"]),
+        ("Real scans and typed pages apart, with the PDF's own text beside the readers", ["eval/text_layer.py"]),
         ("Altered scans, first run", ["eval/altered_pages.py", "--first"]),
         ("Altered scans, after the fix", ["eval/altered_pages.py", *name]),
         ("Altered scans, read by Docling", ["eval/altered_pages.py", "--reader", "docling"]),

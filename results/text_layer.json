@@ -1,0 +1,96 @@
+{
+ "The four blind tests": {
+  "scans": {
+   "pages": 24,
+   "figures": 746,
+   "the PDF's own text": 0,
+   "Patram 1.5": 589,
+   "Docling": 694,
+   "Qwen3-VL 8B": 486,
+   "Tesseract": 544
+  },
+  "all": {
+   "pages": 61,
+   "figures": 1405,
+   "the PDF's own text": 626,
+   "Patram 1.5": 1248,
+   "Docling": 1330,
+   "Qwen3-VL 8B": 1077,
+   "Tesseract": 1078
+  },
+  "both kinds of scan, no Marathi": {
+   "pages": 36,
+   "figures": 742,
+   "the PDF's own text": 161,
+   "Patram 1.5": 742,
+   "Docling": 706,
+   "Qwen3-VL 8B": 582,
+   "Tesseract": 577
+  },
+  "typed pages": {
+   "pages": 23,
+   "figures": 465,
+   "the PDF's own text": 465,
+   "Patram 1.5": 465,
+   "Docling": 462,
+   "Qwen3-VL 8B": 461,
+   "Tesseract": 373
+  },
+  "scans with text left by a scanner": {
+   "pages": 14,
+   "figures": 194,
+   "the PDF's own text": 161,
+   "Patram 1.5": 194,
+   "Docling": 174,
+   "Qwen3-VL 8B": 130,
+   "Tesseract": 161
+  }
+ },
+ "The orders the code was written on": {
+  "scans with text left by a scanner": {
+   "pages": 24,
+   "figures": 660,
+   "the PDF's own text": 609,
+   "Patram 1.5": 660,
+   "Docling": 655,
+   "Qwen3-VL 8B": null,
+   "Tesseract": 633
+  },
+  "all": {
+   "pages": 52,
+   "figures": 1159,
+   "the PDF's own text": 647,
+   "Patram 1.5": 1159,
+   "Docling": 1153,
+   "Qwen3-VL 8B": null,
+   "Tesseract": 1028
+  },
+  "both kinds of scan, no Marathi": {
+   "pages": 47,
+   "figures": 1121,
+   "the PDF's own text": 609,
+   "Patram 1.5": 1121,
+   "Docling": 1115,
+   "Qwen3-VL 8B": null,
+   "Tesseract": 990
+  },
+  "scans": {
+   "pages": 23,
+   "figures": 461,
+   "the PDF's own text": 0,
+   "Patram 1.5": 461,
+   "Docling": 460,
+   "Qwen3-VL 8B": null,
+   "Tesseract": 357
+  },
+  "typed pages": {
+   "pages": 5,
+   "figures": 38,
+   "the PDF's own text": 38,
+   "Patram 1.5": 38,
+   "Docling": 38,
+   "Qwen3-VL 8B": null,
+   "Tesseract": 38
+  }
+ }
+}

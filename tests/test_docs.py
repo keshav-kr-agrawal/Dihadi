@@ -1,0 +1,82 @@
+"""The numbers in the README and the write-up are the ones the recorded results give."""
+import html
+import json
+import pathlib
+import re
+
+import pytest
+
+ROOT = pathlib.Path(__file__).parents[1]
+README = (ROOT / "README.md").read_text(encoding="utf-8")
+WRITEUP = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", (ROOT / "docs/writeup.html").read_text(encoding="utf-8"))))
+SETS = "english", "hindi", "new_layout", "next_issue", "third", "known_again", "fourth"
+res = lambda f: json.loads((ROOT / f"results/{f}.json").read_text(encoding="utf-8"))  # noqa: E731
+pct = lambda a, b: f"{100 * a / b:.1f}%"  # noqa: E731
+
+
+def blind(tail):
+    rs = [r for s in SETS for r in res(f"unseen_blind_{s}{tail}").values()]
+    return {k: sum(r[k] for r in rs) for k in ("figures", "on_page", "in_its_row", "rows", "wrong_wage")}
+
+
+def claims():
+    p, d, q = blind(""), blind("_docling"), blind("_qwen")
+    both = lambda s: (s, "both")  # noqa: E731
+    yield f"| {pct(p['on_page'], p['figures'])} | {pct(d['on_page'], d['figures'])} | {pct(q['on_page'], q['figures'])} |", "readme"
+    yield f"| {pct(p['in_its_row'], p['figures'])} | {pct(d['in_its_row'], d['figures'])} | {pct(q['in_its_row'], q['figures'])} |", "readme"
+    yield f"| {p['wrong_wage']} of {p['rows']} | {d['wrong_wage']} of {d['rows']} | {q['wrong_wage']} of {q['rows']} |", "readme"
+    for r in (p, d):
+        yield f"{r['wrong_wage']} of {r['rows']}", "writeup"
+        yield pct(r["in_its_row"], r["figures"]), "writeup"
+    yield both(f"{q['wrong_wage']} of {q['rows']}")
+
+    s = res("second_look")["Whole page"]
+    wrong, right = (sum(v for k, v in s.items() if k.startswith(w)) for w in ("wrong", "right"))
+    held, lost = s["wrong, held back"], s["right, held back"]
+    left = wrong + right - held - lost
+    yield both(f"{pct(wrong, wrong + right)}")
+    yield both(f"{pct(wrong - held, left)}")
+    yield both(f"held back {100 * lost / right:.0f}% of the right ones")
+    yield f"{held} of 78 wrong wages, and also {lost} of {right} right ones", "readme"
+
+    t = res("text_layer")["The four blind tests"]["both kinds of scan, no Marathi"]
+    assert t["Patram 1.5"] == t["figures"]
+    yield both(f"{t['figures']} figures")
+    for who in ("Docling", "Qwen3-VL 8B", "Tesseract"):
+        yield both(pct(t[who], t["figures"]))
+
+    x = res("direct")
+    first = lambda s: (re.findall(r"\d[\d,]*(?:\.\d+)?", s) or ["-1"])[0].replace(",", "")  # noqa: E731
+    rate = lambda k: sum(r["want"] != "nf" and float(first(r[k])) == float(r["want"].split()[2]) for r in x)  # noqa: E731
+    n = sum(r["want"] != "nf" for r in x)
+    yield f"{n} questions | {rate('firm')} right rates, or {rate('patram')} when it may decline; Dihadi {n}", "readme"
+    yield f"{n} questions, it gave the right rate on {rate('firm')}, or {rate('patram')} when", "writeup"
+
+    x = res("search")
+    (m1, m2, _), (e1, e2, _) = x["ways"]["Matching words"], x["ways"]["Param 2 Embedding"]
+    yield f"all {x['questions']} questions, right order first | matching words {m2}, Param 2 Embedding {e2}, Dihadi {x['dihadi'][0]}", "readme"
+
+    f = res("find_page")
+    yield both(f"{100 * f['Patram 1.5']['first']:.1f}% on Patram's text, {100 * f['Docling']['first']:.1f}% on Docling's and {100 * f['Tesseract']['first']:.1f}% on Tesseract's")
+    yield both(pct(f["answers, page found by Patram 1.5"]["right"], 500))
+    yield pct(f["answers, the right page given"]["right"], 500), "readme"
+
+    r = res("readers_500")
+    ours, theirs = (r["right"][f"From {w}'s reading"] / 5 for w in ("Patram", "Docling"))
+    yield f"{ours:.1f}% | {theirs:.1f}%", "readme"
+    yield f"{r['gain']} on 500 (+{r['interval'][0]} to +{r['interval'][1]})", "writeup"
+
+    a = res("asked_blind")
+    k = {w: sum(v[w] for v in a.values()) for w in ("understood", "asked for a detail", "misread")}
+    yield f"understood {k['understood']}, asked for a missing detail in {k['asked for a detail']} and misread {k['misread']}", "both"
+    m = res("marks")
+    yield f"{m['marked']} marked", "readme"
+    yield f"all {m['marked']} hold the figure given, {m['by_ocr']} by that program and {m['by_eye']} by eye", "writeup"
+
+
+@pytest.mark.parametrize("text,where", list(claims()))
+def test_the_numbers_are_those_of_the_results(text, where):
+    if where != "writeup":
+        assert text in README
+    if where != "readme":
+        assert text in WRITEUP
