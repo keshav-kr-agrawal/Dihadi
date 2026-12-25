@@ -35,7 +35,7 @@ td+td,th+th{text-align:right;padding-left:5mm;white-space:nowrap}b{font-weight:6
 <table><tr><th>Altered scans: one digit changed on each of 44 Delhi pages</th><th>First run</th><th>After the fix</th></tr>
 <tr><td>Altered figure flagged</td><td>42 of 44</td><td>44 of 44</td></tr>
 <tr><td>False alarms on 59 untouched rows</td><td>0</td><td>0</td></tr></table>
-<p>Patram read all 44 false figures exactly as printed, so better reading alone would not help. The arithmetic catches them. In the two misses, Patram had marked heading cells as taller than they are and the daily rate was taken for a monthly one.</p>
+<p>Patram read all 44 false figures exactly as printed, so better reading would not help. The arithmetic does.</p>
 <p>The same check flags a genuine order. Delhi's October 2024 page prints ₹21,927 for matriculates. Its own sum gives ₹21,917, and the next order starts from ₹21,917.</p>
 <p><b>Patram on its own picks the wrong row.</b> We handed it the right page and 101 questions we wrote the way workers ask. It gave the right rate on 25 when it was allowed to say "I don't know", and on 48 when told to answer. Dihadi has to find the page itself and gave all 101, though its code was corrected on these questions.</p>
 <p><b>Hindi questions need more than search.</b> We ranked all 209 pages of the 41 orders, 192 of them in English, for 59 of our questions written in Hindi script. Matching words put the right state first 3 times, and Param 2 Embedding 30 times. Orders of one state look alike, so over all 107 questions both put the right order first only 17 times. Dihadi reads the place and date from the question instead, and found all 107. It was built with these questions in hand, and the other two were not tuned.</p>
@@ -43,13 +43,12 @@ td+td,th+th{text-align:right;padding-left:5mm;white-space:nowrap}b{font-weight:6
 <tr><td>Full size</td><td>99.5 / 83.5%</td><td>100 / 94.5%</td></tr>
 <tr><td>1000 px, poor JPEG</td><td>97.2 / 68.3%</td><td>100 / 89.8%</td></tr>
 <tr><td>700 px, poor JPEG, like a photo forwarded a few times</td><td>91.0 / 25.9%</td><td>98.1 / 72.2%</td></tr></table>
-<p>Placing uses our own table code, which was written on Patram's output, so the second figure favours Patram.</p>
-<p><b>Send the whole page, not the table.</b> Cropping to the table cut placement from 94.5 to 76.1%. The whole loss is six Central orders that print the kind of work above the table. Full HTML placed as many figures as plain reading, Markdown 91.5%. JSON placed 44.4%, though 99.5% of figures were read: our code was written for tables.</p>
+<p>Placing uses our own table code, written on Patram's output, so it favours Patram. <b>Send the whole page, not the table:</b> cropping cut placement from 94.5 to 76.1%. The whole loss is six Central orders that print the kind of work above the table. Full HTML placed as many figures as plain reading, Markdown 91.5%. JSON placed 44.4%, though 99.5% of figures were read: our code was written for tables.</p>
 <p><b>On clean public tables, Patram and Docling tie.</b> Patram answered 70.7% of all 1,500 TableVQA-Bench questions from the picture (official scorer; the best model in the benchmark's 2024 paper, GPT-4V, had 54.5%). On the first 100, it answered 63 from its own reading and 61 from Docling's, a difference that could be chance (95% interval −3 to +7). Patram's lead shows on scans, and grows as they get worse.</p>
 
 <h2>Failures</h2>
-<p><b>No sums, no check.</b> Orders from the Andamans, Jammu and Kashmir, Mizoram and Sikkim print only final rates. A changed digit there goes unnoticed. We tried every possible single-digit change on the labels: all are caught for Delhi, the Centre, Odisha, Meghalaya, Assam, Punjab and Daman, 82 to 88% for West Bengal, Chandigarh and Nagaland, and none for those four.</p>
-<p><b>A careful forger can pass.</b> Someone who changes the allowance, the total and the daily rate together leaves a page that adds up. Only the neighbouring orders can catch that. On the Delhi labels they caught 9,320 of 11,454 such forgeries. But when the allowance was changed on the newest order, which has no later one to compare with, they caught none of 461.</p>
+<p><b>No sums, no check.</b> Orders from the Andamans, Jammu and Kashmir, Mizoram and Sikkim print only final rates. A changed digit there goes unnoticed. Of all single-digit changes on the labels, every one is caught for Delhi, the Centre, Odisha, Meghalaya, Assam, Punjab and Daman, 82 to 88% for West Bengal, Chandigarh and Nagaland, and none for those four.</p>
+<p><b>A careful forger can pass.</b> Someone who changes the allowance, the total and the daily rate together leaves a page that adds up. Only the neighbouring orders can catch that: 9,320 of 11,454 on the Delhi labels, but none of 461 when only the newest allowance was changed, since no later order exists to compare with.</p>
 <p><b>Our labels were read by eye</b> from the page pictures, and most of the newest orders came from HR and news sites that repost them.</p>
 
 <h2>Next steps</h2>
