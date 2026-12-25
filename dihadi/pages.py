@@ -12,6 +12,7 @@ from .patram import made
 ROOT = pathlib.Path(__file__).parents[1]
 ORDERS = ROOT / "data/orders"
 LONG_SIDE = 2000
+SIDEWAYS = {("punjab_2025-03", 2): -90, ("madhya-pradesh_2026-10", 6): 90, ("madhya-pradesh_2026-10", 9): 90, ("maharashtra_2026-07", 1): -90, ("maharashtra_2026-07", 2): -90}
 
 
 def orders() -> list[dict]:
@@ -40,6 +41,6 @@ def picture(order: str, page: int, folder: pathlib.Path = ROOT / "data/pages", r
     with pymupdf.open(ORDERS / f"{order}.pdf") as d:
         pg = d[page - 1]
         z = LONG_SIDE / max(pg.rect.width, pg.rect.height)
-        turn = {("punjab_2025-03", 2): -90}.get((order, page), 0)
+        turn = SIDEWAYS.get((order, page), 0)
         pix = pg.get_pixmap(matrix=pymupdf.Matrix(z, z).prerotate(turn), colorspace=pymupdf.csRGB, alpha=False)
         return made(pix.tobytes("jpg", jpg_quality=92), f"{order}:{page}")
