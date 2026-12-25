@@ -30,13 +30,21 @@ VERSION = "2.159.2"
 OTHERS = {"qwen": dict(model="Qwen/Qwen3-VL-8B-Instruct", revision="0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"),
           "qwen25": dict(model="Qwen/Qwen2.5-VL-7B-Instruct", revision="cc594898137f460bfe9f0759e9844b3ce807cfb5")}
 IN_FULL = "Extract all text from this page. Write every table as an HTML table, with rowspan and colspan where cells are merged. Copy all figures exactly as printed."
+# Qwen3-VL also has a short prompt it was trained on for whole pages, given in its makers' notebook (cookbooks/document_parsing.ipynb).
+OTHERS["qwen_own"] = OTHERS["qwen"]
+OWN = "qwenvl html"
 
 
 class Other(Reader):
-    """The same door, with the prompt written out in full."""
+    """The same door, with the prompt written out in full, or with the model's own prompt."""
+
+    def __init__(self, *a, own: bool = False, **kw):
+        super().__init__(*a, **kw)
+        self.prompt = OWN if own else IN_FULL
 
     def ask_many(self, calls, max_new_tokens=2048, tag=""):
-        return super().ask_many([(IN_FULL if p == READ else p, im) for p, im in calls], max_new_tokens, tag)
+        out = super().ask_many([(self.prompt if p == READ else p, im) for p, im in calls], max_new_tokens, tag)
+        return [re.sub(r' data-(?:bbox|polygon)="[^"]*"', "", t) for t in out]  # places on the page, which would pass for figures it read
 
 
 class Docling:

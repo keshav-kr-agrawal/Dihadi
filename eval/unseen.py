@@ -111,7 +111,7 @@ def main():
     ap.add_argument("--save", help="name of the results file")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
-    ap.add_argument("--reader", choices=["patram", "docling", "qwen", "qwen25"], default="patram")
+    ap.add_argument("--reader", choices=["patram", "docling", "qwen", "qwen_own", "qwen25"], default="patram")
     ap.add_argument("--code", default=str(ROOT))
     ap.add_argument("--set", choices=list(SETS))
     ap.add_argument("--show", type=int, default=12, help="how many misses to print")
@@ -144,7 +144,7 @@ def main():
         sys.path.append(str(ROOT / "eval"))
         from rival import OTHERS, Other
 
-        reader = Other(a.recordings, backend, **OTHERS[a.reader])
+        reader = Other(a.recordings, backend, own=a.reader == "qwen_own", **OTHERS[a.reader])
     of = lambda o: reader if not hindi else kannada if o.get("script") == "ka" else hindi if o["set"].startswith("hindi") or "script" in o else reader  # noqa: E731
     for rd in [reader, hindi, kannada] if hindi else [reader]:
         if a.live:

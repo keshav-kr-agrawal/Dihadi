@@ -1,0 +1,58 @@
+{
+ "Five blind tests together, every order": {
+  "Docling": {
+   "figures": 2056,
+   "on_page": 1952,
+   "in_its_row": 349,
+   "right_worker": 750,
+   "rows": 443,
+   "wrong_wage": 90
+  }
+ },
+ "The first four": {
+  "Patram": {
+   "figures": 1405,
+   "on_page": 1248,
+   "in_its_row": 276,
+   "right_worker": 699,
+   "rows": 378,
+   "wrong_wage": 78
+  },
+  "Docling": {
+   "figures": 1405,
+   "on_page": 1330,
+   "in_its_row": 175,
+   "right_worker": 519,
+   "rows": 286,
+   "wrong_wage": 62
+  },
+  "Qwen3-VL": {
+   "figures": 1405,
+   "on_page": 1077,
+   "in_its_row": 214,
+   "right_worker": 585,
+   "rows": 268,
+   "wrong_wage": 41
+  }
+ },
+ "The fifth, after learning from the first four: states and kinds of order not seen before": {
+  "Docling": {
+   "figures": 299,
+   "on_page": 270,
+   "in_its_row": 6,
+   "right_worker": 36,
+   "rows": 50,
+   "wrong_wage": 19
+  }
+ },
+ "The fifth: other issues of orders from states it knows": {
+  "Docling": {
+   "figures": 352,
+   "on_page": 352,
+   "in_its_row": 168,
+   "right_worker": 195,
+   "rows": 107,
+   "wrong_wage": 9
+  }
+ }
+}

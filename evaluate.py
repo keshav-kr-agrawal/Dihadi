@@ -46,6 +46,7 @@ def main():
         ("Dihadi against asking Patram directly", ["eval/direct.py"]),
         ("Ways of reading a page", ["eval/ways.py"]),
         ("The same pages and copies with Docling", ["eval/ways.py", "--reader", "docling"]),
+        ("The same copies with Qwen3-VL 8B", ["eval/ways.py", "--reader", "qwen"]),
         ("Finding the right order", ["eval/search.py"]),
         ("TAT-DQA, a public benchmark: finding the page, and answering from it", ["eval/find_page.py"]),
         ("TableVQA-Bench, a public benchmark: all 1,500 questions", ["eval/tablevqa.py", "--n", "1500", "--alone"]),
