@@ -24,7 +24,7 @@ const Dihadi = (D => {
   const MONEY = new RegExp('^[\\d,.]*\\s*(\\/-|₹|' + D.pay[2] + ')', 'i'), SIGN = /(₹|rs\.?|रु\.?|रुपए?|inr|ਰੁ\.?|ਰੁਪਏ|টাকা|টকা|ଟଙ୍କା)\s*$/i, HUNDRED = new RegExp('^(?:' + C.hundred + ')$', 'i');
   const COUNTED = new RegExp(B + '(' + Object.keys(C.numbers).sort((x, y) => y.length - x.length).join('|') + ')(?=[ -]*(?:days?|din|दिन))', 'gi'), WAGES = new RegExp('^(?:' + C.wages + ')$', 'i');
   function pay(t) {
-    let s = t.replace(/\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b/g, ' ').replace(all(D.pay[3]), ' '), part = false;
+    let s = t.replace(all(C.since), ' ').replace(/\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b/g, ' ').replace(all(D.pay[3]), ' '), part = false;
     const n = w => !w ? 0 : /^\d/.test(w) ? +w : C.numbers[w.toLowerCase()];
     s = s.replace(COUNTED, (m, w) => C.numbers[w.toLowerCase()]);
     s = s.replace(all(C.words), (m, half, first, whole, big, second, hundred, last, p, str) => {
@@ -62,6 +62,8 @@ const Dihadi = (D => {
     const after = (w, h) => { const r = new RegExp(w, 'iy'); r.lastIndex = h[1]; return r.test(t); }, before = (w, h) => new RegExp(w, 'i').test(t.slice(0, h[0]));
     let left = hits.filter(h => !after(HOME_AFTER, h) && !before(HOME_BEFORE, h));
     if (left.length > 1) { const work = left.filter(h => after(WORK_AFTER, h) || before(WORK_BEFORE, h)); if (work.length) left = work; }
+    const now = left.length > 1 ? t.search(new RegExp(C.now, 'i')) : -1;
+    if (now >= 0 && left.some(h => h[0] > now)) left = left.filter(h => h[0] > now);
     return left.length == 1 ? [left[0][2], []] : [null, left.map(h => h[2])];
   }
 
@@ -79,7 +81,7 @@ const Dihadi = (D => {
     if (cls) a.category = cls[0];
     else for (const [c, w] of [...D.jobs].reverse()) {
       const m = find(w, t);
-      if (m && (!WAGES.test(m[0]) || new RegExp(m[0] + ' (?:का काम|कर|kar|ka kaam)', 'i').test(t))) { a.category = c; a.job = m[0]; break; }
+      if (m && (!WAGES.test(m[0]) || new RegExp(m[0] + ' (?:का काम|कर|kar|kr|ka kaam)', 'i').test(t) || new RegExp(D.count.labour + m[0], 'i').test(t))) { a.category = c; a.job = m[0]; break; }
     }
     a.on = when(t, today);
     [a.paid, a.period, a.unclear] = pay(t);
