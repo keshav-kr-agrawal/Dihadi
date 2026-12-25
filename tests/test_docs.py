@@ -77,6 +77,9 @@ def claims():
         yield f"{share(w, k, 'on_the_page').replace('100.0', '100')} / {share(w, k, 'in_its_row')}%", "writeup"
         if side == "both":
             yield f"Patram {share(w, k, 'on_the_page')}%, {share(w, k, 'in_its_row')}%; Docling {share(d, k, 'on_the_page')}%, {share(d, k, 'in_its_row')}%", "readme"
+    p, k = res("altered_pages"), res("altered_pages_docling")
+    yield f"<td>{p['read as altered']}</td><td>{k['read as altered']}</td>", "writeup"
+    yield f"misread {k['misread']} of the 44 figures and {k['row not read']} more could not be placed", "readme"
     m = res("marks")
     yield f"{m['marked']} marked", "readme"
     yield f"all {m['marked']} hold the figure given, {m['by_ocr']} by that program and {m['by_eye']} by eye", "writeup"
