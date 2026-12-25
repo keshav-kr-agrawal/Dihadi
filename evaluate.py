@@ -31,7 +31,8 @@ def main():
         ("Ways of reading a page", ["eval/ways.py"]),
         ("The same pages and copies with Docling", ["eval/ways.py", "--reader", "docling"]),
         ("Finding the right order", ["eval/search.py"]),
-        ("TableVQA-Bench, a public benchmark", ["eval/tablevqa.py"]),
+        ("TableVQA-Bench, a public benchmark: all 1,500 questions", ["eval/tablevqa.py", "--n", "1500", "--alone"]),
+        ("Its first 100 questions, three ways of answering", ["eval/tablevqa.py"]),
         ("The same benchmark, answered from Patram's reading and from Docling's", ["eval/readers.py", "--n", "100"]),
         ("Should Patram write queries?", ["eval/deciding_test.py"]),
     ]
