@@ -1,4 +1,6 @@
-"""The blind scores of eval/unseen.py, split by whether the order's layout was already known, and with the rows that got a wrong wage.
+"""The blind scores of eval/unseen.py added up: all four tests, then the first three split by whether the layout was already known.
+
+The fourth test is not split, because nobody wrote down which of its layouts looked known before its scores were seen.
 
 A layout counts as known when the code had been written on another issue of the same order that looks the same. Delhi's
 order of October 2018 lists its rates differently from the later ones, so it counts as new.
@@ -15,7 +17,14 @@ FIELDS = ("base", "da", "month", "day")
 def main():
     labels = json.loads((ROOT / "data/labels/unseen.json").read_text(encoding="utf-8"))
     orders = {(o["id"], o["set"]): o for o in json.loads((ROOT / "data/orders/unseen.json").read_text(encoding="utf-8"))}
-    print("Three blind tests together, every order\n")
+    print("Four blind tests together, every order\n")
+    print(f"  {'':9}{'figures read':>26}{'placed right':>26}{'rows with a wrong wage':>26}")
+    of = lambda a, b: f"{a} of {b}, {100 * a / b:.1f}%"  # noqa: E731
+    for reader, tail in (("Patram", ""), ("Docling", "_docling")):
+        rs = [r for s in ("english", "hindi", "new_layout", "next_issue", "third", "known_again", "fourth") for r in json.loads((ROOT / f"results/unseen_blind_{s}{tail}.json").read_text(encoding="utf-8")).values()]
+        t = {k: sum(r[k] for r in rs) for k in ("figures", "on_page", "in_its_row", "rows", "wrong_wage")}
+        print(f"  {reader:9}{of(t['on_page'], t['figures']):>26}{of(t['in_its_row'], t['figures']):>26}{of(t['wrong_wage'], t['rows']):>26}")
+    print("\nThe first three, by layout\n")
     print(f"  {'':9}{'known layouts, placed':>26}{'new layouts, placed':>26}{'rows with a wrong wage':>26}")
     for reader, tail in (("Patram", ""), ("Docling", "_docling")):
         got = {True: [0, 0], False: [0, 0]}

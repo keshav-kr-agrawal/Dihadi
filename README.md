@@ -6,9 +6,9 @@
 >
 > **₹110 रोज़ कम मिल रहे हैं.** दिल्ली के आदेश में अकुशल काम की दर ₹710 रोज़ है, 1 अप्रैल 2025 से.
 
-**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** in Hindi, English, Bengali, Punjabi, Odia or Assamese. It answers from 51 orders already read, for 21 states and territories and the Centre, so it needs no GPU. It is made for a small, cheap phone: ask by speaking or by choosing three things, hear the answer read out, send it on WhatsApp. After the first visit it works without a connection, and pages already seen stay readable.
+**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** in Hindi, English, Bengali, Punjabi, Odia or Assamese. It answers from 57 orders already read, for 21 states and territories and the Centre, so it needs no GPU. It is made for a small, cheap phone: ask by speaking or by choosing three things, hear the answer read out, send it on WhatsApp. After the first visit it works without a connection, and pages already seen stay readable.
 
-It asks instead of guessing: about pay by the hour, week or half day, about railway or mine work, which has rates of its own, and about the place when a state has several rates. When an order has ended and a newer one is out that Patram has not read yet (five states today), or Dihadi does not have the newer one, it never says the pay is enough. It names the end date and links the newer order if it has it. Work that an order leaves out or gives a rate of its own, like brick kilns in Haryana or farm work in Punjab, gets no rate, only the page to look at.
+It asks instead of guessing: about pay by the hour, week or half day, about railway or mine work, which has rates of its own, and about the place when a state has several rates. When an order has ended and Dihadi does not have the newer one (Bihar, Chhattisgarh and Chandigarh today), it never says the pay is enough, and names the end date. Work that an order leaves out or gives a rate of its own, like brick kilns in Haryana or farm work in Punjab, gets no rate, only the page to look at.
 
 In Hindi, Hinglish and English, an AI model that had not seen the code wrote 270 questions in two rounds. Run once on frozen code, Dihadi understood 196, asked for a missing detail in 65 and misread 9. The rules were then corrected on them: 267, 3 and 0.
 
@@ -26,19 +26,19 @@ Minimum wage orders are scans, mostly in English, and many states revise them tw
 
 ## What we found
 
-**Patram read all 1,991 figures we labelled on 96 scanned pages. What fails is the next step: putting each figure beside the right worker when the layout is new. And reading well does not reveal a changed figure. The page's own sums do, when it prints them: they caught one altered digit on all 44 Delhi scans.**
+**Patram read all 2,366 figures we labelled on 112 scanned pages, but only 41 of the 198 on two pages in Marathi. What fails next is putting each figure beside the right worker: in four blind tests that worked for one figure in five. And reading well does not reveal a changed figure. The page's own sums do, when it prints them: they caught one altered digit on all 44 Delhi scans.**
 
 | | Patram 1.5 | Docling | Tesseract |
 |---|---|---|---|
-| Layouts the code had never seen, blind, 736 figures: placed right | 7.3% | 3.0% | no tables |
-| Another issue of an order it knows, blind, 96 figures: placed right | 100% | 75.0% | no tables |
-| Rows given a wrong wage in those blind tests | 51 of 280 | 6 of 140 | |
-| The same 832 figures: read | 100% | 98.2% | 88.8% |
+| Four blind tests, 1,405 figures on 62 pages: read | 88.8% | 94.7% | 76.7% |
+| The same without the two Marathi pages, 1,207 figures: read | 100% | 96.8% | |
+| The same 1,405 figures: placed right | 19.6% | 12.5% | no tables |
+| Rows given a wrong wage in those tests | 78 of 378 | 62 of 286 | |
 | One digit altered on each of 44 scans: caught by the page's own sums | 44 | 44 | |
 | Poor 700 px copies of 52 known pages: figures read | 98.1% | 91.0% | 8.8% |
 | Public TableVQA-Bench, first 300: right answers from each reader's text | 64.0% | 61.0% | |
 
-"Placed right" means the right worker, area, date and column. Patram's text let the code place more, and also place more wrongly, 43 of the 51 in one test ([why](docs/writeup.pdf)). So a new layout needs a person to look at the marked cell, and Dihadi says so. The two-page [write-up](docs/writeup.pdf) has the rest, including what went wrong.
+"Placed right" means the right worker, area, date and column. The code was written on Patram's text, which helps Patram there; "read" does not depend on our code. On one Marathi page Patram repeated empty cells until it ran out of room, and on the other it misread clear Devanagari digits. A new layout needs a person to look at the marked cell, and Dihadi says so. The two-page [write-up](docs/writeup.pdf) has the rest, including what went wrong.
 
 ## See the results
 
@@ -62,22 +62,24 @@ python evaluate.py
 | Rules corrected on those, then the next issue of a known order, 34 figures | read 100%, placed 100% | yes |
 | Rules corrected on those, then two new states, 75 figures | read 100%, placed 0%, no wrong wage given | yes |
 | Rules corrected on those, then two more new states, 205 figures | read 100%, placed 12.7%, a wrong wage in 43 of 120 rows (Docling placed 0%, 0 of 4) | yes |
-| The same five sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, no wrong wage | no |
+| Fourth test, 2026 orders. Hindi and English pages of six states it knows, 319 figures on 14 pages | Patram read 100%, placed 39.5%, a wrong wage in 27 of 97 rows. Docling 98.7%, 25.4%, 43 of 108 | yes |
+| Fourth test, Marathi and Kannada, 254 figures on 4 pages | Patram read 38.2% (Marathi 41 of 198, Kannada 56 of 56), placed 0%, 0 of 1. Docling 78.0% (162 and 36), 0%, 13 of 38 | yes |
+| The first three tests by layout | Known layouts, 96 figures: placed 100%, Docling 75.0%. Layouts never seen, 736 figures: 7.3%, Docling 3.0% | yes |
+| The same sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, and 96.2% of the fourth test's Hindi and English figures, no wrong wage. Marathi and Kannada still 0% | no |
 | One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms. Docling: 44 caught, though it misread 7 of the 44 figures | no |
 | Patram asked directly, handed the right page, 101 questions | 49 right rates, or 25 when it may decline; Dihadi 101 | no |
 | The 52 pages as poor 700 px copies: figures read, placed | Patram 98.1%, 72.2%; Docling 91.0%, 25.9% | no |
 | Whole page against the table alone, placed | Patram 94.5% against 76.1% | no |
 | Search: 59 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 30, Dihadi 59 | no |
 | The same with all 107 questions, right order first | matching words 17, Param 2 Embedding 17, Dihadi 107 | no |
-| Fourth test, 2026 orders, Docling only so far: 573 figures on 18 pages | Hindi and English pages read 98.7%, placed 25.4%, a wrong wage in 43 of 108 rows; Marathi and Kannada read 78.0%, placed 0%, 13 of 38 | yes |
 | TAT-DQA, a public set: 1,663 questions, find the right one of 271 report pages | Word search put the right page first for 42.9% on Docling's text and 42.6% on Tesseract's, in the first five for 69.9% and 69.6% (nDCG@5 57.4 and 57.2). Patram has not read these pages yet | public set |
 | TableVQA-Bench, all 1,500 questions, official scorer | Patram from the picture 70.7% ([2024 paper](https://arxiv.org/abs/2404.19205): GPT-4V 54.5%) | public set |
 | The same, first 300, answered by Patram from each reader's text | Patram's reading 64.0%, Docling's 61.0% (gap 3.0, 95% interval +0.3 to +6.0); on the first 100 the gap was 2.0 (−3 to +7), on 200 3.5 (0 to +7). 70.3% straight from the picture | public set |
 | TableVQA-Bench, first 100 questions, official scorer | Patram from the picture 63, Patram plus written queries 55, so the queries were dropped | used to decide |
 | 147 questions we wrote the way workers ask | 147 right, no invented rates | no |
-| 36 questions on the states added later | 36 right | no |
+| 40 questions on the states added later | 40 right | no |
 | 270 questions by an outside AI model | understood 196, asked 65, misread 9 | yes |
-| Is the right cell marked? 892 figures | 72 of 846 marks were on the wrong row when first checked. Now 830 marked, all right: 594 confirmed by a second program (RapidOCR), 236 by eye. 62 shown without a mark | no |
+| Is the right cell marked? 1,003 figures | 72 of 846 marks were on the wrong row when first checked. Now 913 marked, all right: 675 confirmed by a second program (RapidOCR), 238 by eye. 90 shown without a mark | no |
 
 </details>
 
@@ -129,7 +131,7 @@ Patram does all the reading. The arithmetic is done by code, because a sum eithe
 
 ## Data
 
-- `data/orders/`: public government orders, with the source and SHA-256 of each. `served.json` lists the ten later orders Dihadi also answers from; the tests on 41 orders do not use them. `places.json` lists the orders that have ended, the work each one leaves out, and which area of its state's order a town is in. Most of the newest came from HR and news sites that repost them, because the state sites could not be reached.
+- `data/orders/`: public government orders, with the source and SHA-256 of each. `served.json` lists the 16 later orders Dihadi also answers from; the tests on 41 orders do not use them. `places.json` lists the orders that have ended, the work each one leaves out, and which area of its state's order a town is in. Most of the newest came from HR and news sites that repost them, because the state sites could not be reached.
 - `data/labels/`: every rate, read by eye from the page pictures by the AI assistant that helped build this. A second AI model labelled 14 random pages again from the pictures alone (`second.json`): 134 of 142 wages were the same, and the other 8 differ only in rounding. No person has checked them all. `unseen.json` was committed before any reader saw those pages.
 - `data/altered/`: 44 Delhi pages with one digit changed, made by `build.py`.
 - `eval/third_party/`: the TableVQA-Bench scorer, with its licence.
