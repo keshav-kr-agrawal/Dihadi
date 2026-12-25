@@ -78,7 +78,7 @@ def claims():
         if side == "both":
             yield f"Patram {share(w, k, 'on_the_page')}%, {share(w, k, 'in_its_row')}%; Docling {share(d, k, 'on_the_page')}%, {share(d, k, 'in_its_row')}%", "readme"
     p, k = res("altered_pages"), res("altered_pages_docling")
-    yield f"<td>{p['read as altered']}</td><td>{k['read as altered']}</td>", "writeup"
+    yield f"printed and placed {p['read as altered']} {k['read as altered']} ", "writeup"
     yield f"misread {k['misread']} of the 44 figures and {k['row not read']} more could not be placed", "readme"
     m = res("marks")
     yield f"{m['marked']} marked", "readme"
