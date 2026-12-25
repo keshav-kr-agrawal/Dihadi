@@ -30,6 +30,7 @@ def main():
         ("Altered scans, read by Docling", ["eval/altered_pages.py", "--reader", "docling"]),
         ("Every possible single-digit change, on the labels", ["eval/altered_digits.py"]),
         ("Is the right cell marked?", ["eval/marks.py"]),
+        ("Labels made twice", ["eval/labels_twice.py"]),
         ("Outside questions: blind", ["eval/asked.py", "--blind"]),
         ("Outside questions with today's rules: not blind", ["eval/asked.py"]),
         ("Our questions, from Patram's readings", ["eval/questions.py", "--from", "patram", *name]),

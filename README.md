@@ -12,7 +12,7 @@ In Hindi, Hinglish and English, an AI model that had not seen the code wrote 270
 
 The four newer languages were tested with questions written, by another AI model, without sight of the word lists. In the first 100, the page understood 78, asked for a missing detail in 17 and misread 5. After fixes, in 80 new ones it understood 50, asked in 29 and misread 1. All 180 are now in `tests/test_languages.py`. The text in these languages was checked by an AI model, not yet by native speakers, and a phone may lack a voice for Odia or Assamese; then the page hides the Listen button.
 
-**[Watch the film](docs/dihadi.mp4)** (1 min 40 s). Every page in it is a real order or one of our altered test copies, and every frame is drawn by the code in `docs/video/`. The voices, sounds and music are synthetic, made with ElevenLabs.
+**[Watch the film](docs/dihadi.mp4)** (1 min 47 s). Every page in it is a real order or one of our altered test copies, and every frame is drawn by the code in `docs/video/`. The voices, sounds and music are synthetic, made with ElevenLabs.
 
 ![The phone page: speak, or choose three things, and get the answer with the printed cell enlarged](docs/phone.png)
 
@@ -124,7 +124,7 @@ Patram does all the reading. The arithmetic is done by code, because a sum eithe
 ## Data
 
 - `data/orders/`: public government orders, with the source and SHA-256 of each. `served.json` lists the ten later orders Dihadi also answers from; the tests on 41 orders do not use them. Most of the newest came from HR and news sites that repost them, because the state sites could not be reached.
-- `data/labels/`: every rate, read by eye from the page pictures by the AI assistant that helped build this. No second person has checked them all. `unseen.json` was committed before any reader saw those pages.
+- `data/labels/`: every rate, read by eye from the page pictures by the AI assistant that helped build this. A second AI model labelled 14 random pages again from the pictures alone (`second.json`): 134 of 142 wages were the same, and the other 8 differ only in rounding. No person has checked them all. `unseen.json` was committed before any reader saw those pages.
 - `data/altered/`: 44 Delhi pages with one digit changed, made by `build.py`.
 - `eval/third_party/`: the TableVQA-Bench scorer, with its licence.
 
