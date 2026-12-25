@@ -1,14 +1,20 @@
-// node web/test.js: the browser gives the hand-written answer to every question in data/questions/questions.txt
+// node web/test.js: the browser gives the hand-written answers to the questions in data/questions/
 const fs = require('fs'), path = require('path'), D = require('./dihadi.js');
 function DATA() { return require(process.env.DIHADI_DATA || './data.js'); }
-const lines = fs.readFileSync(path.join(__dirname, '../data/questions/questions.txt'), 'utf8').split('\n').filter(l => l && l[0] != '#');
 let bad = 0;
-for (const l of lines) {
-  const i = l.lastIndexOf(' | '), q = l.slice(0, i), want = l.slice(i + 3).trim(), a = D.answer(q, '2026-12-24');
-  const got = { nf: 'nf', need: 'need ' + (a.need || []).join(','), choose: 'choose ' + a.order }[a.status] || `${a.status} ${a.order} ${a.due}` + (a.status == 'below' ? ' ' + a.short : '');
-  if (got != want) { bad++; console.log(q, '| expected', want, '| got', got); }
+// questions.txt was written for the 41 orders of the tests, and served.txt for what the page answers from today.
+const today = DATA(), file = process.env.DIHADI_DATA || path.join(__dirname, 'data.js'), only = path.join(require('os').tmpdir(), `dihadi_${process.pid}.js`);
+fs.writeFileSync(only, 'module.exports = ' + JSON.stringify({ ...today, rows: today.rows.filter(r => !today.orders[r.o].later) }));
+process.env.DIHADI_DATA = only; delete require.cache[require.resolve('./dihadi.js')]; const FIRST = require('./dihadi.js'); process.env.DIHADI_DATA = file; fs.unlinkSync(only);
+for (const [name, X] of [['questions', FIRST], ['served', D]]) {
+  const lines = fs.readFileSync(path.join(__dirname, `../data/questions/${name}.txt`), 'utf8').split('\n').filter(l => l && l[0] != '#'), was = bad;
+  for (const l of lines) {
+    const i = l.lastIndexOf(' | '), q = l.slice(0, i), want = l.slice(i + 3).trim(), a = X.answer(q, '2026-12-24');
+    const got = { nf: 'nf', need: 'need ' + (a.need || []).join(','), choose: 'choose ' + a.order }[a.status] || `${a.status} ${a.order} ${a.due}` + (a.status == 'below' ? ' ' + a.short : '');
+    if (got != want) { bad++; console.log(q, '| expected', want, '| got', got); }
+  }
+  console.log(`${lines.length - bad + was} of ${lines.length} right in the browser code`);
 }
-console.log(`${lines.length - bad} of ${lines.length} right in the browser code`);
 // Every choice on the first screen is understood as it was meant, in every language.
 let taps = 0;
 for (const [lang, N] of Object.entries(DATA().names)) for (const state of Object.keys(N.state)) for (const [grade, jobs] of [...Object.entries(N.job), ...Object.entries(N.grade).map(([g, w]) => [g, [w]])]) for (const job of jobs) for (const [paid, period] of [[450, 'day'], [12500, 'month'], [3900, 'month'], [null, 'day'], [null, 'month']]) {

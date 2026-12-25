@@ -49,6 +49,14 @@ def from_patram(folder: str, name: str | None = None, pages: dict | None = None)
     return Book(out)
 
 
+def with_later(folder: str, pages: dict | None = None) -> Book:
+    """What the phone page answers from: the 41 orders, and the later ones that were read after the tests were frozen."""
+    from dihadi.patram import Reader
+    from dihadi.served import served
+
+    return Book(from_patram(folder, None, pages).orders + served(Reader(folder, None), pages))
+
+
 def judge(book: Book, q: str, want: str) -> tuple[bool, str, str]:
     a = book.answer(q, TODAY)
     kind, *rest = want.split()
@@ -64,9 +72,10 @@ def main():
     ap.add_argument("--from", dest="src", choices=["labels", "patram"], default="patram")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
     ap.add_argument("--name", help="recording file, when it is not the published model at full precision")
+    ap.add_argument("--later", action="store_true", help="the orders added after the tests were frozen, with their own questions")
     a = ap.parse_args()
-    book = from_labels() if a.src == "labels" else from_patram(a.recordings, a.name)
-    qs = [l.rsplit(" | ", 1) for l in (ROOT / "data/questions/questions.txt").read_text(encoding="utf-8").splitlines() if l and l[0] != "#"]
+    book = with_later(a.recordings) if a.later else from_labels() if a.src == "labels" else from_patram(a.recordings, a.name)
+    qs = [l.rsplit(" | ", 1) for l in (ROOT / f"data/questions/{'served' if a.later else 'questions'}.txt").read_text(encoding="utf-8").splitlines() if l and l[0] != "#"]
     right, total, bad, invented, wrong_rate = Counter(), Counter(), [], 0, 0
     for q, want in qs:
         ok, got, status = judge(book, q, want.strip())
@@ -84,7 +93,7 @@ def main():
     for b in bad:
         print("  ", b["question"], "| expected", b["expected"], "| got", b["got"])
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / f"results/questions_{a.src}.json").write_text(json.dumps(dict(source=a.src, right=dict(right), total=dict(total), invented=invented, wrong_rate=wrong_rate, wrong=bad), indent=1, ensure_ascii=False))
+    (ROOT / f"results/questions_{'later' if a.later else a.src}.json").write_text(json.dumps(dict(source=a.src, right=dict(right), total=dict(total), invented=invented, wrong_rate=wrong_rate, wrong=bad), indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -23,6 +23,7 @@ from .ask import STATES, understand
 from .second import ASK as LIST, DOUBT
 from .pages import LONG_SIDE, length, orders, picture
 from .patram import NotRecorded, Reader
+from .served import served
 from .whole import Page, read_order
 
 ROOT = pathlib.Path(__file__).parents[1]
@@ -109,12 +110,14 @@ def main():
                     return None
             got[o["id"]] = read_order(o["pages"], ask, length(o["id"]), o["signed"])
             books.append(Order(o["id"], o["state"], o["title"], o["signed"], o["source"], [(p, r) for p, pg in got[o["id"]].items() for r in pg.rates]))
-        books = Book(books)
+        books = Book(books + served(rd, more := {}))
+        for (i, p), pg in more.items():
+            got.setdefault(i, {})[p] = pg
         find = lambda order, p: (picture(order, p), got[order][p])  # noqa: E731
     x = books.answer(q, a.today)
     print("\n" + x.say + "\n" + x.say_en)
     for o in x.options:
-        print("  -", ", ".join(str(v) for k, v in o.items() if k != "rate" and v), "₹" + f"{o['rate']:,.10g}")
+        print("  -", ", ".join(str(v) for k, v in o.items() if k != "rate" and v), "₹" + f"{o['rate']:,.10g}" if "rate" in o else "")
     if x.rate:
         order = next(o for o in books.orders if o.id == x.order)
         print(f"\nFrom {order.title}, page {x.page}. {order.url}")

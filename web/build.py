@@ -56,18 +56,17 @@ def names() -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="src", default="patram")
-    ap.add_argument("--name", default=None, help="which recording file")
     ap.add_argument("--out", default=str(ROOT / "web/data.js"))
     ap.add_argument("--words", action="store_true", help="only refresh the words, and keep the rates already there")
     a = ap.parse_args()
     if a.words:
         old = json.loads(pathlib.Path(a.out).read_text(encoding="utf-8").split("const DATA = ", 1)[1].split(";\nif (typeof", 1)[0])
         return write(a.out, old["rows"], old["orders"])
-    from questions import from_labels, from_patram
+    from questions import from_labels, with_later
 
     pages: dict = {}
-    book = from_labels() if a.src == "labels" else from_patram(str(ROOT / "recordings"), a.name, pages)
-    meta = {o["id"]: o for o in orders()}
+    book = from_labels() if a.src == "labels" else with_later(str(ROOT / "recordings"), pages)
+    first = {o["id"] for o in orders()}
     out, used, cache = [], {}, {}
     for o, p, r in book.rows:
         if not (r.day or r.month):
@@ -84,8 +83,7 @@ def main():
             row["b"] = {k: b for k in ("day", "month") if k in r.refs and (b := box(im, pg, r.refs[k], traced))}
             row["ref"] = {k: r.refs[k].text for k in ("day", "month") if k in r.refs}
         out.append(row)
-        m = meta[o.id]
-        used.setdefault(o.id, dict(state=o.state, title=m["title"], signed=m["signed"], url=m["source"], pages={}))
+        used.setdefault(o.id, dict(state=o.state, title=o.title, signed=o.signed, pages={}, **(dict(url=o.url) if o.id in first else dict(later=1, url=f"../data/orders/{o.id}.pdf", hi=o.names, nofarm=o.no_farm))))
         if a.src != "labels":
             h, w = cache[o.id, p][0].shape[:2]
             used[o.id]["pages"][p] = [w, h]
@@ -101,7 +99,8 @@ def main():
 
 def write(path, out, used):
     data = dict(rows=out, orders=used, states=ask.STATES, classes=ask.CLASSES, jobs=ask.JOBS, months=ask.MONTHS, pay=[ask._MONTHLY, ask._DAILY, ask._MONEY, ask._IN_MONTH], central=[ask.CENTRAL, ask.MAYBE_CENTRAL, ask.AREA_A], work=ask.WORK,
-                names=names())
+                names=names(), count=dict(other=ask.OTHER, weak=ask._WEAK, days=ask._N_DAYS, hours=ask._N_HOURS, words=ask._WORDS, hundred=ask._HUNDRED, thousand=ask._THOUSAND, after=ask._AFTER, numbers=ask.NUMBERS, half=ask._HALF, whole=ask._WHOLE),
+                where=[ask.HOME_AFTER, ask.HOME_BEFORE, ask.WORK_AFTER, ask.WORK_BEFORE])
     pathlib.Path(path).write_text("const DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\nif (typeof module !== 'undefined') module.exports = DATA;\n", encoding="utf-8")
 
 

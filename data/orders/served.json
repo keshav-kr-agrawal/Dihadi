@@ -1,0 +1,21 @@
+[
+ {"id": "uttar-pradesh_2025-10", "title": "LCOUP-PRTN/50/2025-PRTN", "days": 26, "days_on": 1, "no_farm": true},
+ {"id": "bihar_2025-10", "title": "एस० ओ० 167", "days": 26, "days_on": 4, "no_farm": true},
+ {"id": "madhya-pradesh_2025-10", "title": "श्रमायुक्त, इन्दौर: 01.10.2025 से", "no_farm": true,
+  "scope": {"7": "Making textiles, clothes or footwear", "11": "Construction, shops, factories and other listed work"},
+  "hi": {"Making textiles, clothes or footwear": "कपड़ा, सिले कपड़े या जूते-चप्पल बनाना", "Construction, shops, factories and other listed work": "निर्माण, दुकान, कारखाने और बाकी काम"}},
+ {"id": "rajasthan_2023-01", "title": "एफ.8(5)(6)न्यू.म.अभि./श्रम/आई.आर./2000/पार्ट/00212", "days": 26},
+ {"id": "jharkhand_2025-10", "set": "hindi work", "title": "2/एम०डब्लू०-2071/2010, श्र०नि० 2723", "days": 26, "days_on": 10,
+  "rename": {"Area A": "Ranchi, Dhanbad, Jamshedpur, Deoghar, Hazaribagh, Chas, Adityapur", "Area B": "Any other town", "Area C": "Village", "क": "Construction, shop, hotel, guard, hospital, most factories", "ख": "Agriculture, home, brick kiln, cleaning, loading, driving, tailoring"},
+  "hi": {"Ranchi, Dhanbad, Jamshedpur, Deoghar, Hazaribagh, Chas, Adityapur": "रांची, धनबाद, जमशेदपुर, देवघर, हज़ारीबाग, चास, आदित्यपुर", "Any other town": "कोई और शहर या कस्बा", "Village": "गाँव", "Construction, shop, hotel, guard, hospital, most factories": "निर्माण, दुकान, होटल, गार्ड, अस्पताल, ज़्यादातर कारखाने", "Agriculture, home, brick kiln, cleaning, loading, driving, tailoring": "खेती, घर का काम, ईंट भट्ठा, सफ़ाई, ढुलाई, गाड़ी चलाना, सिलाई"}},
+ {"id": "chhattisgarh_2025-10", "title": "क्रमांक/आठ/न्यू०वे०/श्र०आ०/2025/5075 और 5076",
+  "scope": {"4": "Agriculture", "13": ""}, "zone": {"4": "Agriculture, anywhere in the state"},
+  "rename": {"Zone A": "Raipur, Durg, Bhilai, Birgaon and industrial areas", "Zone B": "Bilaspur, Korba, Raigarh, Rajnandgaon, Jagdalpur, Ambikapur, Chirmiri, Dhamtari", "Zone C": "Anywhere else"},
+  "hi": {"Agriculture, anywhere in the state": "खेती, राज्य में कहीं भी", "Raipur, Durg, Bhilai, Birgaon and industrial areas": "रायपुर, दुर्ग, भिलाई, बीरगांव और औद्योगिक इलाके", "Bilaspur, Korba, Raigarh, Rajnandgaon, Jagdalpur, Ambikapur, Chirmiri, Dhamtari": "बिलासपुर, कोरबा, रायगढ़, राजनांदगांव, जगदलपुर, अंबिकापुर, चिरमिरी, धमतरी", "Anywhere else": "बाकी जगह"}},
+ {"id": "telangana_2026-06", "title": "G.O.Ms.No.6", "days": 26, "days_on": 3,
+  "rename": {"Zone I": "City with a municipal corporation", "Zone II": "Town with a municipality", "Zone III": "Village or any other area"},
+  "hi": {"City with a municipal corporation": "नगर निगम वाला शहर", "Town with a municipality": "नगर पालिका वाला कस्बा", "Village or any other area": "गाँव या बाकी इलाका"}},
+ {"id": "delhi_2019-10", "title": "F.No.12(142)/02/MW/VII/3636", "days": 26},
+ {"id": "haryana_2025-07", "title": "आई०आर०-2/2025/28373-498", "days": 26},
+ {"id": "meghalaya_2025-04", "title": "Gazette No. 111"}
+]

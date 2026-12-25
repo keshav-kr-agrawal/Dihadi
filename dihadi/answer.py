@@ -21,7 +21,8 @@ class Order:
     signed: str
     url: str
     rates: list[tuple[int, Rate]] = field(default_factory=list)  # (page, rate)
-    note: str = ""
+    names: dict = field(default_factory=dict)  # Hindi for the places and kinds of work its rates depend on
+    no_farm: bool = False  # farm work has rates of its own in this state, on an order Dihadi has not read
 
 
 @dataclass
@@ -114,16 +115,18 @@ class Book:
             cov, cov_en = ", ".join(HI_STATE.get(s, s) for s in self.states), ", ".join(self.states)
             return Answer("not_found", f"{HI_STATE.get(q.state, q.state)} का आदेश अभी दिहाड़ी के पास नहीं है, इसलिए कोई दर नहीं बताई जा सकती। अभी ये राज्य हैं: {cov}।",
                           f"Dihadi has no order for {q.state} yet, so it will not give a rate. It covers: {cov_en}.", **base)
-        need = [k for k in ("state", "category") if getattr(q, k) is None]
+        need = [k for k in ("state", "category") if getattr(q, k) is None] + ["pay"] * q.unclear_pay
         if need:
-            hi = {"state": "आप किस राज्य में काम करते हैं?", "category": "काम कैसा है: अकुशल, अर्ध-कुशल या कुशल?"}
-            en = {"state": "Which state do you work in?", "category": "What kind of work is it: unskilled, semi-skilled or skilled?"}
-            return Answer("need", " ".join(hi[k] for k in need), " ".join(en[k] for k in need), need=need, **base)
+            hi = {"state": "आप किस राज्य में काम करते हैं?", "category": "काम कैसा है: अकुशल, अर्ध-कुशल या कुशल?", "pay": "एक दिन के कितने मिलते हैं, या एक महीने के?"}
+            en = {"state": "Which state do you work in?", "category": "What kind of work is it: unskilled, semi-skilled or skilled?", "pay": "How much is that for one day, or for one month?"}
+            return Answer("need", " ".join(hi[k] for k in need), " ".join(en[k] for k in need), need=need, options=[dict(state=s) for s in q.among], **base)
         rows = self.find(q.state, q.category, on)
         sh, ch = HI_STATE.get(q.state, q.state), HI_CLASS.get(q.category, q.category)
         if not rows:
             return Answer("not_found", f"{sh} में {_hi_date(str(on))} के लिए {ch} काम की दर दिहाड़ी के पढ़े हुए किसी आदेश में नहीं मिली।",
                           f"No order Dihadi has read gives a rate for {q.category} work in {q.state} on {_en_date(str(on))}.", **base)
+        if q.scope == "agriculture" and rows[0][0].no_farm:
+            return Answer("not_found", f"{sh} के जो आदेश दिहाड़ी ने पढ़े हैं, उनमें खेती के काम की दर नहीं है।", f"The orders Dihadi has read for {q.state} give no rate for farm work.", **base)
         notes = []
         pay = lambda r: r.month if q.period == "month" and r.month else r.day or (r.month or 0) / (r.days or 26)
         for k in ("scope", "zone", "label"):
