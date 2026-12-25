@@ -181,7 +181,7 @@ _N_HOURS = r"(?<![\d.,])(\d{1,2})[ -]*(?:hours?|hrs?|ghant\w*|घंट[\u0900-\
 
 # Amounts said in words. Speech gives figures, but people type "छह सौ", "15k" and "साढ़े पाँच सौ".
 _UNITS = "एक ek one|दो do two|तीन teen three|चार char chaar four|पाँच|पांच paanch panch five|छह छः छे chhe che chah six|सात saat sat seven|आठ aath eight|नौ nau nine"
-_TO_99 = """दस das ten,ग्यारह gyarah eleven,बारह barah twelve,तेरह terah thirteen,चौदह chaudah fourteen,पंद्रह पन्द्रह pandrah fifteen,सोलह solah sixteen,सत्रह satrah seventeen,अठारह atharah eighteen,उन्नीस unnis nineteen,
+_TO_99 = """दस das ten,ग्यारह gyarah gyara eleven,बारह barah twelve,तेरह terah thirteen,चौदह chaudah chauda fourteen,पंद्रह पन्द्रह pandrah fifteen,सोलह solah sola sixteen,सत्रह satrah satra seventeen,अठारह atharah eighteen,उन्नीस unnis nineteen,
 बीस bees twenty,इक्कीस,बाईस,तेईस,चौबीस,पच्चीस pachis pachchis,छब्बीस,सत्ताईस,अट्ठाईस,उनतीस,तीस tees thirty,इकतीस,बत्तीस,तैंतीस,चौंतीस,पैंतीस paintis,छत्तीस,सैंतीस,अड़तीस,उनतालीस,चालीस chalis forty,इकतालीस,बयालीस,तैंतालीस,चवालीस,पैंतालीस paintalis,छियालीस,सैंतालीस,अड़तालीस,उनचास,
 पचास pachas pachaas fifty,इक्यावन,बावन,तिरपन,चौवन,पचपन pachpan,छप्पन,सत्तावन,अट्ठावन,उनसठ,साठ saath sixty,इकसठ,बासठ,तिरसठ,चौंसठ,पैंसठ painsath,छियासठ,सड़सठ,अड़सठ,उनहत्तर,सत्तर sattar seventy,इकहत्तर,बहत्तर,तिहत्तर,चौहत्तर,पचहत्तर pachhattar pachattar,छिहत्तर,सतहत्तर,अठहत्तर,उनासी,
 अस्सी assi eighty,इक्यासी,बयासी,तिरासी,चौरासी,पचासी pachasi,छियासी,सत्तासी,अट्ठासी,नवासी,नब्बे nabbe ninety,इक्यानवे,बानवे,तिरानवे,चौरानवे,पंचानवे pachanve,छियानवे,सत्तानवे,अट्ठानवे,निन्यानवे"""
@@ -270,6 +270,18 @@ MINE = [_nfc(f"{_B}(?:{_ME})(?:[^\\d;।?]){{0,22}}$"),  # what stands before th
         _nfc(f"^[\\d,.]*{_RS}(?:\\s+[^\\s\\d,;।]+){{0,2}}?\\s*(?:ha+th (?:me|mein|main|mai)|in ?hand|हाथ में|हाथ मे|mujhe|मुझे){_E}(?![^\\d;।?]{{0,22}}\\d)")]
 _OTHERS = r"dost|friends?|others?|other (?:people|workers?)|do+sr\w*|dusr\w*|ba+ki|saathi|sathi|co-?workers?|colleagues?|neighbou?r|padosi|दोस्त|दूसर[\u0900-\u0963]*|बाकी|बाक़ी|साथी|पड़ोसी"
 _OFFICIAL = r"minimum|sarkari|government|govt|official|legal|kanooni|न्यूनतम|सरकारी|क़ानूनी|कानूनी"
+# Money given back, cut, or shared by several people. Such pay must never be called enough on the strength of the amount named.
+BACK = _nfc(r"(?:wa+p[ai]?s|va+p[ai]?s|वापस|वापिस)\s*(?:le|de|li|di|lo|kar|ma+n?g|chah|rakh|ले|दे|कर|मांग|माँग|रख)[\w\u0900-\u0963]*|laut[ao]\w*|लौटा[\u0900-\u0963]*|(?:take|give|hand|pay|ask|want)\w*\b[^.]{0,24}\bback|(?:took|gave)\b[^.]{0,24}\bback|return\w*\s+(?:to|him|it|rs\.?|₹|\d)|kick ?backs?|commission|cut money|কাটমানি|कमीशन|"
+            r"(?:ফেরত|ਵਾਪਸ|ਵਾਪਿਸ|ଫେରସ୍ତ|ওভতাই|ঘূৰাই)|ফিরিয়ে|ਮੋੜ(?:ਨੇ|ਦੇ|ਨਾ)?|ଫେରାଇ|କମିଶନ|কমিশন|ਕਮਿਸ਼ਨ")
+CUTS = f"{_CUT}|cuts?|{_nfc('deduct(?:s|ed|ing|ions?)?')}|(?:kam|कम)\\s*(?:kar\\s*ke|करके|कर के)"
+_HEADS = _nfc(r"log|logo\w*|jane|jan|aadmi|aadmiyo\w*|people|persons?|workers|men|women|लोग|लोगों|जने|जन|आदमी|जनों|জন|জনে|জনের|ਜਣੇ|ਜਣਿਆਂ|ଜଣ|ଜଣଙ୍କ|জনৰ")
+_TWO = _nfc(r"do|dono+|teen|tin|teeno+|cha+r|charo+|pa+nch|two|three|four|five|both|दो|दोनों|तीन|तीनों|चार|चारों|पाँच|पांच|দুই|দু|তিন|চার|ਦੋ|ਦੋਵੇਂ|ਦੋਵਾਂ|ਤਿੰਨ|ਚਾਰ|ଦୁଇ|ତିନି|ଚାରି|তিনি|চাৰি|\d{1,2}")
+SHARED = (f"(?:hum|ham|hume|hamen|हम|हमें|we|us|আমরা|ਅਸੀਂ|ଆମେ|আমি)\\s+(?:(?:{_TWO})\\s+(?:{_HEADS})|(?!\\d)(?:{_TWO})(?!\\s*(?:hazar|hazaar|thousand|sau|hundred|हज़ार|हजार|सौ|হাজার|শো|ਹਜ਼ਾਰ|ਸੌ|ହଜାର|ଶହ|হাজাৰ|শ)))|(?:{_TWO})\\s*(?:{_HEADS})\\s*(?:ko|ka|ke|ki|mil\\w*|को|का|के|मिल[\u0900-\u0963]*|মিলে|মিলিয়ে|ਨੂੰ|ਮਿਲ\\w*|ମିଶି|ମିଳି|মিলি|together|for|get|share)|"
+          f"(?:dono+|teeno+|charo+|दोनों|तीनों|चारों|ਦੋਵਾਂ|ਤਿੰਨਾਂ)\\s*(?:{_HEADS})?\\s*(?:ko|ka|ke|ki|को|का|के|ਨੂੰ|ਦੇ|mil\\w*|मिल[\u0900-\u0963]*)|for (?:the )?(?:{_TWO}) (?:{_HEADS}|of us)|both of us|(?:{_TWO}) of us|between us|(?:me|i) and my \\w+|(?:main|mai|mei|mujhe|मैं|मुझे)\\s*(?:aur|or|और)\\s*(?:mer[aie]|मेर[ाीे])|"
+          "(?:husband|pati|miya|पति)\\s*(?:and|aur|&|-)?\\s*(?:wife|patni|biwi|bivi|पत्नी|बीवी)|দুজনে|দুজনের|তিনজনে|দুয়োজন|ଦୁଇଜଣ|ଆମ ଦୁହିଙ୍କ")
+SHARED = _nfc(SHARED)
+EACH = _nfc("each|per person|per head|apiece|har ek\\w*|ek ek\\w*|sab ko alag|हर एक|एक एक|प्रत्येक|हर आदमी|har aadmi|প্রত্যেকে?|ਹਰੇਕ|ପ୍ରତ୍ୟେକ|প্ৰতিজন")
+NREGA = _nfc("mg-?n?-?rega|mnrega|nrega|narega|manrega|मनरेगा|नरेगा|महात्मा गांधी नरेगा|job card|जॉब कार्ड|মনরেগা|নরেগা|একশো দিনের কাজ|১০০ দিনের কাজ|100 দিনের কাজ|ਮਨਰੇਗਾ|ਨਰੇਗਾ|ମନରେଗା|ନରେଗା|মনৰেগা|নৰেগা")
 KEEP = [_nfc(x) for x in (  # this one is the pay: the whole wage before anything is cut
     f"{_A}{_RS}\\s*(?:में से|me se|mein se|mai se)(?=.*(?:{_CUT}|{_CUT_EN}|\\bpf\\b|पीएफ))",
     f"\\bgross{_GAP}{{0,14}}{_A}", f"{_A}{_RS}\\s*(?:gross|before (?:pf|esi|tax|deduct\\w*|cut\\w*))",
@@ -281,7 +293,7 @@ DROP = [_nfc(x) for x in (  # this one is not, if another is named: an old wage,
     f"{_A}{_RS}\\s*(?:{_NOT}){_E}(?=\\s*(?:[,;।]|\\S*\\s*\\d|balki|बल्कि))", f"\\bnot\\s*(?:rs\\.?|₹)?\\s*{_A}",
     f"{_A}{_GAP}{{0,14}}(?:by mistake|mistakenly|wrong|galti|galat|गलती|ग़लती|गलत|ग़लत)", f"(?:by mistake|mistakenly|galti se|गलती से|ग़लती से){_GAP}{{0,14}}{_A}",
     f"{_A}{_GAP}{{0,14}}(?:likh|लिख|on paper|in (?:the )?register|on (?:the )?slip)", f"(?:register|रजिस्टर|on paper|paper p[ae]r?|kaga[zj]|कागज|काग़ज़|slip){_GAP}{{0,22}}{_A}",
-    f"{_A}{_GAP}{{0,14}}(?:sign|dastkhat|angutha|साइन|दस्तख़?त|अंगूठ)", f"{_B}(?:{_OTHERS}){_E}{_GAP}{{0,24}}{_A}", f"{_B}(?:{_OFFICIAL}){_E}{_GAP}{{0,24}}{_A}", f"{_A}{_RS}\\s*(?:is|hai|है)\\s*(?:the\\s+)?(?:{_OFFICIAL}){_E}")]
+    f"{_A}{_RS}\\s*(?:kam|कम)\\s*(?:kar\\s*ke|करके|कर के)", f"{_A}{_GAP}{{0,14}}(?:sign|dastkhat|angutha|साइन|दस्तख़?त|अंगूठ)", f"{_B}(?:{_OTHERS}){_E}{_GAP}{{0,24}}{_A}", f"{_B}(?:{_OFFICIAL}){_E}{_GAP}{{0,24}}{_A}", f"{_A}{_RS}\\s*(?:is|hai|है)\\s*(?:the\\s+)?(?:{_OFFICIAL}){_E}")]
 _TIME = r"din|roz|roj|day|mah|month|दिन|रोज|मह|माह|दिहाड़ी|dihadi|ha[zj]ri|हाजिरी|हाज़िरी|aadmi|admi|band|ma[jz]d|labou?r|helper|person|आदमी|बंद|मज|लेबर|हेल्पर|जन"
 UNSURE = [_nfc(x) for x in (  # an amount that changes from day to day, or is paid for a piece of work
     r"(?:kabhi|कभी|sometimes|some days|kisi din|किसी दिन)[^\d;।?]{0,16}\d{2,}[^\d;।?]{0,16}(?:kabhi|कभी|sometimes|some days|other days|kisi din|किसी दिन)[^\d;।?]{0,16}\d{2,}",
@@ -316,6 +328,9 @@ class Ask:
     unclear_pay: bool = False  # pay was given, but not for a day or a month
     hours: int | None = None  # a working day said to be longer than usual
     days: int | None = None  # days worked in a month, when said
+    less: str | None = None  # "back" when part of the pay is handed back, "cut" when part is cut
+    shared: bool = False  # one amount for several people
+    nrega: bool = False  # MGNREGA work, whose wage is not in these orders
 
 
 LABOUR_AT = _nfc(r"(?:khet|site|factory|sadak|road|mill|bhatt?h?[ae]|भट्ठे|भट्टे|खेत|साइट|फैक्ट्री|फैक्टरी|सड़क|मिल) (?:me|mein|par|pe|में|पर) ")  # "labour in a field", not "the wage in Delhi"
@@ -365,6 +380,8 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
                 break
     a.on = _when(t, today)
     a.paid, a.period, a.unclear_pay = _pay(t)
+    a.less = "back" if _find(BACK, t) else "cut" if _find(CUTS, t) else None
+    a.shared, a.nrega = bool(_find(SHARED, t)) and not _find(EACH, t), bool(_find(NREGA, t))
     long = [int(m[1]) for m in re.finditer(_N_HOURS, t, re.I) if 10 <= int(m[1]) <= 20]
     a.hours = max(long, default=None)
     if m := re.search(DAYS_WORKED, t, re.I):

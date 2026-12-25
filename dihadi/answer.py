@@ -119,6 +119,9 @@ class Book:
         q = question if isinstance(question, Ask) else understand(question, today)
         base = dict(ask={**asdict(q), "on": str(q.on or today)})
         on = q.on or today
+        if q.nrega:
+            return Answer("not_found", "मनरेगा की मज़दूरी अलग है। उसे केंद्र सरकार हर राज्य के लिए अलग से तय करती है, और वह दिहाड़ी के पास नहीं है।",
+                          "MGNREGA work has a wage of its own, which the central government sets for each state. Dihadi does not have it.", **base)
         if q.state and q.state != "Central" and q.maybe_central:
             return Answer("need", "क्या यह केंद्र सरकार का काम है? रेलवे, खदान और सेना जैसे काम की दर अलग होती है।",
                           "Is this work for the central government? Railways, mines and the army, for example, have their own rates.", need=["sphere"], options=[dict(state="Central"), dict(state=q.state)], **base)
@@ -130,10 +133,13 @@ class Book:
         if q.trade in out:
             return Answer("not_found", f"“{q.trade_word}” के लिए {HI_STATE.get(q.state, q.state)} में दर नहीं मिली। आदेश में इस काम की दर अलग है, या इसका नाम नहीं है। पन्ना देखें।",
                           f"No rate was found for '{q.trade_word}' in {q.state}. The order gives this work a rate of its own, or does not name it. Look at data/orders/{out['order']}.pdf, page {out[q.trade]}.", **base)
-        need = [k for k in ("state", "category") if getattr(q, k) is None] + ["pay"] * q.unclear_pay
+        need = [k for k in ("state", "category") if getattr(q, k) is None] + ["pay"] * bool(q.unclear_pay or q.shared and q.paid)
+        one_hi, one_en = "यह रकम कई लोगों की है। एक आदमी को कितना मिलता है?", "That amount is for more than one person. How much does one person get?"
         if need:
             hi = {"state": "आप किस राज्य में काम करते हैं?", "category": "काम कैसा है: अकुशल, अर्ध-कुशल या कुशल?", "pay": "एक दिन के कितने मिलते हैं, या एक महीने के?"}
             en = {"state": "Which state do you work in?", "category": "What kind of work is it: unskilled, semi-skilled or skilled?", "pay": "How much is that for one day, or for one month?"}
+            if q.shared and q.paid:
+                hi["pay"], en["pay"] = one_hi, one_en
             return Answer("need", " ".join(hi[k] for k in need), " ".join(en[k] for k in need), need=need, options=[dict(state=s) for s in q.among], **base)
         rows = self.find(q.state, q.category, on, q.scope == "agriculture")
         sh, ch = HI_STATE.get(q.state, q.state), HI_CLASS.get(q.category, q.category)
@@ -207,6 +213,12 @@ class Book:
         if any(not c.ok for c in found):
             return Answer("doubtful", f"इस पन्ने का एक अंक बाकी हिसाब से मेल नहीं खाता, इसलिए दिहाड़ी यह दर पक्की नहीं बता सकती। पन्ना खुद देखें।",
                           "One figure on this page does not agree with the rest, so Dihadi will not vouch for the rate. Please look at the page yourself.", **common)
+        if short is not None and short <= 0 and q.less == "back":  # what is left may be below the rate
+            return Answer("need", "कुछ पैसा वापस देना पड़ता है। वापस देने के बाद आपके पास कितना बचता है, एक दिन का या एक महीने का? " + head_hi,
+                          "Part of this pay is given back. How much do you keep after that, for one day or for one month? " + head_en, need=["pay"], **common)
+        if short is not None and short <= 0 and q.less == "cut":
+            notes.append(f"Money is cut from the {rs(paid)}, so Dihadi does not say whether the pay is enough. It cannot tell whether the cut is allowed.")
+            short = None
         if short is None:
             return Answer("rate", head_hi, head_en, **common)
         unit_hi, unit_en = ("रोज़", "a day") if q.period == "day" else ("महीना", "a month")

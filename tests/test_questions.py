@@ -144,3 +144,15 @@ def test_whose_money_it_is():
         q, state, grade, pay, period = line.split("\t")
         x = ask(q)
         assert (x.state, x.category, f"{x.paid:.10g}" if x.paid else "ask" if x.unclear_pay else "-", x.period) == (state, grade, pay, period), q
+
+
+def test_pay_given_back_cut_or_shared_is_never_called_enough():
+    from questions import with_later
+
+    book = with_later(str(ROOT / "recordings"), {})
+    says = {"shared": "more than one person", "back": "given back", "nrega": "MGNREGA"}
+    for line in (ROOT / "data/questions/kept.tsv").read_text(encoding="utf-8").splitlines():
+        q, status, why, short = line.split("\t")
+        a = book.answer(q, dt.date(2026, 12, 25))
+        assert (a.status, str(a.short_by) if status == "below" else "-") == (status, short), q
+        assert why == "-" or says[why] in a.say_en, q

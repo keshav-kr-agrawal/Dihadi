@@ -33,6 +33,8 @@ const Dihadi = (D => {
   const C = D.count, [MONTHLY, DAILY] = D.pay, all = w => new RegExp(w, 'gi'), starts = w => new RegExp('^(?:' + w + ')', 'i'), latin = c => /^[a-z]$/i.test(c || '');
   const MONEY = new RegExp('^[\\d,.]*\\s*(\\/-|₹|' + D.pay[2] + ')', 'i'), SIGN = /(₹|rs\.?|रु\.?|रुपए?|inr|ਰੁ\.?|ਰੁਪਏ|টাকা|টকা|ଟଙ୍କା)\s*$/i, HUNDRED = new RegExp('^(?:' + C.hundred + ')$', 'i');
   const WAGES = new RegExp('^(?:' + C.wages + ')$', 'i');
+  // Money given back, cut, or shared by several people: such pay is never called enough on the strength of the amount named.
+  const flags = t => ({ less: find(C.less[0], t) ? 'back' : find(C.less[1], t) ? 'cut' : null, shared: !!find(C.shared[0], t) && !find(C.shared[1], t), nrega: !!find(C.nrega, t) });
   function pay(t) {
     let s = t.replace(all(C.since), ' ').replace(/\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b/g, ' ').replace(all(D.pay[3]), ' '), part = false;
     s = s.replace(all(C.worked), (m, a, b) => +(a || b) < 26 ? ' '.repeat(m.length) : m);
@@ -71,7 +73,7 @@ const Dihadi = (D => {
     if (part || near && near[2] == 'other') return [null, usual, true];
     let kind = near ? near[2] : weak.length ? usual : v >= 4000 ? 'month' : 'day';
     if (kind == 'day' && v >= 4000) { if (near && away(near) <= 12 && !has('month')) return [null, usual, true]; kind = 'month'; }
-    return kind == 'month' && v < 1500 ? [null, 'month', true] : [v, kind, false, kept.length < nums.length];
+    return kind == 'month' && v < 1500 ? [null, 'month', true] : [v, kind, false];
   }
 
   // The state someone works in, which is not always the one they come from: _place in dihadi/ask.py.
@@ -118,7 +120,8 @@ const Dihadi = (D => {
       if (m) { a.category = c; a.job = m[0].trim(); break; }
     }
     a.on = when(t, today);
-    [a.paid, a.period, a.unclear, a.cut] = pay(t);
+    [a.paid, a.period, a.unclear] = pay(t);
+    Object.assign(a, flags(t));
     a.hours = [...t.matchAll(all(C.hours))].map(m => +m[1]).filter(h => h >= 10 && h <= 20).reduce((m, h) => Math.max(m, h), 0) || null;
     const w = t.match(new RegExp(C.worked, 'i')), n = w && +(w[1] || w[2]);
     a.days = n > 1 && n < 26 ? n : null;
@@ -134,12 +137,13 @@ const Dihadi = (D => {
 
   function answer(q, today) {
     if (typeof q == 'string') q = understand(q, today);
+    if (q.nrega) return { status: 'nf', why: 'nrega', q };
     if (q.state && q.state != 'Central' && q.maybeCentral) return { status: 'need', need: ['sphere'], q };
     if (q.state && !states.includes(q.state)) return { status: 'nf', why: 'state', q };
     const out = D.places.outside[q.state];
     if (out && out[q.trade]) return { status: 'nf', why: 'trade', q, see: [out.order, out[q.trade]] };
-    const need = [...['state', 'category'].filter(k => !q[k]), ...q.unclear ? ['pay'] : []];
-    if (need.length) return { status: 'need', need, q };
+    const need = [...['state', 'category'].filter(k => !q[k]), ...q.unclear || q.shared && q.paid ? ['pay'] : []];
+    if (need.length) return { status: 'need', need, q, why: q.shared && q.paid ? 'shared' : null };
     const also = D.places.classes[q.state]?.[q.category], mine = also ? D.rows.map(r => r.c == also ? { ...r, c: q.category } : r) : D.rows;
     let rows = mine.filter(r => D.orders[r.o].state == q.state && r.e <= q.on && (r.c == q.category || / (i|ii|a|b)$/.test(r.c) && r.c.replace(/ \w+$/, '') == q.category));
     if (!rows.length) return { status: 'nf', why: 'date', q };
@@ -181,6 +185,8 @@ const Dihadi = (D => {
       else if (row.n) { a.converted = round(q.period == 'day' ? due / row.n : due * row.n); a.short = round(a.converted - q.paid); }
       else a.cannotCompare = true;
     }
+    if (a.short <= 0 && q.less == 'back') return { ...a, status: 'need', need: ['pay'], why: 'back' };  // what is left may be below the rate
+    if (a.short <= 0 && q.less == 'cut') { a.cut = true; a.short = null; }
     a.status = a.short == null ? 'rate' : a.short > 0 ? 'below' : a.ended ? 'ended' : 'meets';
     return a;
   }

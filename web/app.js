@@ -55,12 +55,12 @@
     };
     proof.innerHTML = '';
     if (a.status == 'nf') {
-      const [x, y] = a.why == 'trade' ? [t.trade(esc(a.q.tradeWord), state(a.q.state)), t.tradeLine] : a.why == 'farm' ? [t.farm(state(a.q.state)), t.farmLine] : a.why == 'state' ? [t.nfState(state(a.q.state)), t.nfList(Dihadi.states.map(state).join(', '))] : [t.nfDate, t.nfDateLine(state(a.q.state), date(a.q.on), job(a.q.category))]; head([x, 1], y, `<div class="acts">${a.see ? `<a class="send" target="_blank" rel="noopener" href="../data/orders/${a.see[0]}.pdf#page=${a.see[1]}">${t.whole}</a>` : ''}<button type="button" id="again">${t.other}</button></div>`);
+      const [x, y] = a.why == 'trade' ? [t.trade(esc(a.q.tradeWord), state(a.q.state)), t.tradeLine] : a.why == 'nrega' ? [t.nrega, t.nregaLine] : a.why == 'farm' ? [t.farm(state(a.q.state)), t.farmLine] : a.why == 'state' ? [t.nfState(state(a.q.state)), t.nfList(Dihadi.states.map(state).join(', '))] : [t.nfDate, t.nfDateLine(state(a.q.state), date(a.q.on), job(a.q.category))]; head([x, 1], y, `<div class="acts">${a.see ? `<a class="send" target="_blank" rel="noopener" href="../data/orders/${a.see[0]}.pdf#page=${a.see[1]}">${t.whole}</a>` : ''}<button type="button" id="again">${t.other}</button></div>`);
       return $('again').onclick = () => $('asked').click();
     }
     if (a.status == 'need') {
       const k = a.need[0];
-      if (k == 'pay') { head([t.need.pay, 1], t.payLine, `<div class="acts"><button type="button" id="again">${t.fix}</button></div>`); return $('again').onclick = () => { $('asked').click(); $('paid').focus(); }; }
+      if (k == 'pay') { head([a.why ? t[a.why][0] : t.need.pay, 1], a.why ? t[a.why][1] : t.payLine, `<div class="acts"><button type="button" id="again">${t.fix}</button></div>`); return $('again').onclick = () => { $('asked').click(); $('paid').focus(); }; }
       if (k == 'sphere') {
         head([t.sphere, 1], t.sphereLine, `<div class="picks"><button type="button" data-v="${esc(state('Central'))}"><span>${t.central}</span></button><button type="button" data-v="${esc(t.stateRate)}"><span>${t.sphereNo}<small>${esc(state(a.q.state))}</small></span></button></div>`);
         for (const b of out.querySelectorAll('.picks button')) b.onclick = () => ask(a.q.text + ', ' + b.dataset.v);
@@ -80,7 +80,7 @@
         return `<li class="${c.ok ? '' : 'no'}">${c.ok ? TICK : CROSS}<span><small>${t[(c.ok ? '' : 'no') + (c.link == 'before' ? (c.ok ? 'before' : 'Before') : c.ok ? 'after' : 'After')](c.rate)}</small></span></li>`;
       });
       const notes = [a.converted != null && t.conv(a.row.n, rs(a.converted)), a.cannotCompare && t.cannot, o.pages[a.row.p] && !a.row.b?.[a.kind] && t.unmarked].filter(Boolean);
-      const over = a.ended, late = over ? over.next ? t.ended(date(over.until), date(over.from)) : t.endedLast(date(over.until)) : (new Date(a.q.on) - new Date(a.row.e)) / 864e5 > 200 ? t.aged(date(a.row.e)) : '', extra = a.q.hours && a.q.paid ? t.hours(a.q.hours) : '', cut = a.q.cut && a.q.paid ? t.cut(rs(a.q.paid)) : '';
+      const over = a.ended, late = over ? over.next ? t.ended(date(over.until), date(over.from)) : t.endedLast(date(over.until)) : (new Date(a.q.on) - new Date(a.row.e)) / 864e5 > 200 ? t.aged(date(a.row.e)) : '', extra = a.q.hours && a.q.paid ? t.hours(a.q.hours) : '', cut = a.q.less && a.q.paid ? (a.cut ? t.cutRate : t.cut)(rs(a.q.paid)) : '';
       const told = a.status == 'doubtful' ? [] : [late, extra, cut].filter(Boolean), rates = a.options && a.options.map(x => x.rate);
       const heed = [a.chosen && `<p class="for">${esc(a.chosen)}</p>`, (rates || told.length) && `<div class="heed">${told.map(x => `<p>${x}</p>`).join('')}${over?.next && told.length ? `<a href="../data/orders/${over.next}.pdf#page=${over.page}" target="_blank" rel="noopener">${t.newer}</a>` : ''}${rates ? `<p>${t.several(rs(rates.at(-1)), rs(rates[0]))}</p><button type="button" id="mine">${t.mine}</button>` : ''}</div>`].filter(Boolean).join('');
       const due = a.converted ?? a.due, days = a.q.days || a.row.n || 26, compared = ['below', 'meets', 'ended'].includes(a.status);
