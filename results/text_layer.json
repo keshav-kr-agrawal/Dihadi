@@ -53,7 +53,7 @@
    "the PDF's own text": 609,
    "Patram 1.5": 660,
    "Docling": 655,
-   "Qwen3-VL 8B": null,
+   "Qwen3-VL 8B": 296,
    "Tesseract": 633
   },
   "all": {
@@ -62,7 +62,7 @@
    "the PDF's own text": 647,
    "Patram 1.5": 1159,
    "Docling": 1153,
-   "Qwen3-VL 8B": null,
+   "Qwen3-VL 8B": 619,
    "Tesseract": 1028
   },
   "both kinds of scan, no Marathi": {
@@ -71,7 +71,7 @@
    "the PDF's own text": 609,
    "Patram 1.5": 1121,
    "Docling": 1115,
-   "Qwen3-VL 8B": null,
+   "Qwen3-VL 8B": 581,
    "Tesseract": 990
   },
   "scans": {
@@ -80,7 +80,7 @@
    "the PDF's own text": 0,
    "Patram 1.5": 461,
    "Docling": 460,
-   "Qwen3-VL 8B": null,
+   "Qwen3-VL 8B": 285,
    "Tesseract": 357
   },
   "typed pages": {
@@ -89,7 +89,7 @@
    "the PDF's own text": 38,
    "Patram 1.5": 38,
    "Docling": 38,
-   "Qwen3-VL 8B": null,
+   "Qwen3-VL 8B": 38,
    "Tesseract": 38
   }
  }
