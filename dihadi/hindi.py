@@ -24,6 +24,7 @@ WORDS = [(re.compile(a), f" {b} ") for a, b in (
     (r"\(\s*ए\s*\)", "(a)"), (r"\(\s*बी\s*\)", "(b)"),
     # what the figure is
     (rf"परिवर्त\S*\s*म\S*गाई\s*भत्त\S*|म\S*गाई\s*भत्त\S*|वी\.?\s*डी\.?\s*ए\.?", "dearness allowance"),
+    (r"विशेष\s*भत्त\S*", "special allowance"),
     (rf"मूल\s*(?:न्यूनतम\s*)?{_WAGE}|मूल\s*दर\S*|आधारभूत\s*{_WAGE}", "basic wage"),
     (rf"कुल\s*{_WAGE}|कुल\s*योग|कुल|योग", "total wage"),
     (rf"न्यूनतम\s*{_WAGE}|{_WAGE}", "minimum wage"),
@@ -62,6 +63,7 @@ def english(text: str) -> str:
     t = re.sub(rf"(?<=से)(\s*(?:दिनांक\W*)?)(?:{_D}|\d{{1,2}}\s*[A-Z][a-z]+,?\s*\d{{4}})(?=\s*तक)", r"\1", t)
     # '01.10.2025 से ... लागू / प्रभावी / देय / तक': the date a rate starts from
     t = re.sub(rf"({_D}|\d{{1,2}}\s*[A-Z][a-z]+,?\s*\d{{4}})\s*(?:की\s*तिथि\s*)?से(?=[^\u0900-\u097f]|$)", r" with effect from \1 ", t)
+    t = re.sub(rf"({_D})\s*ते\s*(?:दि\S*\s*)?{_D}", r" with effect from \1 ", t)  # Marathi: '01.07.2023 ते दि. 31.12.2023'
     for pat, e in WORDS:
         t = pat.sub(e, t)
     return re.sub(r"[ \t]+", " ", t).strip()

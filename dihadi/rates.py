@@ -23,6 +23,7 @@ def category(text: str) -> str | None:
     Some orders print the class and then every job in it. The class is what comes first.
     """
     t = _NUMBERED.sub("", english(text).lower())
+    t = re.sub(r"^\W*\d\s+(?=(?:un|semi|highly)?\W?skilled)", "", t)  # '१ कुशल' is the first line, not grade 1
     t = re.sub(r"\bs ?[/.\-–] ?skilled", "semi skilled", t)  # 'S/skilled' and 'S-Skilled' are semi-skilled
     t = re.sub(r"\b(semi|un)[ \-–]*sk\b\.?", r"\1 skilled", t)
     t = re.sub(r"[\s\-–_/.()]+", " ", t).strip()
@@ -206,6 +207,8 @@ def work_above(before: str) -> str:
     m = re.search(r"([A-Z][A-Z &/,]{3,60}?)\s+Rs\.?\s*[\d.,]+\s+Special Allowance$", t)  # Maharashtra's summary: 'BAKERIES Rs.5538.00 Special Allowance'
     if m:
         return m[1]
+    if m := re.search(r"(?:^|\s|>)\d\s*\.\s*([^.:<>\d]{4,70}?)\s*:\W*$", t):  # '1. Gem & Jewellery Units (Residuary Employment):-'
+        return m[1]
     m = (re.search(r"employment (?:in|on|of)\s+([^.:;]{4,120})$", t, re.I) or re.search(r"employment of\s*[\"“]\s*([^\"”]{4,120})[\"”]", t, re.I)
          or re.search(r"([\u0900-\u097f][\u0900-\u097f ,/]{2,80}?)\s+में\s*नियोजन(?!\S*\s*में)", t))
     return m[1].strip() if m and not re.search(r"\bstate\b|scheduled|अनुसूचित|\ball\b", m[1], re.I) else ""
@@ -225,6 +228,9 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
         if cat_col is None:
             continue
         first = len(out)
+        if (own := _own_sums(ti, t, cat_col, page_text)) is not None:
+            out += [replace(r, effective=str(page_eff) if page_eff else None) for r in own]
+            continue
         work = work_above(t.before) or page_work
         heads = {c: english(t.header_path(c)) for c in range(t.n_cols) if c != cat_col}
         _dates_by_side(heads, cat_col)
@@ -377,6 +383,34 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
     return out
 
 
+MARATHI = "Small Marathi digits are often misread, १ for ९ above all. Check the marked cell."
+
+
+def _own_sums(ti: int, t: Table, cat_col: int, page_text: str) -> list[Rate] | None:
+    """Maharashtra's Marathi summary prints basic + allowance = total for zone 1, then 2, then 3, on every row. Its small
+    Marathi digits are often misread and its headings often shifted, so a wage is given only when its own sum holds,
+    and its zone is its place in the row. A sum can hold and still be misread, when १ was taken for ९ in two of its
+    figures, so every one of these wages carries a warning. None when this is some other table."""
+    if "परिमंडळ" not in page_text:
+        return None
+    found, held, seen = [], 0, 0
+    for r in t.grid:
+        if cat_col >= len(r) or not (cat := category(r[cat_col].text)):
+            continue
+        cells = [c for i, c in enumerate(r) if i > cat_col and c is not r[i - 1] and amount(c.text)]
+        if len(cells) % 3 or not 1 <= len(cells) // 3 <= 3:
+            continue  # a figure is missing, or the row has places other than the three zones
+        for z in range(len(cells) // 3):
+            a, b, c = cells[3 * z: 3 * z + 3]
+            x, y, w = amount(a.text), amount(b.text), amount(c.text)
+            seen += 1
+            if abs(x + y - w) < 1:
+                held += 1
+                found.append(Rate(cat, r[cat_col].text, None, month=w, base=x, da=y, scope=_scope(r, cat_col, {}), zone=f"परिमंडळ {z + 1}",
+                                  refs={"base": _ref(ti, a), "da": _ref(ti, b), "month": _ref(ti, c)}, doubts=[MARATHI]))
+    return found if seen >= 3 and held else None
+
+
 def _sums(t: Table, cat_col: int) -> tuple[list[list[Cell]], list[tuple[int, int, int]], list[tuple[int, int]]]:
     """What the figures themselves say about the columns: the rows of worker classes, every a + b = c that holds in
     all of them, and every month and day of the same wage, 26 or 30 days apart."""
@@ -499,6 +533,14 @@ def _classes_down(t: Table) -> Table:
         rows = [r for r in t.grid[1:] if r[0].text]
         head = [Cell("Category", 0, 0), *(replace(r[0], text=f"{named[1].title()} {roman(r[0].text)[1].upper()}") for r in rows)]
         return Table([head, *([top[c], *(r[c] for r in rows)] for c in cols)], t.caption, t.before, 1)
+    said = {_role(english(x)) and _role(english(x))[0] for x in down}
+    if len({category(top[c].text) for c in cols}) == len(cols) > 1 and not category(top[0].text) and {"da", "total"} <= said | {"da" if re.search("allowance", english(x), re.I) else None for x in down}:
+        rows = t.grid[1:]  # Basic, allowance and total down the side, as SEEPZ prints them
+        for i in range(2, len(rows)):
+            if all(None not in (v := [amount(rows[k][c].text) for k in (i - 2, i - 1, i)]) and abs(v[0] + v[1] - v[2]) < 1 for c in cols):
+                rows = rows[: i + 1]  # below the wage stands house rent, which another law asks for
+                break
+        return Table([[Cell("Category", 0, 0), *(r[0] for r in rows)], *([top[c], *(r[c] for r in rows)] for c in cols)], t.caption, t.before, 1)
     if named and sum(bool(roman(c.text)) for c in top[1:]) > 1 and any(category(x) for x in down):  # 'Zone | I | II | III'
         return Table([[top[0], *(replace(c, text=f"{named[1].title()} {m[1].upper()}") if (m := roman(c.text)) else c for c in top[1:])], *t.grid[1:]], t.caption, t.before, 1)
     return t

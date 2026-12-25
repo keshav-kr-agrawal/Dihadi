@@ -35,3 +35,28 @@ def test_two_grades_in_one_row_and_an_area_above_the_table():
     t = '"B" श्रेणी के क्षेत्र ("A" श्रेणी को छोड़कर) हेतु <u>मासिक दरें</u>' + '<table><tr><th>कोटि</th><th>\'क\' श्रेणी के नियोजन हेतु दैनिक दरें कुल</th></tr><tr><td>कुशल</td><td>13050</td></tr></table>'
     r, = read_rates(parse_tables(t), t)
     assert (r.zone, r.scope, r.month, r.day) == ("Area B", "क", 13050, None)
+
+
+def test_marathi_wages_are_given_only_when_their_own_sum_holds():
+    from dihadi.rates import MARATHI, read_rates
+    from dihadi.table import parse_tables
+
+    page = ("दि. ०१.०७.२०२३ ते दि. ३१.१२.२०२३ <table><tr><th>अ. क्र.</th><th>उद्योग</th><th>वर्गवारी</th><th colspan='9'>परिमंडळ १</th></tr>"
+            "<tr><td>१</td><td>बेकरी उद्योग</td><td>१ कुशल</td><td>१०,०००</td><td>४,०००</td><td>१४,०००</td><td>९,०००</td><td>४,०००</td><td>१३,०००</td></tr>"
+            "<tr><td>१</td><td>बेकरी उद्योग</td><td>३ अकुशल</td><td>८,०००</td><td>४,०००</td><td>१२,९००</td><td>७,०००</td><td>४,०००</td><td>११,०००</td></tr></table>")
+    got = read_rates(parse_tables(page), page)
+    assert [(r.category, r.zone, r.month, r.effective) for r in got] == [
+        ("skilled", "परिमंडळ 1", 14000, "2023-07-01"), ("skilled", "परिमंडळ 2", 13000, "2023-07-01"), ("unskilled", "परिमंडळ 2", 11000, "2023-07-01")]
+    assert all(r.doubts == [MARATHI] and r.scope == "बेकरी उद्योग" for r in got)
+
+
+def test_classes_across_and_the_parts_of_the_wage_down_the_side():
+    from dihadi.rates import read_rates
+    from dihadi.table import parse_tables
+
+    page = ("1. Toy Units (Residuary Employment):-<table><tr><th></th><th>Skilled</th><th>Un-Skilled</th></tr><tr><td>Basic Wage</td><td>Rs. 12000</td><td>Rs. 10000</td></tr>"
+            "<tr><td>Special Allowance</td><td>Rs. 3000</td><td>Rs. 3000</td></tr><tr><td>Total</td><td>Rs. 15000</td><td>Rs. 13000</td></tr>"
+            "<tr><td>HRA (5%)</td><td>Rs. 750</td><td>Rs. 650</td></tr><tr><td>Minimum Wages</td><td>Rs. 15750</td><td>Rs. 13650</td></tr></table>")
+    got = read_rates(parse_tables(page), page)
+    assert [(r.category, r.base, r.da, r.month) for r in got] == [("skilled", 12000, 3000, 15000), ("unskilled", 10000, 3000, 13000)]
+    assert got[1].refs["month"].row == 3 and got[1].refs["month"].col == 2 and "Toy Units" in got[1].scope
