@@ -98,7 +98,7 @@ STATES = {s: "|".join(x for x in (w, CITIES.get(s), DISTRICTS.get(s)) if x) for 
 
 # Work under the central government has its own rates, whatever the state.
 CENTRAL = r"central gov\w*|central sphere|kendra? sarkar\w*|के[ंन्]+द्र सरकार|के[ंन्]+द्रीय|सेंट्रल गवर्नमेंट"
-MAYBE_CENTRAL = (r"railways?|airport|major port|dock|mines?|coal ?field|collier(?:y|ies)|bsf|crpf|cisf|itbp|army|military|cantonment|cantt|ntpc|bhel|ongc|fci|post office|रेलवे|एयरपोर्ट|हवाई अड्ड[\u0900-\u0963]*|बंदरगाह|खदान|कोयला खान|कोलियरी|"
+MAYBE_CENTRAL = (r"cpwd|c\.p\.w\.d\.?|nhai|drdo|isro|kendriya vidyalaya|सीपीडब्ल्यूडी|सी\.?पी\.?डब्ल्यू\.?डी\.?|एनएचएआई|केंद्रीय विद्यालय|railways?|airport|major port|dock|mines?|coal ?field|collier(?:y|ies)|bsf|crpf|cisf|itbp|army|military|cantonment|cantt|ntpc|bhel|ongc|fci|post office|रेलवे|एयरपोर्ट|हवाई अड्ड[\u0900-\u0963]*|बंदरगाह|खदान|कोयला खान|कोलियरी|"
                  r"बीएसएफ|सीआरपीएफ|सेना|आर्मी|छावनी|डाकघर")
 STATE_OWN = "state rate|राज्य की दर|রাজ্যের দর|ਸੂਬੇ ਦਾ ਰੇਟ|ରାଜ୍ୟ ଦର|ৰাজ্যৰ দৰ"  # the answer to "state or central?"
 # The annexure to the central orders puts these cities in area A.
@@ -201,6 +201,26 @@ _SINCE = _B + f"(?:{_N}) ?(?:mah[ie]+n\\w*|months?|saal|sal|years?|yrs?|मह�
 _NOW = r"\b(?:ab|abhi|now)\b|अब|अभी"  # "earlier 400, now 450"
 _WORDS = _B + f"(?:(?:({'|'.join(_HALF)})\\s+)?({_N})|({'|'.join(_WHOLE)}))\\s*({_THOUSAND}|{_HUNDRED}){_E}(?:\\s*({_N})(?:\\s*({_HUNDRED}){_E}(?:\\s*({_N}){_E})?|{_E}))?"
 
+# "Since 2019", "joined in March 2021": when the work began, not the day asked about. "In 2019", "last year": the day asked about.
+_L = "\u0900-\u0963\u0980-\u09E3\u09F0-\u09FF\u0A00-\u0A65\u0A70-\u0A7F\u0B00-\u0B65"  # letters of these scripts, without digits and full stops
+_DATE = f"(?:(?:\\d{{1,2}}(?:st|nd|rd|th)?[ ./-]+)?(?:{'|'.join(MONTHS.values())}|\\d{{1,2}})[{_L}]*[ ,./'-]+)?(?<!\\d)20[12]\\d(?!\\d)"
+_BEGAN = _nfc(r"join\w*|start\w*|lag[aei]\b|laga|lagi|shuru|bharti|aaya|aayi|aaye|shift\w*|जॉइन|ज्वाइन|ज्वॉइन|जॉयन|लगा|लगी|लगे|शुरू|भर्ती|आया|आई|आए|যোগ|শুরু|ঢুকে|ঢুকি|এসে|সোমাই|আৰম্ভ|আহিছ|ਲੱਗਾ|ਲੱਗਿਆ|ਲੱਗੀ|ਸ਼ੁਰੂ|ਆਇਆ|ଯୋଗ|ଆରମ୍ଭ|ଆସି")
+_SINCE_AFTER = _nfc(r"se|से|থেকে|পৰা|ਤੋਂ|ਤੋ|ଠାରୁ|ରୁ")
+_EARLIER = _nfc("pehle|pahle|phle|पहले|আগে|আগৰ|ਪਹਿਲਾਂ|ଆଗରୁ|ପୂର୍ବରୁ")
+BEGAN = _nfc(f"{_B}(?:joined|joining|started|began|hired|appointed|recruited|employed|came|moved|shifted)(?:\\s+[^\\s\\d,.।]+){{0,4}}?\\s+{_DATE}"
+             f"|{_DATE}[{_L}]*(?:\\s+[^\\s\\d,.।]+){{0,4}}?\\s+(?:{_BEGAN})")
+SINCE = _nfc(f"{_B}(?:since|from)\\s+(?:the\\s+)?(?:year\\s+)?{_DATE}|{_DATE}[{_L}]*?(?:\\s+(?:ke|ka|sal|saal|year|month|mahine|{'|'.join(MONTHS.values())}|के|साल|सन|महीने|বছর|সাল|সালের|চনৰ|চন|মাস|মাসের|মাহৰ|ਸਾਲ|ਦੇ|ਮਹੀਨੇ|ମସିହା|ସାଲ))*\\s*(?:hi\\s+|ही\\s+)?(?:{_SINCE_AFTER}){_E}(?!\\s*(?:{_EARLIER}))")
+_YEARS = _nfc(r"saal|sal|years?|yrs?|साल|वर्ष|বছর|বছৰ|ਸਾਲ|ବର୍ଷ")
+YEARS_AGO = _nfc(f"{_B}({_N})\\s*(?:{_YEARS})\\s*(?:ago|back|{_EARLIER}|আগতে|ਪਹਿਲੇ|ତଳେ){_E}")
+LAST_YEAR = _nfc(f"{_B}(?:pichh?h?le (?:saal|sal|varsh)|last year|पिछले (?:साल|वर्ष|बरस)|गत वर्ष|গত ?বছর|গত ?বছৰ|যোৱা ?বছৰ|ਪਿਛਲੇ (?:ਸਾਲ|ਵਰ੍ਹੇ)|ଗତ ?ବର୍ଷ){_E}(?!\\s*(?:{_SINCE_AFTER}){_E})")
+OVER = _nfc(f"{_B}(?:था|थी|थे|थीं|tha|thi|was|were|used to|did|ਸੀ|ਸਨ){_E}|ছিল|আছিল|ଥିଲ|{_B}(?:দিত|পেতাম){_E}")  # told as something past
+STILL = _nfc(f"{_B}(?:hu|hun|hoon|hai|hain|h|am|is|are|gets?|getting|now|ab|abhi|हूँ|हूं|हु|है|हैं|अब|अभी|এখন|পাই|পাচ্ছি|দেয়|এতিয়া|পাওঁ|দিয়ে|ਹਾਂ|ਹੈ|ਹਨ|ਹੁਣ|ଏବେ|ଅଛି){_E}|ମିଳୁଛି|କରୁଛି|ଦେଉଛନ୍ତି")  # but still so
+
+# "Not a helper, a mason": the work that is denied is not the work.
+_NOT = _nfc(r"nahi|nahin|nhi|nahee|नहीं|नही|না|নই|নয়|নহয়|নহওঁ|ਨਹੀਂ|ନୁହେଁ|ନୁହେ")
+NOT_AFTER = _nfc(f"{_E}(?:\\s+(?:ka kaam|worker|का काम|କାମ|কাজ|কাম|ਦਾ ਕੰਮ))?\\s+(?:{_NOT}){_E}(?!\\s*(?:mil|मिल|de\\b|de[tn]|दे|दिय|di[ya]|পা|দি|দে|ਮਿਲ|ਦਿ|ਦੇ|ମିଳ|ଦେ))")
+NOT_BEFORE = r"\bnot (?:an? |the )?"
+
 # Where someone comes from is not where they work. What stands beside a place's name tells the two apart.
 HOME_AFTER = _nfc(r"(?:\s*(?:के|ke|,)\s*[^\s,]+)?\s*(?:(?:ka|ke|ki|se|का|के|की|से)\s+(?:hu|hun|hoon|hoo|hai|hain|aaya|aya|aaye|aye|rehne|rahne|हूँ|हूं|हु|हैं|है|आया|आये|आए|आई|रहने|रहनेवाला|निवासी)" + _E_ + r"|(?:me|mein|main|में|मे)\s+(?:mera |मेरा )?(?:ghar|gaon|घर|गाँव|गांव)" + _E_ + r"|\s*(?:ਤੋਂ|ਦਾ ਰਹਿਣ|থেকে|ৰ পৰা|র বাসিন্দা|ରୁ ଆସି))")
 HOME_BEFORE = r"(?:\bfrom|native of|belong to|native (?:place )?is|home ?town is|home is|born in|village in|ghar|gaon|घर|गाँव|गांव)\s+$"
@@ -240,6 +260,13 @@ def _find(words: str, t: str):
     return re.search(_B + "(?:" + words + ")" + _E, t, re.I)
 
 
+def _denied(t: str) -> str:
+    """The sentence without the work it denies. What an order calls "not matriculate" is a class of its own and stays."""
+    for _, w in [*JOBS, *(c for c in CLASSES if c[0].endswith("skilled"))]:
+        t = re.sub(f"{_B}(?:{w}){NOT_AFTER}|{NOT_BEFORE}(?:{w}){_E}", " ", t, flags=re.I)
+    return t
+
+
 def understand(text: str, today: dt.date | None = None) -> Ask:
     t = _nfc(text).translate(_DIGITS)
     a = Ask(text, on=today)
@@ -254,16 +281,17 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
     a.trade, a.trade_word = next(((k, m[0]) for k, w in TRADES if (m := _find(w, t))), (None, None))
     if m := re.search(r"\b(zone|area)[ -]?([a-d])\b", t, re.I):
         a.zone = f"{m[1].title()} {m[2].upper()}"
+    w_ = _denied(t)
     for cls, w in CLASSES:
-        if _find(w, t):
+        if _find(w, w_):
             a.category = cls
             break
     else:
         # A named trade wins over 'majdoori', which is also just the word for wages.
         for cls, w in reversed(JOBS):
-            m = _find(w, t)
-            if m and (not re.fullmatch(WAGES, m[0], re.I) or re.search(re.escape(m[0]) + r" (?:का काम|कर|kar|kr|ka kaam)", t, re.I) or re.search(LABOUR_AT + re.escape(m[0]), t, re.I)):
-                a.category, a.job = cls, m[0]
+            m = _find(w, w_)
+            if m and (not re.fullmatch(WAGES, m[0], re.I) or re.search(re.escape(m[0]) + r" (?:का काम|कर|kar|kr|ka kaam)", w_, re.I) or re.search(LABOUR_AT + re.escape(m[0]), w_, re.I)):
+                a.category, a.job = cls, m[0].strip()
                 break
     a.on = _when(t, today)
     a.paid, a.period, a.unclear_pay = _pay(t)
@@ -278,6 +306,15 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
 
 
 def _when(t: str, today: dt.date | None) -> dt.date | None:
+    past = bool(re.search(OVER, t, re.I)) and not re.search(STILL, t, re.I)
+    t = re.sub(BEGAN, " ", t, flags=re.I)
+    if not past or re.search(r"20[12]\d", re.sub(SINCE, " ", t, flags=re.I)):  # "from 2021 to 2023" is about 2023
+        t = re.sub(SINCE, " ", t, flags=re.I)
+    if past and today and not re.search(r"(?<!\d)20[12]\d(?!\d)", t):
+        m = re.search(YEARS_AGO, t, re.I)
+        n = 1 if re.search(LAST_YEAR, t, re.I) else 0 if not m else float(m[1]) if m[1][0].isdigit() else NUMBERS[m[1].lower()]
+        if n and n == int(n) and n < 15:
+            return dt.date(today.year - int(n), today.month, min(today.day, 28))
     m = re.search(r"\b(\d{1,2})[./-](\d{1,2})[./-](20\d\d)\b", t)
     if m:
         try:

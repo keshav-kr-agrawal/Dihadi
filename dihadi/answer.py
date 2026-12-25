@@ -215,4 +215,6 @@ class Book:
         if ended:  # enough for an order that has ended says nothing about today
             return Answer("ended", f"यह आदेश {_hi_date(ended['until'])} को ख़त्म हो गया। उसके बाद का आदेश दिहाड़ी ने अभी पढ़ा नहीं। " + head_hi,
                           f"This order ended on {_en_date(ended['until'])}. Dihadi has not read the one after it yet. " + head_en, short_by=short, **common)
+        if (on - dt.date.fromisoformat(rate.effective)).days > 200:
+            return Answer("meets", "आपकी मज़दूरी इस पुराने आदेश की दर से कम नहीं है। नया आदेश आ चुका हो सकता है। " + head_hi, "Your pay is not below the old order's rate. A newer order may exist. " + head_en, short_by=short, **common)
         return Answer("meets", "आपकी मज़दूरी इस आदेश की दर से कम नहीं है। " + head_hi, "Your pay is not below this order's rate. " + head_en, short_by=short, **common)

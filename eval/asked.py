@@ -20,6 +20,9 @@ ROOT = pathlib.Path(__file__).parents[1]
 ROUNDS = [("asked.tsv", "2b964af"), ("asked_2.tsv", "0a6d236")]  # the questions, and the code they were first run on
 KINDS = "understood", "asked for a detail", "misread"
 TODAY = dt.date(2026, 12, 24)
+# The questions about a day in the past, and the month asked about; every other question is about today. The date was not
+# scored at first. A judge's test showed that "since January 2023" was read as January 2023, so it was added afterwards.
+PAST = {"2022 में मैं दिल्ली में पेंटर": "2022-12", "2021 me bhopal": "2021-12", "in 2020 i was working": "2020-12"}
 
 
 def understand(commit: str | None):
@@ -51,6 +54,8 @@ def main():
             x = read(q, TODAY)
             got = [x.state or "-", x.category or "-", "ASK" if x.unclear_pay else f"{x.paid:.10g}" if x.paid else "-", x.period if x.paid else "-"]
             want = [state, got[1] if grade.endswith("?") else grade, "-" if pay == "-" else pay if pay == "ASK" else f"{float(pay):.10g}", period]
+            got.append(str(x.on)[:7])
+            want.append(next((m for k, m in PAST.items() if q.startswith(k)), str(TODAY)[:7]))
             wrong = [g != w and g not in ("-", "ASK") for g, w in zip(got, want)]
             kind = KINDS[0] if got == want else KINDS[2] if any(wrong) else KINDS[1]
             out[lang, kind] += 1

@@ -125,3 +125,12 @@ def test_the_newest_orders_answer_for_the_right_district():
     assert x.status == "need" and len(x.options) == 3  # which district is the worker's to say
     x = book.answer("Raipur helper 400 a day", TODAY)
     assert x.rate["day"] == 439  # never the ₹380 printed for government departments
+
+
+def test_since_when_is_not_the_day_asked_about():
+    for line in (ROOT / "data/questions/dates.tsv").read_text(encoding="utf-8").splitlines():
+        q, state, grade, pay, period, month = line.split("\t")
+        x = ask(q)
+        got = (x.state, x.category, f"{x.paid:.10g}" if x.paid else "-", x.period, "-" if x.on == TODAY else str(x.on)[:7])
+        assert got == (state, grade, pay, period, month), q
+    assert ask("CPWD contractor, Delhi, mason, 870 a day").maybe_central

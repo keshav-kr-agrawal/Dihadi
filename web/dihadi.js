@@ -7,7 +7,17 @@ const Dihadi = (D => {
   const at = m => m ? m[0] : null;
   const iso = (y, m, d) => { const x = new Date(Date.UTC(y, m - 1, d)); return x.getUTCMonth() == m - 1 ? x.toISOString().slice(0, 10) : null; };
 
+  // "Since 2019" and "joined in 2021" say when the work began, "in 2019" and "last year" say which day is asked about: _when in dihadi/ask.py.
+  const YEAR = /(?<!\d)20[12]\d(?!\d)/, any = w => new RegExp(w, 'gi');
   function when(t, today) {
+    const c = D.count, past = any(c.over).test(t) && !any(c.still).test(t);
+    t = t.replace(any(c.began), ' ');
+    const rest = t.replace(any(c.from_), ' ');
+    if (!past || /20[12]\d/.test(rest)) t = rest;
+    if (past && !YEAR.test(t)) {
+      const m = t.match(new RegExp(c.yearsago, 'i')), n = any(c.lastyear).test(t) ? 1 : !m ? 0 : /^\d/.test(m[1]) ? +m[1] : c.numbers[m[1].toLowerCase()];
+      if (n && Number.isInteger(n) && n < 15) return `${today.slice(0, 4) - n}${today.slice(4, 8)}${String(Math.min(+today.slice(8), 28)).padStart(2, '0')}`;
+    }
     let m = t.match(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d\d)\b/);
     if (m) return iso(+m[3], +m[2], +m[1]) || today;
     const y = t.match(/(?<!\d)(20[12]\d)(?!\d)/);
@@ -51,7 +61,7 @@ const Dihadi = (D => {
     if (part || near && near[2] == 'other') return [null, usual, true];
     let kind = near ? near[2] : weak.length ? usual : v >= 4000 ? 'month' : 'day';
     if (kind == 'day' && v >= 4000) { if (near && away(near) <= 12 && !has('month')) return [null, usual, true]; kind = 'month'; }
-    return kind == 'month' && v < 1500 ? [null, 'month', true] : [v, kind, false];
+    return kind == 'month' && v < 1500 ? [null, 'month', true] : [v, kind, false, kept.length < nums.length];
   }
 
   // The state someone works in, which is not always the one they come from: _place in dihadi/ask.py.
@@ -72,6 +82,9 @@ const Dihadi = (D => {
     return left.length == 1 ? [left[0][2], []] : [null, left.map(h => h[2])];
   }
 
+  // The sentence without the work it denies, "not a helper, a mason": _denied in dihadi/ask.py.
+  const DENIED = [...D.jobs, ...D.classes.filter(c => c[0].endsWith('skilled'))].map(([, w]) => new RegExp(`${B}(?:${w})${C.denied[0]}|${C.denied[1]}(?:${w})${E}`, 'gi'));
+
   function understand(text, today) {
     const t = plain(text), a = { text, state: null, category: null, job: null, zone: null, scope: null, label: null };
     [a.state, a.among] = place(t);
@@ -83,14 +96,14 @@ const Dihadi = (D => {
     for (const [k, w] of D.trades) { const m = find(w, t); if (m) { a.trade = k; a.tradeWord = m[0]; break; } }
     const z = t.match(/\b(zone|area)[ -]?([a-d])\b/i);
     if (z) a.zone = z[1][0].toUpperCase() + z[1].slice(1).toLowerCase() + ' ' + z[2].toUpperCase();
-    const cls = D.classes.find(([, w]) => find(w, t));
+    const said = DENIED.reduce((s, r) => s.replace(r, ' '), t), cls = D.classes.find(([, w]) => find(w, said));
     if (cls) a.category = cls[0];
     else for (const [c, w] of [...D.jobs].reverse()) {
-      const m = find(w, t);
-      if (m && (!WAGES.test(m[0]) || new RegExp(m[0] + ' (?:का काम|कर|kar|kr|ka kaam)', 'i').test(t) || new RegExp(D.count.labour + m[0], 'i').test(t))) { a.category = c; a.job = m[0]; break; }
+      const m = find(w, said);
+      if (m && (!WAGES.test(m[0]) || new RegExp(m[0] + ' (?:का काम|कर|kar|kr|ka kaam)', 'i').test(said) || new RegExp(D.count.labour + m[0], 'i').test(said))) { a.category = c; a.job = m[0].trim(); break; }
     }
     a.on = when(t, today);
-    [a.paid, a.period, a.unclear] = pay(t);
+    [a.paid, a.period, a.unclear, a.cut] = pay(t);
     a.hours = [...t.matchAll(all(C.hours))].map(m => +m[1]).filter(h => h >= 10 && h <= 20).reduce((m, h) => Math.max(m, h), 0) || null;
     const w = t.match(new RegExp(C.worked, 'i')), n = w && +(w[1] || w[2]);
     a.days = n > 1 && n < 26 ? n : null;

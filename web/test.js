@@ -30,6 +30,13 @@ for (const l of four) {
   known += got.every((g, i) => g == want[i]);
 }
 console.log(`${known} of ${four.length} understood in Bengali, Punjabi, Odia and Assamese, and none misread`.replace(bad ? ', and none misread' : /$/, ''));
+// "Since 2019", "last year", "not a helper, a mason": the same questions as in tests/test_questions.py.
+const dates = fs.readFileSync(path.join(__dirname, '../data/questions/dates.tsv'), 'utf8').split('\n').filter(Boolean), before = bad;
+for (const l of dates) {
+  const [q, ...want] = l.split('\t'), a = D.understand(q, '2026-12-25'), got = [a.state || '-', a.category || '-', String(a.paid || '-'), a.period, a.on == '2026-12-25' ? '-' : a.on.slice(0, 7)];
+  if (got.join() != want.join()) { bad++; console.log(q, '| expected', want.join(' '), '| got', got.join(' ')); }
+}
+console.log(`${dates.length - bad + before} of ${dates.length} questions that name a date or deny a job understood`);
 // Questions by outsiders in Hindi, Hinglish and English: eval/asked.py scores them, and here the browser must not misread any.
 const asked = ['asked.tsv', 'asked_2.tsv'].map(f => path.join(__dirname, '../data/questions', f)).filter(fs.existsSync).flatMap(f => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean)); let same = 0;
 for (const l of asked) {

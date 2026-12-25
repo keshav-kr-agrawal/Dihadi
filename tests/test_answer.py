@@ -74,7 +74,7 @@ def test_asks_when_the_answer_depends_on_the_kind_of_work():
 
 def test_money_and_question_parts():
     assert rs(18456) == "₹18,456" and rs(1234567.5) == "₹12,34,567.50"
-    q = understand("In Gurugram a mason gets Rs. 750/- per day since 01/06/2025", TODAY)
+    q = understand("In Gurugram a mason got Rs. 750/- per day on 01/06/2025", TODAY)
     assert (q.state, q.category, q.paid, q.period, str(q.on)) == ("Haryana", "skilled", 750, "day", "2025-06-01")
 
 
