@@ -93,7 +93,7 @@ def blind(reader: str, show: int) -> int:
                 continue
             subprocess.run(["tar", "-x", "-C", d], input=old.stdout, check=True)
             print(f"\nBlind, with the code of commit {commit}", flush=True)
-            bad |= subprocess.run([sys.executable, __file__, "--set", s, "--code", d, "--reader", reader, "--show", str(show), "--save", f"unseen_blind_{s.replace(' ', '_')}" + ("_docling" if reader == "docling" else "")]).returncode
+            bad |= subprocess.run([sys.executable, __file__, "--set", s, "--code", d, "--reader", reader, "--show", str(show), "--save", f"unseen_blind_{s.replace(' ', '_')}" + (f"_{reader}" if reader != "patram" else "")]).returncode
     return bad
 
 
@@ -103,7 +103,7 @@ def main():
     ap.add_argument("--save", help="name of the results file")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
-    ap.add_argument("--reader", choices=["patram", "docling"], default="patram")
+    ap.add_argument("--reader", choices=["patram", "docling", "qwen", "qwen25"], default="patram")
     ap.add_argument("--code", default=str(ROOT))
     ap.add_argument("--set", choices=list(SETS))
     ap.add_argument("--show", type=int, default=12, help="how many misses to print")
@@ -131,6 +131,11 @@ def main():
 
         backend = connect()
     reader = Reader(a.recordings, backend, **known)
+    if a.reader.startswith("qwen"):
+        sys.path.append(str(ROOT / "eval"))
+        from rival import OTHERS, Other
+
+        reader = Other(a.recordings, backend, **OTHERS[a.reader])
     of = lambda o: hindi if hindi and o["set"].startswith("hindi") else reader  # noqa: E731
     for rd in [reader, hindi] if hindi else [reader]:
         if a.live:
@@ -183,7 +188,7 @@ def main():
                 print("     ", *w)
             out[s] = dict(pages=P, figures=T, on_page=N, in_its_row=R, right_worker=L, rows=G, wrong_wage=W, extra=X, wrong=bad)
     if out:
-        name = a.save or "unseen" + ("_docling" if a.reader == "docling" else "")
+        name = a.save or "unseen" + (f"_{a.reader}" if a.reader != "patram" else "")
         (ROOT / "results").mkdir(exist_ok=True)
         (ROOT / f"results/{name}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
 

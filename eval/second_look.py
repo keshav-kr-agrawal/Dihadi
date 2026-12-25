@@ -1,0 +1,166 @@
+"""On a layout the code does not know, can a second look by Patram catch a wage given to the wrong worker?
+
+  python eval/second_look.py            replay     python eval/second_look.py --live     ask now
+
+Takes every wage the frozen code gave in the blind tests, right or wrong. Patram is asked, about the figure alone, which
+class of worker its row is for, what its column is called, and whether it is a part of the wage or the total. It is not told what our code said. The wage is held back when
+Patram names another class, or says the figure is only a part of the wage. Two pictures are tried: the whole page, and,
+where the ruled lines allow it, only the heading and the row. This rule was written down before the first answer came in.
+"""
+from __future__ import annotations
+
+import argparse
+import inspect
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from types import SimpleNamespace
+
+ROOT = pathlib.Path(__file__).parents[1]
+sys.path.append(str(ROOT / "eval"))
+from unseen import BLIND, READ, same  # noqa: E402
+
+ASK = ("Find the figure {v} in this table. For which class of worker is its row, what is the heading of its column, "
+       "and is it the basic wage, an allowance or the total? Answer in this form: class | heading | basic, allowance or total")
+PART = re.compile(r"basic|मूल|allowance|\bv\.?d\.?a\b|\bd\.?a\b|भत्ता|per hour|hourly|प्रति घंट", re.I)
+
+
+def given(kind: str, code: str) -> None:
+    """Runs with the frozen code: prints every wage it gives, with the cell each came from."""
+    sys.path.insert(0, code)
+    from dihadi import pages
+    from dihadi.patram import NotRecorded, Reader
+    from dihadi.whole import read_order
+
+    pages.ORDERS, reader, out = ROOT / "data/orders", Reader(ROOT / "recordings", None), []
+    for o in json.loads((ROOT / "data/orders/unseen.json").read_text()):
+        if o["set"] != kind:
+            continue
+
+        def ask(p, prompt=READ, o=o):
+            try:
+                return reader.ask(prompt, pages.picture(o["id"], p, ROOT / "data/pages", replay=True), 6000)
+            except NotRecorded:
+                return None
+        more = {}
+        if "again" in inspect.signature(read_order).parameters:
+            from dihadi.second import ASK as LIST
+
+            more["again"] = lambda p: ask(p, LIST)
+        for p, page in read_order(o["pages"], ask, pages.length(o["id"]), o["signed"], **more).items():
+            for r in page.rates:
+                k = "day" if r.day is not None and "day" in r.refs else "month"
+                if k in r.refs:
+                    out.append(dict(set=kind, order=o["id"], page=p, category=r.category, day=r.day, month=r.month, ref=vars(r.refs[k])))
+    print(json.dumps(out))
+
+
+def strip(image, table: dict, tables, traced):
+    """The table's heading and the row of one figure, one above the other. None where the lines cannot be followed."""
+    import cv2
+    import numpy as np
+
+    from dihadi.__main__ import corners
+
+    q = corners(image, SimpleNamespace(tables=tables), table, traced)
+    if q is None:
+        return None
+    m = traced[1]
+    pts = (np.array([m @ np.array([x, y, 1.0]) for x, y in q]))
+    y0, y1, mid = pts[:, 1].min(), pts[:, 1].max(), pts[:, 1].mean()
+    for rows in traced[0]:
+        boxes = [b for r in rows for b in r]
+        if boxes and min(b[1] for b in boxes) <= mid <= max(b[1] + b[3] for b in boxes):
+            flat = cv2.warpAffine(image, m, (image.shape[1], image.shape[0]), borderValue=(255, 255, 255))
+            x0, x1, top = min(b[0] for b in boxes), max(b[0] + b[2] for b in boxes), min(b[1] for b in boxes)
+            n = tables[table["table"]].n_header
+            low = max((b[1] + b[3] for r in rows[:max(1, n)] for b in r), default=top)
+            low = min(low, int(y0))
+            parts = [flat[max(0, top - 4):low + 3, max(0, x0 - 4):x1 + 4], flat[int(y0) - 3:int(y1) + 4, max(0, x0 - 4):x1 + 4]]
+            return cv2.imencode(".png", np.vstack([p for p in parts if p.size]))[1].tobytes()
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--live", action="store_true")
+    ap.add_argument("--recordings", default=str(ROOT / "recordings"))
+    ap.add_argument("--given", nargs=2, metavar=("SET", "CODE"))
+    ap.add_argument("--show", type=int, default=0)
+    a = ap.parse_args()
+    if a.given:
+        return given(*a.given)
+    sys.path.insert(0, str(ROOT))
+    import cv2
+    import numpy as np
+
+    from dihadi.locate import ruled_tables
+    from dihadi.pages import picture
+    from dihadi.patram import NotRecorded, Reader, made
+    from dihadi.rates import category
+    from dihadi.table import parse_tables
+
+    rows = []
+    for kind, commit in {**BLIND, "hindi work": BLIND["hindi"]}.items():
+        with tempfile.TemporaryDirectory() as d:
+            old = subprocess.run(["git", "-C", str(ROOT), "archive", commit, "dihadi"], capture_output=True, check=True)
+            subprocess.run(["tar", "-x", "-C", d], input=old.stdout, check=True)
+            rows += json.loads(subprocess.run([sys.executable, __file__, "--given", kind, d], capture_output=True, text=True, check=True).stdout)
+    facts = json.loads((ROOT / "data/labels/unseen.json").read_text(encoding="utf-8"))
+    for r in rows:
+        r["right"] = any(same(f, SimpleNamespace(category=r["category"], day=r["day"], month=r["month"])) for f in facts if (f["doc"], f["page"]) == (r["order"], r["page"]))
+    backend = None
+    if a.live:
+        from dihadi.live import connect
+
+        backend = connect()
+    rd, seen = Reader(a.recordings, backend), {}
+
+    def pictures(r):
+        k = r["order"], r["page"]
+        if k not in seen:
+            page = picture(*k, replay=not a.live)
+            im = cv2.imdecode(np.frombuffer(picture(*k), np.uint8), 1)
+            seen[k] = page, im, parse_tables(rd.ask(READ, picture(*k, replay=True), 6000)), ruled_tables(im)
+        page, im, tables, traced = seen[k]
+        s = strip(im, r["ref"], tables, traced)
+        return page, s and made(s, f"strip:{k[0]}:{k[1]}:{r['ref']['table']}:{r['ref']['row']}")
+
+    calls = {"Whole page": [], "Heading and row only": []}
+    for r in rows:
+        page, s = pictures(r)
+        q = ASK.format(v=r["ref"]["text"].strip()[:40])
+        calls["Whole page"].append((r, (q, page)))
+        if s:
+            calls["Heading and row only"].append((r, (q, s)))
+    print(f"{len(rows)} wages given in the blind tests, {sum(not r['right'] for r in rows)} of them wrong\n")
+    out = {}
+    for way, todo in calls.items():
+        try:
+            said = rd.ask_many([c for _, c in todo], 120, f"second look: {way}")
+        except NotRecorded as e:
+            print(f"{way}: not asked yet ({e})")
+            continue
+        n = Counter()
+        for (r, _), text in zip(todo, said):
+            who, _, rest = text.partition("|")
+            part = PART.search(rest.rpartition("|")[2])
+            named = category(who)
+            held = bool(named and named.split()[0] != r["category"].split()[0]) or bool(part)
+            n["right" if r["right"] else "wrong", "held back" if held else "no answer" if not named else "let through"] += 1
+            if a.show and (held == r["right"]):
+                a.show -= 1
+                print("   ", r["order"], r["page"], r["category"], r["ref"]["text"], "right" if r["right"] else "wrong", "|", text[:120])
+        out[way] = {f"{k[0]}, {k[1]}": v for k, v in n.items()}
+        for x in ("wrong", "right"):
+            print(f"{way:22} {x} wages {sum(v for k, v in n.items() if k[0] == x):4}   held back {n[x, 'held back']:4}   let through {n[x, 'let through']:4}   Patram named no class {n[x, 'no answer']:4}")
+    if out:
+        (ROOT / "results/second_look.json").write_text(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    main()

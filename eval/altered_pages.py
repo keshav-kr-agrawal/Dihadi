@@ -28,7 +28,7 @@ if "--first" in sys.argv:
 sys.path[:0] = [str(CODE), str(ROOT / "eval")]
 import dihadi  # noqa: E402, F401  (before the next line, so that the code chosen above is the code used)
 from orders import READ  # noqa: E402
-from rival import VERSION  # noqa: E402
+from rival import OTHERS, VERSION, Other  # noqa: E402
 
 from dihadi import checks  # noqa: E402
 from dihadi.pages import orders, picture  # noqa: E402
@@ -44,7 +44,7 @@ def main():
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--first", action="store_true", help="with the code of the first run, from the repository's history")
     ap.add_argument("--name", help="recording file, when it is not the published model at full precision")
-    ap.add_argument("--reader", choices=["patram", "docling"], default="patram")
+    ap.add_argument("--reader", choices=["patram", "docling", "qwen", "qwen25"], default="patram")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
     a = ap.parse_args()
     backend = None
@@ -53,7 +53,8 @@ def main():
 
         backend = connect()
     who = dict(model="docling", revision=VERSION) if a.reader == "docling" else dict(name=a.name)
-    rd, folder = Reader(a.recordings, backend, **who), ROOT / "data/altered"
+    rd = Other(a.recordings, backend, **OTHERS[a.reader]) if a.reader in OTHERS else Reader(a.recordings, backend, **who)
+    folder = ROOT / "data/altered"
     read = lambda image: (lambda t: read_rates(parse_tables(t), t))(rd.ask(READ, image, 6000, "altered"))  # noqa: E731
     made = sorted(json.loads((folder / "altered.json").read_text()), key=lambda m: (m["file"][-5], m["file"]))
     if a.live:  # several at once, where the server allows it
@@ -107,7 +108,7 @@ def main():
         if not r["caught"]:
             print("  got through:", r["file"], r["field"], r["printed"], "->", r["altered"], "read", r["got"])
     if n:
-        (ROOT / f"results/altered_pages{'_first' if a.first else ''}{'_docling' if a.reader == 'docling' else '_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(out, false_alarms=alarms, untouched_rows=checked, misread_rows=unread, misread_caught=noticed, rows=rows), indent=1))
+        (ROOT / f"results/altered_pages{'_first' if a.first else ''}{'_' + a.reader if a.reader != 'patram' else '_' + a.name if a.name else ''}.json").write_text(json.dumps(dict(out, false_alarms=alarms, untouched_rows=checked, misread_rows=unread, misread_caught=noticed, rows=rows), indent=1))
 
 
 if __name__ == "__main__":

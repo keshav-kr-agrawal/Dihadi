@@ -25,6 +25,18 @@ from dihadi.patram import Reader  # noqa: E402
 from dihadi.table import parse_tables  # noqa: E402
 
 VERSION = "2.159.2"
+# A general vision-language model of about Patram's size, for a third opinion. It was not trained on Patram's prompt, so it
+# is asked for the same thing in full.
+OTHERS = {"qwen": dict(model="Qwen/Qwen3-VL-8B-Instruct", revision="0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"),
+          "qwen25": dict(model="Qwen/Qwen2.5-VL-7B-Instruct", revision="cc594898137f460bfe9f0759e9844b3ce807cfb5")}
+IN_FULL = "Extract all text from this page. Write every table as an HTML table, with rowspan and colspan where cells are merged. Copy all figures exactly as printed."
+
+
+class Other(Reader):
+    """The same door, with the prompt written out in full."""
+
+    def ask_many(self, calls, max_new_tokens=2048, tag=""):
+        return super().ask_many([(IN_FULL if p == READ else p, im) for p, im in calls], max_new_tokens, tag)
 
 
 class Docling:

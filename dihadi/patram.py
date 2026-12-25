@@ -76,8 +76,8 @@ class Reader:
 class Vllm:
     """A server started the way the Patram model card describes."""
 
-    def __init__(self, url: str | None = None, model: str = "patram", batch: int = 8):
-        self.url, self.name, self.batch = (url or os.environ["DIHADI_VLLM_URL"]).rstrip("/"), model, batch
+    def __init__(self, url: str | None = None, model: str | None = None, batch: int = 8):
+        self.url, self.name, self.batch = (url or os.environ["DIHADI_VLLM_URL"]).rstrip("/"), model or os.environ.get("DIHADI_SERVED", "patram"), batch
         self.setup = os.environ.get("DIHADI_SETUP", "vllm")
 
     def _one(self, call, n):

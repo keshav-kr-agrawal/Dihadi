@@ -18,6 +18,7 @@ URL = "http://127.0.0.1:8000"
 EVERY = 120  # seconds between saves
 WAIT = 60  # minutes to wait for new jobs once the list is done
 lock, done = threading.Lock(), threading.Event()
+serving: dict = {}  # the server started here: its process and which model it holds
 
 
 def save(note: str) -> bool:
@@ -53,11 +54,28 @@ def healthy() -> bool:
         return False
 
 
-def start_server() -> bool:
+def stop_server():
+    """Only ever the server started here."""
+    p = serving.pop("process", None)
+    serving.clear()
+    if p and p.poll() is None:
+        os.killpg(p.pid, 15)
+        try:
+            p.wait(60)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, 9)
+            p.wait(60)
+    time.sleep(15)  # until the cards are empty
+
+
+def start_server(which: str = "patram") -> bool:
+    stop_server()
     log = REC / "log_server.txt"
     with open(log, "w") as f:
-        p = subprocess.Popen(["bash", str(ROOT / "kaggle/serve.sh")], stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
-    print("Starting the model server. This takes 5 to 15 minutes the first time.", flush=True)
+        p = subprocess.Popen(["bash", str(ROOT / "kaggle/serve.sh"), which], stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
+    serving.update(process=p, which=which)
+    os.environ["DIHADI_SERVED"] = which
+    print(f"Starting the model server for {which}. This takes 5 to 15 minutes the first time.", flush=True)
     for _ in range(180):  # half an hour
         if healthy():
             print("The server is up.", flush=True)
@@ -65,10 +83,7 @@ def start_server() -> bool:
         if p.poll() is not None:
             break
         time.sleep(10)
-    try:
-        os.killpg(p.pid, 9)
-    except ProcessLookupError:
-        pass
+    stop_server()
     print("The server did not start. Last lines of its log:\n" + "\n".join(log.read_text().splitlines()[-25:]), flush=True)
     return False
 
@@ -92,7 +107,7 @@ def server() -> bool:
 
 def run(job: str) -> int:
     print("\n==", job, flush=True)
-    args = job.removeprefix("fast ").split()
+    args = job.removeprefix("fast ").removeprefix("qwen25 ").removeprefix("qwen ").split()
     with open(REC / f"log_{pathlib.Path(args[0]).stem}.txt", "w") as log:
         p = subprocess.Popen([sys.executable, "-u", *args], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in p.stdout:
@@ -115,7 +130,7 @@ def main():
     finished, idle = set(), 0
     while idle < WAIT:
         refresh()
-        todo = [j for j in jobs() if j not in finished and (fast or not j.startswith("fast"))]
+        todo = [j for j in jobs() if j not in finished and (fast or not j.startswith(("fast", "qwen")))]
         if not todo:
             idle += 1
             time.sleep(60)
@@ -123,10 +138,14 @@ def main():
         if todo[0] == "stop":
             break
         idle = 0
-        if fast and not healthy():
-            fast = start_server()
-            if not fast:
-                sys.exit("The server stopped and would not start again.")
+        which = todo[0].split()[0] if todo[0].startswith("qwen") else "patram"
+        if fast and (not healthy() or serving.get("which") != which):
+            if not start_server(which):
+                if which == "patram":
+                    sys.exit("The server stopped and would not start again.")
+                finished.add(todo[0])  # the other reader is a comparison, not the work itself
+                save(f"{which} would not start: skipped {todo[0]}")
+                continue
         code = run(todo[0])
         finished.add(todo[0])
         note = f"{'finished' if not code else f'stopped with code {code}'}: {todo[0]}"

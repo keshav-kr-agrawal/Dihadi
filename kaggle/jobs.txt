@@ -1,20 +1,13 @@
 # One job per line, run from the top. The notebook reads this file again before each job, so a line added here
-# is picked up while it runs. Lines starting with "fast" are skipped when the fast server is not available.
-eval/orders.py --live --recordings recordings
-eval/altered_pages.py --live
-eval/unseen.py --live
-eval/direct.py --live
-eval/flat.py --live
+# is picked up while it runs. Lines starting with "fast" are skipped when the fast server is not available, and lines
+# starting with "qwen" run on a second model, which takes Patram's place on the cards.
+#
+# Patram's published readings came from these: eval/orders.py, altered_pages.py, unseen.py, direct.py, flat.py, all_pages.py,
+# ways.py, tablevqa.py --n 1500 --alone, tablevqa.py --n 100 and readers.py --n 300, each with --live. They are recorded,
+# so only new questions are asked below.
 eval/unseen.py --live --show 0
-eval/flat.py  --live
-eval/unseen.py  --live --show 0
-eval/direct.py  --live
-eval/tablevqa.py --n 100 --live
-eval/tablevqa.py  --n 100 --live
-eval/tablevqa.py  --n  100 --live
-eval/all_pages.py --live
-eval/ways.py --live
-eval/readers.py --n 100 --live
-fast eval/tablevqa.py --n 1500 --alone --live
-fast eval/readers.py --n 300 --live
+eval/second_look.py --live
 fast eval/readers.py --n 500 --live
+qwen eval/unseen.py --reader qwen --live --show 0
+qwen eval/ways.py --reader qwen --live
+qwen eval/altered_pages.py --reader qwen --live
