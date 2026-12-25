@@ -160,7 +160,7 @@ def main():
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--live", action="store_true")
-    ap.add_argument("--read-only", action="store_true", help="record the readings and direct answers, score nothing")
+    ap.add_argument("--alone", action="store_true", help="only the answers given straight from the picture")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
     ap.add_argument("--cache", default=str(ROOT / "data/benchmarks"))
     a = ap.parse_args()
@@ -171,14 +171,18 @@ def main():
         backend = connect()
         backend.batch = min(backend.batch, 4)  # the server stopped once on eight of these at a time
     xs = questions(pathlib.Path(a.cache))[a.start:a.start + a.n]
-    if a.read_only:
-        rd = Reader(a.recordings, backend)
-        for i in range(0, len(xs), 40):  # the short answers first, so that they are all there if the session ends early
-            rd.ask_many([(ask_text(x, "an image"), x["image"]) for x in xs[i:i + 40]], 128, "alone")
-            print(f"{min(i + 40, len(xs))} of {len(xs)} answered from the picture", flush=True)
+    if a.alone:
+        rd, m = Reader(a.recordings, backend), []
         for i in range(0, len(xs), 40):
-            rd.ask_many([(READ, x["image"]) for x in xs[i:i + 40]], 4096, "read")
-            print(f"{min(i + 40, len(xs))} of {len(xs)} tables read", flush=True)
+            part = xs[i:i + 40]
+            m += score(part, rd.ask_many([(ask_text(x, "an image"), x["image"]) for x in part], 128, "alone"))
+            if a.live:
+                print(f"{i + len(part)} of {len(xs)}", flush=True)
+        print(f"Patram alone on questions {a.start + 1} to {a.start + len(xs)} of 1,500: {100 * sum(m) / len(m):.1f}% right, official scorer")
+        for s in FILES:
+            b = [v for v, x in zip(m, xs) if x["set"] == s]
+            print(f"  {s:12}{100 * sum(b) / max(len(b), 1):6.1f}%  of {len(b)}")
+        (ROOT / f"results/tablevqa_alone_{a.start}_{len(xs)}.json").write_text(json.dumps(dict(n=len(xs), right=sum(m))))
         return
     preds, why, trace = answers(Reader(a.recordings, backend), xs)
     marks = {k: score(xs, v) for k, v in preds.items()}

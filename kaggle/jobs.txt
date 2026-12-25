@@ -14,4 +14,7 @@ eval/tablevqa.py  --n 100 --live
 eval/tablevqa.py  --n  100 --live
 eval/all_pages.py --live
 eval/ways.py --live
-fast eval/tablevqa.py --start 100 --n 1400 --live --read-only
+eval/readers.py --n 100 --live
+fast eval/tablevqa.py --n 1500 --alone --live
+fast eval/readers.py --n 300 --live
+fast eval/readers.py --n 500 --live

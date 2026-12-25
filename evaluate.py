@@ -31,6 +31,7 @@ def main():
         ("Ways of reading a page", ["eval/ways.py"]),
         ("Finding the right order", ["eval/search.py"]),
         ("TableVQA-Bench, a public benchmark", ["eval/tablevqa.py"]),
+        ("The same benchmark, answered from Patram's reading and from Docling's", ["eval/readers.py", "--n", "100"]),
         ("Should Patram write queries?", ["eval/deciding_test.py"]),
     ]
     failed = []
