@@ -19,6 +19,18 @@ const tests = {
   async 'a blocked microphone says what to do instead'(p) { await p.addInitScript(Mic, { error: 'not-allowed' }); await p.goto(U); await p.click('#mic'); await p.waitForTimeout(200); assert.match(await p.innerText('#michelp'), /नीचे चुनकर देखें/); },
   async 'no order, no rate'(p) { await p.goto(U); await p.selectOption('#state', 'Kerala'); await p.selectOption('#job', 'मज़दूर'); await p.fill('#paid', '600'); await p.click('.see'); const t = await p.innerText('#out'); assert.match(t, /केरल का आदेश दिहाड़ी के पास नहीं है/); assert(!t.includes('₹')); assert(!await p.isVisible('.send')); },
   async 'an English question is answered in English, and Hindi comes back'(p) { await p.goto(U + '#' + encodeURIComponent('I am a helper in Delhi, paid 600 a day')); assert.match(await p.innerText('#out'), /a day short/); await p.click('#name'); assert.match(await p.innerText('h1'), /मज़दूरी/); },
+  async 'pay by the week is asked about, and the form keeps the rest'(p) {
+    await p.goto(U + '#' + encodeURIComponent('नोएडा में हेल्पर हूँ, हफ़्ते के 2400 मिलते हैं')); const t = await p.innerText('#out'); assert(!/₹/.test(t), t); await p.click('#again');
+    assert.deepEqual([await p.inputValue('#state'), await p.inputValue('#paid')], ['Uttar Pradesh', '']); await p.fill('#paid', '400'); await p.click('.see'); assert.match(await p.innerText('#out'), /₹23.88[\s\S]*1 अक्टूबर 2025 का है/);
+  },
+  async 'two places: the one worked in is used, or asked for'(p) {
+    const at = async q => { await p.goto(U + '#' + encodeURIComponent(q)); await p.reload(); return p.innerText('#out'); };
+    assert.match(await at('main bihar se hu, delhi me helper hu, 600 roz'), /₹110/); await at('Bihar Delhi helper 600 roz'); assert.equal(await p.locator('.picks button').count(), 2); await p.click('.picks button >> nth=1'); assert.match(await p.innerText('#out'), /₹110/);
+  },
+  async 'when a kind of work has several rates, the lowest is named as such and the right one can be chosen'(p) {
+    await p.goto(U + '#' + encodeURIComponent('रांची में हेल्पर, 400 रोज़')); assert.match(await p.innerText('#out'), /₹34[\s\S]*₹434 से ₹502/); await p.click('#mine'); await p.click('.picks button >> nth=0');
+    assert.match(await p.innerText('#out'), /₹102[\s\S]*रांची, धनबाद/); await p.goto(U + '#' + encodeURIComponent('भोपाल में खेत में मज़दूर 300 रोज़')); await p.reload(); assert(!/₹/.test(await p.innerText('#out')));
+  },
   async 'every language: found by its own name, understood, answered, and read back the same way'(p) {
     await p.goto(U); const T = await p.evaluate(() => Object.fromEntries(Object.entries(TEXT).map(([l, t]) => [l, [t.own, t.short(t.day), t.loss(26, '₹2,860')]])));
     assert.equal(Object.keys(T).length, 6);
@@ -46,7 +58,7 @@ const tests = {
   },
   async 'everything to press is large enough, and nothing runs off a 320 px screen'(p) {
     await p.setViewportSize({ width: 320, height: 568 });
-    for (const lang of ['hi', 'en', 'bn', 'pa', 'or', 'as']) for (const q of ['', 'दिल्ली में मज़दूर हूँ, ₹600 रोज़ मिलते हैं', 'दिल्ली में ₹600 रोज़', 'दिल्ली में दसवीं पास, नवंबर 2024, महीने का वेतन', 'केंद्र सरकार में मज़दूर ₹400 रोज़', 'दादरा-नगर हवेली और दमन-दीव में हेल्पर हूँ, ₹400 रोज़ मिलते हैं']) {
+    for (const lang of ['hi', 'en', 'bn', 'pa', 'or', 'as']) for (const q of ['', 'दिल्ली में मज़दूर हूँ, ₹600 रोज़ मिलते हैं', 'दिल्ली में ₹600 रोज़', 'रांची में हेल्पर, 480 रोज़', 'रांची में हेल्पर, 400 रोज़', 'पटना में हेल्पर, हफ़्ते के 2400', 'दिल्ली में दसवीं पास, नवंबर 2024, महीने का वेतन', 'केंद्र सरकार में मज़दूर ₹400 रोज़', 'दादरा-नगर हवेली और दमन-दीव में हेल्पर हूँ, ₹400 रोज़ मिलते हैं']) {
       await p.goto(U); await p.evaluate(([l, h]) => { localStorage.lang = l; history.replaceState(null, '', h); }, [lang, q ? '#' + encodeURIComponent(q) : '#']); await p.reload();
       const bad = await p.evaluate(() => [document.documentElement.scrollWidth > innerWidth && 'page too wide', ...[...document.querySelectorAll('button,select,a.send,.lang,.name,fieldset label')].filter(e => e.getClientRects().length && e.getBoundingClientRect().height < 44).map(e => (e.id || e.className || e.tagName) + ' ' + Math.round(e.getBoundingClientRect().height)), ...[...document.querySelectorAll('main *,header *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.right > innerWidth + 1; }).map(e => 'off the edge: ' + e.outerHTML.slice(0, 60))].filter(Boolean));
       assert.deepEqual(bad, [], lang + ' ' + q);

@@ -21,7 +21,7 @@
     const [w, h] = D.orders[a.order].pages[a.row.p] || [], b = boxOf(a);
     if (!w || !b) return '';
     const x = b.map(p => p[0] * w), y = b.map(p => p[1] * h), l = Math.min(...x) - 12, t = Math.min(...y) - 12;
-    return `<svg class="lens" viewBox="${[l, t, Math.max(...x) + 12 - l, Math.max(...y) + 12 - t].map(Math.round).join(' ')}" aria-hidden="true"><image href="pages/${a.order}_p${a.row.p}.webp" width="${w}" height="${h}"/><polygon points="${ring(b, w, h)}"/></svg>`;
+    return `<svg class="lens" viewBox="${[l, t, Math.max(...x) + 12 - l, Math.min(Math.max(...y) + 12 - t, .6 * (Math.max(...x) + 12 - l))].map(Math.round).join(' ')}" aria-hidden="true"><image href="pages/${a.order}_p${a.row.p}.webp" width="${w}" height="${h}"/><polygon points="${ring(b, w, h)}"/></svg>`;
   }
 
   function page(a, whole, high) {
@@ -42,8 +42,10 @@
   // What the sentences are filled in with.
   const facts = a => ({ place: state(D.orders[a.order].state), work: job(a.row.c), due: rs(a.due), per: T[lang][a.kind], from: date(a.row.e), ...(a.status == 'below' && { paid: rs(a.q.paid), paidPer: T[lang][a.q.period], short: rs(a.short) }) });
 
-  function show(a) {
-    shown = a;
+  // A place or kind of work as the order names it, in Hindi where the page is not in English.
+  const named = (order, o) => ['zone', 'scope', 'label'].map(k => o[k]).filter(Boolean).map(x => lang != 'en' && D.orders[order].hi?.[x] || x);
+  function show(a, chosen = a.chosen) {
+    shown = a; a.chosen = chosen;
     const t = T[lang], u = t[a.q.period], out = $('out'), proof = $('proof');
     document.body.dataset.view = 'answer'; $('askedq').textContent = a.q.text;
     const head = ([big, words], line, extra = '', mid = '') => {
@@ -52,31 +54,37 @@
     };
     proof.innerHTML = '';
     if (a.status == 'nf') {
-      const [x, y] = a.why == 'state' ? [t.nfState(state(a.q.state)), t.nfList(Dihadi.states.map(state).join(', '))] : [t.nfDate, t.nfDateLine(state(a.q.state), date(a.q.on), job(a.q.category))]; head([x, 1], y, `<div class="acts"><button type="button" id="again">${t.other}</button></div>`);
+      const [x, y] = a.why == 'farm' ? [t.farm(state(a.q.state)), t.farmLine] : a.why == 'state' ? [t.nfState(state(a.q.state)), t.nfList(Dihadi.states.map(state).join(', '))] : [t.nfDate, t.nfDateLine(state(a.q.state), date(a.q.on), job(a.q.category))]; head([x, 1], y, `<div class="acts"><button type="button" id="again">${t.other}</button></div>`);
       return $('again').onclick = () => $('asked').click();
     }
     if (a.status == 'need') {
-      const k = a.need[0], list = k == 'state' ? Dihadi.states.map(s => [s == 'Central' ? t.central : state(s), s]) : GRADES.map(c => [cap(job(c)), c, jobsOf(c).slice(0, 3).join(', ')]);
+      const k = a.need[0];
+      if (k == 'pay') { head([t.need.pay, 1], t.payLine, `<div class="acts"><button type="button" id="again">${t.fix}</button></div>`); return $('again').onclick = () => { $('asked').click(); $('paid').focus(); }; }
+      const list = k == 'state' ? (a.q.among.length ? a.q.among : Dihadi.states).map(s => [s == 'Central' ? t.central : state(s), s]) : GRADES.map(c => [cap(job(c)), c, jobsOf(c).slice(0, 3).join(', ')]);
       head([t.need[k], 1], '', `<div class="picks">${list.map(([n, v, eg]) => `<button type="button" data-v="${esc(v)}"><span>${esc(n)}${eg ? `<small>${esc(eg)}</small>` : ''}</span></button>`).join('')}</div>`);
       // The choice is added to the question, so the link, the Back button and the answer all agree.
       for (const b of out.querySelectorAll('.picks button')) b.onclick = () => ask(a.q.text + ', ' + (k == 'state' ? state(b.dataset.v) : job(b.dataset.v)));
     } else if (a.status == 'choose') {
-      head([t.choose, 1], t.chooseLine, `<div class="picks">${a.options.map((o, i) => `<button type="button" data-o="${i}"><span>${esc(['zone', 'scope', 'label'].map(k => o[k]).filter(Boolean).join(', '))}</span><b>${rs(o.rate)}</b></button>`).join('')}</div>`);
-      for (const b of out.querySelectorAll('.picks button')) b.onclick = () => { show(Dihadi.answer({ ...a.q, ...a.options[b.dataset.o], rate: undefined }, today)); settle(); };
+      head([t.choose, 1], t.chooseLine, `<div class="picks">${a.options.map((o, i) => `<button type="button" data-o="${i}"><span>${named(a.order, o).map((x, i) => i ? `<small>${esc(x)}</small>` : esc(x)).join('')}</span><b>${rs(o.rate)}</b></button>`).join('')}</div>`);
+      for (const b of out.querySelectorAll('.picks button')) b.onclick = () => { show(Dihadi.answer({ ...a.q, ...a.options[b.dataset.o], rate: undefined }, today), named(a.order, a.options[b.dataset.o]).join('. ')); settle(); };
     } else {
       const o = D.orders[a.order], sums = a.row.k.map(c => {
         if (c.gap) return `<li class="no">${CROSS}<span><small>${t.gap}</small></span></li>`;
         if (c.eq) return `<li class="${c.ok ? '' : 'no'}">${c.ok ? TICK : CROSS}<span>${c.eq}${c.printed ? `<small>${t.prints(c.printed)}</small>` : ''}</span></li>`;
         return `<li class="${c.ok ? '' : 'no'}">${c.ok ? TICK : CROSS}<span><small>${t[(c.ok ? '' : 'no') + (c.link == 'before' ? (c.ok ? 'before' : 'Before') : c.ok ? 'after' : 'After')](c.rate)}</small></span></li>`;
       });
-      const notes = [a.converted != null && t.conv(a.row.n, rs(a.converted)), a.cannotCompare && t.cannot, a.q.maybeCentral && t.maybe, a.q.on == today && (new Date(today) - new Date(a.row.e)) / 864e5 > 200 && t.old, o.pages[a.row.p] && !a.row.b?.[a.kind] && t.unmarked].filter(Boolean);
+      const notes = [a.converted != null && t.conv(a.row.n, rs(a.converted)), a.cannotCompare && t.cannot, a.q.maybeCentral && t.maybe, o.pages[a.row.p] && !a.row.b?.[a.kind] && t.unmarked].filter(Boolean);
+      const aged = a.q.on == today && (new Date(today) - new Date(a.row.e)) / 864e5 > 200, rates = a.options && a.options.map(x => x.rate);
+      const heed = [a.chosen && `<p class="for">${esc(a.chosen)}</p>`, (rates || aged && a.status != 'doubtful') && `<div class="heed">${aged && a.status != 'doubtful' ? `<p>${t.aged(date(a.row.e))}</p>` : ''}${rates ? `<p>${t.several(rs(rates.at(-1)), rs(rates[0]))}</p><button type="button" id="mine">${t.mine}</button>` : ''}</div>`].filter(Boolean).join('');
       const due = a.converted ?? a.due, days = a.row.n || 26, compared = a.status == 'below' || a.status == 'meets';
       const loss = a.status == 'below' && a.q.period == 'day' ? t.loss(days, rs(a.short * days)) : '';
       const bar = compared ? `<div class="bar" aria-hidden="true"${a.short > 0 ? ` style="--short:${(100 * a.short / due).toFixed(1)}%"><i></i>` : '>'}</div><p class="ends"><span>${t.get} <b>${rs(a.q.paid)}</b></span><span>${t.set} <b>${rs(due)}</b></span></p>` : '';
       const link = location.origin + location.pathname + '#' + encodeURIComponent(a.q.text), talks = canSpeak();
       const big = { below: () => [rs(a.short) + `<small>${t.short(u)}</small>`], meets: () => [t.meets, 1], rate: () => [rs(a.due) + `<small>${u}</small>`], doubtful: () => [a.two ? t.two : t.odd, 1] }[a.status]();
-      head(big, a.status != 'doubtful' ? t.line(facts(a)) : !a.two && a.row.right != null ? t.doubt(rs(printed(a)), rs(a.row.right)) : t.unsure, `${a.q.job ? `<p class="took">${t.jobNote(esc(a.q.job), job(a.q.category))} <button type="button" id="grade">${t.regrade}</button></p>` : ''}<div class="acts">${talks ? `<button type="button" id="speak">${MARKS.speak}${t.speak}</button>` : ''}${a.status == 'doubtful' ? '' : `<a class="send" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t.share(facts(a)) + ' ' + link)}">${MARKS.send}${t.send}</a>`}</div>`, bar + (loss && `<p class="loss">${loss}</p>`));
+      head(big, a.status != 'doubtful' ? t.line(facts(a)) : !a.two && a.row.right != null ? t.doubt(rs(printed(a)), rs(a.row.right)) : t.unsure, `${heed}${a.q.job ? `<p class="took">${t.jobNote(esc(a.q.job), job(a.q.category))} <button type="button" id="grade">${t.regrade}</button></p>` : ''}<div class="acts">${talks ? `<button type="button" id="speak">${MARKS.speak}${t.speak}</button>` : ''}${a.status == 'doubtful' ? '' : `<a class="send" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t.share(facts(a)) + ' ' + link)}">${MARKS.send}${t.send}</a>`}</div>`, bar + (loss && `<p class="loss">${loss}</p>`));
       if (loss) spoken += ' ' + loss;
+      if (aged && a.status != 'doubtful') spoken += ' ' + t.aged(date(a.row.e));
+      if ($('mine')) $('mine').onclick = () => { show({ status: 'choose', options: a.options, order: a.order, q: a.q }); settle(); };
       const known = a.row.k.every(c => c.ok);
       proof.innerHTML = `<h2>${t.proof}</h2><button type="button" class="scan" id="scan">${lens(a)}${page(a)}<span>${t.whole}</span></button><div class="why">${sums.length ? `<h2>${known ? t.sum : t.sumNo}</h2><ul class="sum">${sums.join('')}</ul>` : `<p class="note">${t.none}</p>`}${notes.length ? `<p class="note">${notes.join(' ')}</p>` : ''}<p class="src">${t.order} ${esc(o.title)}, ${date(o.signed)}. <a href="${esc(o.url)}" target="_blank" rel="noopener">${t.link}</a>. ${t.legal}</p></div>`;
       $('scan').onclick = () => { $('full').querySelector('div').innerHTML = page(a, true); $('full').showModal(); const p = $('full').querySelector('polygon'); if (p) p.scrollIntoView({ block: 'center', inline: 'center' }); };

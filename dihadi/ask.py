@@ -107,7 +107,7 @@ _DAILY = r"day|daily|roj|दिन|रोज|रोज़|दिहाड़ी|
 _MONEY = r"rs\b|rupa?y?e+s?|रु|रुप"
 # Pay counted in any other way cannot be set beside an order, which prints a day or a month. So it is asked about, never converted.
 OTHER = (r"(?:per|an|each|every|/) ?(?:hours?|hrs?)\b|\bhourly|\bghant[aeo]\w*|घंट|घण्ट|ঘণ্ট|ঘন্ট|ਘੰਟ|ଘଣ୍ଟା|\bweek(?:s|ly)?\b|\bhaft\w*|हफ्त|हफ़्त|सप्ताह|সপ্তাহ|হপ্তা|ਹਫ਼ਤ|ਹਫਤ|ସପ୍ତାହ|"
-         r"\bfortnight\w*|पखवाड़|(?:per|a|each|every) (?:year|annum|shift|night|trip|piece|bag|brick|thousand)\b|\byearly|\bannual\w*|\blpa\b|सालाना|(?:प्रति|हर|एक) (?:साल|शिफ्ट|फेरा|नग|पीस|बोरी|ईंट|हज़ार|हजार)|\bpiece ?rate|\btheke\b|ठेके (?:पर|का|के|में)|फुट के|per sq\w*|(?:हज़ार|हजार|सौ|ha[zj]a+r|sau|thousand|hundred|\d+) ?(?:ईंट|ईट|eent|bricks?|पीस|pieces?|नग|बोरी|bags?)\b")
+         r"\bfortnight\w*|पखवाड़|(?:per|a|each|every) (?:year|annum|shift|night|trip|piece|bag|brick|thousand)\b|\byearly|\bannual\w*|\blpa\b|सालाना|(?:प्रति|हर|एक) (?:साल|शिफ्ट|फेरा|नग|पीस|बोरी|ईंट|हज़ार|हजार)|\bpiece ?rate|\btheke\b|ठेके (?:पर|का|के|में)|फुट के|per sq\w*|(?:हज़ार|हजार|सौ|ha[zj]a+r|sau|thousand|hundred|\d+) ?(?:ईंट|ईट|पीस|नग|बोरी|(?:eent|bricks?|pieces?|bags?)\b)")
 _WEAK = r"salary|pagar|tankh|सैलरी|तनख|वेतन|पगार|বেতন|মাইনে|মাহিনা|ਤਨਖ|ଦରମା|ବେତନ|দৰমহা|दिहाड़ी|दिहाडी|dihadi|ਦਿਹਾੜੀ|হাজিরা|হাজিৰা"  # just "wages", when the sentence also says how they are counted
 _N_DAYS = r"(?<![\d.,])(\d{1,2})[ -]*(?:days?|din|dino|दिनों|दिन|দিন|ਦਿਨਾਂ|ਦਿਨ|ଦିନ)"
 _N_HOURS = r"(?<![\d.,])(\d{1,2})[ -]*(?:hours?|hrs?|ghant\w*|घंट\w*|घण्ट\w*|ঘণ্টা|ঘন্টা|ਘੰਟੇ?|ଘଣ୍ଟା)"
