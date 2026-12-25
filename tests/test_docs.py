@@ -24,28 +24,38 @@ def claims():
     both = lambda s: (s, "both")  # noqa: E731
     yield f"| {pct(p['on_page'], p['figures'])} | {pct(d['on_page'], d['figures'])} | {pct(q['on_page'], q['figures'])} |", "readme"
     yield f"| {pct(p['in_its_row'], p['figures'])} | {pct(d['in_its_row'], d['figures'])} | {pct(q['in_its_row'], q['figures'])} |", "readme"
-    yield f"| {p['wrong_wage']} of {p['rows']} | {d['wrong_wage']} of {d['rows']} | {q['wrong_wage']} of {q['rows']} |", "readme"
+    yield "| " + " | ".join(f"{r['wrong_wage']} of {r['rows']} ({pct(r['wrong_wage'], r['rows'])})" for r in (p, d, q)) + " |", "readme"
     for r in (p, d):
         yield f"{r['wrong_wage']} of {r['rows']}", "writeup"
         yield pct(r["in_its_row"], r["figures"]), "writeup"
     yield both(f"{q['wrong_wage']} of {q['rows']}")
 
     look = res("second_look")
-    for way in ("Whole page", "Whole page, Marathi left out"):
-        s = look[way]
+    tail = ", Marathi left out"
+    left = {}
+    for t in ("", tail):
+        s = look["Whole page" + t]
         wrong, right = (sum(v for k, v in s.items() if k.startswith(w)) for w in ("wrong", "right"))
         held, lost = s["wrong, held back"], s["right, held back"]
-        left, passed = wrong + right - held - lost, wrong - held
-        yield f"{pct(wrong, wrong + right)}, then {pct(passed, left)}", "readme"
-        yield both(pct(passed, left))
-        if way == "Whole page":
-            yield both(f"({pct(wrong, wrong + right)})")
-            yield f"Held back {held} of {wrong} wrong wages, and also {lost} of {right} right ones. Of the {left} left, {passed} are wrong", "readme"
+        given, passed = wrong + right - held - lost, wrong - held
+        d = look["Docling reads the same wage for the same class" + t]
+        kept = d["right"] - d["right ones held back"]
+        left[t] = pct(wrong, wrong + right), pct(passed, given), pct(d["wrong"], d["given"])
+        if not t:
+            yield both(f"one wage in four was wrong ({left[t][0]})")
+            yield both(f"down to {left[t][2]}")
+            yield both(f"kept {kept} of the {right} right ones")
+            yield f"| {given} | {passed} ({left[t][1]}) | {right - lost} of {right} |", "readme"
+            yield f"| {d['given']} | **{d['wrong']} ({left[t][2]})** | {kept} of {right} |", "readme"
+            yield f"left {left[t][1]} wrong and kept {right - lost}", "writeup"
+            yield f"Patram let {passed} wrong wages through, Docling {d['wrong']}", "writeup"
+            yield f"Held back {held} of {wrong} wrong wages, and also {lost} of {right} right ones. Of the {given} left, {passed} are wrong", "readme"
+            yield f"{d['given']} given, {d['wrong']} wrong, {kept} of {right} right ones kept", "readme"
         else:
-            yield both(f"from {pct(wrong, wrong + right)} to {pct(passed, left)}")
-            yield both(f"held back {100 * lost / right:.0f}% of the right ones")
-            yield f"{held} of {wrong} and {lost} of {right} held back, {passed} of {left} left are wrong", "readme"
-            yield f"held back {held} of {wrong} wrong wages and {lost} of {right} right ones; of the {left} left, {passed} were wrong", "writeup"
+            yield f"{held} of {wrong} and {lost} of {right} held back, {passed} of {given} left are wrong", "readme"
+            yield f"Without Marathi {d['given']}, {d['wrong']} and {kept} of {right}", "readme"
+            yield f"shares are {left[t][0]}, {left[t][1]} and {left[t][2]}", "readme"
+            yield f"{left[t][0]} were wrong, then {left[t][1]} and {left[t][2]}", "writeup"
 
     t = res("text_layer")["The five blind tests"]["both kinds of scan, no Marathi"]
     yield both(f"{t['figures']:,} figures")
@@ -98,7 +108,7 @@ def claims():
     yield f"misread {k['misread']} of the 44 figures and {k['row not read']} more could not be placed", "readme"
     m = res("marks")
     yield f"{m['marked']} marked", "readme"
-    yield f"all {m['marked']} hold the figure given, {m['by_ocr']} by that program and {m['by_eye']} by eye", "writeup"
+    yield f"all {m['marked']} hold the figure given, {m['by_ocr']} by a second program and {m['by_eye']} by eye", "writeup"
 
 
 @pytest.mark.parametrize("text,where", list(claims()))

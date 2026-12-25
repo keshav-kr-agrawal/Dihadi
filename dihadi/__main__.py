@@ -18,7 +18,8 @@ import cv2
 import numpy as np
 
 from . import locate
-from .answer import Book, Order
+from .agree import agrees, script_of, second_reader
+from .answer import HI_STATE, Book, Order
 from .ask import STATES, understand
 from .hindi import is_marathi
 from .second import ASK as LIST, DOUBT, disagrees, look
@@ -45,14 +46,25 @@ def pictures(file: pathlib.Path) -> list[bytes]:
     return [cv2.imencode(".jpg", cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 92])[1].tobytes()]
 
 
+IN_ITS_SCRIPT = {"Delhi": r"N\.?C\.?T\.? of Delhi", "Andaman and Nicobar Islands": r"Andaman (?:and|&) Nicobar", "Dadra and Nagar Haveli and Daman and Diu": r"Dadra (?:and|&) Nagar Haveli", "Uttarakhand": "उत्तराखण्ड",
+                 "Jharkhand": "झारखण्ड", "Chandigarh": "चण्डीगढ़", "Odisha": "Orissa|ଓଡ଼ିଶା", "Gujarat": "ગુજરાત", "Karnataka": "ಕರ್ನಾಟಕ", "Punjab": "ਪੰਜਾਬ", "West Bengal": "পশ্চিমবঙ্গ", "Assam": "অসম", "Tamil Nadu": "Tamilnadu|தமிழ்நாடு",
+                 "Kerala": "കേരള", "Telangana": "తెలంగాణ", "Andhra Pradesh": "ఆంధ్రప్రదేశ్|ఆంధ్ర ప్రదేశ్", "Jammu and Kashmir": "J&K", "Chhattisgarh": "छ्त्तीसगढ़|छत्तीसगढ"}
+
+
 def state_named(texts: list[str]) -> str | None:
-    """The state an order names most often. Orders by the central government are told by their own words."""
-    t = " ".join(texts)
-    if re.search(r"Government of India|Ministry of Labour|Chief Labour Commissioner", t, re.I):
+    """The state whose own government is named in an order, or else the state it names most often. A state's order often
+    names the Government of India as well, for the price index, so that counts only when no state is named."""
+    t = re.sub(r"<[^>]+>|\s+", " ", " ".join(texts)).strip()
+    names = {s: "|".join([re.escape(s).replace("and", "(?:and|&)"), re.escape(HI_STATE.get(s, s)), *([IN_ITS_SCRIPT[s]] if s in IN_ITS_SCRIPT else [])]) for s in STATES}
+    own = lambda w: len(re.findall(rf"(?:government|govt\.?|administration|secretariat) of (?:the )?(?:state of )?(?:{w})|(?:{w})\W{{0,3}}(?:government|govt|administration|शासन|सरकार)", t, re.I))  # noqa: E731
+    said = lambda w: len(re.findall(rf"(?<![\w\u0900-\u097f])(?:{w})", t, re.I))  # noqa: E731
+    if re.search(r"Chief Labour Commissioner|मुख्य श्रमायुक्त|^.{0,200}Government of India", t, re.I) and not any(map(own, names.values())):
         return "Central"
-    n = {s: len(re.findall(r"\b(?:" + w.split("|")[0] + r")\b", t, re.I)) for s, w in STATES.items()}
-    best = max(n, key=n.get)
-    return best if n[best] else None
+    for count in (own, said):
+        n = {s: count(w) for s, w in names.items()}
+        if n[best := max(n, key=n.get)]:
+            return best
+    return "Maharashtra" if is_marathi(t) else "Central" if re.search(r"Government of India|Ministry of Labour|भारत सरकार", t, re.I) else None
 
 
 def corners(image: np.ndarray, page: Page, ref: dict, traced=None) -> list | None:
@@ -128,6 +140,14 @@ def main():
     if a.file and x.rate and is_marathi(" ".join(pg.text for pg in whole.values())):  # the second look let 33 wrong wages through on Marathi pages
         x = dataclasses.replace(x, status="doubtful", short_by=None, say="यह आदेश मराठी में है। पत्रम मराठी के छोटे अंक अक्सर ग़लत पढ़ता है, इसलिए दिहाड़ी यह दर पक्की नहीं बता सकती। निशान वाला खाना खुद देखें।",
                                 say_en="This order is in Marathi, whose small digits Patram often misreads, so Dihadi will not vouch for the rate. Please look at the marked cell yourself.")
+    elif a.file and x.rate and (other := second_reader()):
+        ps = sorted(whole)
+        theirs = dict(zip(ps, other([images[p - 1] for p in ps], script_of(" ".join(whole[p].text for p in ps)))))
+        if agrees(x.rate, read_order(ps, theirs.get)[x.page].rates):
+            x.notes.append("A second program, Docling, read the same wage for the same class of worker on this page.")
+        else:
+            x = dataclasses.replace(x, status="doubtful", short_by=None, say="दूसरे प्रोग्राम ने यह पन्ना पढ़ा, तो यही मज़दूरी नहीं मिली। इसलिए दिहाड़ी यह दर पक्की नहीं बता सकती। निशान वाला खाना खुद देखें।",
+                                    say_en="A second program, Docling, did not find this wage for this class of worker on the page, so Dihadi will not vouch for the rate. Please look at the marked cell yourself.")
     elif a.file and x.rate and disagrees(rd.ask(look(x.rate["refs"][x.kind]["text"]), images[x.page - 1], 120, "second look"), x.rate["category"])[0]:
         x = dataclasses.replace(x, status="doubtful", short_by=None, say="पत्रम ने यह अंक दोबारा देखा, तो जवाब अलग आया। इसलिए दिहाड़ी यह दर पक्की नहीं बता सकती। निशान वाला खाना खुद देखें।",
                                 say_en="Patram looked at this figure a second time and gave another answer, so Dihadi will not vouch for the rate. Please look at the marked cell yourself.")

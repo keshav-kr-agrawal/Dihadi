@@ -22,5 +22,33 @@
   "right, no answer": 9,
   "wrong, let through": 4,
   "wrong, no answer": 5
+ },
+ "Docling reads the same wage for the same class": {
+  "given": 290,
+  "wrong": 12,
+  "all wrong": 162,
+  "right ones held back": 167,
+  "right": 445
+ },
+ "Docling reads the same wage for the same class, Marathi left out": {
+  "given": 287,
+  "wrong": 10,
+  "all wrong": 78,
+  "right ones held back": 145,
+  "right": 422
+ },
+ "the row's own sums hold": {
+  "given": 361,
+  "wrong": 38,
+  "all wrong": 162,
+  "right ones held back": 122,
+  "right": 445
+ },
+ "the row's own sums hold, Marathi left out": {
+  "given": 361,
+  "wrong": 38,
+  "all wrong": 78,
+  "right ones held back": 99,
+  "right": 422
  }
 }

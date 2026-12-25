@@ -263,17 +263,25 @@ COUNT_WORDS = _nfc(f"{_B}({'|'.join(sorted(NUMBERS, key=len, reverse=True))})(?=
 
 # When several amounts are named, the words around one often say that it is not the pay asked about.
 _A, _RS, _GAP = r"(?<![\d,.])(\d[\d,]*(?:\.\d+)?)", r"(?:\s*(?:rs\.?|rupa?y?e?\w*|₹|/-|रुपये|रुपए|रुपया|रु\.?|टका))?", r"[^\d,;।.?]"
+_PAID = r"pagar|salary|tankh\w*|wages?|pay|dihadi|dihari|ma[jz]duri|पगार|वेतन|सैलरी|तनख[\u0900-\u0963]*|दिहाड़ी|मज़?दूरी"
+_ME = (f"mujhe|muj?hko|mujhey|mereko|mere ko|hume|humko|hamko|hame|hamein|मुझे|मुझको|मेरेको|मेरे को|हमें|हमको|(?:mer[ai]|meri|hamari|मेरी|मेरा|हमारी|my|our)(?:\\s+(?:{_PAID}))?"
+       r"|\bi(?:'m| am)?\s+(?:(?:only|just|actually|am|still|now)\s+)*(?:get|gets|earn|make|receive|paid|getting|given|take home)|(?:gives?|pays?|paying|giving) (?:me|us)|हाथ में|ha+th (?:me|mein|main|mai)|in ?hand|আমি|আমাকে|মোক|ਮੈਨੂੰ|ମୋତେ|ମତେ")
+MINE = [_nfc(f"{_B}(?:{_ME})(?:[^\\d;।?]){{0,22}}$"),  # what stands before the asker's own amount, and what stands after it
+        _nfc(f"^[\\d,.]*{_RS}(?:\\s+[^\\s\\d,;।]+){{0,2}}?\\s*(?:ha+th (?:me|mein|main|mai)|in ?hand|हाथ में|हाथ मे|mujhe|मुझे){_E}(?![^\\d;।?]{{0,22}}\\d)")]
+_OTHERS = r"dost|friends?|others?|other (?:people|workers?)|do+sr\w*|dusr\w*|ba+ki|saathi|sathi|co-?workers?|colleagues?|neighbou?r|padosi|दोस्त|दूसर[\u0900-\u0963]*|बाकी|बाक़ी|साथी|पड़ोसी"
+_OFFICIAL = r"minimum|sarkari|government|govt|official|legal|kanooni|न्यूनतम|सरकारी|क़ानूनी|कानूनी"
 KEEP = [_nfc(x) for x in (  # this one is the pay: the whole wage before anything is cut
     f"{_A}{_RS}\\s*(?:में से|me se|mein se|mai se)(?=.*(?:{_CUT}|{_CUT_EN}|\\bpf\\b|पीएफ))",
     f"\\bgross{_GAP}{{0,14}}{_A}", f"{_A}{_RS}\\s*(?:gross|before (?:pf|esi|tax|deduct\\w*|cut\\w*))",
-    f"(?:pagar|salary|tankh\\w*|पगार|वेतन|सैलरी|तनख[\u0900-\u0963]*)\\s*(?:is|hai|है|:)?\\s*(?:rs\\.?|₹)?\\s*{_A}(?!.*(?:{_NOW}))")]
+    f"^(?!.*(?:{_OTHERS}|{_OFFICIAL}))(?:.*?)(?:pagar|salary|tankh\\w*|पगार|वेतन|सैलरी|तनख[\u0900-\u0963]*)\\s*(?:is|hai|है|:)?\\s*(?:rs\\.?|₹)?\\s*{_A}(?!.*(?:{_NOW}))")]
 DROP = [_nfc(x) for x in (  # this one is not, if another is named: an old wage, one taken back, one that is only written down
     f"{_A}{_GAP}{{0,28}}?{_B}(?:tha|thi|was|were|था|थी|थे|थीं|ਸੀ|ਸਨ|ছিল|আছিল|ଥିଲା){_E}",
     f"{_B}(?:pehle|pahle|phle|earlier|previously|was|used to (?:get|pay|be|earn)|पहले|আগে|ਪਹਿਲਾਂ|ଆଗରୁ){_E}(?:(?!{_NOW}){_GAP}){{0,20}}{_A}",
     f"{_A}{_RS}\\s*(?:se|से)\\s*(?:ba[dr]h?|बढ़)", f"\\bfrom\\s*(?:rs\\.?|₹)?\\s*{_A}\\s*to\\s*(?:rs\\.?|₹)?\\s*\\d",
     f"{_A}{_RS}\\s*(?:{_NOT}){_E}(?=\\s*(?:[,;।]|\\S*\\s*\\d|balki|बल्कि))", f"\\bnot\\s*(?:rs\\.?|₹)?\\s*{_A}",
     f"{_A}{_GAP}{{0,14}}(?:by mistake|mistakenly|wrong|galti|galat|गलती|ग़लती|गलत|ग़लत)", f"(?:by mistake|mistakenly|galti se|गलती से|ग़लती से){_GAP}{{0,14}}{_A}",
-    f"{_A}{_GAP}{{0,14}}(?:likh|लिख|on paper|in (?:the )?register|on (?:the )?slip)", f"(?:register|रजिस्टर|on paper|paper p[ae]r?|kaga[zj]|कागज|काग़ज़|slip){_GAP}{{0,22}}{_A}")]
+    f"{_A}{_GAP}{{0,14}}(?:likh|लिख|on paper|in (?:the )?register|on (?:the )?slip)", f"(?:register|रजिस्टर|on paper|paper p[ae]r?|kaga[zj]|कागज|काग़ज़|slip){_GAP}{{0,22}}{_A}",
+    f"{_A}{_GAP}{{0,14}}(?:sign|dastkhat|angutha|साइन|दस्तख़?त|अंगूठ)", f"{_B}(?:{_OTHERS}){_E}{_GAP}{{0,24}}{_A}", f"{_B}(?:{_OFFICIAL}){_E}{_GAP}{{0,24}}{_A}", f"{_A}{_RS}\\s*(?:is|hai|है)\\s*(?:the\\s+)?(?:{_OFFICIAL}){_E}")]
 _TIME = r"din|roz|roj|day|mah|month|दिन|रोज|मह|माह|दिहाड़ी|dihadi|ha[zj]ri|हाजिरी|हाज़िरी|aadmi|admi|band|ma[jz]d|labou?r|helper|person|आदमी|बंद|मज|लेबर|हेल्पर|जन"
 UNSURE = [_nfc(x) for x in (  # an amount that changes from day to day, or is paid for a piece of work
     r"(?:kabhi|कभी|sometimes|some days|kisi din|किसी दिन)[^\d;।?]{0,16}\d{2,}[^\d;।?]{0,16}(?:kabhi|कभी|sometimes|some days|other days|kisi din|किसी दिन)[^\d;।?]{0,16}\d{2,}",
@@ -469,8 +477,12 @@ def _pay(t: str) -> tuple[float | None, str, bool]:
     if pick and short:  # the printed rate is for a full day
         return None, usual, True
     if not pick:  # an amount in words that were not understood is asked for again
-        return None, usual, bool(re.search(f"{_B}(?:{_HUNDRED}|{_THOUSAND}|lakh|लाख){_E}", s, re.I)) or bool(nums) and "other" in kinds
+        return None, usual, bool(re.search(f"{_B}(?:{_HUNDRED}|{_THOUSAND}|lakh|लाख){_E}", s, re.I)) or "other" in kinds and bool(nums or _find(_MONEY, s))
     now = re.search(_NOW, s, re.I) if len(pick) > 1 else None
+    if len(pick) > 1 and not (now and now.start() < pick[-1][0]):
+        pick = [n for n in pick if re.search(MINE[0], s[:n[0]], re.I) or re.search(MINE[1], s[n[0]:], re.I)][-1:] or pick
+        if any(n[2] != pick[0][2] and .4 < n[2] / pick[0][2] < 2.5 for n in pick):
+            return None, usual, True  # two amounts that could both be the pay: the asker says which
     p, q, v = next((n for n in pick if now and n[0] > now.start()), pick[0])
     away = lambda u: u[0] - q if u[0] >= q else p - u[1]  # noqa: E731
     near = min(units, key=away, default=None)

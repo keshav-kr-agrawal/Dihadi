@@ -60,8 +60,13 @@ const Dihadi = (D => {
     const kept = first ? nums : nums.filter(([p]) => !new RegExp(C.cut[0], 'i').test(s.slice(p)) && !new RegExp(C.cut[1], 'i').test(s.slice(0, p))); let pick = wage(nums);
     if (kept.length < nums.length && (wage(kept).length || new RegExp(C.cut[2], 'i').test(s)) && !(pick = wage(kept)).length) return [null, usual, true];
     if (pick.length && short) return [null, usual, true];
-    if (!pick.length) return [null, usual, !!find(C.hundred + '|' + C.thousand + '|lakh|लाख', s) || nums.length > 0 && units.some(u => u[2] == 'other')];
+    if (!pick.length) return [null, usual, !!find(C.hundred + '|' + C.thousand + '|lakh|लाख', s) || units.some(u => u[2] == 'other') && (nums.length > 0 || !!find(D.pay[2], s))];
     const now = pick.length > 1 ? s.search(new RegExp(C.now, 'i')) : -1;
+    if (pick.length > 1 && !(now >= 0 && now < pick[pick.length - 1][0])) {
+      const mine = pick.filter(n => new RegExp(C.mine[0], 'i').test(s.slice(0, n[0])) || new RegExp(C.mine[1], 'i').test(s.slice(n[0])));
+      if (mine.length) pick = mine.slice(-1);
+      if (pick.some(n => n[2] != pick[0][2] && n[2] / pick[0][2] > .4 && n[2] / pick[0][2] < 2.5)) return [null, usual, true];
+    }
     const [p, q, v] = now >= 0 && pick.find(x => x[0] > now) || pick[0], away = u => u[0] >= q ? u[0] - q : p - u[1], near = units.reduce((m, u) => !m || away(u) < away(m) ? u : m, null);
     if (part || near && near[2] == 'other') return [null, usual, true];
     let kind = near ? near[2] : weak.length ? usual : v >= 4000 ? 'month' : 'day';

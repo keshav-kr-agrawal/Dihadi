@@ -37,6 +37,13 @@ for (const l of dates) {
   if (got.join() != want.join()) { bad++; console.log(q, '| expected', want.join(' '), '| got', got.join(' ')); }
 }
 console.log(`${dates.length - bad + before} of ${dates.length} questions that name a date or deny a job understood`);
+// A friend's wage, the official rate, what is signed for: the same questions as in tests/test_questions.py.
+const amounts = fs.readFileSync(path.join(__dirname, '../data/questions/amounts.tsv'), 'utf8').split('\n').filter(Boolean), sofar = bad;
+for (const l of amounts) {
+  const [q, ...want] = l.split('\t'), a = D.understand(q, '2026-12-25'), got = [a.state || '-', a.category || '-', a.unclear ? 'ask' : String(a.paid || '-'), a.period];
+  if (got.join() != want.join()) { bad++; console.log(q, '| expected', want.join(' '), '| got', got.join(' ')); }
+}
+console.log(`${amounts.length - bad + sofar} of ${amounts.length} questions with more than one amount understood`);
 // Questions by outsiders in Hindi, Hinglish and English: eval/asked.py scores them, and here the browser must not misread any.
 const asked = ['asked.tsv', 'asked_2.tsv', 'asked_3.tsv'].map(f => path.join(__dirname, '../data/questions', f)).filter(fs.existsSync).flatMap(f => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean)); let same = 0;
 for (const l of asked) {

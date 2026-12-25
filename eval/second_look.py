@@ -13,6 +13,7 @@ import argparse
 import inspect
 import json
 import pathlib
+import random
 import subprocess
 import sys
 import tempfile
@@ -26,25 +27,32 @@ from unseen import BLIND, READ, same  # noqa: E402
 MARATHI = "maharashtra_2023-07", "maharashtra_2026-07"  # Patram cannot read their digits. Split off after the answers were seen
 
 
-def given(kind: str, code: str) -> None:
-    """Runs with the frozen code: prints every wage it gives, with the cell each came from."""
+def given(kind: str, code: str, reader_name: str = "patram") -> None:
+    """Runs with the frozen code: prints every wage it gives from one reader's text, with the cell each came from."""
     sys.path.insert(0, code)
     from dihadi import pages
     from dihadi.patram import NotRecorded, Reader
     from dihadi.whole import read_order
 
-    pages.ORDERS, reader, out = ROOT / "data/orders", Reader(ROOT / "recordings", None), []
+    def docling(model):
+        from rival import VERSION
+
+        return Reader(ROOT / "recordings", None, model=model, revision=VERSION)
+    pages.ORDERS, out = ROOT / "data/orders", []
+    of = {"": docling("docling"), "devanagari": docling("docling-hindi"), "ka": docling("docling-kannada")} if reader_name == "docling" else None
     for o in json.loads((ROOT / "data/orders/unseen.json").read_text()):
         if o["set"] != kind:
             continue
 
-        def ask(p, prompt=READ, o=o):
+        reader = of[o.get("script") or ("devanagari" if kind.startswith("hindi") else "")] if of else Reader(ROOT / "recordings", None)
+
+        def ask(p, prompt=READ, o=o, reader=reader):
             try:
                 return reader.ask(prompt, pages.picture(o["id"], p, ROOT / "data/pages", replay=True), 6000)
             except NotRecorded:
                 return None
         more = {}
-        if "again" in inspect.signature(read_order).parameters:
+        if not of and "again" in inspect.signature(read_order).parameters:
             from dihadi.second import ASK as LIST
 
             more["again"] = lambda p: ask(p, LIST)
@@ -52,7 +60,7 @@ def given(kind: str, code: str) -> None:
             for r in page.rates:
                 k = "day" if r.day is not None and "day" in r.refs else "month"
                 if k in r.refs:
-                    out.append(dict(set=kind, order=o["id"], page=p, category=r.category, day=r.day, month=r.month, ref=vars(r.refs[k])))
+                    out.append(dict(set=kind, order=o["id"], page=p, category=r.category, day=r.day, month=r.month, base=r.base, da=r.da, ref=vars(r.refs[k])))
     print(json.dumps(out))
 
 
@@ -82,11 +90,50 @@ def strip(image, table: dict, tables, traced):
     return None
 
 
+def both_read(rows: list[dict], theirs: list[dict]) -> list[bool]:
+    """The rule in dihadi/agree.py: Docling's text gives the same wages to the same class of worker on the same page."""
+    cls = lambda r: (r["order"], r["page"], r["category"].split()[0])  # noqa: E731
+    have = {(cls(r), v) for r in theirs for v in (r["day"], r["month"]) if v}
+    return [all((cls(r), v) in have for v in (r["day"], r["month"]) if v) for r in rows]
+
+
+def by_order(rows: list[dict], held: list[bool], agreed: list[bool]) -> None:
+    """The same count for each order, because wrong wages come in bunches: one misread layout spoils a whole table."""
+    n = {}
+    for r, h, a in zip(rows, held, agreed):
+        c, k = n.setdefault((r["set"], r["order"]), Counter()), "right" if r["right"] else "wrong"
+        c[k], c[k, "asked again"], c[k, "Docling"] = c[k] + 1, c[k, "asked again"] + (not h), c[k, "Docling"] + a
+    cell = lambda c, k: f"{c[k]:>12}{c[k, 'asked again']:>14}{c[k, 'Docling']:>9}" if c[k] else " " * 34 + "-"  # noqa: E731
+    print(f"{'':42}{'wrong wages':>12}{'kept: asked':>14}{'Docling':>9}{'right wages':>12}{'kept: asked':>14}{'Docling':>9}")
+    for (kind, order), c in n.items():
+        print(f"  {order:27}{kind:13}" + cell(c, "wrong") + cell(c, "right"))
+    draw, shares = random.Random(1), {}
+    lots = [c for (_, order), c in n.items() if order not in MARATHI]
+    for _ in range(4000):
+        t = sum((draw.choice(lots) for _ in lots), Counter())
+        for name, w, g in (("no check", t["wrong"], t["right"]), *((k, t["wrong", k], t["right", k]) for k in ("asked again", "Docling"))):
+            shares.setdefault(name, []).append(100 * w / max(1, w + g))
+    print("\nShare of wages wrong, Marathi left out, whole orders drawn again and again (95% intervals): " + ", ".join(f"{k} {sorted(v)[100]:.1f} to {sorted(v)[-101]:.1f}%" for k, v in shares.items()) + "\n")
+
+
+def simpler(rows: list[dict], agreed: list[bool], out: dict) -> None:
+    """Two checks that ask Patram nothing more. Added after a reviewer asked for them, when the results of the second look were known."""
+    def adds_up(r):
+        return bool(r["base"] and r["da"] and any(abs(r["base"] + r["da"] - v) < 1 for v in (r["month"], r["day"]) if v)) or bool(r["month"] and r["day"] and any(abs(r["month"] / d - r["day"]) < 1 for d in (26, 30)))
+    print("Simpler checks on the same wages. A wage is given only when")
+    for name, ok in (("Docling reads the same wage for the same class", agreed), ("the row's own sums hold", [adds_up(r) for r in rows])):
+        for tail, some in (("", lambda r: True), (", Marathi left out", lambda r: r["order"] not in MARATHI)):
+            here = [(r["right"], k) for r, k in zip(rows, ok) if some(r)]
+            kept, bad, right = sum(k for _, k in here), sum(k and not g for g, k in here), sum(g for g, _ in here)
+            out[name + tail] = {"given": kept, "wrong": bad, "all wrong": len(here) - right, "right ones held back": right - kept + bad, "right": right}
+            print(f"  {name + tail:68}{kept:4} given, {bad:3} wrong ({100 * bad / max(1, kept):.1f}%), {right - kept + bad} of {right} right ones held back")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--recordings", default=str(ROOT / "recordings"))
-    ap.add_argument("--given", nargs=2, metavar=("SET", "CODE"))
+    ap.add_argument("--given", nargs=3, metavar=("SET", "CODE", "READER"))
     ap.add_argument("--show", type=int, default=0)
     a = ap.parse_args()
     if a.given:
@@ -101,12 +148,13 @@ def main():
     from dihadi.second import disagrees, look
     from dihadi.table import parse_tables
 
-    rows = []
+    rows, theirs = [], []
     for kind, commit in BLIND.items():  # the first run also asked about 60 wages from orders the code was written on; they are not blind and not counted
         with tempfile.TemporaryDirectory() as d:
             old = subprocess.run(["git", "-C", str(ROOT), "archive", commit, "dihadi"], capture_output=True, check=True)
             subprocess.run(["tar", "-x", "-C", d], input=old.stdout, check=True)
-            rows += json.loads(subprocess.run([sys.executable, __file__, "--given", kind, d], capture_output=True, text=True, check=True).stdout)
+            for found, who in ((rows, "patram"), (theirs, "docling")):
+                found += json.loads(subprocess.run([sys.executable, __file__, "--given", kind, d, who], capture_output=True, text=True, check=True).stdout)
     facts = json.loads((ROOT / "data/labels/unseen.json").read_text(encoding="utf-8"))
     for r in rows:
         r["right"] = any(same(f, SimpleNamespace(category=r["category"], day=r["day"], month=r["month"])) for f in facts if (f["doc"], f["page"]) == (r["order"], r["page"]))
@@ -137,6 +185,7 @@ def main():
     calls["Whole page, Marathi left out"] = [c for c in calls["Whole page"] if c[0]["order"] not in MARATHI]
     print(f"{len(rows)} wages given in the blind tests, {sum(not r['right'] for r in rows)} of them wrong\n")
     out = {}
+    agreed = both_read(rows, theirs)
     for way, todo in calls.items():
         try:
             said = rd.ask_many([c for _, c in todo], 120, f"second look: {way}")
@@ -155,6 +204,9 @@ def main():
             print(f"{way:30} {x} wages {sum(v for k, v in n.items() if k[0] == x):4}   held back {n[x, 'held back']:4}   let through {n[x, 'let through']:4}   Patram named no class {n[x, 'no answer']:4}")
         kept = [n[x, "let through"] + n[x, "no answer"] for x in ("right", "wrong")]
         print(f"{'':30} so {sum(kept)} of {len(todo)} are given, {kept[1]} of them wrong ({100 * kept[1] / sum(kept):.1f}%). Without the second look, {100 * sum(not r['right'] for r, _ in todo) / len(todo):.1f}% are wrong\n")
+        if way == "Whole page":
+            by_order(rows, [disagrees(x, r["category"])[0] for r, x in zip(rows, said)], agreed)
+    simpler(rows, agreed, out)
     if out:
         (ROOT / "results/second_look.json").write_text(json.dumps(out, indent=1))
 

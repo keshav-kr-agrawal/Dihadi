@@ -136,3 +136,11 @@ def test_since_when_is_not_the_day_asked_about():
         got = (x.state, x.category, f"{x.paid:.10g}" if x.paid else "-", x.period, "-" if x.on == TODAY else str(x.on)[:7])
         assert got == (state, grade, pay, period, month), q
     assert ask("CPWD contractor, Delhi, mason, 870 a day").maybe_central
+
+
+def test_whose_money_it_is():
+    """A friend's wage, the official rate and what is only signed for are not the asker's pay. Two that could both be it are asked about."""
+    for line in (ROOT / "data/questions/amounts.tsv").read_text(encoding="utf-8").splitlines():
+        q, state, grade, pay, period = line.split("\t")
+        x = ask(q)
+        assert (x.state, x.category, f"{x.paid:.10g}" if x.paid else "ask" if x.unclear_pay else "-", x.period) == (state, grade, pay, period), q

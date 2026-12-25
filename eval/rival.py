@@ -11,6 +11,7 @@ read, so it owes nothing to our code. Only pages both have read are counted.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import pathlib
 import re
@@ -24,7 +25,11 @@ from dihadi.pages import orders  # noqa: E402
 from dihadi.patram import Reader  # noqa: E402
 from dihadi.table import parse_tables  # noqa: E402
 
-VERSION = "2.159.2"
+# Loaded by its path, because the blind tests put older code, without this file, in place of the package.
+_spec = importlib.util.spec_from_file_location("agree", ROOT / "dihadi/agree.py")
+_agree = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_agree)
+Docling, VERSION = _agree.Docling, _agree.VERSION
 # A general vision-language model of about Patram's size, for a third opinion. It was not trained on Patram's prompt, so it
 # is asked for the same thing in full.
 OTHERS = {"qwen": dict(model="Qwen/Qwen3-VL-8B-Instruct", revision="0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"),
@@ -45,35 +50,6 @@ class Other(Reader):
     def ask_many(self, calls, max_new_tokens=2048, tag=""):
         out = super().ask_many([(self.prompt if p == READ else p, im) for p, im in calls], max_new_tokens, tag)
         return [re.sub(r' data-(?:bbox|polygon)="[^"]*"', "", t) for t in out]  # places on the page, which would pass for figures it read
-
-
-class Docling:
-    """Its defaults cannot read Indian letters, so those pages get its model for the script: "devanagari", or "ka" for Kannada."""
-    batch, setup = 1, f"docling {VERSION}, defaults for a scanned page"
-
-    def __init__(self, script: str = ""):
-        from docling.document_converter import DocumentConverter, ImageFormatOption
-
-        self.reader = DocumentConverter()
-        if script:
-            from docling.datamodel.base_models import InputFormat
-            from docling.datamodel.pipeline_options import PdfPipelineOptions, RapidOcrOptions
-
-            how = ImageFormatOption(pipeline_options=PdfPipelineOptions(ocr_options=RapidOcrOptions(lang=[script])))
-            self.reader = DocumentConverter(format_options={InputFormat.IMAGE: how})
-            self.setup = f"docling {VERSION}, RapidOCR {script}"
-
-    def __call__(self, calls, n):
-        import io
-
-        from docling.datamodel.base_models import DocumentStream
-
-        out = []
-        for _, image in calls:
-            d = self.reader.convert(DocumentStream(name="page.jpg", stream=io.BytesIO(image))).document
-            parts = [x.export_to_html(d) if hasattr(x, "export_to_html") and type(x).__name__ == "TableItem" else getattr(x, "text", "") for x, _ in d.iterate_items()]
-            out.append(("\n\n".join(p for p in parts if p), 0, 0))
-        return out
 
 
 def figures(text: str) -> set[float]:
