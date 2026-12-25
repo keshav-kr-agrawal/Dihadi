@@ -33,7 +33,7 @@ def main():
         ("Finding the right order", ["eval/search.py"]),
         ("TableVQA-Bench, a public benchmark: all 1,500 questions", ["eval/tablevqa.py", "--n", "1500", "--alone"]),
         ("Its first 100 questions, three ways of answering", ["eval/tablevqa.py"]),
-        ("The same benchmark, answered from Patram's reading and from Docling's", ["eval/readers.py", "--n", "100"]),
+        ("The same benchmark, answered from Patram's reading and from Docling's", ["eval/readers.py", "--n", "300"]),
         ("Should Patram write queries?", ["eval/deciding_test.py"]),
     ]
     failed = []

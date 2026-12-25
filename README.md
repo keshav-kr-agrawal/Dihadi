@@ -44,7 +44,7 @@ python evaluate.py
 | Search: 59 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 30, Dihadi 59 | no |
 | The same with all 107 questions, right order first | matching words 17, Param 2 Embedding 17, Dihadi 107 | no |
 | TableVQA-Bench, all 1,500 questions, official scorer | Patram from the picture 70.7% ([2024 paper](https://arxiv.org/abs/2404.19205): GPT-4V 54.5%) | public set |
-| The same, first 100, answered by Patram from each reader's text | Patram's reading 63, Docling's 61: a tie | public set |
+| The same, first 300, answered by Patram from each reader's text | Patram's reading 64.0%, Docling's 61.0% (gap +0.3 to +6.0); 70.3% straight from the picture | public set |
 | TableVQA-Bench, first 100 questions, official scorer | Patram from the picture 63, Patram plus written queries 55, so the queries were dropped | used to decide |
 | 147 questions we wrote the way workers ask | 147 right, no invented rates | no |
 
