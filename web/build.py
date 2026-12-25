@@ -15,7 +15,7 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
-from dihadi import answer, ask, checks  # noqa: E402
+from dihadi import answer, ask, checks, languages  # noqa: E402
 from dihadi.__main__ import corners  # noqa: E402
 from dihadi.locate import ruled_tables  # noqa: E402
 from dihadi.pages import orders, picture  # noqa: E402
@@ -40,12 +40,29 @@ def box(image: np.ndarray, page, ref, traced) -> list | None:
     return [[round(x / w, 4), round(y / h, 4)] for x, y in q] if q is not None else None
 
 
+def names() -> dict:
+    """What each language calls the states, grades, months and jobs."""
+    out = dict(hi=dict(state={**answer.HI_STATE}, grade=answer.HI_CLASS, month=answer.HI_MONTH, job="मज़दूर|हेल्पर|बेलदार|सफ़ाई कर्मी|चौकीदार|माली|चपरासी|सहायक मिस्त्री|सेल्समैन|राजमिस्त्री|बिजली मिस्त्री|प्लंबर|बढ़ई|पेंटर|वेल्डर|ड्राइवर"),
+               en=dict(state={s: s for s in languages.STATES} | {"Central": "Central government"}, grade={g: g for g in languages.GRADES},
+                       month="January February March April May June July August September October November December".split(), job="|".join(j for _, js in languages.JOBS for j in js)))
+    for k, n in languages.NAMES.items():
+        out[k] = dict(state=dict(zip(languages.STATES, n["states"].split("|"))) | {"Central": n["central"]}, grade=dict(zip(languages.GRADES, n["grades"].split("|"))), month=n["months"].split("|"), job=n["jobs"])
+    for n in out.values():
+        jobs = iter(n["job"].split("|"))
+        n["job"] = {g: [next(jobs) for _ in js] for g, js in languages.JOBS}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="src", default="patram")
     ap.add_argument("--name", default=None, help="which recording file")
     ap.add_argument("--out", default=str(ROOT / "web/data.js"))
+    ap.add_argument("--words", action="store_true", help="only refresh the words, and keep the rates already there")
     a = ap.parse_args()
+    if a.words:
+        old = json.loads(pathlib.Path(a.out).read_text(encoding="utf-8").split("const DATA = ", 1)[1].split(";\nif (typeof", 1)[0])
+        return write(a.out, old["rows"], old["orders"])
     from questions import from_labels, from_patram
 
     pages: dict = {}
@@ -77,11 +94,15 @@ def main():
                 light.parent.mkdir(exist_ok=True)
                 small = cv2.resize(cache[o.id, p][0], (1200, round(h * 1200 / w)), interpolation=cv2.INTER_AREA)
                 cv2.imwrite(str(light), small, [cv2.IMWRITE_WEBP_QUALITY, 55])
-    data = dict(rows=out, orders=used, states=ask.STATES, classes=ask.CLASSES, jobs=ask.JOBS, months=ask.MONTHS, central=[ask.CENTRAL, ask.MAYBE_CENTRAL, ask.AREA_A], work=ask.WORK,
-                hiState=answer.HI_STATE, hiClass=answer.HI_CLASS, hiMonth=answer.HI_MONTH)
-    pathlib.Path(a.out).write_text("const DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\nif (typeof module !== 'undefined') module.exports = DATA;\n", encoding="utf-8")
+    write(a.out, out, used)
     marked = sum(1 for r in out if r.get("b"))
     print(len(out), "rates from", len(used), "orders,", marked, "with their cell marked")
+
+
+def write(path, out, used):
+    data = dict(rows=out, orders=used, states=ask.STATES, classes=ask.CLASSES, jobs=ask.JOBS, months=ask.MONTHS, pay=[ask._MONTHLY, ask._DAILY, ask._MONEY, ask._IN_MONTH], central=[ask.CENTRAL, ask.MAYBE_CENTRAL, ask.AREA_A], work=ask.WORK,
+                names=names())
+    pathlib.Path(path).write_text("const DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\nif (typeof module !== 'undefined') module.exports = DATA;\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

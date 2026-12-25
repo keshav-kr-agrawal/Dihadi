@@ -10,9 +10,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-view="home">
-<header><a class="name" id="name" href="#">दिहाड़ी</a><button class="lang" id="lang" type="button"></button></header>
+<header><a class="name" id="name" href="#">दिहाड़ी</a><select class="lang" id="lang" aria-label="भाषा / Language"></select></header>
 <main>
 <section class="home" id="home">
+<nav id="tongues" class="tongues" aria-label="भाषा / Language"></nav>
 <h1 data-t="title"></h1>
 <button type="button" id="mic" class="mic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><b id="micname"></b><small id="michelp" aria-live="polite"></small></span></button>
 <form id="pick" class="card" autocomplete="off">
@@ -36,6 +37,7 @@
 <dialog id="full"><button type="button"></button><div></div></dialog>
 <script src="data.js"></script>
 <script src="dihadi.js"></script>
+<script src="text.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -9,13 +9,21 @@ for (const l of lines) {
   if (got != want) { bad++; console.log(q, '| expected', want, '| got', got); }
 }
 console.log(`${lines.length - bad} of ${lines.length} right in the browser code`);
-// Every choice on the first screen is understood as it was meant, in both languages.
+// Every choice on the first screen is understood as it was meant, in every language.
 let taps = 0;
-for (const lang of ['hi', 'en']) for (const state of Object.keys(DATA().hiState)) for (const [grade, ...jobs] of D.JOBS) for (const j of jobs) for (const [paid, period] of [[450, 'day'], [12500, 'month'], [3900, 'month'], [null, 'day'], [null, 'month']]) {
-  const text = D.sentence({ state, job: j[lang == 'hi' ? 0 : 1], paid, period }, lang), q = D.understand(text, '2026-12-24'); taps++;
-  if (q.state != state || q.category != grade || q.paid != paid || q.period != period) { bad++; if (bad < 8) console.log(text, '| understood as', q.state, q.category, q.paid, q.period); }
+for (const [lang, N] of Object.entries(DATA().names)) for (const state of Object.keys(N.state)) for (const [grade, jobs] of [...Object.entries(N.job), ...Object.entries(N.grade).map(([g, w]) => [g, [w]])]) for (const job of jobs) for (const [paid, period] of [[450, 'day'], [12500, 'month'], [3900, 'month'], [null, 'day'], [null, 'month']]) {
+  const text = D.sentence({ state, job, paid, period }, lang), q = D.understand(text, '2026-12-24'); taps++;
+  if (q.state != state || q.category != grade || q.paid != paid || q.period != period) { bad++; if (bad < 12) console.log(text, '| understood as', q.state, q.category, q.paid, q.period); }
 }
 console.log(`${taps} ways of filling in the first screen checked`);
+// Questions in the four newer languages, against the same labels tests/test_languages.py uses. Asking for more is allowed, misreading is not.
+const four = fs.readFileSync(path.join(__dirname, '../data/questions/four_languages.tsv'), 'utf8').split('\n').filter(Boolean); let known = 0;
+for (const l of four) {
+  const [, q, ...want] = l.trim().split('\t'), a = D.understand(q, '2026-12-24'), got = [a.state || '-', a.category || '-', String(a.paid || '-'), a.period, a.on == '2026-12-24' ? '-' : a.on.slice(0, 7)];
+  if (got.some((g, i) => g != want[i] && g != '-')) { bad++; console.log(q, '| expected', want.join(' '), '| got', got.join(' ')); }
+  known += got.every((g, i) => g == want[i]);
+}
+console.log(`${known} of ${four.length} understood in Bengali, Punjabi, Odia and Assamese, and none misread`.replace(bad ? ', and none misread' : /$/, ''));
 // One order that gives two rates for the same work: neither is vouched for.
 const d = require(process.env.DIHADI_DATA || './data.js'), r = d.rows.find(x => d.orders[x.o].state == 'Delhi' && x.c == 'skilled' && x.e == d.rows.filter(y => d.orders[y.o].state == 'Delhi').reduce((m, y) => y.e > m ? y.e : m, ''));
 d.rows.push({ ...r, d: r.d + 50 });

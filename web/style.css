@@ -2,10 +2,18 @@
    Red means one thing only: the printed figure, and what is missing from the pay. */
 @font-face{font-family:Anek;src:url(fonts/anek-devanagari.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF}
 @font-face{font-family:Anek;src:url(fonts/anek-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+/* Each script is fetched only when its language is chosen. The three small files hold just the languages' own names. */
+@font-face{font-family:AnekBangla;src:url(fonts/anek-bangla.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9}
+@font-face{font-family:AnekGurmukhi;src:url(fonts/anek-gurmukhi.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0964-0965,U+0A01-0A76,U+200C-200D,U+20B9}
+@font-face{font-family:AnekOdia;src:url(fonts/anek-odia.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0964-0965,U+0B01-0B77,U+200C-200D,U+20B9}
+@font-face{font-family:Names;src:url(fonts/name-bangla.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0980-09FE}
+@font-face{font-family:Names;src:url(fonts/name-gurmukhi.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0A01-0A76}
+@font-face{font-family:Names;src:url(fonts/name-odia.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0B01-0B77}
 :root{--sun:#ffc812;--ink:#1a1512;--paper:#fff;--mark:#d8230f;--soft:#5f554b;--line:#cfc4b4;--pad:18px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
-body{background:var(--sun);color:var(--ink);font:18px/1.45 Anek,"Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html:lang(bn),html:lang(as){--own:AnekBangla}html:lang(pa){--own:AnekGurmukhi}html:lang(or){--own:AnekOdia}
+body{background:var(--sun);color:var(--ink);font:18px/1.45 var(--own,Anek),Anek,"Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
 button,select{cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -16,7 +24,12 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 
 header{display:flex;justify-content:space-between;align-items:center;padding:8px var(--pad) 0}
 .name{font-size:26px;font-weight:800;line-height:1;color:inherit;text-decoration:none;padding:12px 12px 8px 0}
-.lang{border:0;background:none;padding:10px 0 10px 16px;min-height:48px;font-weight:600}
+.lang{border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9' fill='none' stroke='%231a1512' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M1.5 1.500L7 7l5.500-5.500'/%3E%3C/svg%3E") no-repeat right 1px center/13px;min-height:48px;font:600 18px/1.4 Names,Anek,sans-serif;text-align:end;padding:0 22px 0 8px;appearance:none}
+[data-view=home] .lang{display:none}
+/* Every language in its own letters, so that nobody has to read another one to find theirs. */
+.tongues{display:flex;justify-content:space-between;margin:0 -6px 4px;font:500 16px/1.4 Names,Anek,sans-serif}
+.tongues button{border:0;background:none;padding:8px 6px;min-height:46px;font:inherit;white-space:nowrap}
+.tongues [aria-pressed=true]{font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 
 /* Asking */
 .home{padding:4px var(--pad) 24px}
@@ -58,7 +71,7 @@ fieldset input:checked+span{background:var(--ink);color:#fff}fieldset input:focu
 .bar i{flex:0 0 auto;width:var(--short);min-width:22px;margin-left:auto;background:var(--paper);border:4px solid var(--mark);border-radius:8px}
 .ends{display:flex;justify-content:space-between;gap:16px;font-weight:600;margin:7px 0 0;line-height:1.25}.ends span:last-child{text-align:end}.ends b{display:block;font-size:23px;font-weight:800}
 .line{font-size:19px;margin:14px 0 0;max-width:32em}
-.took{margin:4px 0 0;font-size:17px;line-height:1.35}.took button{border:0;background:none;padding:12px 6px 10px;margin:-6px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.took{margin:4px 0 0;font-size:17px;line-height:1.35}.took button{border:0;background:none;padding:12px 0 10px;margin:-6px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .loss{font-size:21px;font-weight:800;line-height:1.3;margin:12px 0 0}
 .acts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:18px}
 .acts>*{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;min-height:54px;padding:4px 16px 0;font-weight:600;font-size:18px;line-height:1.2;border:2px solid var(--ink);background:none;color:inherit;text-decoration:none}

@@ -6,7 +6,9 @@
 >
 > **₹110 रोज़ कम मिल रहे हैं.** दिल्ली के आदेश में अकुशल काम की दर ₹710 रोज़ है, 1 अप्रैल 2025 से.
 
-**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** in Hindi, Hinglish or English. It answers from the 41 orders already read, so it needs no GPU. It is made for a small, cheap phone: ask by speaking or by choosing three things, hear the answer read out, send it on WhatsApp. After the first visit it works without a connection, and pages already seen stay readable.
+**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** in Hindi, English, Bengali, Punjabi, Odia or Assamese. It answers from the 41 orders already read, so it needs no GPU. It is made for a small, cheap phone: ask by speaking or by choosing three things, hear the answer read out, send it on WhatsApp. After the first visit it works without a connection, and pages already seen stay readable.
+
+The four newer languages were tested with questions written, by another AI model, without sight of the word lists. In the first 100, the page understood 78, asked for a missing detail in 17 and misread 5. After fixes, in 80 new ones it understood 50, asked in 29 and misread 1. All 180 are now in `tests/test_languages.py`. The text in these languages was checked by an AI model, not yet by native speakers, and a phone may lack a voice for Odia or Assamese; then the page hides the Listen button.
 
 **[Watch the film](docs/dihadi.mp4)** (1 min 51 s). Every frame is drawn by `docs/video/`, and the voice is synthetic, made with ElevenLabs.
 
@@ -87,7 +89,7 @@ To use the server from Patram's model card instead, run `bash kaggle/serve.sh` a
 | Turn rows into rates | Code: worker, area, kind of work, start date, starting rate, allowance, total | `dihadi/rates.py`, `dihadi/whole.py` |
 | Unknown layout | When the rules find no rates, Patram lists them itself, and code keeps only the rows the page agrees with | `dihadi/second.py` |
 | Check them | Code: the page's own sums, then the orders before and after | `dihadi/checks.py` |
-| Understand the question | Code: place, work, pay and date, from Hindi, Hinglish or English | `dihadi/ask.py` |
+| Understand the question | Code: place, work, pay and date, in Hindi, Hinglish, English, Bengali, Punjabi, Odia or Assamese | `dihadi/ask.py`, `dihadi/languages.py` |
 | Answer and mark the cell | Code: finds the ruled lines on the scan and draws around the cell | `dihadi/answer.py`, `dihadi/locate.py` |
 
 Patram does all the reading. The arithmetic is done by code, because a sum either adds up or it doesn't.

@@ -1,5 +1,5 @@
 // Once opened, the page works without a connection. A newer copy is always taken when there is one.
-const NAME = 'dihadi', SHELL = ['./', 'style.css', 'data.js', 'dihadi.js', 'app.js', 'manifest.json', 'icon.png', 'fonts/anek-devanagari.woff2', 'fonts/anek-latin.woff2'];
+const NAME = 'dihadi', SHELL = ['./', 'style.css', 'data.js', 'dihadi.js', 'text.js', 'app.js', 'manifest.json', 'icon.png', 'fonts/anek-devanagari.woff2', 'fonts/anek-latin.woff2', 'fonts/name-bangla.woff2', 'fonts/name-gurmukhi.woff2', 'fonts/name-odia.woff2'];
 addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(SHELL)).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(clients.claim()));
 addEventListener('fetch', e => {

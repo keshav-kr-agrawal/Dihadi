@@ -19,14 +19,35 @@ const tests = {
   async 'a blocked microphone says what to do instead'(p) { await p.addInitScript(Mic, { error: 'not-allowed' }); await p.goto(U); await p.click('#mic'); await p.waitForTimeout(200); assert.match(await p.innerText('#michelp'), /नीचे चुनकर देखें/); },
   async 'no order, no rate'(p) { await p.goto(U); await p.selectOption('#state', 'Kerala'); await p.selectOption('#job', 'मज़दूर'); await p.fill('#paid', '600'); await p.click('.see'); const t = await p.innerText('#out'); assert.match(t, /केरल का आदेश दिहाड़ी के पास नहीं है/); assert(!t.includes('₹')); assert(!await p.isVisible('.send')); },
   async 'an English question is answered in English, and Hindi comes back'(p) { await p.goto(U + '#' + encodeURIComponent('I am a helper in Delhi, paid 600 a day')); assert.match(await p.innerText('#out'), /a day short/); await p.click('#name'); assert.match(await p.innerText('h1'), /मज़दूरी/); },
+  async 'every language: found by its own name, understood, answered, and read back the same way'(p) {
+    await p.goto(U); const T = await p.evaluate(() => Object.fromEntries(Object.entries(TEXT).map(([l, t]) => [l, [t.own, t.short(t.day), t.loss(26, '₹2,860')]])));
+    assert.equal(Object.keys(T).length, 6);
+    for (const [l, [own, short, loss]] of Object.entries(T)) {
+      await p.goto(U); await p.click(`#tongues >> text="${own}"`); assert.equal(await p.evaluate(() => document.documentElement.lang), l);
+      await p.selectOption('#state', 'Delhi'); await p.selectOption('#job', { index: 1 }); await p.fill('#paid', '600'); await p.click('.see');
+      const t = await p.innerText('#out'); for (const x of ['₹110', short, loss, '₹710']) assert(t.includes(x), l + ' lacks ' + x);
+      await p.click('#asked'); assert.deepEqual([await p.inputValue('#state'), await p.evaluate(() => job.selectedIndex), await p.inputValue('#paid')], ['Delhi', 1, '600'], l);
+    }
+  },
+  async 'a link opens in the reader’s language, a question is answered in its own'(p) {
+    const link = U + '#' + encodeURIComponent('দিল্লি, মজুর, রোজ ₹600 পাই'), lang = () => p.evaluate(() => document.documentElement.lang);
+    await p.goto(link); assert.equal(await lang(), 'bn'); await p.selectOption('#lang', 'or'); assert.match(await p.innerText('#out'), /₹110[\s\S]*କମ୍ ମିଳୁଛି/);
+    await p.reload(); assert.equal(await lang(), 'or'); await p.goto(U); await p.fill('#q', 'ਦਿੱਲੀ ਵਿੱਚ ਮਜ਼ਦੂਰ, ੬੦੦ ਰੁਪਏ ਰੋਜ਼'); await p.click('#go'); assert.equal(await lang(), 'pa'); assert.match(await p.innerText('#out'), /₹110/);
+  },
+  async 'a phone set to Bengali starts in Bengali'(p) { await p.addInitScript(() => Object.defineProperty(navigator, 'languages', { get: () => ['bn-IN', 'en-IN'] })); await p.goto(U); assert.match(await p.innerText('h1'), /মজুরি/); },
+  async 'a phone without a voice or an ear for the language says so'(p) {
+    await p.addInitScript(Mic, { error: 'language-not-supported' }); await p.addInitScript(() => { localStorage.lang = 'or'; speechSynthesis.getVoices = () => [{ lang: 'hi-IN' }]; });
+    await p.goto(U); await p.click('#mic'); await p.waitForTimeout(200); assert.match(await p.innerText('#michelp'), /ଶୁଣିପାରେ ନାହିଁ/);
+    await p.click('#try button >> nth=0'); assert(await p.isVisible('.send') || await p.isVisible('.picks')); assert(!await p.isVisible('#speak'));
+  },
   async 'works without a connection once opened'(p, c) {
     await p.goto(U); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(400); await c.setOffline(true); await p.reload();
     await p.selectOption('#state', 'Delhi'); await p.selectOption('#job', 'मज़दूर'); await p.fill('#paid', '600'); await p.click('.see'); assert.match(await p.innerText('#out'), /₹110/);
   },
   async 'everything to press is large enough, and nothing runs off a 320 px screen'(p) {
     await p.setViewportSize({ width: 320, height: 568 });
-    for (const lang of ['hi', 'en']) for (const q of ['', 'दिल्ली में मज़दूर हूँ, ₹600 रोज़ मिलते हैं', 'दिल्ली में ₹600 रोज़', 'दिल्ली में दसवीं पास, नवंबर 2024, महीने का वेतन', 'केंद्र सरकार में मज़दूर ₹400 रोज़', 'दादरा-नगर हवेली और दमन-दीव में हेल्पर हूँ, ₹400 रोज़ मिलते हैं']) {
-      await p.goto('about:blank'); await p.goto(U + (q && '#' + encodeURIComponent(q))); await p.evaluate(l => { localStorage.lang = l; }, lang); await p.reload();
+    for (const lang of ['hi', 'en', 'bn', 'pa', 'or', 'as']) for (const q of ['', 'दिल्ली में मज़दूर हूँ, ₹600 रोज़ मिलते हैं', 'दिल्ली में ₹600 रोज़', 'दिल्ली में दसवीं पास, नवंबर 2024, महीने का वेतन', 'केंद्र सरकार में मज़दूर ₹400 रोज़', 'दादरा-नगर हवेली और दमन-दीव में हेल्पर हूँ, ₹400 रोज़ मिलते हैं']) {
+      await p.goto(U); await p.evaluate(([l, h]) => { localStorage.lang = l; history.replaceState(null, '', h); }, [lang, q ? '#' + encodeURIComponent(q) : '#']); await p.reload();
       const bad = await p.evaluate(() => [document.documentElement.scrollWidth > innerWidth && 'page too wide', ...[...document.querySelectorAll('button,select,a.send,.lang,.name,fieldset label')].filter(e => e.getClientRects().length && e.getBoundingClientRect().height < 44).map(e => (e.id || e.className || e.tagName) + ' ' + Math.round(e.getBoundingClientRect().height)), ...[...document.querySelectorAll('main *,header *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.right > innerWidth + 1; }).map(e => 'off the edge: ' + e.outerHTML.slice(0, 60))].filter(Boolean));
       assert.deepEqual(bad, [], lang + ' ' + q);
     }
