@@ -6,7 +6,7 @@
 >
 > **₹110 रोज़ कम मिल रहे हैं.** दिल्ली के आदेश में अकुशल काम की दर ₹710 रोज़ है, 1 अप्रैल 2025 से.
 
-**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** · **[Watch the film](docs/dihadi.mp4)** (1 min 50 s) · **[Read the two-page write-up](docs/writeup.pdf)**
+**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** · **[Watch the film](docs/dihadi.mp4)** (1 min 51 s) · **[Read the two-page write-up](docs/writeup.pdf)**
 
 ![The phone page: speak, or choose three things, and get the answer with the printed cell enlarged](docs/phone.png)
 

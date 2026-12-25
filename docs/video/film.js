@@ -131,10 +131,11 @@ const steps = (a, b, c) => Array.from({ length: 15 }, (_, i) => squares(Math.rou
 const a72 = new Sheet(g98[0], 9.4, 9.4, { shade: 0 }), a26 = new Sheet(g91[0], 9.4, 9.4, { shade: 0 }), rate = (n, who, c) => print([[n, 3.6, 2.8, c], [who, 1.15, 4.35, c, 700]], 10, 5), t98 = rate('98%', 'Patram 1.5', INK), t91 = rate('91%', 'Docling', SOFT), rnote = print([['figures read, 52 known pages at 700 px', .92, 1, INK, 600]], 24, 1.4);
 const t72 = print([['72%', 3.6, 2.8], ['Patram 1.5', 1.15, 4.35, INK, 700]], 10, 5), t26 = print([['25%', 3.6, 2.8, SOFT], ['Docling', 1.15, 4.35, SOFT, 700]], 10, 5), tnote = print([['figures put in the right place, 52 known pages at 700 px', .92, 1, INK, 600]], 24, 1.4);
 order += 6; const ph2 = phone(scr[6]);
-// The weak spot: 2,056 figures in five blind tests, 496 in the right place.
-const LX = 590, dots = drawn(1640, 440, x => { for (let i = 0; i < 2056; i++) { const c = i / 16 | 0, r = i % 16, hit = i * 233 % 2056 < 496; x.fillStyle = hit ? INK : 'transparent'; x.strokeStyle = hit ? INK : MARK; x.lineWidth = 2; x.beginPath(); x.rect(c * 12.68 + 3, r * 27.3 + 3, 8.4, 19); x.fill(); x.stroke(); } });
+// The weak spot: 607 wages from the five blind tests, 162 of them wrong. Then only the 290 stay that Docling gives as well, 12 of them wrong.
+const LX = 590, mixed = [...Array(607).keys()].sort((a, b) => rnd(a + .27) - rnd(b + .27)), wages = mixed.map((n, i) => { const bad = n < 162; return { bad, stays: bad ? n < 12 : n - 162 < 278, out: rnd(i + .9) }; });
+const left = Array.from({ length: 13 }, (_, f) => drawn(1640, 440, x => wages.forEach((w, i) => { const c = i / 13 | 0, r = i % 13, gone = !w.stays && w.out < f / 12; if (gone) { x.strokeStyle = 'rgba(26,21,18,.28)'; x.lineWidth = 2; x.strokeRect(c * 34.8 + 5, r * 33.6 + 5, 23, 22); } else { x.fillStyle = w.bad ? MARK : INK; x.fillRect(c * 34.8 + 3, r * 33.6 + 3, 27, 26); } })));
 const odd = await Promise.all((await J('build/odd.json')).map(n => load('build/' + n))), oddS = odd.map(m => { const h = 15, w = h * m.image.width / m.image.height; return new Sheet(m, w, h); });
-const dotS = new Sheet(dots, 24.6, 6.6, { shade: 0 }), t13 = print([['1 in 4', 5.2, 4], ['in the right place, 496 of 2,056 figures', 1, 5.6, INK, 600]], 20, 6.2);
+const dotS = new Sheet(left[0], 24.6, 6.6, { shade: 0 }), t14 = print([['1 in 4', 5.2, 4, MARK], ['wrong: 162 of 607 wages, in five blind tests', 1, 5.6, INK, 600]], 24, 6.2), t04 = print([['4 in 100', 5.2, 4], ['wrong when Docling must agree: 12 of the 290 left', 1, 5.6, INK, 600]], 24, 6.2);
 const H2 = paper(d25, LX + 33, -12, .012, 14.19, 20), penAgain = new Pen(H2, ring(1012, 975, 260, 39));
 order += 6; const fan = [0, 1, 2, 3, 4, 5].map(i => { order += 5; return phone(scr[[1, 2, 0, 3, 4, 5][i]], 13.4); });
 const EX = 722, big = print([['दिहाड़ी', 6.6, 7.4, INK, 800, 'center']], 26, 11), url = print([['keshav-kr-agrawal.github.io/Dihadi', 1.25, 1.2, INK, 700, 'center']], 26, 1.8), url2 = print([['Every result replays with one command: python evaluate.py', .82, .85, INK, 600, 'center']], 28, 1.4);
@@ -154,7 +155,7 @@ c(on('count') + .65, CX + 20.5, CY - .6, 80, .2, 0); c(end('count') + .05, CX + 
 c(on('real') + .7, 393, 6.6, 15, .36, -.04); c(word('real', '21,927') + .1, 393.4, 6.3, 11.5, .3, -.02); c(word('real', 'Its'), 393.4, 6.2, 11.2, .3, -.02, lin); c(word('real', 'Its') + .7, 393.6, 4.7, 14.6, .2, 0); c(word('real', 'So') - .1, 393.6, 4.6, 14.2, .2, 0, lin); c(word('real', 'So') + .6, 401, 4, 20, .16, .01); c(end('real') + .15, 401.2, 4, 19, .16, .01, lin);
 c(on('copy') + .6, KX, 1.5, 21, .34, .05); c(word('copy', 'Even') - .1, KX, .5, 15.5, .3, .02, lin); c(word('copy', 'Even') + .8, KX + 14.8, -1, 51, .14, 0); c(end('copy') + .05, KX + 15, -1, 49, .14, 0, lin);
 c(on('none') + .6, 540, -.9, 33, .22, -.05); c(end('none') + .05, 540, -.9, 29.5, .2, -.03, lin);
-c(on('limit') + .6, LX, 1, 40, .3, .03); c(word('limit', 'only') - .35, LX, 0, 38, .24, .01, lin); c(word('limit', 'only') + .3, LX + .6, -14.4, 38, .1, 0); c(word('limit', 'So') - .1, LX + .6, -14.4, 36.5, .1, 0, lin); c(word('limit', 'So') + .75, LX + 36.3, -12.1, 15, .3, -.04); c(end('limit') + .05, LX + 36.5, -12, 12, .25, -.02, lin);
+c(on('limit') + .6, LX, 1, 40, .3, .03); c(word('limit', 'one') - .35, LX, 0, 38, .24, .01, lin); c(word('limit', 'one') + .3, LX + .6, -14.4, 38, .1, 0); c(word('limit', 'And') - .1, LX + .6, -14.4, 36.5, .1, 0, lin); c(word('limit', 'And') + .75, LX + 36.3, -12.1, 15, .3, -.04); c(end('limit') + .05, LX + 36.5, -12, 12, .25, -.02, lin);
 c(on('six') + .65, 664, -.6, 47, .24, .02); c(on('end') - .5, 664, -.6, 43.5, .2, 0, lin);
 c(on('end') + .2, EX, -1, 38, .08, 0); c(film.total, EX, -1, 35, .04, 0, lin);
 function camera(t) {
@@ -230,7 +231,8 @@ function draw(t) {
   // The weak spot.
   const inL = t > on('limit') - .5 && t < on('six') + .5, L = (w, k) => word('limit', w, k || 0);
   oddS.forEach((s, i) => inL ? s.drop(t, on('limit') - .1 + i * .3, .4, LX + (i ? 9.3 : -9.3), 1.6, { r: i ? -.04 : .03, z: 14, from: [i ? 14 : -14, 0] }) : s.hide());
-  inL ? (dotS.put(LX + 1.8, -11, { k: cl((t - L('only') + .3) / .2) }), t13.put(LX + .6, -18.4, { k: cl((t - L('five') + .05) / .12), s: mix(1.2, 1, out((t - L('five') + .05) / .25)) }), H2.s.put(H2.x, H2.y, { r: H2.r })) : [dotS, t13, H2.s].forEach(x => x.hide());
+  const shows = (p, a, b) => p.put(LX + 2.4, -18.4, { k: t < b ? cl((t - a + .05) / .12) : 0, s: mix(1.2, 1, out((t - a + .05) / .25)) });
+  if (inL) { dotS.put(LX + 1.8, -11, { k: cl((t - L('one') + .3) / .2) }); flick(dotS, left, (t - L('Docling')) / 1.5); shows(t14, L('four'), L('Docling') + .1); shows(t04, L('4') - .1, 1e9); H2.s.put(H2.x, H2.y, { r: H2.r }); } else [dotS, t14, t04, H2.s].forEach(x => x.hide());
   penAgain.draw(inL ? io((t - L('cell') + .1) / .45) : 0);
 
   // Six languages.
