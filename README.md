@@ -12,15 +12,17 @@
 
 ## What we found
 
-**Patram reads the figures. The danger is giving one to the wrong worker, and the best guard is a second, different reader.** In five blind tests, on orders our code had never seen, one wage in four was wrong (26.7%). Giving a wage only when Docling's text also puts it beside the same class of worker brought that **down to 4.1%**, and kept 278 of the 445 right ones. Asking Patram itself a second time was the weaker guard:
+**Patram reads the figures. The danger is giving one to the wrong worker, and a second, different reader catches most of that.** In five blind tests, on orders our code had never seen, one wage in four was the wrong amount for the worker (26.7%). Giving a wage only when Docling's text also puts it beside the same class of worker brought that **down to 4.1%**, and kept 278 of the 445 right ones. Asking Patram itself a second time was the weaker guard:
 
-| Of the 607 wages the frozen code gave | Given | Wrong | Right ones kept |
-|---|---|---|---|
-| No check | 607 | 162 (26.7%) | 445 of 445 |
-| Patram asked again: "whose wage is this?" | 265 | 42 (15.8%) | 223 of 445 |
-| **Docling must agree** | 290 | **12 (4.1%)** | 278 of 445 |
+| Of the 607 wages the frozen code gave | Given | Wrong amount | Right amounts kept | Right in everything |
+|---|---|---|---|---|
+| No check | 607 | 162 (26.7%) | 445 of 445 | 224 |
+| Patram asked again: "whose wage is this?" | 265 | 42 (15.8%) | 223 of 445 | 112 |
+| **Docling must agree** | 290 | **12 (4.1%)** | 278 of 445 | 171 |
 
-So `--file`, for an order nobody has checked, now asks Docling. Three limits. We tried the Docling rule after the results of the other were known, though it has nothing to tune. The 162 wrong wages come from only 8 orders, 84 of them from one in Marathi: outside Marathi the shares are 15.6%, 4.0% and 3.5%, and drawing whole orders again and again puts the last two both somewhere between 0 and 11%, so there we cannot say which guard is better. And on layouts the code already knew, where in the fifth test no wage was wrong, both guards only cost: Docling held back 28 of 115 right wages, Patram 69.
+"Right in everything" also asks for the area, the kind of work and the start date. **By that measure 171 of the 290 are right (59%)**: 33 name one of the three wrongly, often an old start date, and 74 leave one out. Docling cannot catch those, because the same code names them from either text. That is why Dihadi shows the page and asks the worker to look, and why it refuses when one description has two wages.
+
+So `--file`, for an order nobody has checked, now asks Docling. Three more limits. We tried the Docling rule after the results of the other were known, though it has nothing to tune. The 162 wrong wages come from only 8 orders, 84 of them from one in Marathi: outside Marathi the shares are 15.6%, 4.0% and 3.5%, and drawing whole orders again and again puts the last two both somewhere between 0 and 11%, so there we cannot say which guard is better. And on layouts the code already knew, where in the fifth test no wage was wrong, both guards only cost: Docling held back 28 of 115 right wages, Patram 69.
 
 - **Marathi is where Patram fails.** It read 149 of 423 Marathi figures, Docling 364. So Dihadi vouches for no rate on a new Marathi order.
 - **A layout has to be learned once.** In the last test, other issues of orders from states the code knew: Patram read all 352 figures, 60.8% were placed right, and none of 115 rows had a wrong wage (Docling 47.7%, 9 of 107). States and kinds of order it had never seen: 2.0% placed.
@@ -43,7 +45,7 @@ So `--file`, for an order nobody has checked, now asks Docling. Three limits. We
 
 It works in Hindi, English, Bengali, Punjabi, Odia and Assamese, and answers from 57 orders already read, for 21 states and territories and the Centre, so it needs no GPU. It is made for a small, cheap phone: ask by speaking or by choosing three things, hear the answer read out, send it on WhatsApp. After the first visit it works without a connection, and pages already seen stay readable.
 
-It asks instead of guessing: about pay by the hour, week or half day, about railway or mine work, which has rates of its own, and about the place when a state has several rates. When an order has ended and Dihadi does not have the newer one (Bihar, Chhattisgarh and Chandigarh today), it never says the pay is enough, and names the end date. Work that an order leaves out or gives a rate of its own, like brick kilns in Haryana or farm work in Punjab, gets no rate, only the page to look at. When an order is more than 200 days old, the page calls it the old order and says a newer rate may be out.
+It asks instead of guessing: about pay by the hour, week or half day, about railway or mine work, which has rates of its own, and about the place when a state has several rates. When an order has ended and Dihadi does not have the newer one (Bihar, Chhattisgarh and Chandigarh today), it never says the pay is enough, and names the end date. When part of the pay is handed back, or one amount is for several people, it asks what one person keeps, and when money is cut it does not say the pay is enough. MGNREGA work, which has a wage of its own, gets no rate. Work that an order leaves out or gives a rate of its own, like brick kilns in Haryana or farm work in Punjab, gets no rate, only the page to look at. When an order is more than 200 days old, the page calls it the old order and says a newer rate may be out.
 
 Minimum wage orders are mostly scans, mostly in English, and many states revise them twice a year. (Of the 113 pages we labelled, 85 are scans and 28 were typed. Every reader gets the picture, never the text inside a PDF.) All nine Delhi orders first collected, from 2020 to 2025, warn that a "case of tampering with the order has come to our notice". So Dihadi does two jobs: it reads the rate, and it checks the page before trusting it.
 
@@ -87,6 +89,7 @@ python evaluate.py
 | Fifth test, states and kinds of order never seen, 299 figures on 10 pages, 225 of them in Marathi | Patram read 59.2%, placed 2.0%, a wrong wage in 84 of 116 rows, all 84 in the Marathi order. Docling 90.3%, 2.0%, 19 of 50. Qwen3-VL 56.9%, 0%, 49 of 60 | yes |
 | Patram asked a second time about each of the 607 wages the frozen code gave in the blind tests (2 of the 609 have no cell to ask about): whose is it, and is it the whole wage? | Held back 120 of 162 wrong wages, and also 222 of 445 right ones. Of the 265 left, 42 are wrong. Without Marathi: 69 of 78 and 205 of 422 held back, 9 of 226 left are wrong. Shown only the heading and the row, it did worse: 24 of 43 wrong ones held back | the rule was fixed before the answers; the split by language was not |
 | The same wages, given only when Docling's text has the same wage for the same class on that page | 290 given, 12 wrong, 278 of 445 right ones kept. Without Marathi 287, 10 and 277 of 422. Given only when the row's own sums hold: 361, 38 and 323 of 445 | added when the results above were known |
+| The same wages, held to the area, the kind of work and the start date as well | Right in everything: 224 of 607 with no check, 112 of 265 when Patram is asked again, 171 of 290 when Docling must agree. Of those 290, 12 have a wrong amount, 33 name one of the three wrongly and 74 leave one out | added after a reviewer asked |
 | Pages in the scripts Patram reads worst, cut into three strips: read | Marathi, 423 figures: Patram 149, in strips 302; Docling 364, in strips 390. Kannada, 56 figures: Patram 56 and 56 | one way of cutting, fixed before |
 | Real scans in the blind tests, 1,358 figures on 56 pages (56 scans and 28 typed; the 85th page has no figure to find) | Patram 88.0%, Docling 94.3%, Qwen3-VL 68.6%, Tesseract 65.2%. Without Marathi, 1,160 figures: 99.6%, 96.4%, 77.4% and 65.3%. On the 28 typed pages, 698 figures, a Marathi one among them: 83.2%, 96.3%, 85.7% and 76.8% | yes |
 | All five blind tests with Qwen3-VL 8B, a general model of about Patram's size | Read 74.4%, placed 15.8%, a wrong wage in 90 of 396 rows. On 12 pages it ran in circles or left the table out, and read no figure there. It got one prompt, spelled out in full, because it was not trained on Patram's | yes |

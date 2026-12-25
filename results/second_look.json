@@ -50,5 +50,41 @@
   "all wrong": 78,
   "right ones held back": 99,
   "right": 422
+ },
+ "held to everything: Every wage": {
+  "all right": 224,
+  "named wrongly": 82,
+  "wrong": 162,
+  "not named": 139
+ },
+ "held to everything: Every wage, one wage to a description": {
+  "all right": 192,
+  "named wrongly": 44,
+  "wrong": 75,
+  "not named": 43
+ },
+ "held to everything: Patram asked again": {
+  "all right": 112,
+  "not named": 76,
+  "named wrongly": 35,
+  "wrong": 42
+ },
+ "held to everything: Patram asked again, one wage to a description": {
+  "all right": 85,
+  "not named": 4,
+  "named wrongly": 17,
+  "wrong": 22
+ },
+ "held to everything: Docling must agree": {
+  "all right": 171,
+  "named wrongly": 33,
+  "wrong": 12,
+  "not named": 74
+ },
+ "held to everything: Docling must agree, one wage to a description": {
+  "all right": 142,
+  "named wrongly": 26,
+  "wrong": 8,
+  "not named": 11
  }
 }

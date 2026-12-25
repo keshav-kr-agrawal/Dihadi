@@ -22,7 +22,7 @@ from types import SimpleNamespace
 
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path.append(str(ROOT / "eval"))
-from unseen import BLIND, READ, same  # noqa: E402
+from unseen import BLIND, READ, fits, same  # noqa: E402
 
 MARATHI = "maharashtra_2023-07", "maharashtra_2026-07"  # Patram cannot read their digits. Split off after the answers were seen
 
@@ -60,7 +60,7 @@ def given(kind: str, code: str, reader_name: str = "patram") -> None:
             for r in page.rates:
                 k = "day" if r.day is not None and "day" in r.refs else "month"
                 if k in r.refs:
-                    out.append(dict(set=kind, order=o["id"], page=p, category=r.category, day=r.day, month=r.month, base=r.base, da=r.da, ref=vars(r.refs[k])))
+                    out.append(dict(set=kind, order=o["id"], page=p, category=r.category, day=r.day, month=r.month, base=r.base, da=r.da, effective=r.effective, zone=r.zone, scope=r.scope, label=r.label, ref=vars(r.refs[k])))
     print(json.dumps(out))
 
 
@@ -114,6 +114,30 @@ def by_order(rows: list[dict], held: list[bool], agreed: list[bool]) -> None:
         for name, w, g in (("no check", t["wrong"], t["right"]), *((k, t["wrong", k], t["right", k]) for k in ("asked again", "Docling"))):
             shares.setdefault(name, []).append(100 * w / max(1, w + g))
     print("\nShare of wages wrong, Marathi left out, whole orders drawn again and again (95% intervals): " + ", ".join(f"{k} {sorted(v)[100]:.1f} to {sorted(v)[-101]:.1f}%" for k, v in shares.items()) + "\n")
+
+
+def how_right(rows: list[dict], facts: list[dict], ways: dict[str, list[bool]], out: dict) -> None:
+    """"Right" above means the right amount for the class of worker. An answer also names an area, a kind of work and a start
+    date. Here each wage is held to all of them. "Not named" is a gap the answer shows, "named wrongly" is a mistake."""
+    from collections import defaultdict
+
+    said = defaultdict(set)
+    for r in rows:  # one description with two wages: Dihadi refuses to choose, see Book.answer
+        said[r["order"], r["category"], r["effective"], r["zone"], r["scope"], r["label"]].add((r["month"], r["day"]))
+    kinds = []
+    for r in rows:
+        g = SimpleNamespace(**r)
+        mine = [f for f in facts if f["doc"] == r["order"] and f["page"] == r["page"] and same(f, g)]
+        blank = lambda f: fits({**f, "zone": f["zone"] if g.zone else "", "scope": f["scope"] if g.scope else "", "effective": f["effective"] if g.effective else None}, g)  # noqa: E731
+        kinds.append("wrong" if not mine else "all right" if any(fits(f, g) for f in mine) else "not named" if any(blank(f) for f in mine) else "named wrongly")
+    two = [len(said[r["order"], r["category"], r["effective"], r["zone"], r["scope"], r["label"]]) > 1 for r in rows]
+    print("\nThe same wages, held to the area, the kind of work and the start date as well")
+    print(f"  {'':52}{'wages':>6}{'wrong amount':>14}{'area, work or date':>20}{'':>16}{'all right':>11}\n  {'':52}{'':>6}{'or class':>14}{'named wrongly':>20}{'not named':>16}")
+    for name, kept in ways.items():
+        for tail, ok in (("", kept), (", one wage to a description", [k and not t for k, t in zip(kept, two)])):
+            n = Counter(k for k, y in zip(kinds, ok) if y)
+            out["held to everything: " + name + tail] = dict(n)
+            print(f"  {name + tail:52}{sum(n.values()):6}{n['wrong']:14}{n['named wrongly']:20}{n['not named']:16}{n['all right']:11}")
 
 
 def simpler(rows: list[dict], agreed: list[bool], out: dict) -> None:
@@ -205,8 +229,10 @@ def main():
         kept = [n[x, "let through"] + n[x, "no answer"] for x in ("right", "wrong")]
         print(f"{'':30} so {sum(kept)} of {len(todo)} are given, {kept[1]} of them wrong ({100 * kept[1] / sum(kept):.1f}%). Without the second look, {100 * sum(not r['right'] for r, _ in todo) / len(todo):.1f}% are wrong\n")
         if way == "Whole page":
-            by_order(rows, [disagrees(x, r["category"])[0] for r, x in zip(rows, said)], agreed)
+            again = [not disagrees(x, r["category"])[0] for r, x in zip(rows, said)]
+            by_order(rows, [not k for k in again], agreed)
     simpler(rows, agreed, out)
+    how_right(rows, facts, {"Every wage": [True] * len(rows), "Patram asked again": again, "Docling must agree": agreed}, out)
     if out:
         (ROOT / "results/second_look.json").write_text(json.dumps(out, indent=1))
 

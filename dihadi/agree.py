@@ -1,11 +1,11 @@
 """A second reader for an order nobody has checked: Docling reads the same page, and a rate is vouched for only when both agree.
 
-Two readers that work differently seldom make the same mistake. In the blind tests this let 13 wrong wages of 297 through,
-where asking Patram a second time let 42 of 265 through (eval/second_look.py).
+Two readers that work differently seldom make the same mistake. In the blind tests 12 of the 290 wages this let through were wrong
+amounts, against 42 of 265 when Patram was asked a second time. It does not check the area or the start date (eval/second_look.py).
 
 Docling is best kept in an environment of its own, because it wants other versions of the same libraries:
 
-  python -m venv docling && docling/bin/pip install docling==2.159.2 "rapidocr>=3" onnxruntime opencv-python-headless
+  python -m venv docling && docling/bin/pip install docling==2.159.2 rapidocr==3.10.1 onnxruntime==1.32.0
   export DIHADI_DOCLING=docling/bin/python
 """
 from __future__ import annotations

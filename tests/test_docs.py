@@ -42,13 +42,16 @@ def claims():
         kept = d["right"] - d["right ones held back"]
         left[t] = pct(wrong, wrong + right), pct(passed, given), pct(d["wrong"], d["given"])
         if not t:
-            yield both(f"one wage in four was wrong ({left[t][0]})")
+            yield both(f"one wage in four was the wrong amount for the worker ({left[t][0]})")
+            h = [look["held to everything: " + w] for w in ("Every wage", "Patram asked again", "Docling must agree")]
             yield both(f"down to {left[t][2]}")
             yield both(f"kept {kept} of the {right} right ones")
-            yield f"| {given} | {passed} ({left[t][1]}) | {right - lost} of {right} |", "readme"
-            yield f"| {d['given']} | **{d['wrong']} ({left[t][2]})** | {kept} of {right} |", "readme"
+            yield f"| {given} | {passed} ({left[t][1]}) | {right - lost} of {right} | {h[1]['all right']} |", "readme"
+            yield f"| {d['given']} | **{d['wrong']} ({left[t][2]})** | {kept} of {right} | {h[2]['all right']} |", "readme"
+            yield f"Right in everything: {h[0]['all right']} of {wrong + right} with no check, {h[1]['all right']} of {given} when Patram is asked again, {h[2]['all right']} of {d['given']} when", "readme"
+            yield f"are right in those too ({100 * h[2]['all right'] / d['given']:.0f}%), {h[2]['named wrongly']} name one wrongly and {h[2]['not named']} leave one out", "writeup"
             yield f"left {left[t][1]} wrong and kept {right - lost}", "writeup"
-            yield f"Patram let {passed} wrong wages through, Docling {d['wrong']}", "writeup"
+            yield f"Patram let {passed} wrong amounts through, Docling {d['wrong']}", "writeup"
             yield f"Held back {held} of {wrong} wrong wages, and also {lost} of {right} right ones. Of the {given} left, {passed} are wrong", "readme"
             yield f"{d['given']} given, {d['wrong']} wrong, {kept} of {right} right ones kept", "readme"
         else:
