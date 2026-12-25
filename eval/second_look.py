@@ -101,7 +101,7 @@ def main():
     from dihadi.table import parse_tables
 
     rows = []
-    for kind, commit in {**BLIND, "hindi work": BLIND["hindi"]}.items():
+    for kind, commit in BLIND.items():  # the first run also asked about 60 wages from orders the code was written on; they are not blind and not counted
         with tempfile.TemporaryDirectory() as d:
             old = subprocess.run(["git", "-C", str(ROOT), "archive", commit, "dihadi"], capture_output=True, check=True)
             subprocess.run(["tar", "-x", "-C", d], input=old.stdout, check=True)
