@@ -3,6 +3,10 @@
 The rules know the layouts they were written for. Patram's own list works on any layout but makes more mistakes, so
 a row of it is kept only if the page's first reading agrees: all its figures must stand together in one printed row,
 that row must not name another class of worker, and a printed sum must add up. Each kept figure points at its cell.
+
+On an order nobody has checked, Patram is also asked a second time about the one figure Dihadi is about to give: whose
+wage is it, and is it the whole wage? It is not told what the code said. When it names another class, or only a part of
+the wage, the figure is held back. eval/second_look.py measures this on the blind tests.
 """
 from __future__ import annotations
 
@@ -18,6 +22,21 @@ ASK = ("List every minimum wage rate printed on this page as one HTML table with
        "Write dates as DD.MM.YYYY. Leave a cell empty if the page does not print it. If the page prints no rates, answer: none.")
 PART = re.compile(r"\W*(?:basic(?: (?:wages?|pay|rate))?|v?\.?\s*d\.?\s*a\.?|(?:special|dearness|variable dearness) allowance)\W*", re.I)
 DOUBT = "This page is laid out in a new way, so Patram listed the rates itself. Check the marked cell."
+
+LOOK = ("Find the figure {v} in this table. For which class of worker is its row, what is the heading of its column, "
+        "and is it the basic wage, an allowance or the total? Answer in this form: class | heading | basic, allowance or total")
+ONLY_PART = re.compile(r"basic|मूल|allowance|\bv\.?d\.?a\b|\bd\.?a\b|भत्ता|per hour|hourly|प्रति घंट", re.I)
+
+
+def look(figure: str) -> str:
+    return LOOK.format(v=figure.strip()[:40])
+
+
+def disagrees(reply: str, cat: str) -> tuple[bool, str | None]:
+    """Whether the second look speaks against this figure being the wage of this class, and the class it named."""
+    who, _, rest = reply.partition("|")
+    named = category(who)
+    return bool(named and named.split()[0] != cat.split()[0]) or bool(ONLY_PART.search(rest.rpartition("|")[2])), named
 
 
 def worth_asking(tables: list[Table], rates: list[Rate]) -> bool:

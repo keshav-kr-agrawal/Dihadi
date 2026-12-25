@@ -1,4 +1,9 @@
-from dihadi.second import listed
+import cv2
+import numpy as np
+import pytest
+
+import dihadi.__main__ as main
+from dihadi.second import disagrees, listed
 from dihadi.table import parse_tables
 
 
@@ -46,3 +51,28 @@ def test_an_order_is_asked_about_again_only_when_the_rules_find_nothing():
     again = lambda p: asked.append(p) or _table(HEAD, ("Skilled", "", "", "", 8000, 500, 8500, ""))  # noqa: E731
     got = read_order([1, 2], lambda p: {1: known, 2: PAGE}[p], again=again)
     assert asked == [2] and [(r.month, r.effective) for r in got[2].rates] == [(8500, "2026-10-01")] and len(got[1].rates) == 2
+
+
+def test_a_second_look_that_names_another_class_or_a_part_of_the_wage_speaks_against_it():
+    assert disagrees("Skilled | Total | total", "unskilled") == (True, "skilled")
+    assert disagrees("अकुशल | मूल वेतन | मूल", "unskilled")[0]
+    assert disagrees("Unskilled | Per day | total", "unskilled") == (False, "unskilled")
+    assert disagrees("I cannot find it", "unskilled") == (False, None)
+
+
+@pytest.mark.parametrize("second, want", [("Unskilled | Per day | total", "₹100 a day"), ("Skilled | Per day | total", "will not vouch")])
+def test_your_own_order_is_looked_at_twice(second, want, tmp_path, monkeypatch, capsys):
+    page = "GOVERNMENT OF NCT OF DELHI. Rates with effect from 01.10.2025" + _table(("Category", "Per month", "Per day"), ("Unskilled", 18200, 700), ("Semi-skilled", 20800, 800), ("Skilled", 23400, 900))
+    asked = []
+
+    def patram(calls, n):
+        asked.extend(c[0] for c in calls)
+        return [(second if c[0].startswith("Find the figure 700") else page, 0, 0) for c in calls]
+    monkeypatch.setattr("dihadi.live.connect", lambda: patram)
+    monkeypatch.setattr(main, "ROOT", tmp_path)
+    photo = tmp_path / "order.png"
+    photo.write_bytes(cv2.imencode(".png", np.full((400, 300, 3), 255, np.uint8))[1].tobytes())
+    monkeypatch.setattr("sys.argv", ["dihadi", "Helper in Delhi, 600 a day", "--file", str(photo), "--today", "2025-12-01", "--out", str(tmp_path / "marked.png")])
+    main.main()
+    said = capsys.readouterr().out
+    assert want in said and ("₹100" in said) == (want == "₹100 a day") and len(asked) == 2, said

@@ -26,7 +26,7 @@ Minimum wage orders are scans, mostly in English, and many states revise them tw
 
 ## What we found
 
-**Patram read all 2,366 figures we labelled on 112 scanned pages, but only 41 of the 198 on two pages in Marathi. What fails next is putting each figure beside the right worker: in four blind tests that worked for one figure in five. And reading well does not reveal a changed figure. The page's own sums do, when it prints them: they caught one altered digit on all 44 Delhi scans.**
+**Patram read all 2,366 figures we labelled on 112 scanned pages, but only 41 of the 198 on two pages in Marathi. What fails next is putting each figure beside the right worker: in four blind tests that worked for one figure in five. Asked a second time about each wage our code gave there, Patram held back 69 of the 78 wrong ones. And reading well does not reveal a changed figure. The page's own sums do, when it prints them: they caught one altered digit on all 44 Delhi scans.**
 
 | | Patram 1.5 | Docling | Tesseract |
 |---|---|---|---|
@@ -34,6 +34,7 @@ Minimum wage orders are scans, mostly in English, and many states revise them tw
 | The same without the two Marathi pages, 1,207 figures: read | 100% | 96.8% | |
 | The same 1,405 figures: placed right | 19.6% | 12.5% | no tables |
 | Rows given a wrong wage in those tests | 78 of 378 | 62 of 286 | |
+| Wrong among the wages given, before and after Patram's second look | 17.8%, then 3.9% | | |
 | One digit altered on each of 44 scans: caught by the page's own sums | 44 | 44 | |
 | Poor 700 px copies of 52 known pages: figures read | 98.1% | 91.0% | 8.8% |
 | Public TableVQA-Bench, first 300: right answers from each reader's text | 64.0% | 61.0% | |
@@ -64,6 +65,8 @@ python evaluate.py
 | Rules corrected on those, then two more new states, 205 figures | read 100%, placed 12.7%, a wrong wage in 43 of 120 rows (Docling placed 0%, 0 of 4) | yes |
 | Fourth test, 2026 orders. Hindi and English pages of six states it knows, 319 figures on 14 pages | Patram read 100%, placed 39.5%, a wrong wage in 27 of 97 rows. Docling 98.7%, 25.4%, 43 of 108 | yes |
 | Fourth test, Marathi and Kannada, 254 figures on 4 pages | Patram read 38.2% (Marathi 41 of 198, Kannada 56 of 56), placed 0%, 0 of 1. Docling 78.0% (162 and 36), 0%, 13 of 38 | yes |
+| Patram asked a second time about each of the 437 wages the frozen code gave in the blind tests: whose is it, and is it the whole wage? | Held back 69 of 78 wrong wages, and also 140 of 359 right ones. Of the 228 left, 9 are wrong. Shown only the heading and the row, it did worse: 24 of 43 wrong ones held back | the rule was fixed before the answers |
+| Marathi and Kannada pages cut into three strips, 254 figures: read | Patram 38.2%, in strips 69.7% (Marathi 41, then 121 of 198). Docling 78.0%, in strips 82.3% | one way of cutting, fixed before |
 | The first three tests by layout | Known layouts, 96 figures: placed 100%, Docling 75.0%. Layouts never seen, 736 figures: 7.3%, Docling 3.0% | yes |
 | The same sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, and 96.2% of the fourth test's Hindi and English figures, no wrong wage. Marathi and Kannada still 0% | no |
 | One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms. Docling: 44 caught, though it misread 7 of the 44 figures | no |
@@ -119,6 +122,7 @@ To use the server from Patram's model card instead, run `bash kaggle/serve.sh` a
 | Rebuild the table | Code: merged cells, tables that run over the page, headings in English or Hindi | `dihadi/table.py`, `dihadi/hindi.py` |
 | Turn rows into rates | Code: worker, area, kind of work, start date, starting rate, allowance, total | `dihadi/rates.py`, `dihadi/whole.py` |
 | Unknown layout | When the rules find no rates, Patram lists them itself, and code keeps only the rows the page agrees with | `dihadi/second.py` |
+| Look twice | On an order nobody has checked, Patram is asked again about the one figure, without being told what the code said. If it answers otherwise, no rate is given | `dihadi/second.py` |
 | Check them | Code: the page's own sums, then the orders before and after | `dihadi/checks.py` |
 | Understand the question | Code: place, work, pay and date, in Hindi, Hinglish, English, Bengali, Punjabi, Odia or Assamese | `dihadi/ask.py`, `dihadi/languages.py` |
 | Answer and mark the cell | Code: finds the ruled lines on the scan and draws around the cell | `dihadi/answer.py`, `dihadi/locate.py` |

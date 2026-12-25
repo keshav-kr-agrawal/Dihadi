@@ -1,0 +1,18 @@
+{
+ "Whole page": {
+  "right, let through": 210,
+  "right, held back": 140,
+  "wrong, held back": 69,
+  "right, no answer": 9,
+  "wrong, let through": 4,
+  "wrong, no answer": 5
+ },
+ "Heading and row only": {
+  "right, let through": 195,
+  "right, held back": 49,
+  "wrong, held back": 24,
+  "right, no answer": 35,
+  "wrong, no answer": 16,
+  "wrong, let through": 3
+ }
+}

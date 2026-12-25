@@ -26,6 +26,8 @@ def main():
         ("The same orders after the code was corrected: not blind", ["eval/unseen.py", "--show", "0"]),
         ("The blind scores added up, and split into known and new layouts", ["eval/layouts.py"]),
         ("Unseen orders, listed by Patram itself", ["eval/flat.py"]),
+        ("A second look by Patram at every wage given in the blind tests", ["eval/second_look.py"]),
+        ("Marathi and Kannada pages in three strips", ["eval/pieces.py"]),
         ("Patram and Docling on the same pages", ["eval/rival.py", *name]),
         ("Figures read, with a plain OCR program beside them", ["eval/plain_ocr.py"]),
         ("Altered scans, first run", ["eval/altered_pages.py", "--first"]),

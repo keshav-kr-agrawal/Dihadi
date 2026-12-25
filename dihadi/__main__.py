@@ -20,7 +20,7 @@ import numpy as np
 from . import locate
 from .answer import Book, Order
 from .ask import STATES, understand
-from .second import ASK as LIST, DOUBT
+from .second import ASK as LIST, DOUBT, disagrees, look
 from .pages import LONG_SIDE, length, orders, picture
 from .patram import NotRecorded, Reader
 from .served import served
@@ -124,6 +124,9 @@ def main():
             got.setdefault(i, {})[p] = pg
         find = lambda order, p: (picture(order, p), got[order][p])  # noqa: E731
     x = books.answer(q, a.today)
+    if a.file and x.rate and disagrees(rd.ask(look(x.rate["refs"][x.kind]["text"]), images[x.page - 1], 120, "second look"), x.rate["category"])[0]:
+        x = dataclasses.replace(x, status="doubtful", short_by=None, say="पत्रम ने यह अंक दोबारा देखा, तो जवाब अलग आया। इसलिए दिहाड़ी यह दर पक्की नहीं बता सकती। निशान वाला खाना खुद देखें।",
+                                say_en="Patram looked at this figure a second time and gave another answer, so Dihadi will not vouch for the rate. Please look at the marked cell yourself.")
     print("\n" + x.say + "\n" + x.say_en)
     for o in x.options:
         print("  -", ", ".join(str(v) for k, v in o.items() if k != "rate" and v), "₹" + f"{o['rate']:,.10g}" if "rate" in o else "")

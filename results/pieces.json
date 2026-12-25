@@ -1,4 +1,26 @@
 {
+ "Patram 1.5": {
+  "maharashtra_2026-07 p1": {
+   "figures": 117,
+   "whole": 8,
+   "strips": 72
+  },
+  "maharashtra_2026-07 p2": {
+   "figures": 81,
+   "whole": 33,
+   "strips": 49
+  },
+  "karnataka_2026-05 p7": {
+   "figures": 32,
+   "whole": 32,
+   "strips": 32
+  },
+  "karnataka_2026-05 p10": {
+   "figures": 24,
+   "whole": 24,
+   "strips": 24
+  }
+ },
  "Docling": {
   "maharashtra_2026-07 p1": {
    "figures": 117,

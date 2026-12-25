@@ -13,7 +13,6 @@ import argparse
 import inspect
 import json
 import pathlib
-import re
 import subprocess
 import sys
 import tempfile
@@ -24,9 +23,6 @@ ROOT = pathlib.Path(__file__).parents[1]
 sys.path.append(str(ROOT / "eval"))
 from unseen import BLIND, READ, same  # noqa: E402
 
-ASK = ("Find the figure {v} in this table. For which class of worker is its row, what is the heading of its column, "
-       "and is it the basic wage, an allowance or the total? Answer in this form: class | heading | basic, allowance or total")
-PART = re.compile(r"basic|मूल|allowance|\bv\.?d\.?a\b|\bd\.?a\b|भत्ता|per hour|hourly|प्रति घंट", re.I)
 
 
 def given(kind: str, code: str) -> None:
@@ -101,7 +97,7 @@ def main():
     from dihadi.locate import ruled_tables
     from dihadi.pages import picture
     from dihadi.patram import NotRecorded, Reader, made
-    from dihadi.rates import category
+    from dihadi.second import disagrees, look
     from dihadi.table import parse_tables
 
     rows = []
@@ -133,7 +129,7 @@ def main():
     calls = {"Whole page": [], "Heading and row only": []}
     for r in rows:
         page, s = pictures(r)
-        q = ASK.format(v=r["ref"]["text"].strip()[:40])
+        q = look(r["ref"]["text"])
         calls["Whole page"].append((r, (q, page)))
         if s:
             calls["Heading and row only"].append((r, (q, s)))
@@ -147,10 +143,7 @@ def main():
             continue
         n = Counter()
         for (r, _), text in zip(todo, said):
-            who, _, rest = text.partition("|")
-            part = PART.search(rest.rpartition("|")[2])
-            named = category(who)
-            held = bool(named and named.split()[0] != r["category"].split()[0]) or bool(part)
+            held, named = disagrees(text, r["category"])
             n["right" if r["right"] else "wrong", "held back" if held else "no answer" if not named else "let through"] += 1
             if a.show and (held == r["right"]):
                 a.show -= 1
@@ -158,6 +151,8 @@ def main():
         out[way] = {f"{k[0]}, {k[1]}": v for k, v in n.items()}
         for x in ("wrong", "right"):
             print(f"{way:22} {x} wages {sum(v for k, v in n.items() if k[0] == x):4}   held back {n[x, 'held back']:4}   let through {n[x, 'let through']:4}   Patram named no class {n[x, 'no answer']:4}")
+        kept = [n[x, "let through"] + n[x, "no answer"] for x in ("right", "wrong")]
+        print(f"{'':22} so {sum(kept)} of {len(todo)} are given, {kept[1]} of them wrong ({100 * kept[1] / sum(kept):.1f}%). Without the second look, {100 * sum(not r['right'] for r, _ in todo) / len(todo):.1f}% are wrong\n")
     if out:
         (ROOT / "results/second_look.json").write_text(json.dumps(out, indent=1))
 
