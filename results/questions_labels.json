@@ -1,19 +1,19 @@
 {
  "source": "labels",
  "right": {
-  "below": 45,
+  "below": 47,
   "meets": 24,
   "rate": 32,
   "nf": 30,
-  "choose": 6,
+  "choose": 4,
   "need": 10
  },
  "total": {
-  "below": 45,
+  "below": 47,
   "meets": 24,
   "rate": 32,
   "nf": 30,
-  "choose": 6,
+  "choose": 4,
   "need": 10
  },
  "invented": 0,
