@@ -113,7 +113,8 @@ for f in F:  # every printed sum must hold in the labels themselves
     t = f["month"] if f["base_period"] == "month" else f["day"]
     if f["base"] and f["da"]:
         assert abs(f["base"] + f["da"] - t) < 0.02, f
-# The fifth test was labelled by an AI model that had not seen the code. Its labels are kept as it wrote them, with its notes in fifth.md.
-F += json.loads(pathlib.Path(__file__).with_name("fifth.json").read_text(encoding="utf-8"))
+# The labels of the fourth test, by eye like the rest, are in a file of their own. The fifth test was labelled by an AI model that had not seen the code. Its labels are kept as it wrote them, with its notes in fifth.md.
+for name in ("fourth", "fifth"):
+    F += json.loads(pathlib.Path(__file__).with_name(name + ".json").read_text(encoding="utf-8"))
 pathlib.Path(__file__).with_name("unseen.json").write_text("[\n" + ",\n".join(json.dumps(f, ensure_ascii=False) for f in F) + "\n]\n", encoding="utf-8")
 print(len(F), "rows,", sum(f[k] is not None for f in F for k in ("base", "da", "month", "day")), "figures")

@@ -1,9 +1,10 @@
 {
  "pages": 44,
- "read as altered": 37,
+ "read as altered": 34,
  "caught by the page's own sums": 44,
  "caught with the other orders too": 44,
- "misread": 7,
+ "row not read": 6,
+ "misread": 4,
  "false_alarms": 0,
  "untouched_rows": 47,
  "misread_rows": 11,
@@ -195,8 +196,8 @@
     7,
     21
    ],
-   "got": 504.0,
-   "reading": "read as altered",
+   "got": null,
+   "reading": "row not read",
    "caught": true
   },
   {
@@ -329,7 +330,7 @@
     19
    ],
    "got": null,
-   "reading": "misread",
+   "reading": "row not read",
    "caught": true
   },
   {
@@ -404,8 +405,8 @@
     12,
     22
    ],
-   "got": 917.0,
-   "reading": "misread",
+   "got": null,
+   "reading": "row not read",
    "caught": true
   },
   {
@@ -613,8 +614,8 @@
     15,
     21
    ],
-   "got": 102.0,
-   "reading": "read as altered",
+   "got": null,
+   "reading": "row not read",
    "caught": true
   },
   {
@@ -747,7 +748,7 @@
     19
    ],
    "got": null,
-   "reading": "misread",
+   "reading": "row not read",
    "caught": true
   },
   {
@@ -822,8 +823,8 @@
     15,
     21
    ],
-   "got": 105.0,
-   "reading": "read as altered",
+   "got": null,
+   "reading": "row not read",
    "caught": true
   },
   {

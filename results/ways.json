@@ -19,7 +19,7 @@
  },
  "Whole page as JSON": {
   "on_the_page": 1153,
-  "in_its_row": 520,
+  "in_its_row": 540,
   "total": 1171,
   "printed": 1159
  },
@@ -49,7 +49,7 @@
  },
  "Small copy, 700 px, table cropped and enlarged": {
   "on_the_page": 1092,
-  "in_its_row": 710,
+  "in_its_row": 706,
   "total": 1171,
   "printed": 1159
  }
