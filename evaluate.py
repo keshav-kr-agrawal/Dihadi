@@ -1,4 +1,5 @@
 """Prints every table in the write-up and the README from recorded readings. No GPU needed, about half a minute.
+The first run also downloads TableVQA-Bench, about 140 MB.
 
   python evaluate.py                            the published model
   python evaluate.py --name Patram1.5-7B-8bit   the 8-bit run on a CPU
@@ -40,6 +41,7 @@ def main():
         ("Ways of reading a page", ["eval/ways.py"]),
         ("The same pages and copies with Docling", ["eval/ways.py", "--reader", "docling"]),
         ("Finding the right order", ["eval/search.py"]),
+        ("TAT-DQA, a public benchmark: finding the page, and answering from it", ["eval/find_page.py"]),
         ("TableVQA-Bench, a public benchmark: all 1,500 questions", ["eval/tablevqa.py", "--n", "1500", "--alone"]),
         ("Its first 100 questions, three ways of answering", ["eval/tablevqa.py"]),
         *[(f"The same benchmark, answered from Patram's reading and from Docling's, first {n}", ["eval/readers.py", "--n", str(n)]) for n in (100, 200, 300)],

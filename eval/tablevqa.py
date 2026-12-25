@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import random
 import sys
@@ -84,7 +85,9 @@ def questions(cache: pathlib.Path) -> list[dict]:
     for name, f in FILES.items():
         p = cache / f"{name}.parquet"
         if not p.exists():
-            urllib.request.urlretrieve(f"https://huggingface.co/datasets/terryoo/TableVQA-Bench/resolve/{REV}/data/{f}.parquet", p)
+            part = p.with_suffix(f".{os.getpid()}")  # evaluate.py runs several steps at once, and each may be the first to need this
+            urllib.request.urlretrieve(f"https://huggingface.co/datasets/terryoo/TableVQA-Bench/resolve/{REV}/data/{f}.parquet", part)
+            part.replace(p)
         for r in pq.read_table(p, columns=["qa_id", "image", "question", "gt"]).to_pylist():
             out.append(dict(set=name, id=r["qa_id"], image=r["image"]["bytes"], q=r["question"], gt=r["gt"]))
     random.Random(28).shuffle(out)  # so that any first N is a fair mix of the four sets
