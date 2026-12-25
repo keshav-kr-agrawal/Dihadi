@@ -21,9 +21,9 @@ const phone = q => `<div class="phone" style="left:150px;top:48px"><iframe src="
 // Type the question into the real page, then let its answer show. Returns what has been typed.
 function type(s, q, t, a, b) {
   const doc = s.$('iframe').contentDocument; if (!doc?.getElementById('q')) return '';
-  if (!doc.getElementById('still')) { const st = doc.createElement('style'); st.id = 'still'; st.textContent = '*{animation:none!important;caret-color:transparent}.scan polygon{stroke-dashoffset:0!important}.try{visibility:hidden}::-webkit-scrollbar{display:none}'; doc.head.append(st); }
+  if (!doc.getElementById('still')) { const st = doc.createElement('style'); st.id = 'still'; st.textContent = '*{animation:none!important;caret-color:transparent}.scan polygon{stroke-dashoffset:0!important}.proof:empty,[data-view=home] .proof{display:none!important}::-webkit-scrollbar{display:none}'; doc.head.append(st); }
   const g = [...new Intl.Segmenter('hi').segment(q)].map(x => x.segment), typed = g.slice(0, Math.round(g.length * cl((t - a) / (b - 600 - a)))).join(''), done = t > b;
-  doc.getElementById('q').value = typed; for (const id of ['out', 'proof']) doc.getElementById(id).style.visibility = done ? '' : 'hidden';
+  doc.getElementById('q').value = typed; doc.body.dataset.view = done ? 'answer' : 'home';
   return typed;
 }
 scene('sun', `${phone(Q)}<div class="ask t" style="left:760px;top:330px;width:1050px;font-size:112px;line-height:1.2"></div>

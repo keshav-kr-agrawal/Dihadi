@@ -1,0 +1,44 @@
+// The phone page, used the way a person would. Serve the repository first: python -m http.server 8123, then node web/ui_test.js
+const { chromium } = require('playwright'), assert = require('assert'), U = process.argv[2] || 'http://127.0.0.1:8123/web/';
+const Mic = ({ text, error }) => { window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { setTimeout(() => { if (error) this.onerror({ error }); else this.onresult({ results: [Object.assign([{ transcript: text }], { isFinal: true })] }); this.onend(); }, 50); } stop() {} }; window.said = []; speechSynthesis.speak = s => said.push(s.text); };
+const tests = {
+  async 'three taps give the answer, Back returns, and Change keeps what was filled in'(p) {
+    await p.goto(U); await p.selectOption('#state', 'Delhi'); await p.selectOption('#job', 'राजमिस्त्री'); await p.fill('#paid', '८००'); await p.click('.see');
+    assert.match(await p.innerText('#out'), /₹62[\s\S]*कम मिल रहे हैं[\s\S]*26 दिन के काम पर ₹1,612 कम/);
+    await p.goBack(); assert(await p.isVisible('#pick')); await p.goForward(); await p.click('#asked');
+    assert.deepEqual([await p.inputValue('#state'), await p.inputValue('#job'), await p.inputValue('#paid')], ['Delhi', 'राजमिस्त्री', '800']);
+  },
+  async 'a missing choice is pointed at, not guessed'(p) { await p.goto(U); await p.fill('#paid', '500'); await p.click('.see'); assert.equal(await p.evaluate(() => document.activeElement.id), 'state'); assert(await p.isVisible('#pick')); },
+  async 'the assumed grade can be changed, and the link then holds the change'(p) {
+    await p.goto(U + '#' + encodeURIComponent('दिल्ली में मज़दूर हूँ, ₹600 रोज़ मिलते हैं')); await p.click('#grade'); await p.click('.picks button >> nth=2');
+    assert.match(await p.innerText('#out'), /₹262/); const send = decodeURIComponent(decodeURIComponent(await p.getAttribute('.send', 'href')));
+    assert.match(send, /कुशल काम की दर ₹862 रोज़ छपी है[\s\S]*₹262 कम[\s\S]*#दिल्ली में मज़दूर हूँ, ₹600 रोज़ मिलते हैं, कुशल$/);
+    await p.reload(); assert.match(await p.innerText('#out'), /₹262/);
+  },
+  async 'a spoken question is answered aloud'(p) { await p.addInitScript(Mic, { text: 'दिल्ली मज़दूर 600 रुपये रोज़' }); await p.goto(U); await p.click('#mic'); await p.waitForSelector('.bar'); const s = await p.evaluate(() => said); assert.equal(s.length, 1); assert.match(s[0], /^110 रुपये रोज़ कम मिल रहे हैं/); },
+  async 'a blocked microphone says what to do instead'(p) { await p.addInitScript(Mic, { error: 'not-allowed' }); await p.goto(U); await p.click('#mic'); await p.waitForTimeout(200); assert.match(await p.innerText('#michelp'), /नीचे चुनकर देखें/); },
+  async 'no order, no rate'(p) { await p.goto(U); await p.selectOption('#state', 'Kerala'); await p.selectOption('#job', 'मज़दूर'); await p.fill('#paid', '600'); await p.click('.see'); const t = await p.innerText('#out'); assert.match(t, /केरल का आदेश दिहाड़ी के पास नहीं है/); assert(!t.includes('₹')); assert(!await p.isVisible('.send')); },
+  async 'an English question is answered in English, and Hindi comes back'(p) { await p.goto(U + '#' + encodeURIComponent('I am a helper in Delhi, paid 600 a day')); assert.match(await p.innerText('#out'), /a day short/); await p.click('#name'); assert.match(await p.innerText('h1'), /मज़दूरी/); },
+  async 'works without a connection once opened'(p, c) {
+    await p.goto(U); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(400); await c.setOffline(true); await p.reload();
+    await p.selectOption('#state', 'Delhi'); await p.selectOption('#job', 'मज़दूर'); await p.fill('#paid', '600'); await p.click('.see'); assert.match(await p.innerText('#out'), /₹110/);
+  },
+  async 'everything to press is large enough, and nothing runs off a 320 px screen'(p) {
+    await p.setViewportSize({ width: 320, height: 568 });
+    for (const lang of ['hi', 'en']) for (const q of ['', 'दिल्ली में मज़दूर हूँ, ₹600 रोज़ मिलते हैं', 'दिल्ली में ₹600 रोज़', 'दिल्ली में दसवीं पास, नवंबर 2024, महीने का वेतन', 'केंद्र सरकार में मज़दूर ₹400 रोज़', 'दादरा-नगर हवेली और दमन-दीव में हेल्पर हूँ, ₹400 रोज़ मिलते हैं']) {
+      await p.goto('about:blank'); await p.goto(U + (q && '#' + encodeURIComponent(q))); await p.evaluate(l => { localStorage.lang = l; }, lang); await p.reload();
+      const bad = await p.evaluate(() => [document.documentElement.scrollWidth > innerWidth && 'page too wide', ...[...document.querySelectorAll('button,select,a.send,.lang,.name,fieldset label')].filter(e => e.getClientRects().length && e.getBoundingClientRect().height < 44).map(e => (e.id || e.className || e.tagName) + ' ' + Math.round(e.getBoundingClientRect().height)), ...[...document.querySelectorAll('main *,header *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.right > innerWidth + 1; }).map(e => 'off the edge: ' + e.outerHTML.slice(0, 60))].filter(Boolean));
+      assert.deepEqual(bad, [], lang + ' ' + q);
+    }
+  },
+};
+(async () => {
+  const b = await chromium.launch(); let bad = 0;
+  await Promise.all(Object.entries(tests).map(async ([name, f]) => {
+    const c = await b.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true }), p = await c.newPage(), wrong = [];
+    p.setDefaultTimeout(8000); p.on('pageerror', e => wrong.push(e.message)); c.on('request', r => { const u = new URL(r.url()); if (/^http/.test(u.protocol) && u.origin != new URL(U).origin) wrong.push('asks another site: ' + u.host); });
+    try { await f(p, c); assert.deepEqual(wrong, []); console.log('ok   ' + name); } catch (e) { bad++; console.log('FAIL ' + name + '\n     ' + e.message.split('\n').slice(0, 12).join('\n     ')); }
+    await c.close();
+  }));
+  await b.close(); process.exit(bad ? 1 : 0);
+})();

@@ -102,6 +102,19 @@ const Dihadi = (D => {
     a.status = a.short == null ? 'rate' : a.short > 0 ? 'below' : 'meets';
     return a;
   }
-  return { understand, answer, rs, states };
+  // What the three taps on the first screen say, as the sentence a worker would. The answer always starts from a sentence.
+  const JOBS = [
+    ['unskilled', ['मज़दूर', 'labourer'], ['हेल्पर', 'helper'], ['बेलदार', 'beldar'], ['सफ़ाई कर्मी', 'cleaner'], ['चौकीदार', 'watchman'], ['माली', 'gardener'], ['चपरासी', 'peon']],
+    ['semi-skilled', ['सहायक मिस्त्री', 'assistant electrician'], ['सेल्समैन', 'salesman']],
+    ['skilled', ['राजमिस्त्री', 'mason'], ['बिजली मिस्त्री', 'electrician'], ['प्लंबर', 'plumber'], ['बढ़ई', 'carpenter'], ['पेंटर', 'painter'], ['वेल्डर', 'welder'], ['ड्राइवर', 'driver']],
+    ['non-matriculate', ['दसवीं पास नहीं', 'non-matriculate']], ['matriculate', ['दसवीं पास', 'matriculate']], ['graduate', ['स्नातक', 'graduate']],
+  ];
+  function sentence({ state, job, paid, period }, lang) {
+    const hi = lang == 'hi', per = hi ? { day: 'रोज़', month: 'महीना' }[period] : { day: 'a day', month: 'a month' }[period];
+    const place = state && (hi ? (D.hiState[state] || state) + ' में' : 'in ' + (state == 'Central' ? 'central government work' : state));
+    const who = hi ? [place, job && job + ' हूँ'].filter(Boolean).join(' ') : [job && 'I am a ' + job, place].filter(Boolean).join(' ');
+    return [who, paid ? (hi ? `₹${paid} ${per} मिलते हैं` : `paid ₹${paid} ${per}`) : (hi ? `${period == 'day' ? 'रोज़' : 'महीने'} की दर क्या है` : `what is the rate ${per}`)].filter(Boolean).join(', ');
+  }
+  return { understand, answer, rs, states, sentence, JOBS };
 })(typeof DATA !== 'undefined' ? DATA : require(process.env.DIHADI_DATA || './data.js'));
 if (typeof module !== 'undefined') module.exports = Dihadi;

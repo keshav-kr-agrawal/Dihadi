@@ -68,11 +68,11 @@ CLASSES = [
 ]
 
 # Job words. The class is the one both job lists give, or the lower one where they differ.
-JOBS = [
+JOBS = [  # looked for from the last to the first, so that an assistant electrician is not taken for an electrician
     ("unskilled", "mazdoor|majdoor|mazdur|majdur|labour|labourer|laborer|helper|beldar|coolie|khalasi|sweeper|safai|cleaner|chowkidar|watchman|peon|mali|gardener|loader|packer|"
                   "मज़दूर|मजदूर|मज़दूरी|मजदूरी|लेबर|हेल्पर|बेलदार|कुली|खलासी|सफाई|सफ़ाई|झाड़ू|चौकीदार|चपरासी|माली|दिहाड़ीदार|पल्लेदार|हम्माल|ईंट ढो"),
-    ("semi-skilled", "assistant electrician|assistant fitter|assistant welder|gate ?keeper|sales ?man|store ?keeper|सेल्समैन|सहायक मिस्त्री"),
     ("skilled", "mason|raj ?mistri|rajmistri|electrician|carpenter|welder|painter|plumber|driver|turner|राजमिस्त्री|राज मिस्त्री|मिस्त्री|बिजली मिस्त्री|इलेक्ट्रीशियन|बढ़ई|वेल्डर|पेंटर|प्लंबर|प्लम्बर|ड्राइवर"),
+    ("semi-skilled", "assistant electrician|assistant fitter|assistant welder|gate ?keeper|sales ?man|store ?keeper|सेल्समैन|सहायक मिस्त्री"),
 ]
 
 MONTHS = {

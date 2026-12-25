@@ -72,6 +72,11 @@ def main():
         if a.src != "labels":
             h, w = cache[o.id, p][0].shape[:2]
             used[o.id]["pages"][p] = [w, h]
+            light = ROOT / f"web/pages/{o.id}_p{p}.webp"  # about 100 KB, a seventh of the scan, for a slow connection
+            if not light.exists():
+                light.parent.mkdir(exist_ok=True)
+                small = cv2.resize(cache[o.id, p][0], (1200, round(h * 1200 / w)), interpolation=cv2.INTER_AREA)
+                cv2.imwrite(str(light), small, [cv2.IMWRITE_WEBP_QUALITY, 55])
     data = dict(rows=out, orders=used, states=ask.STATES, classes=ask.CLASSES, jobs=ask.JOBS, months=ask.MONTHS, central=[ask.CENTRAL, ask.MAYBE_CENTRAL, ask.AREA_A], work=ask.WORK,
                 hiState=answer.HI_STATE, hiClass=answer.HI_CLASS, hiMonth=answer.HI_MONTH)
     pathlib.Path(a.out).write_text("const DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\nif (typeof module !== 'undefined') module.exports = DATA;\n", encoding="utf-8")

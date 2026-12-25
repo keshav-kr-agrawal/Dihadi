@@ -76,3 +76,10 @@ def test_money_and_question_parts():
     assert rs(18456) == "₹18,456" and rs(1234567.5) == "₹12,34,567.50"
     q = understand("In Gurugram a mason gets Rs. 750/- per day since 01/06/2025", TODAY)
     assert (q.state, q.category, q.paid, q.period, str(q.on)) == ("Haryana", "skilled", 750, "day", "2025-06-01")
+
+
+def test_an_assistant_is_not_taken_for_the_craftsman():
+    from dihadi.ask import understand
+
+    assert understand("दिल्ली में सहायक मिस्त्री हूँ").category == understand("assistant electrician in Delhi").category == "semi-skilled"
+    assert understand("दिल्ली में राजमिस्त्री हूँ").category == understand("electrician in Delhi").category == "skilled"

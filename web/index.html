@@ -3,79 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>दिहाड़ी</title>
-<meta name="description" content="Ask in Hindi whether a daily wage is below the government order. See the exact printed rate.">
+<title>दिहाड़ी: क्या पूरी मज़दूरी मिल रही है?</title>
+<meta name="description" content="अपनी दिहाड़ी को सरकारी आदेश में छपी दर से मिलाइए। Check a daily wage against the printed government order.">
 <meta name="theme-color" content="#ffc812">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--sun:#ffc812;--ink:#1a1512;--paper:#fff;--mark:#d8230f;--soft:#6a5f55;--line:#e4dccf;--ok:#1a1512}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
-body{background:var(--sun);color:var(--ink);font:17px/1.5 "Anek Devanagari","Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antialiased}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.app{min-height:100%;align-content:start;display:grid;grid-template-columns:minmax(0,1fr)}
-.say{padding:18px max(18px,env(safe-area-inset-left)) 26px}
-header{display:flex;justify-content:space-between;align-items:center}
-h1{font-size:26px;font-weight:800;margin:0;line-height:1}
-.lang{border:0;background:none;padding:10px 0 10px 14px;min-height:44px;font-weight:600}
-form{display:flex;align-items:stretch;background:var(--paper);border-radius:14px;margin-top:12px}
-input{flex:1;border:0;background:none;padding:15px 0 13px 16px;font-size:17px;outline:0}
-form:focus-within{box-shadow:0 0 0 3px var(--ink)}
-form button{border:0;background:none;width:52px;display:grid;place-items:center}
-form svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#mic.on{color:var(--mark)}
-.big{font-size:clamp(58px,19vw,104px);font-weight:800;line-height:.95;margin:30px 0 0;letter-spacing:-.02em}
-.big small{display:block;font-size:.36em;letter-spacing:0;line-height:1.15;margin-top:.1em}
-.big.words{font-size:clamp(34px,10vw,52px);line-height:1.08;letter-spacing:0}
-.line{font-size:19px;margin:14px 0 0;max-width:32em}
-.speak{border:0;background:none;padding:10px 0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.pick{display:grid;gap:8px;margin-top:18px}
-.pick button{display:flex;justify-content:space-between;gap:16px;align-items:center;text-align:start;border:0;border-radius:12px;background:var(--ink);color:#fff;padding:13px 16px 11px;min-height:52px;line-height:1.25}
-.pick b{white-space:nowrap;font-size:20px}
-.try{padding:6px 18px 40px;display:grid;align-content:start}.proof:not(:empty)+.try{padding-top:26px}.try button:first-child{border-top:0}
-.try button{border:0;border-top:1.5px solid rgb(26 21 18/.22);background:none;text-align:start;padding:12px 0 10px;min-height:48px;line-height:1.35}
-.proof{background:var(--paper);padding:0 0 40px}
-.proof:empty{display:none}
-.scan{display:block;width:100%;border:0;padding:0;background:#ddd;position:relative;overflow:hidden;cursor:zoom-in}
-.scan svg{display:block;width:100%;height:auto}
-.scan polygon{fill:none;stroke:var(--mark);vector-effect:non-scaling-stroke;stroke-width:4;stroke-linejoin:round}
-.why{padding:20px 18px 0}
-.sum{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.sum li{display:grid;grid-template-columns:26px minmax(0,1fr);font-size:20px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
-.sum li svg{width:18px;height:18px;margin-top:4px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.sum li.no{color:var(--mark)}
-.sum small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
-.sum .no small{color:inherit}
-.note,.src{font-size:15px;color:var(--soft);margin:16px 0 0;max-width:38em}
-.src a{color:var(--ink);text-underline-offset:3px}
-dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#2a241f;overflow:auto}
-dialog button{position:fixed;right:14px;top:14px;border:0;border-radius:99px;background:var(--sun);padding:11px 20px 9px;font-weight:600;z-index:2}
-dialog svg{display:block;width:max(100%,820px);max-width:1200px;height:auto;margin:auto}
-dialog polygon{fill:none;stroke:var(--mark);stroke-width:5;vector-effect:non-scaling-stroke}
-@media(min-width:900px){
- .app{grid-template:auto 1fr/minmax(380px,5fr) minmax(0,7fr)}.proof{grid-area:1/2/3/3}.try,.proof:not(:empty)+.try{padding:8px clamp(32px,4vw,64px) 40px}
- .say{padding:32px clamp(32px,4vw,64px)}
- .proof{min-height:100vh}
- .why{padding:28px clamp(28px,4vw,56px) 0}
- .big{font-size:clamp(72px,8.6vw,128px);margin-top:8vh}
- .big.words{font-size:52px}
-}
-@media(prefers-reduced-motion:no-preference){.scan polygon{stroke-dasharray:1;stroke-dashoffset:1;animation:d .7s .25s ease-out forwards}@keyframes d{to{stroke-dashoffset:0}}}
-</style>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="app">
-<main class="say">
-<header><h1 id="name">दिहाड़ी</h1><button class="lang" id="lang" type="button">English</button></header>
-<form id="ask"><input id="q" autocomplete="off" enterkeyhint="search" aria-label="सवाल"><button type="button" id="mic" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
-<div id="out" aria-live="polite"></div>
+<body data-view="home">
+<header><a class="name" id="name" href="#">दिहाड़ी</a><button class="lang" id="lang" type="button"></button></header>
+<main>
+<section class="home" id="home">
+<h1 data-t="title"></h1>
+<button type="button" id="mic" class="mic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><b id="micname"></b><small id="michelp" aria-live="polite"></small></span></button>
+<form id="pick" class="card" autocomplete="off">
+<label for="state" data-t="where"></label><select id="state"></select>
+<label for="job" data-t="work"></label><select id="job"></select>
+<label for="paid" data-t="pay"></label>
+<div class="pay"><span class="money"><span aria-hidden="true">₹</span><input id="paid" inputmode="decimal" maxlength="9"></span>
+<fieldset><legend class="off" data-t="per"></legend><label><input type="radio" name="per" value="day" checked><span data-t="day"></span></label><label><input type="radio" name="per" value="month"><span data-t="month"></span></label></fieldset></div>
+<button class="see" data-t="see"></button>
+</form>
+<form id="ask" class="ask"><label for="q" data-t="write"></label><div><input id="q" autocomplete="off" enterkeyhint="search"><button id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></form>
+<p class="safe" data-t="safe"></p>
+</section>
+<section class="res" id="res">
+<button type="button" class="asked" id="asked"><span id="askedq"></span><b data-t="edit"></b></button>
+<div id="out" tabindex="-1" aria-live="polite"></div>
+</section>
 </main>
 <section class="proof" id="proof"></section>
-<div class="try" id="try"></div>
-</div>
+<section class="try" id="try"></section>
 <dialog id="full"><button type="button"></button><div></div></dialog>
 <script src="data.js"></script>
 <script src="dihadi.js"></script>
