@@ -12,7 +12,7 @@ from .patram import made
 ROOT = pathlib.Path(__file__).parents[1]
 ORDERS = ROOT / "data/orders"
 LONG_SIDE = 2000
-SIDEWAYS = {("punjab_2025-03", 2): -90, ("madhya-pradesh_2026-10", 6): 90, ("madhya-pradesh_2026-10", 9): 90, ("maharashtra_2026-07", 1): -90, ("maharashtra_2026-07", 2): -90}
+SIDEWAYS = {("punjab_2025-03", 2): -90, ("punjab_2024-03", 3): -90, ("punjab_2024-03", 8): -90, ("madhya-pradesh_2026-10", 6): 90, ("madhya-pradesh_2026-10", 9): 90, ("maharashtra_2026-07", 1): -90, ("maharashtra_2026-07", 2): -90}
 
 
 def orders() -> list[dict]:

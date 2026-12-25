@@ -12,4 +12,9 @@ eval/find_page.py --live
 fast eval/readers.py --n 500 --live
 qwen eval/unseen.py --reader qwen --live --show 0
 qwen eval/ways.py --reader qwen --live
+eval/unseen.py --live --show 0 --set fifth
+eval/unseen.py --live --show 0 --set fifth-known
+eval/second_look.py --live --show 0
+qwen eval/unseen.py --reader qwen --live --show 0 --set fifth
+qwen eval/unseen.py --reader qwen --live --show 0 --set fifth-known
 qwen eval/altered_pages.py --reader qwen --live

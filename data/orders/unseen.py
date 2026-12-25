@@ -37,6 +37,8 @@ O = [  # id, state, set, signed, rate pages, other pages, source
     ("karnataka_2025-04", "Karnataka", "third", None, [1, 2, 3], [], W),
     ("maharashtra_2025-01", "Maharashtra", "third", None, [1, 2, 3], [], W),
 ]
+old = json.loads((H / "unseen.json").read_text())  # the fourth and fifth tests are listed in the file itself
 out = [dict(id=i, state=s, set=t, signed=g, pages=p, also=x, source=u, sha256=hashlib.sha256((H / f"{i}.pdf").read_bytes()).hexdigest()) for i, s, t, g, p, x, u in O]
+out += [o for o in old if (o["id"], o["set"]) not in {(i, t) for i, _, t, *_ in O}]
 (H / "unseen.json").write_text(json.dumps(out, indent=1) + "\n")
 print(len(out), "entries,", sum(len(o["pages"]) for o in out), "rate pages,", sum(len(o["also"]) for o in out), "others")

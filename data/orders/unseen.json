@@ -509,5 +509,221 @@
   "script": "ka",
   "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/05/Minimum-Wages-Final-Notification.pdf",
   "sha256": "b3f3fc3d709d8683cff8db1caaf34ddda0c6eade631c79486430080847d2b33d"
+ },
+ {
+  "id": "goa_2023-08",
+  "state": "Goa",
+  "set": "fifth",
+  "signed": "2023-08-10",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "also": [
+   1
+  ],
+  "source": "https://lexplosion.in/wp-content/uploads/2025/12/Goa-Minimum-Wages-w.e.f.-11_08_2023.pdf",
+  "sha256": "0c2bbd34c318cc6f1cb0e9bdd84a1f1579d1ac43c66c403234cb4ae573f5ca1b"
+ },
+ {
+  "id": "gujarat_2023-04",
+  "state": "Gujarat",
+  "set": "fifth",
+  "signed": "2023-03-27",
+  "pages": [
+   2
+  ],
+  "also": [
+   1
+  ],
+  "source": "https://lexplosion.in/wp-content/uploads/2025/12/Gujarat-Minimum-Wages-w.e.f.-01042023.pdf",
+  "sha256": "9050867bf0bfa84c68096e5f201b369ee1dd0ec91c181f3d9b46c125aae6fada"
+ },
+ {
+  "id": "gujarat-contract_2024-04",
+  "state": "Gujarat",
+  "set": "fifth",
+  "signed": "2024-04-03",
+  "pages": [
+   1
+  ],
+  "also": [
+   2
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2024/04/special-allowance-and-minimum-wages-notification-gujarat.pdf",
+  "sha256": "d65113fe4804b7dbc4d06f47d94a15e3c2ad8b7febf2971353c393aea5b4a622"
+ },
+ {
+  "id": "haryana_2024-01",
+  "state": "Haryana",
+  "set": "fifth-known",
+  "signed": "2024-02-22",
+  "pages": [
+   2
+  ],
+  "also": [
+   1
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2024/02/Haryana-Revised-Minimum-wages.pdf",
+  "sha256": "026a273126224946110159e4e0a181df7ab1d3805a947227d03ea2a61e833d20",
+  "script": "devanagari"
+ },
+ {
+  "id": "bihar_2026-10",
+  "state": "Bihar",
+  "set": "fifth-known",
+  "signed": "2026-11-03",
+  "pages": [
+   2
+  ],
+  "also": [
+   15
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2026/11/Bihar_revision-of-VDA-and-minimum-wages-for-01stOct2026.pdf",
+  "sha256": "b4c76ba347b9d088a4359b0694bcc80599891171977954a855fda0e14eaea174",
+  "script": "devanagari"
+ },
+ {
+  "id": "bihar_2026-10",
+  "state": "Bihar",
+  "set": "fifth-known",
+  "signed": "2026-11-03",
+  "pages": [
+   16
+  ],
+  "also": [
+   15
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2026/11/Bihar_revision-of-VDA-and-minimum-wages-for-01stOct2026.pdf",
+  "sha256": "b4c76ba347b9d088a4359b0694bcc80599891171977954a855fda0e14eaea174"
+ },
+ {
+  "id": "uttar-pradesh_2024-04",
+  "state": "Uttar Pradesh",
+  "set": "fifth-known",
+  "signed": "2024-05-16",
+  "pages": [
+   1
+  ],
+  "also": [
+   2
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2024/05/UPminimum-wage-1-4-24-to-30-09-24.pdf",
+  "sha256": "fae117720a39d114a60e70d84338ed56c2041bfa2649caa62a048c50a0ba47a8",
+  "script": "devanagari"
+ },
+ {
+  "id": "madhya-pradesh_2024-04",
+  "state": "Madhya Pradesh",
+  "set": "fifth-known",
+  "signed": "2024-03-13",
+  "pages": [
+   3,
+   4
+  ],
+  "also": [],
+  "source": "https://comply4hr.com/noti%5C2016%5CMPMWA2024Feb18.pdf",
+  "sha256": "8977b8c7d48370b8351f2dc75332af81cf2833f5b5f3e78aeb51e2b26964d1c8",
+  "script": "devanagari"
+ },
+ {
+  "id": "maharashtra_2023-07",
+  "state": "Maharashtra",
+  "set": "fifth",
+  "signed": "2023-08-01",
+  "pages": [
+   1,
+   3
+  ],
+  "also": [],
+  "source": "https://ascent-hr.com/wp-content/uploads/2023/11/Final-BasicDearness-Allowance-Minimum-Wages-for-the-period-of-01.07.2023-to-31.12.2023-compressed-compressed.pdf",
+  "sha256": "a68c84ab666c687d547a253c1ff7499f3456fdda88d71d4e7015ee4a4b8ed241",
+  "script": "devanagari"
+ },
+ {
+  "id": "maharashtra-seepz_2026-01",
+  "state": "Maharashtra",
+  "set": "fifth",
+  "signed": "2026-02-26",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "also": [],
+  "source": "https://lexplosion.in/wp-content/uploads/2026/03/Minimum-Wages-Reckoner-for-Maharashtra.pdf",
+  "sha256": "4d5d769f2878b6f2b808e3bc56de23cc24570cc31b47d0c60b68c8bddc4835cb",
+  "script": "devanagari"
+ },
+ {
+  "id": "odisha_2023-10",
+  "state": "Odisha",
+  "set": "fifth-known",
+  "signed": "2023-10-04",
+  "pages": [
+   1
+  ],
+  "also": [],
+  "source": "https://ascent-hr.com/wp-content/uploads/2023/11/Odisha-Minimum-Wages-4-10-2023.pdf",
+  "sha256": "a7fe89beae7a42e7477ecbfb65c11b1b33722be79ea63203ccdb464bf6cf0b33"
+ },
+ {
+  "id": "punjab_2024-03",
+  "state": "Punjab",
+  "set": "fifth-known",
+  "signed": "2024-07-18",
+  "pages": [
+   3,
+   8
+  ],
+  "also": [
+   1,
+   2,
+   7
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2024/07/PunjabMinimum-Wages-01-03-2024.pdf",
+  "sha256": "0ae41adb09a167b7941581afa0afb56598fecdb1599fae697d253cdf86cdcffe"
+ },
+ {
+  "id": "west-bengal_2025-01",
+  "state": "West Bengal",
+  "set": "fifth-known",
+  "signed": "2024-12-04",
+  "pages": [
+   1,
+   2
+  ],
+  "also": [],
+  "source": "https://ascent-hr.com/wp-content/uploads/2024/12/the-west-bengal-minimum-wages-notification-jan-2024.pdf",
+  "sha256": "c2ad1e72ce20ad11fe2477a22816e69a81126c20e7ce35a3408cffada431e2f5"
+ },
+ {
+  "id": "meghalaya_2024-04",
+  "state": "Meghalaya",
+  "set": "fifth-known",
+  "signed": "2024-06-25",
+  "pages": [
+   2
+  ],
+  "also": [
+   1
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2024/08/meghalaya-minimum-wages-notification-april-2024.pdf",
+  "sha256": "0420d95a4624d9d2ca0b93be27654a843193aa946d307dc38c6e260d45126b6a"
+ },
+ {
+  "id": "andaman_2024-01",
+  "state": "Andaman and Nicobar",
+  "set": "fifth-known",
+  "signed": "2023-12-27",
+  "pages": [
+   1
+  ],
+  "also": [
+   2
+  ],
+  "source": "https://ascent-hr.com/wp-content/uploads/2024/01/the-andaman-and-nicobar-minimum-wage-notification-jan-2024.pdf",
+  "sha256": "e589f329cbcd79f82daf27507f938aee7e42f8a59652ca7cc70e5a816b8d8525"
  }
 ]

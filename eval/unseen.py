@@ -7,6 +7,8 @@ tested blind a second time on three more orders, with commit 28f36b3, and a thir
 Patram's own list had been added for pages the rules cannot place. The fourth test is nine orders
 from 2026 with commit 3d54368. Orders found at the same time that list trades instead of worker classes (Kerala,
 Tamil Nadu, Himachal Pradesh) were left out, before any was read. Every later score is not blind.
+The fifth test is fourteen orders found, chosen and labelled by an AI model that had not seen the code or any result.
+They were put into two groups before a reader saw them: orders of a kind the code had never met, and other issues of known ones.
 
   python eval/unseen.py --blind    the blind scores, with the old code taken from the repository's history
   python eval/unseen.py            the code as it is now
@@ -25,12 +27,14 @@ import tempfile
 ROOT = pathlib.Path(__file__).parents[1]
 READ = "Extract all text from this page."
 BLIND = {"english": "2647487", "hindi": "0abeda7", "new layout": "28f36b3", "next issue": "28f36b3", "third": "b4877e0",
-         "known again": "3d54368", "fourth": "3d54368"}
+         "known again": "3d54368", "fourth": "3d54368",
+         "fifth": "c7bc35a", "fifth-known": "c7bc35a"}
 FIELDS = ("base", "da", "month", "day")
 SETS = {"english": "English orders", "hindi work": "Hindi orders the code was written on", "hindi": "Hindi orders kept apart",
         "new layout": "Second test: states and layouts new to the corrected code", "next issue": "Second test: the next issue of orders it knows",
         "third": "Third test: new layouts, with Patram's own list where the rules find nothing",
-        "known again": "Fourth test: 2026 orders of six states it knows, some with a new layout", "fourth": "Fourth test: orders in Marathi and Kannada"}
+        "known again": "Fourth test: 2026 orders of six states it knows, some with a new layout", "fourth": "Fourth test: orders in Marathi and Kannada",
+        "fifth": "Fifth test: states and kinds of order not seen before", "fifth-known": "Fifth test: other issues of orders from states it knows"}
 
 
 def norm(s: str) -> str:
