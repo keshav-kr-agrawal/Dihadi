@@ -1,21 +1,21 @@
 {
  "source": "patram",
  "right": {
-  "below": 17,
-  "ended": 3,
+  "below": 21,
+  "meets": 4,
   "rate": 2,
   "nf": 5,
+  "ended": 1,
   "choose": 3,
-  "meets": 2,
   "need": 4
  },
  "total": {
-  "below": 17,
-  "ended": 3,
+  "below": 21,
+  "meets": 4,
   "rate": 2,
   "nf": 5,
+  "ended": 1,
   "choose": 3,
-  "meets": 2,
   "need": 4
  },
  "invented": 0,

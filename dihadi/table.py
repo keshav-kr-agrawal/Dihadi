@@ -224,6 +224,13 @@ def _clean(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _two_figures(text: str) -> str:
+    """'380' over '371' in one cell stays two figures. Joined by a space they would read as 380371."""
+    lines = [x.strip() for x in text.split("\n") if x.strip()]
+    apart = len(lines) > 1 and all(number(x) and number(x) >= 100 for x in lines) and number(" ".join(lines)) is not None
+    return " / ".join(lines) if apart else text
+
+
 def from_html(text: str) -> list[Table]:
     p = _HTML()
     p.feed(text)
@@ -231,7 +238,7 @@ def from_html(text: str) -> list[Table]:
     out = []
     for t in p.tables:
         rows = _lines_apart([[("".join(c[0]), c[1], c[2], c[3]) for c in r] for r in t["rows"] if r])
-        rows = [[(_clean(c[0]), *c[1:]) for c in r] for r in rows]
+        rows = [[(_clean(_two_figures(c[0])), *c[1:]) for c in r] for r in rows]
         if rows:
             out.append(Table(_expand(rows), _clean(t["caption"]), _clean(t["before"])))
     return out

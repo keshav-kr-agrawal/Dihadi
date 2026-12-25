@@ -49,7 +49,7 @@ def test_later_orders_give_the_labelled_rates():
     labels = json.loads((ROOT / "data/labels/unseen.json").read_text(encoding="utf-8"))
     flat = json.dumps(labels)
     orders = served(Reader(ROOT / "recordings", None))
-    assert len(orders) == 10
+    assert len(orders) == 16
     for o in orders:
         assert o.rates and o.id in flat
         for _, r in o.rates:
@@ -79,8 +79,8 @@ def test_days_worked_in_a_month():
 
 
 def test_an_order_that_has_ended_never_says_the_pay_is_enough():
-    book = Book(served(Reader(str(ROOT / "recordings"), None, name="Patram1.5-7B")))
-    for q in ("helper in Noida, 450 a day", "Patna helper 450 roz", "Raipur helper 460 a day", "भोपाल में बेलदार 900 रोज़", "Ranchi construction helper 600 a day"):
+    book = with_later(str(ROOT / "recordings"))
+    for q in ("Patna helper 450 roz", "Raipur helper 460 a day", "रायपुर में खेती में मज़दूर 320 रोज़", "chandigarh helper 14800 month"):
         x = book.answer(q, TODAY)
         assert x.status == "ended" and "not below" not in x.say_en, q
     assert book.answer("helper in Noida, 450 a day in January 2026", TODAY).status == "meets"
@@ -91,7 +91,7 @@ def test_an_order_that_has_ended_never_says_the_pay_is_enough():
 def test_railway_or_mine_work_is_asked_about():
     book = Book(served(Reader(str(ROOT / "recordings"), None, name="Patram1.5-7B")))
     assert book.answer("railway station cleaner, Patna, 430", TODAY).need == ["sphere"]
-    assert book.answer("railway station cleaner, Patna, 430, state rate", TODAY).status == "ended"
+    assert book.answer("railway station cleaner, Patna, 430, state rate", TODAY).status == "below"
 
 
 def test_work_an_order_leaves_out_gets_no_rate():
@@ -114,3 +114,14 @@ def test_a_graduate_in_punjab_and_a_rate_that_was_replaced():
     assert (x.status, x.rate["day"]) == ("below", 673.46)
     assert book.answer("Delhi helper December 2022 640 a day", TODAY).status == "ended"
     assert book.answer("chandigarh helper 14800 month", TODAY).status == "ended"
+
+
+def test_the_newest_orders_answer_for_the_right_district():
+    book = with_later(str(ROOT / "recordings"))
+    for q, day in (("helper in Noida, 450 a day", 533.98), ("Lucknow helper 450 a day", 507.3), ("Hapur helper 450 a day", 481.93), ("Ranchi helper 450 a day", 523), ("Bhopal construction helper 450 a day", 484)):
+        x = book.answer(q, TODAY)
+        assert (x.status, x.rate["day"]) == ("below", day), q
+    x = book.answer("UP helper 500 a day", TODAY)
+    assert x.status == "need" and len(x.options) == 3  # which district is the worker's to say
+    x = book.answer("Raipur helper 400 a day", TODAY)
+    assert x.rate["day"] == 439  # never the ₹380 printed for government departments

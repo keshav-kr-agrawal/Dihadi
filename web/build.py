@@ -83,7 +83,7 @@ def main():
         found = book.verify(o, p, r)
         others = [x for y, _, x in book.rows if y.state == o.state and y.id != o.id]
         row = dict(o=o.id, p=p, c=r.category, l=r.label, e=r.effective, d=r.day, m=r.month, n=r.days, s=r.scope, z=r.zone,
-                   k=[equation(c, r) for c in found], right=checks.settles(r, found, others), mp=r.base_period)
+                   k=[equation(c, r) for c in found if "same basic wage" not in c.says], right=checks.settles(r, found, others), mp=r.base_period)
         if a.src != "labels":
             im, pg, traced = cache[o.id, p]
             row["b"] = {k: b for k in ("day", "month") if k in r.refs and (b := box(im, pg, r.refs[k], traced))}

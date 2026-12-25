@@ -17,5 +17,22 @@
   "hi": {"City with a municipal corporation": "नगर निगम वाला शहर", "Town with a municipality": "नगर पालिका वाला कस्बा", "Village or any other area": "गाँव या बाकी इलाका"}},
  {"id": "delhi_2019-10", "title": "F.No.12(142)/02/MW/VII/3636", "days": 26},
  {"id": "haryana_2025-07", "title": "आई०आर०-2/2025/28373-498", "days": 26},
- {"id": "meghalaya_2025-04", "title": "Gazette No. 111"}
+ {"id": "meghalaya_2025-04", "title": "Gazette No. 111"},
+ {"id": "uttar-pradesh_2026-04", "title": "संख्या-374/36-2-2026-2041256", "no_farm": true,
+  "rename": {"श्रेणी-प्रथम": "Noida, Greater Noida or Ghaziabad district", "श्रेणी-द्वितीय": "Other district with a municipal corporation", "श्रेणी-तृतीय": "Any other district"},
+  "hi": {"Noida, Greater Noida or Ghaziabad district": "नोएडा (गौतमबुद्ध नगर) या गाज़ियाबाद ज़िला", "Other district with a municipal corporation": "नगर निगम वाला दूसरा ज़िला", "Any other district": "कोई और ज़िला"}},
+ {"id": "uttar-pradesh_2026-10", "title": "I/1498869/2026", "days": 26, "days_on": 2, "no_farm": true,
+  "rename": {"श्रेणी-प्रथम": "Noida, Greater Noida or Ghaziabad district", "श्रेणी-द्वितीय": "Other district with a municipal corporation", "श्रेणी-तृतीय": "Any other district"},
+  "hi": {"Noida, Greater Noida or Ghaziabad district": "नोएडा (गौतमबुद्ध नगर) या गाज़ियाबाद ज़िला", "Other district with a municipal corporation": "नगर निगम वाला दूसरा ज़िला", "Any other district": "कोई और ज़िला"}},
+ {"id": "bihar_2026-04", "title": "बिहार, अनुसूची-II: 01.04.2026 से", "days": 26, "days_on": 2, "no_farm": true},
+ {"id": "madhya-pradesh_2026-10", "title": "श्रमायुक्त, इन्दौर: 22283 और 22284", "days": 26, "no_farm": true,
+  "scope": {"6": "Making textiles, clothes or footwear", "9": "Construction, shops, factories and other listed work"},
+  "hi": {"Making textiles, clothes or footwear": "कपड़ा, सिले कपड़े या जूते-चप्पल बनाना", "Construction, shops, factories and other listed work": "निर्माण, दुकान, कारखाने और बाकी काम"}},
+ {"id": "chhattisgarh_2026-04", "title": "बलौदाबाजार-भाटापारा, क्रमांक 27, श्रमायुक्त के पत्र 963 की दरें", "days": 26, "days_on": 2, "no_farm": true, "leave_out": "शासकीय",
+  "scope": {"2": "", "3": ""},
+  "rename": {"Zone A": "Raipur, Durg, Bhilai, Birgaon and industrial areas", "Zone B": "Bilaspur, Korba, Raigarh, Rajnandgaon, Jagdalpur, Ambikapur, Chirmiri, Dhamtari", "Zone C": "Anywhere else"},
+  "hi": {"Raipur, Durg, Bhilai, Birgaon and industrial areas": "रायपुर, दुर्ग, भिलाई, बीरगांव और औद्योगिक इलाके", "Bilaspur, Korba, Raigarh, Rajnandgaon, Jagdalpur, Ambikapur, Chirmiri, Dhamtari": "बिलासपुर, कोरबा, रायगढ़, राजनांदगांव, जगदलपुर, अंबिकापुर, चिरमिरी, धमतरी", "Anywhere else": "बाकी जगह"}},
+ {"id": "jharkhand_2026-10", "title": "2/एम०डब्लू०-2071/2010 (भाग-3), श्र०नि० 1603", "days": 26, "days_on": 7, "pages": [5, 6, 11], "only": {"6": "Area B"},
+  "rename": {"Area A": "Ranchi, Dhanbad, Jamshedpur, Deoghar, Hazaribagh, Chas, Adityapur", "Area B": "Any other town", "Area C": "Village"},
+  "hi": {"Ranchi, Dhanbad, Jamshedpur, Deoghar, Hazaribagh, Chas, Adityapur": "रांची, धनबाद, जमशेदपुर, देवघर, हज़ारीबाग, चास, आदित्यपुर", "Any other town": "कोई और शहर या कस्बा", "Village": "गाँव"}}
 ]

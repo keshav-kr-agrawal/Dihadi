@@ -95,11 +95,13 @@ class Book:
     def states(self) -> list[str]:
         return sorted({o.state for o, _, r in self.rows})
 
-    def find(self, state: str, category: str, on: dt.date) -> list[tuple[Order, int, Rate]]:
+    def find(self, state: str, category: str, on: dt.date, farm: bool = False) -> list[tuple[Order, int, Rate]]:
         """Rows of the newest order in force on that day, for the class asked about."""
         category = PLACES["classes"].get(state, {}).get(category, category)
         rows = [x for x in self.rows if x[0].state == state and x[2].effective <= on.isoformat() and (x[2].day or x[2].month)]
         rows = [x for x in rows if x[2].category == category or x[2].category.rsplit(" ", 1)[0] == category and x[2].category.split()[-1] in ("i", "ii", "a", "b")]
+        if farm:  # the last order that covers farm work, if a newer one leaves it out
+            rows = [x for x in rows if not x[0].no_farm] or rows
         if not rows:
             return []
         newest = max(x[2].effective for x in rows)
@@ -133,7 +135,7 @@ class Book:
             hi = {"state": "आप किस राज्य में काम करते हैं?", "category": "काम कैसा है: अकुशल, अर्ध-कुशल या कुशल?", "pay": "एक दिन के कितने मिलते हैं, या एक महीने के?"}
             en = {"state": "Which state do you work in?", "category": "What kind of work is it: unskilled, semi-skilled or skilled?", "pay": "How much is that for one day, or for one month?"}
             return Answer("need", " ".join(hi[k] for k in need), " ".join(en[k] for k in need), need=need, options=[dict(state=s) for s in q.among], **base)
-        rows = self.find(q.state, q.category, on)
+        rows = self.find(q.state, q.category, on, q.scope == "agriculture")
         sh, ch = HI_STATE.get(q.state, q.state), HI_CLASS.get(q.category, q.category)
         if not rows:
             return Answer("not_found", f"{sh} में {_hi_date(str(on))} के लिए {ch} काम की दर दिहाड़ी के पढ़े हुए किसी आदेश में नहीं मिली।",

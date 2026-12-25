@@ -72,7 +72,18 @@ def missing(rate: Rate, mates: list[Rate]) -> list[str]:
     return [k for k in NAMES if len(like) > 1 and getattr(rate, k) is None and sum(getattr(r, k) is not None for r in like) * 2 > len(like)]
 
 
-def chain(rate: Rate, earlier: list[Rate]) -> Check | None:
+def basic_stays(page: list[Rate], others: list[Rate]) -> bool:
+    """Uttar Pradesh leaves the basic wage alone and moves only the allowance.
+
+    True when most rows of the page start from the very figure the neighbouring order starts from. Learned from the whole
+    page, so that one altered figure cannot excuse itself.
+    """
+    pairs = [r.base == o.base for r in page for o in others if r.base and r.da and o.base and o.da and (o.category, o.scope, o.zone, o.base_period) == (r.category, r.scope, r.zone, r.base_period)
+             and (o.effective == r.base_date or o.base_date == r.effective)]
+    return len(pairs) > 1 and sum(pairs) * 2 > len(pairs)
+
+
+def chain(rate: Rate, earlier: list[Rate], stays: bool = False) -> Check | None:
     """Compare the starting figure with the same category's total in the order it cites."""
     if rate.base is None or not rate.base_date:
         return None
@@ -86,19 +97,22 @@ def chain(rate: Rate, earlier: list[Rate]) -> Check | None:
     if was != rate.base and p.base is not None and p.da is not None and p.base + p.da == rate.base:
         # The slip is in the older order: its own sum gives the figure this one starts from.
         return Check("chain", True, f"The order for {rate.base_date} prints {_rs(was)}, but its own sum gives {_rs(rate.base)}, which is where this one starts", ("base",))
+    if stays and p.base == rate.base:
+        return Check("chain", True, f"The order for {rate.base_date} starts from the same basic wage, {_rs(rate.base)}", ("base",))
     return Check("chain", was == rate.base, f"The order for {rate.base_date} ended at {_rs(was)}, and this one starts from {_rs(rate.base)}", ("base",))
 
 
 def verify(rate: Rate, same_page: list[Rate], earlier: list[Rate], later: list[Rate] = ()) -> list[Check]:
     days = month_days(same_page)
     checks = on_the_page(rate, days, rounds_exactly(same_page, days), same_page)
-    c = chain(rate, list(earlier))
+    stays = basic_stays(same_page, [*earlier, *later])
+    c = chain(rate, list(earlier), stays)
     if c:
         checks.append(c)
     for nxt in later:  # the next order quotes this one's total, so it is a witness too
         if nxt.category == rate.category and nxt.scope == rate.scope and nxt.zone == rate.zone and nxt.base_date and nxt.base_date == rate.effective and nxt.base is not None:
             total = rate.month if nxt.base_period == "month" else rate.day
-            if total is not None:
+            if total is not None and not (stays and nxt.base == rate.base):  # the same basic wage in both says nothing about this total
                 checks.append(Check("next", nxt.base == total, f"The next order starts from {_rs(nxt.base)}, and this one ends at {_rs(total)}", (nxt.base_period,)))
                 break
     return checks

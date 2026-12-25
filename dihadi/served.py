@@ -2,7 +2,8 @@
 
 They stay out of data/orders/orders.json, so that every test still runs on the 41 orders it was written for.
 data/orders/served.json holds what the wage tables themselves leave unsaid and a person took from the order's other pages:
-which work a page is for, what "Area A" means, and how many days make a month.
+which work a page is for, what "Area A" means, and how many days make a month. "only" keeps one area of a page, and
+"leave_out" drops a kind of work, here Chhattisgarh's daily rates for government departments.
 """
 from __future__ import annotations
 
@@ -44,8 +45,9 @@ def served(reader, pages: dict | None = None) -> list[Order]:
             except NotRecorded:
                 return None
         x = Order(o["id"], o["state"], s["title"], o["signed"], o["source"], names=s.get("hi", {}), no_farm=s.get("no_farm", False))
-        for p, page in read_order(o["pages"], ask, length(o["id"]), o["signed"], again=lambda p: ask(p, ASK)).items():
-            name = s.get("rename", {})
+        for p, page in read_order(s.get("pages", o["pages"]), ask, length(o["id"]), o["signed"], again=lambda p: ask(p, ASK)).items():
+            name, only = s.get("rename", {}), s.get("only", {}).get(str(p))
+            page.rates = [r for r in page.rates if (not only or r.zone == only) and not ("leave_out" in s and s["leave_out"] in r.scope)]
             for r in page.rates:
                 r.scope, r.zone = (s.get(k, {}).get(str(p), name.get(v, v)) for k, v in (("scope", r.scope), ("zone", r.zone)))
             x.rates += [(p, r) for r in one_row(page.rates, s.get("days"))]

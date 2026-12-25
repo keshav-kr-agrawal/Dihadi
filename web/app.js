@@ -114,6 +114,7 @@
     speechSynthesis.cancel(); speechSynthesis.speak(s);
   }
 
+  let fixing = {};
   function home() {
     const t = T[lang], a = Dihadi.answer(t.ask[0], today); shown = null; document.body.dataset.view = 'home';
     $('proof').innerHTML = `<h2>${t.show}</h2><button type="button" class="scan" id="scan">${page(a, false, true)}<span>${t.example}</span></button>`;
@@ -126,7 +127,7 @@
     'speechSynthesis' in window && speechSynthesis.cancel();
     const of = text && (asked || !picked) && Dihadi.tongue(text), to = of == 'bn' && usual == 'as' ? 'as' : of || usual;
     if (lang != to) { lang = to; dress(); }
-    if (!text) home(); else { $('q').value = text; show(Dihadi.answer(text, today)); }
+    if (!text) home(); else { fixing = {}; $('q').value = text; show(Dihadi.answer(text, today)); }
     if (!first) settle();
   }
   function ask(text, aloudToo) { history.pushState(null, '', '#' + encodeURIComponent(text)); $('q').blur(); route(false, true); if (aloudToo) aloud(); }
@@ -153,13 +154,13 @@
     const s = $('state').value, j = $('job').value, paid = +Dihadi.plain($('paid').value).replace(/[^\d.]/g, ''), miss = !s ? $('state') : !j ? $('job') : null;
     if (miss) { miss.classList.add('miss'); miss.focus(); try { miss.showPicker(); } catch {} return; }
     localStorage.state = s;
-    ask(Dihadi.sentence({ state: s, job: j == '?' ? '' : j, paid: paid || null, period: document.querySelector('[name=per]:checked').value }, lang));
+    ask(Dihadi.sentence({ state: s, job: j == '?' ? '' : j, paid: paid || null, period: document.querySelector('[name=per]:checked').value }, lang) + (fixing.state == s && fixing.town ? ', ' + fixing.town : ''));
   };
   for (const id of ['state', 'job']) $(id).onchange = e => e.target.classList.remove('miss');
   $('ask').onsubmit = e => { e.preventDefault(); if ($('q').value.trim()) ask($('q').value.trim()); };
-  // "Change" goes back to the first screen with everything already filled in.
+  // "Change" goes back to the first screen with everything already filled in. The form has no place for a town, so it is kept aside.
   $('asked').onclick = () => {
-    const q = shown.q; history.pushState(null, '', location.pathname + location.search); home();
+    const q = shown.q, town = Dihadi.townIn(q); fixing = { state: q.state, town: [null, lang].includes(Dihadi.tongue(town)) ? town : '' }; history.pushState(null, '', location.pathname + location.search); home();
     $('state').value = q.state || ''; $('q').value = q.text; $('paid').value = q.paid ?? '';
     const j = [...$('job').options].findIndex(o => o.value && (o.value == q.job || OFFICE.includes(q.category) && o.value == D.names[lang].grade[q.category])); $('job').selectedIndex = Math.max(0, j);
     document.querySelector(`[name=per][value=${q.period}]`).checked = true; scrollTo(0, 0);

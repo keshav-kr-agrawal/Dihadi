@@ -115,6 +115,7 @@ const Dihadi = (D => {
     const also = D.places.classes[q.state]?.[q.category], mine = also ? D.rows.map(r => r.c == also ? { ...r, c: q.category } : r) : D.rows;
     let rows = mine.filter(r => D.orders[r.o].state == q.state && r.e <= q.on && (r.c == q.category || / (i|ii|a|b)$/.test(r.c) && r.c.replace(/ \w+$/, '') == q.category));
     if (!rows.length) return { status: 'nf', why: 'date', q };
+    if (q.scope == 'agriculture') { const farm = rows.filter(r => !D.orders[r.o].nofarm); if (farm.length) rows = farm; }
     const last = rows.reduce((m, r) => r.e > m ? r.e : m, '');
     rows = rows.filter(r => r.e == last);
     const own = rows.filter(r => newest[r.o] == r.e);
@@ -155,6 +156,8 @@ const Dihadi = (D => {
     a.status = a.short == null ? 'rate' : a.short > 0 ? 'below' : a.ended ? 'ended' : 'meets';
     return a;
   }
+  // The town a question names, when the state's order has a rate of its own for it.
+  const townIn = q => { for (const w of Object.values(D.places.towns[q.state] || {})) { const m = find(w, plain(q.text)); if (m) return m[0].trim(); } return ''; };
   // Which language a question is written in, as far as its letters tell. Assamese has two letters Bengali does not.
   const tongue = t => /[ৰৱ]/.test(t) ? 'as' : /[\u0980-\u09FF]/.test(t) ? 'bn' : /[\u0A00-\u0A7F]/.test(t) ? 'pa' : /[\u0B00-\u0B7F]/.test(t) ? 'or' : /[\u0900-\u0963]/.test(t) ? 'hi'
     : /\b(i am|i'm|a day|per day|a month|per month|monthly|paid|worker in|what is)\b/i.test(t) ? 'en' : null;
@@ -170,6 +173,6 @@ const Dihadi = (D => {
     as: (p, j, n, d) => [p, j, n ? `${d ? 'দিনে' : 'মাহে'} ₹${n} পাওঁ` : `${d ? 'দিনে' : 'মাহে'} দৰ কিমান`],
   };
   const sentence = ({ state, job, paid, period }, lang) => SAY[lang](state && (lang == 'en' && state == 'Central' ? 'central government work' : D.names[lang].state[state] || state), job, paid, period == 'day').filter(Boolean).join(', ');
-  return { plain, understand, answer, rs, states, sentence, tongue };
+  return { plain, understand, answer, rs, states, sentence, tongue, townIn };
 })(typeof DATA !== 'undefined' ? DATA : require(process.env.DIHADI_DATA || './data.js'));
 if (typeof module !== 'undefined') module.exports = Dihadi;

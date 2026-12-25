@@ -21,19 +21,18 @@ const tests = {
   async 'an English question is answered in English, and Hindi comes back'(p) { await p.goto(U + '#' + encodeURIComponent('I am a helper in Delhi, paid 600 a day')); assert.match(await p.innerText('#out'), /a day short/); await p.click('#name'); assert.match(await p.innerText('h1'), /मज़दूरी/); },
   async 'pay by the week is asked about, and the form keeps the rest'(p) {
     await p.goto(U + '#' + encodeURIComponent('नोएडा में हेल्पर हूँ, हफ़्ते के 2400 मिलते हैं')); const t = await p.innerText('#out'); assert(!/₹/.test(t), t); await p.click('#again');
-    assert.deepEqual([await p.inputValue('#state'), await p.inputValue('#paid')], ['Uttar Pradesh', '']); await p.fill('#paid', '400'); await p.click('.see'); assert.match(await p.innerText('#out'), /₹23.88[\s\S]*31 मार्च 2026 को ख़त्म हो गया/);
+    assert.deepEqual([await p.inputValue('#state'), await p.inputValue('#paid')], ['Uttar Pradesh', '']); await p.fill('#paid', '400'); await p.click('.see'); assert.match(await p.innerText('#out'), /₹133.98[\s\S]*₹533.98/);
   },
   async 'two places: the one worked in is used, or asked for'(p) {
     const at = async q => { await p.goto(U + '#' + encodeURIComponent(q)); await p.reload(); return p.innerText('#out'); };
     assert.match(await at('main bihar se hu, delhi me helper hu, 600 roz'), /₹110/); await at('Bihar Delhi helper 600 roz'); assert.equal(await p.locator('.picks button').count(), 2); await p.click('.picks button >> nth=1'); assert.match(await p.innerText('#out'), /₹110/);
   },
   async 'when a kind of work has several rates, the lowest is named as such and the right one can be chosen'(p) {
-    await p.goto(U + '#' + encodeURIComponent('झारखंड में हेल्पर, 400 रोज़')); assert.match(await p.innerText('#out'), /₹34[\s\S]*₹434 से ₹502/); await p.click('#mine'); await p.click('.picks button >> nth=0');
-    assert.match(await p.innerText('#out'), /₹102[\s\S]*रांची, धनबाद/); await p.goto(U + '#' + encodeURIComponent('भोपाल में खेत में मज़दूर 300 रोज़')); await p.reload(); assert(!/₹/.test(await p.innerText('#out')));
+    await p.goto(U + '#' + encodeURIComponent('झारखंड में हेल्पर, 400 रोज़')); assert.match(await p.innerText('#out'), /₹75[\s\S]*₹475 से ₹523/); await p.click('#mine'); await p.click('.picks button >> nth=0');
+    assert.match(await p.innerText('#out'), /₹123[\s\S]*रांची, धनबाद/); await p.goto(U + '#' + encodeURIComponent('भोपाल में खेत में मज़दूर 300 रोज़')); await p.reload(); assert(!/₹/.test(await p.innerText('#out')));
   },
-  async 'an order that has ended never says the pay is enough, and links the newer one'(p) {
-    await p.goto(U + '#' + encodeURIComponent('helper in Noida, 450 a day')); const t = await p.innerText('#out'); assert.match(t, /old order[\s\S]*ended on 31 March 2026/); assert(!t.includes('Not below this'));
-    const r = await p.request.head(new URL(await p.getAttribute('.heed a', 'href'), U).href); assert.equal(r.status(), 200);
+  async 'an order that has ended never says the pay is enough, and says so when no newer one is here'(p) {
+    await p.goto(U + '#' + encodeURIComponent('Raipur helper 460 a day')); const t = await p.innerText('#out'); assert.match(t, /old order[\s\S]*ended on 30 September 2026[\s\S]*does not have the one after it/); assert(!t.includes('Not below this'));
   },
   async 'railway work: central or state is asked, and both answers work'(p) {
     for (const [n, want] of [[0, /./], [1, /बिहार के आदेश/]]) { await p.goto(U + '#' + encodeURIComponent('पटना रेलवे स्टेशन पर सफाई, 400 रोज़')); await p.reload(); assert.match(await p.innerText('#out'), /केंद्र सरकार का काम है/); await p.click(`.picks button >> nth=${n}`); const t = await p.innerText('#out'); assert.match(t, want); assert(!/काम है\?/.test(t), t); }
