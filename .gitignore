@@ -10,3 +10,6 @@ marked.png
 
 # Drawn by docs/video/render.js. Drafts stay out; the final cut is added by hand.
 docs/dihadi.mp4
+
+# Pictures for the film, made by docs/video/materials.py.
+docs/video/build/

@@ -10,7 +10,7 @@
 
 The four newer languages were tested with questions written, by another AI model, without sight of the word lists. In the first 100, the page understood 78, asked for a missing detail in 17 and misread 5. After fixes, in 80 new ones it understood 50, asked in 29 and misread 1. All 180 are now in `tests/test_languages.py`. The text in these languages was checked by an AI model, not yet by native speakers, and a phone may lack a voice for Odia or Assamese; then the page hides the Listen button.
 
-**[Watch the film](docs/dihadi.mp4)** (1 min 51 s). Every frame is drawn by `docs/video/`, and the voice is synthetic, made with ElevenLabs.
+**[Watch the film](docs/dihadi.mp4)** (1 min 40 s). Every page in it is a real order or one of our altered test copies, and every frame is drawn by the code in `docs/video/`. The voices, sounds and music are synthetic, made with ElevenLabs.
 
 ![The phone page: speak, or choose three things, and get the answer with the printed cell enlarged](docs/phone.png)
 
