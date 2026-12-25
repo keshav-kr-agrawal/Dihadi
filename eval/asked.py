@@ -1,7 +1,7 @@
-"""Is a question understood? 270 ordinary questions in Hindi, Hinglish and English, in two rounds.
+"""Is a question understood? 390 ordinary questions in Hindi, Hinglish and English, in three rounds.
 
 They were written and labelled by an AI model that had not seen the code or its word lists. The second round was written
-after the rules were corrected on the first.
+after the rules were corrected on the first, and the third, with many dates and denials, after they were corrected on both.
 A question counts as misread only when something is taken wrongly. Leaving a thing open makes the page ask, which is safe.
 
   python eval/asked.py             today's rules        python eval/asked.py --blind     the rules as they were at the first run
@@ -17,7 +17,7 @@ import tempfile
 from collections import Counter
 
 ROOT = pathlib.Path(__file__).parents[1]
-ROUNDS = [("asked.tsv", "2b964af"), ("asked_2.tsv", "0a6d236")]  # the questions, and the code they were first run on
+ROUNDS = [("asked.tsv", "2b964af"), ("asked_2.tsv", "0a6d236"), ("asked_3.tsv", "d2eb231")]  # the questions, and the code they were first run on
 KINDS = "understood", "asked for a detail", "misread"
 TODAY = dt.date(2026, 12, 24)
 # The questions about a day in the past, and the month asked about; every other question is about today. The date was not
@@ -50,12 +50,13 @@ def main():
     for n, (file, commit) in enumerate(ROUNDS, 1):
         read, out, rest = understand(commit if a.blind else None), Counter(), []
         lines = [l.split("\t") for l in (ROOT / "data/questions" / file).read_text(encoding="utf-8").splitlines()]
-        for lang, q, state, grade, pay, period in lines:
+        for lang, q, state, grade, pay, period, *month in lines:
             x = read(q, TODAY)
             got = [x.state or "-", x.category or "-", "ASK" if x.unclear_pay else f"{x.paid:.10g}" if x.paid else "-", x.period if x.paid else "-"]
             want = [state, got[1] if grade.endswith("?") else grade, "-" if pay == "-" else pay if pay == "ASK" else f"{float(pay):.10g}", period]
             got.append(str(x.on)[:7])
-            want.append(next((m for k, m in PAST.items() if q.startswith(k)), str(TODAY)[:7]))
+            month = [m for m in month if m != "-"] or [m for k, m in PAST.items() if q.startswith(k)]
+            want.append(month[0] if month else str(TODAY)[:7])
             wrong = [g != w and g not in ("-", "ASK") for g, w in zip(got, want)]
             kind = KINDS[0] if got == want else KINDS[2] if any(wrong) else KINDS[1]
             out[lang, kind] += 1
