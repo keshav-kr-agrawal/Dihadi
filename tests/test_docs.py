@@ -64,6 +64,10 @@ def claims():
     yield both(f"{t['figures']:,} figures")
     for who in ("Patram 1.5", "Docling", "Qwen3-VL 8B", "Tesseract"):
         yield both(pct(t[who], t["figures"]))
+    w = res("qwen_prompts")
+    ours, own, patram = (pct(v, w["figures"]) for v in w["read"].values())
+    yield f"{own} read, against {ours} with our prompt and {patram} for Patram", "readme"
+    yield f"({own} against {ours}, on {w['pages']} pages)", "writeup"
     known, new = (res(f"unseen_blind_{x}") for x in ("fifth-known", "fifth"))
     for x in (known, new):
         x, = x.values()

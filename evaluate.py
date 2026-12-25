@@ -24,6 +24,7 @@ def main():
         ("Orders the code had never seen: blind", ["eval/unseen.py", "--blind", "--show", "0"]),
         ("The same orders with Docling: blind", ["eval/unseen.py", "--blind", "--show", "0", "--reader", "docling"]),
         ("The same orders with Qwen3-VL 8B: blind", ["eval/unseen.py", "--blind", "--show", "0", "--reader", "qwen"]),
+        ("Qwen3-VL with its makers' own prompt", ["eval/qwen_prompts.py"]),
         ("The same orders after the code was corrected: not blind", ["eval/unseen.py", "--show", "0"]),
         ("The blind scores added up, and split into known and new layouts", ["eval/layouts.py"]),
         ("Unseen orders, listed by Patram itself", ["eval/flat.py"]),

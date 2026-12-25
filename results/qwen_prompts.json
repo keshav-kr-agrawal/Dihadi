@@ -1,0 +1,15 @@
+{
+ "pages": 72,
+ "late": 13,
+ "figures": 1537,
+ "read": {
+  "Qwen3-VL, our prompt": 1202,
+  "Qwen3-VL, its own prompt": 892,
+  "Patram 1.5": 1375
+ },
+ "pages_with_none": {
+  "Qwen3-VL, our prompt": 10,
+  "Qwen3-VL, its own prompt": 25,
+  "Patram 1.5": 0
+ }
+}
