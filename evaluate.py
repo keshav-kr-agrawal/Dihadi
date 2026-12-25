@@ -1,4 +1,4 @@
-"""Prints every table in the write-up and the README from recorded readings. No GPU needed, about half a minute.
+"""Prints every table in the write-up and the README from recorded readings. No GPU needed, about two minutes.
 The first run also downloads TableVQA-Bench, about 140 MB.
 
   python evaluate.py                            the published model
@@ -29,6 +29,7 @@ def main():
         ("Unseen orders, listed by Patram itself", ["eval/flat.py"]),
         ("A second look by Patram at every wage given in the blind tests", ["eval/second_look.py"]),
         ("Marathi and Kannada pages in three strips", ["eval/pieces.py"]),
+        ("The fifth test's new states in three strips", ["eval/pieces.py", "--set", "fifth"]),
         ("Patram and Docling on the same pages", ["eval/rival.py", *name]),
         ("Figures read, with a plain OCR program beside them", ["eval/plain_ocr.py"]),
         ("Real scans and typed pages apart, with the PDF's own text beside the readers", ["eval/text_layer.py"]),

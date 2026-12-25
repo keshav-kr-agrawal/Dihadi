@@ -50,3 +50,22 @@ def test_a_basic_wage_that_stays_is_no_misreading_but_one_changed_figure_is():
     assert all(c.ok for r in new for c in verify(r, new, old, old)) and all(c.ok for r in old for c in verify(r, old, new, new))
     new[0].base, new[0].month = 12985.0, 13984.0  # altered so that the page's own sum still agrees
     assert any(not c.ok for c in verify(new[0], new, old, old))
+
+
+def test_punjabi_headings():
+    got = rows("<table><tr><th>ਸੈਡੀਆਂ</th><th>1.9.2023 ਤੋਂ ਲਾਗੂ\nਮਾਸਿਕ/ਰੋਜ਼ਾਨਾ/ ਪ੍ਰਤੀ ਘੰਟਾ</th><th>1.3.2024 ਤੋਂ ਲਾਗੂ\nਮਾਸਿਕ/ਰੋਜ਼ਾਨਾ/ ਪ੍ਰਤੀ\nਘੰਟਾ</th></tr>"
+               "<tr><td>ਅਣ-ਸਿਖਿਆਤ (Un-skilled)</td><td>10736.75\n412.95\n51.61</td><td>10899.82\n419.22\n52.40</td></tr></table>")
+    assert [(r.category, r.effective, r.month, r.day) for r in got] == [("unskilled", "2023-09-01", 10736.75, 412.95), ("unskilled", "2024-03-01", 10899.82, 419.22)]
+
+
+def test_the_date_below_the_table_wins_over_an_old_heading():
+    t = "<table><tr><th>Category</th><th>Minimum wage + Revised VDA payable w.e.f. 1<sup>st</sup> October, 2023</th></tr><tr><td>Unskilled</td><td>₹300/- + 117= ₹417/-</td></tr><tr><td>Skilled</td><td>₹380/- + 147 = ₹527/-</td></tr></table>"
+    end = "<b>The above rates of minimum wages are effective from 1<sup>st</sup> April, 2024.</b>"
+    assert {r.effective for r in read_rates(parse_tables(t), t)} == {"2023-10-01"}
+    assert {(r.effective, r.day) for r in read_rates(parse_tables(t + end), t + end)} == {("2024-04-01", 417), ("2024-04-01", 527)}
+
+
+def test_each_lettered_schedule_keeps_its_own_kind_of_work():
+    t = "<table><tr><th>वर्ग</th><th>कुल वेतन प्रतिमाह</th></tr><tr><td>अकुशल</td><td>%d</td></tr></table>"
+    got = rows("अनुसूची - अ\n67 अनुसूचित नियोजन में मासिक वेतन की दरें" + t % 11800 + "अनुसूची -स\nकिसी मुद्रणालय में नियोजन\nमासिक दरें" + t % 11900 + "अनुसूची -द\n(कृषि नियोजन)\nछः माही में मंहगाई भत्ता" + t % 9496)
+    assert [(r.scope, r.month) for r in got] == [("67 अनुसूचित नियोजन", 11800), ("मुद्रणालय", 11900), ("कृषि नियोजन", 9496)]

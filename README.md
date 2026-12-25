@@ -12,24 +12,26 @@
 
 ## What we found
 
-**Patram reads the figures. The danger is giving one to the wrong worker.** On orders our code had never seen, one wage in five was wrong (20.7%). We asked Patram a second time, "whose wage is this?", without telling it our answer. **That brought wrong wages down to one in twenty (5.0%).** The price: it also held back 43% of the right ones.
+**Patram reads the figures. The danger is giving one to the wrong worker.** In five blind tests, on orders our code had never seen, one wage in four was wrong (26.7%). We asked Patram a second time, "whose wage is this?", without telling it our answer. **Outside Marathi, that brought wrong wages down from 15.6% to 4.0%.** The price: it also held back 49% of the right ones.
 
-- **Reading real scans:** 742 figures on 36 scanned pages of the blind tests, in Hindi, English and Kannada. Patram read all of them, Docling 95.1%, Qwen3-VL 78.4%, Tesseract 77.8%. In Marathi Patram fails: 41 of 198, where Docling read 162.
-- **Putting each figure beside the right worker:** in four blind tests that worked for one figure in five (Patram 19.6%, Docling 12.5%). A layout has to be learned once: the 96 figures on layouts it knew were all placed right.
+- **Marathi is where it fails.** Patram read 149 of 423 Marathi figures, Docling 364. Of the 39 Marathi wages the second look let through, 33 were wrong; counting them, 15.8% of all wages given are wrong. So Dihadi no longer vouches for any rate on a new Marathi order.
+- **A layout has to be learned once.** In the last test, other issues of orders from states the code knew: Patram read all 352 figures, 60.8% were placed right, and none of 115 rows had a wrong wage (Docling 47.7%, 9 of 107). States and kinds of order it had never seen: 2.0% placed.
+- **Reading real scans:** 1,160 figures on 54 scanned pages of the blind tests, in Hindi, English, Punjabi, Kannada and Gujarati. Patram read 99.6%, Docling 96.4%, Qwen3-VL 77.4%, Tesseract 65.3%.
 - **A changed digit:** reading well does not reveal it. The page's own sums do, when it prints them: they caught one altered digit on all 44 Delhi scans.
 
 | | Patram 1.5 | Docling | Qwen3-VL 8B | Tesseract |
 |---|---|---|---|---|
-| Four blind tests, 1,405 figures on 62 pages: read | 88.8% | 94.7% | 76.7% | 76.7% |
-| The same without the two Marathi pages, 1,207 figures: read | 100% | 96.8% | 86.4% | |
-| The same 1,405 figures: placed right | 19.6% | 12.5% | 15.2% | no tables |
-| Rows given a wrong wage in those tests | 78 of 378 | 62 of 286 | 41 of 268 | |
-| Wrong among the wages given, before and after Patram's second look | 20.7%, then 5.0% | | | |
+| Five blind tests, 2,056 figures on 85 pages: read | 86.4% | 94.9% | 74.4% | 69.2% |
+| The same without the four Marathi pages, 1,633 figures: read | 99.7% | 97.2% | 83.7% | |
+| The same 2,056 figures: placed right | 24.1% | 17.0% | 15.8% | no tables |
+| Rows given a wrong wage in those tests | 162 of 609 | 90 of 443 | 90 of 396 | |
+| Wrong among the wages given, before and after Patram's second look | 26.7%, then 15.8% | | | |
+| The same without Marathi | 15.6%, then 4.0% | | | |
 | One digit altered on each of 44 scans: caught by the page's own sums | 44 | 44 | | |
-| Poor 700 px copies of 52 known pages: figures read | 98.1% | 91.0% | | 8.8% |
+| Poor 700 px copies of 52 known pages: figures read | 98.1% | 91.0% | 60.7% | 8.8% |
 | Public TableVQA-Bench, first 500: right answers from each reader's text | 64.8% | 62.2% | | |
 
-"Placed right" means the right worker, area, date and column. The code was written on Patram's text, which helps Patram there; "read" does not depend on our code. On one Marathi page Patram repeated empty cells until it ran out of room, and on the other it misread clear Devanagari digits. A new layout needs a person to look at the marked cell, and Dihadi says so. The two-page [write-up](docs/writeup.pdf) has the rest, including what went wrong.
+"Placed right" means the right worker, area, date and column. The code was written on Patram's text, which helps Patram there; "read" does not depend on our code. On one Marathi page Patram repeated empty cells until it ran out of room, and on the other three it misread clear Devanagari digits, often १ as ९. The split by language was made after we saw where the wrong wages were. A new layout needs a person to look at the marked cell, and Dihadi says so. The two-page [write-up](docs/writeup.pdf) has the rest, including what went wrong.
 
 ## What the page does
 
@@ -75,12 +77,14 @@ python evaluate.py
 | Rules corrected on those, then two more new states, 205 figures | read 100%, placed 12.7%, a wrong wage in 43 of 120 rows (Docling placed 0%, 0 of 4) | yes |
 | Fourth test, 2026 orders. Hindi and English pages of six states it knows, 319 figures on 14 pages | Patram read 100%, placed 39.5%, a wrong wage in 27 of 97 rows. Docling 98.7%, 25.4%, 43 of 108 | yes |
 | Fourth test, Marathi and Kannada, 254 figures on 4 pages | Patram read 38.2% (Marathi 41 of 198, Kannada 56 of 56), placed 0%, 0 of 1. Docling 78.0% (162 and 36), 0%, 13 of 38 | yes |
-| Patram asked a second time about each of the 377 wages the frozen code gave in the blind tests: whose is it, and is it the whole wage? | Held back 69 of 78 wrong wages, and also 128 of 299 right ones. Of the 180 left, 9 are wrong. Shown only the heading and the row, it did worse: 24 of 43 wrong ones held back | the rule was fixed before the answers |
-| Marathi and Kannada pages cut into three strips, 254 figures: read | Patram 38.2%, in strips 69.7% (Marathi 41, then 121 of 198). Docling 78.0%, in strips 82.3% | one way of cutting, fixed before |
-| Real scans in the blind tests, 940 figures on 38 pages | Patram 83.3%, Docling 92.3%, Qwen3-VL 65.5%, Tesseract 75.0%. Without the two Marathi pages 100%, 95.1%, 78.4% and 77.8%. On the 23 typed pages, 465 figures: 100%, 99.4%, 99.1% and 80.2%, and 100% by copying the PDF's own text, which gives no table | yes |
-| All four blind tests with Qwen3-VL 8B, a general model of about Patram's size | Read 76.7%, placed 15.2%, a wrong wage in 41 of 268 rows. On six pages it ran in circles until it was out of room, and on three it left the table out; the other 53 it read well, except one in Marathi. It got one prompt, spelled out in full, because it was not trained on Patram's | yes |
+| Fifth test, other issues of orders from states it knows, 352 figures on 13 pages | Patram read 100%, placed 60.8%, a wrong wage in 0 of 115 rows. Docling 100%, 47.7%, 9 of 107. Qwen3-VL 80.4%, 31.5%, 0 of 68 | yes |
+| Fifth test, states and kinds of order never seen, 299 figures on 10 pages, 225 of them in Marathi | Patram read 59.2%, placed 2.0%, a wrong wage in 84 of 116 rows, all 84 in the Marathi order. Docling 90.3%, 2.0%, 19 of 50. Qwen3-VL 56.9%, 0%, 49 of 60 | yes |
+| Patram asked a second time about each of the 607 wages the frozen code gave in the blind tests: whose is it, and is it the whole wage? | Held back 120 of 162 wrong wages, and also 222 of 445 right ones. Of the 265 left, 42 are wrong. Without Marathi: 69 of 78 and 205 of 422 held back, 9 of 226 left are wrong. Shown only the heading and the row, it did worse: 24 of 43 wrong ones held back | the rule was fixed before the answers; the split by language was not |
+| Pages in the scripts Patram reads worst, cut into three strips: read | Marathi, 423 figures: Patram 149, in strips 302; Docling 364, in strips 390. Kannada, 56 figures: Patram 56 and 56 | one way of cutting, fixed before |
+| Real scans in the blind tests, 1,358 figures on 56 pages | Patram 88.0%, Docling 94.3%, Qwen3-VL 68.6%, Tesseract 65.2%. Without Marathi, 1,160 figures: 99.6%, 96.4%, 77.4% and 65.3%. On the 28 typed pages, 698 figures, a Marathi one among them: 83.2%, 96.3%, 85.7% and 76.8% | yes |
+| All five blind tests with Qwen3-VL 8B, a general model of about Patram's size | Read 74.4%, placed 15.8%, a wrong wage in 90 of 396 rows. On 12 pages it ran in circles or left the table out, and read no figure there. It got one prompt, spelled out in full, because it was not trained on Patram's | yes |
 | The first three tests by layout | Known layouts, 96 figures: placed 100%, Docling 75.0%. Layouts never seen, 736 figures: 7.3%, Docling 3.0% | yes |
-| The same sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, and 96.2% of the fourth test's Hindi and English figures, no wrong wage. Marathi and Kannada still 0% | no |
+| The same sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, 96.2% of the fourth test's Hindi and English figures and 88.4% of the fifth test's known states, no wrong wage. The fifth test's new states 25.8%, 6 of 37 rows wrong, all Marathi. The fourth's Marathi and Kannada still 0% | no |
 | One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms. Docling: 44 caught, though it misread 4 of the 44 figures and 6 more could not be placed | no |
 | Patram asked directly, handed the right page, 99 questions | 48 right rates, or 24 when it may decline; Dihadi 99 | no |
 | The 52 pages as poor 700 px copies: figures read, placed | Patram 98.1%, 72.2%; Docling 91.0%, 24.6% | no |
@@ -95,7 +99,7 @@ python evaluate.py
 | 147 questions we wrote the way workers ask | 147 right, no invented rates | no |
 | 40 questions on the states added later | 40 right | no |
 | 390 questions by an outside AI model, three rounds | understood 279, asked 85, misread 26 (rounds: 6 of 150, 5 of 120, 15 of 120) | yes |
-| Is the right cell marked? 1,003 figures | 72 of 846 marks were on the wrong row when first checked. Now 913 marked, all right: 675 confirmed by a second program (RapidOCR), 238 by eye. 90 shown without a mark | no |
+| Is the right cell marked? 1,009 figures | 72 of 846 marks were on the wrong row when first checked. Now 913 marked, all right: 675 confirmed by a second program (RapidOCR), 238 by eye. 96 shown without a mark | no |
 
 </details>
 
@@ -135,7 +139,7 @@ To use the server from Patram's model card instead, run `bash kaggle/serve.sh` a
 | Rebuild the table | Code: merged cells, tables that run over the page, headings in English or Hindi | `dihadi/table.py`, `dihadi/hindi.py` |
 | Turn rows into rates | Code: worker, area, kind of work, start date, starting rate, allowance, total | `dihadi/rates.py`, `dihadi/whole.py` |
 | Unknown layout | When the rules find no rates, Patram lists them itself, and code keeps only the rows the page agrees with | `dihadi/second.py` |
-| Look twice | On an order nobody has checked, Patram is asked again about the one figure, without being told what the code said. If it answers otherwise, no rate is given | `dihadi/second.py` |
+| Look twice | On an order nobody has checked, Patram is asked again about the one figure, without being told what the code said. If it answers otherwise, or the order is in Marathi, Dihadi does not vouch for the rate | `dihadi/second.py` |
 | Check them | Code: the page's own sums, then the orders before and after | `dihadi/checks.py` |
 | Understand the question | Code: place, work, pay and date, in Hindi, Hinglish, English, Bengali, Punjabi, Odia or Assamese | `dihadi/ask.py`, `dihadi/languages.py` |
 | Answer and mark the cell | Code: finds the ruled lines on the scan and draws around the cell | `dihadi/answer.py`, `dihadi/locate.py` |

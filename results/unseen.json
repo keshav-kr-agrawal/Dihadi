@@ -33,11 +33,11 @@
  },
  "hindi work": {
   "pages": 5,
-  "figures": 183,
-  "on_page": 183,
-  "in_its_row": 183,
-  "right_worker": 183,
-  "rows": 60,
+  "figures": 195,
+  "on_page": 195,
+  "in_its_row": 195,
+  "right_worker": 195,
+  "rows": 63,
   "wrong_wage": 0,
   "extra": 0,
   "wrong": []
@@ -355,7 +355,7 @@
   "figures": 254,
   "on_page": 97,
   "in_its_row": 0,
-  "right_worker": 0,
+  "right_worker": 1,
   "rows": 1,
   "wrong_wage": 0,
   "extra": 1,
@@ -2898,6 +2898,2660 @@
     "2026-05-22",
     "day",
     743.05,
+    null
+   ]
+  ]
+ },
+ "fifth": {
+  "pages": 10,
+  "figures": 299,
+  "on_page": 177,
+  "in_its_row": 77,
+  "right_worker": 80,
+  "rows": 37,
+  "wrong_wage": 6,
+  "extra": 3,
+  "wrong": [
+   [
+    "goa_2023-08",
+    2,
+    "skilled",
+    "Zone A",
+    "2023-08-11",
+    "base",
+    528,
+    null
+   ],
+   [
+    "goa_2023-08",
+    2,
+    "skilled",
+    "Zone B",
+    "2023-08-11",
+    "base",
+    523,
+    null
+   ],
+   [
+    "goa_2023-08",
+    3,
+    "semi-skilled",
+    "Zone A",
+    "2023-08-11",
+    "base",
+    473,
+    null
+   ],
+   [
+    "goa_2023-08",
+    3,
+    "semi-skilled",
+    "Zone B",
+    "2023-08-11",
+    "base",
+    468,
+    null
+   ],
+   [
+    "goa_2023-08",
+    4,
+    "unskilled",
+    "Zone A",
+    "2023-08-11",
+    "base",
+    412,
+    null
+   ],
+   [
+    "goa_2023-08",
+    4,
+    "unskilled",
+    "Zone A",
+    "2023-08-11",
+    "da",
+    105,
+    null
+   ],
+   [
+    "goa_2023-08",
+    4,
+    "unskilled",
+    "Zone B",
+    "2023-08-11",
+    "base",
+    407,
+    null
+   ],
+   [
+    "goa_2023-08",
+    4,
+    "unskilled",
+    "Zone B",
+    "2023-08-11",
+    "da",
+    105,
+    null
+   ],
+   [
+    "gujarat-contract_2024-04",
+    1,
+    "skilled",
+    "Zone I|Zone 1|ઝોન-૧|ઝોન-1",
+    "2023-04-24",
+    "base",
+    474,
+    null
+   ],
+   [
+    "gujarat-contract_2024-04",
+    1,
+    "skilled",
+    "Zone II|Zone 2|ઝોન-૨|ઝોન-2",
+    "2023-04-24",
+    "base",
+    462,
+    null
+   ],
+   [
+    "gujarat-contract_2024-04",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|ઝોન-૧|ઝોન-1",
+    "2023-04-24",
+    "base",
+    462,
+    null
+   ],
+   [
+    "gujarat-contract_2024-04",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|ઝોન-૨|ઝોન-2",
+    "2023-04-24",
+    "base",
+    452,
+    null
+   ],
+   [
+    "gujarat-contract_2024-04",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|ઝોન-૧|ઝોન-1",
+    "2023-04-24",
+    "base",
+    452,
+    null
+   ],
+   [
+    "gujarat-contract_2024-04",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|ઝોન-૨|ઝોન-2",
+    "2023-04-24",
+    "base",
+    441,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    16620,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    1584,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    18204,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    15780,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    1584,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    17364,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    15150,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    1584,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    16734,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    14310,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    1584,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    15894,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    14095,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    1584,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    15679,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    13255,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    1584,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    14839,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    5500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    7577,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    13077,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    5200,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    7577,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    12777,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    4900,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    7577,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    12477,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    5100,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    7577,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    12677,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    4800,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    7577,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    12377,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    4500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    7577,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    12077,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    4800,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    7577,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    12377,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    4500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    7577,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    12077,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    4200,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    7577,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    11777,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    10100,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    4602,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    14702,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    9750,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    4602,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    14352,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    9350,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    4602,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    13952,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    9200,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    4602,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    13802,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    8800,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    4602,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    13402,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    8450,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    4602,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    13052,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    8250,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    4602,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    12852,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    7500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    4602,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    12102,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    5200,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    7103,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    12303,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    7103,
+    7903.0
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    12103,
+    12903.0
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    4800,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    7103,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    11903,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    4700,
+    4900.0
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    7103,
+    7903.0
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    11803,
+    12803.0
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    4500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    7103,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    11603,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    4300,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    7103,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    11403,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    4200,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    7103,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    11303,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    4000,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    7103,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    11103,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    3800,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    7103,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    10903,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    4900,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    7392,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    12292,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    4600,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    7392,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    11992,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    4400,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    7392,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    11792,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    4100,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    7392,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    11492,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    4100,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    7392,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    11492,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    3800,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    7392,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    1,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    11192,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    3710,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    6421,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    10131,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    3410,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    6421,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    9831,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    3110,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    6421,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    9531,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    3610,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    6421,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    10031,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    3310,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    6421,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    9731,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    3010,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    6421,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    9431,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    3510,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    6421,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    9931,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    3210,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    6421,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    9631,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    2910,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    6421,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    9331,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    21860,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    902,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    22762,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    20990,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    902,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    21892,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    20345,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    902,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    21247,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    19475,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    902,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    20377,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    18610,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    902,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    19512,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "base",
+    17530,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "da",
+    902,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone III|Zone 3|परिमंडळ ३|परिमंडळ 3",
+    "2023-07-01",
+    "month",
+    18432,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "मल्टीप्लेक्स|Multiplex",
+    "2023-07-01",
+    "base",
+    5500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "मल्टीप्लेक्स|Multiplex",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "मल्टीप्लेक्स|Multiplex",
+    "2023-07-01",
+    "month",
+    12175,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    5000,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    11675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    4500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    11175,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "टुरिंग टॉकिज|Touring",
+    "2023-07-01",
+    "base",
+    4000,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "टुरिंग टॉकिज|Touring",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "टुरिंग टॉकिज|Touring",
+    "2023-07-01",
+    "month",
+    10675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "मल्टीप्लेक्स|Multiplex",
+    "2023-07-01",
+    "base",
+    5000,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "मल्टीप्लेक्स|Multiplex",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "मल्टीप्लेक्स|Multiplex",
+    "2023-07-01",
+    "month",
+    11675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    4500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    11175,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    4000,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    10675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "टुरिंग टॉकिज|Touring",
+    "2023-07-01",
+    "base",
+    3500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "टुरिंग टॉकिज|Touring",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "टुरिंग टॉकिज|Touring",
+    "2023-07-01",
+    "month",
+    10175,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "मल्टीप्लेक्स|Multiplex",
+    "2023-07-01",
+    "base",
+    4500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "मल्टीप्लेक्स|Multiplex",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "मल्टीप्लेक्स|Multiplex",
+    "2023-07-01",
+    "month",
+    11175,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    4000,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    10675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    3500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    10175,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "टुरिंग टॉकिज|Touring",
+    "2023-07-01",
+    "base",
+    3000,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "टुरिंग टॉकिज|Touring",
+    "2023-07-01",
+    "da",
+    6675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "टुरिंग टॉकिज|Touring",
+    "2023-07-01",
+    "month",
+    9675,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "base",
+    5500,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    6998,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    12498,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "base",
+    5000,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    6998,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    11998,
+    null
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    6998,
+    6996.0
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    11998,
+    11996.0
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    6998,
+    6996.0
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "semi-skilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    11498,
+    11496.0
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "da",
+    6998,
+    6996.0
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone I|Zone 1|परिमंडळ १|परिमंडळ 1",
+    "2023-07-01",
+    "month",
+    11498,
+    11496.0
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "da",
+    6998,
+    6996.0
+   ],
+   [
+    "maharashtra_2023-07",
+    3,
+    "unskilled",
+    "Zone II|Zone 2|परिमंडळ २|परिमंडळ 2",
+    "2023-07-01",
+    "month",
+    10998,
+    10996.0
+   ]
+  ]
+ },
+ "fifth-known": {
+  "pages": 13,
+  "figures": 352,
+  "on_page": 352,
+  "in_its_row": 311,
+  "right_worker": 315,
+  "rows": 136,
+  "wrong_wage": 0,
+  "extra": 6,
+  "wrong": [
+   [
+    "haryana_2024-01",
+    2,
+    "unskilled",
+    "",
+    "2023-07-01",
+    "month",
+    10661.28,
+    null
+   ],
+   [
+    "haryana_2024-01",
+    2,
+    "semi-skilled a",
+    "",
+    "2023-07-01",
+    "month",
+    11194.3,
+    null
+   ],
+   [
+    "haryana_2024-01",
+    2,
+    "semi-skilled b",
+    "",
+    "2023-07-01",
+    "month",
+    11754.0,
+    null
+   ],
+   [
+    "haryana_2024-01",
+    2,
+    "skilled a",
+    "",
+    "2023-07-01",
+    "month",
+    12341.71,
+    null
+   ],
+   [
+    "haryana_2024-01",
+    2,
+    "skilled b",
+    "",
+    "2023-07-01",
+    "month",
+    12958.81,
+    null
+   ],
+   [
+    "haryana_2024-01",
+    2,
+    "highly skilled",
+    "",
+    "2023-07-01",
+    "month",
+    13606.75,
+    null
+   ],
+   [
+    "haryana_2024-01",
+    2,
+    "non-matriculate",
+    "",
+    "2023-07-01",
+    "month",
+    11194.3,
+    null
+   ],
+   [
+    "haryana_2024-01",
+    2,
+    "matriculate",
+    "",
+    "2023-07-01",
+    "month",
+    11754.0,
+    null
+   ],
+   [
+    "haryana_2024-01",
+    2,
+    "graduate",
+    "",
+    "2023-07-01",
+    "month",
+    12341.71,
+    null
+   ],
+   [
+    "bihar_2026-10",
+    2,
+    "unskilled",
+    "",
+    "2022-09-01",
+    "day",
+    366,
+    null
+   ],
+   [
+    "bihar_2026-10",
+    2,
+    "semi-skilled",
+    "",
+    "2022-09-01",
+    "day",
+    380,
+    null
+   ],
+   [
+    "bihar_2026-10",
+    2,
+    "skilled",
+    "",
+    "2022-09-01",
+    "day",
+    463,
+    null
+   ],
+   [
+    "bihar_2026-10",
+    2,
+    "highly skilled",
+    "",
+    "2022-09-01",
+    "day",
+    566,
+    null
+   ],
+   [
+    "bihar_2026-10",
+    16,
+    "unskilled",
+    "",
+    "2022-09-01",
+    "day",
+    366,
+    null
+   ],
+   [
+    "bihar_2026-10",
+    16,
+    "semi-skilled",
+    "",
+    "2022-09-01",
+    "day",
+    380,
+    null
+   ],
+   [
+    "bihar_2026-10",
+    16,
+    "skilled",
+    "",
+    "2022-09-01",
+    "day",
+    463,
+    null
+   ],
+   [
+    "bihar_2026-10",
+    16,
+    "highly skilled",
+    "",
+    "2022-09-01",
+    "day",
+    566,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    3,
+    "highly skilled",
+    "",
+    "2024-04-01",
+    "base",
+    13919,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    3,
+    "highly skilled",
+    "",
+    "2024-04-01",
+    "da",
+    2225,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    3,
+    "highly skilled",
+    "",
+    "2024-04-01",
+    "month",
+    16144,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    3,
+    "highly skilled",
+    "",
+    "2024-04-01",
+    "day",
+    621,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled i",
+    "",
+    "2024-04-01",
+    "base",
+    13856,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled i",
+    "",
+    "2024-04-01",
+    "da",
+    2225,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled i",
+    "",
+    "2024-04-01",
+    "month",
+    16081,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled i",
+    "",
+    "2024-04-01",
+    "day",
+    619,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled ii",
+    "",
+    "2024-04-01",
+    "base",
+    13473,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled ii",
+    "",
+    "2024-04-01",
+    "da",
+    2225,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled ii",
+    "",
+    "2024-04-01",
+    "month",
+    15698,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled ii",
+    "",
+    "2024-04-01",
+    "day",
+    604,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled iii",
+    "",
+    "2024-04-01",
+    "base",
+    12294,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled iii",
+    "",
+    "2024-04-01",
+    "da",
+    2225,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled iii",
+    "",
+    "2024-04-01",
+    "month",
+    14519,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "skilled iii",
+    "",
+    "2024-04-01",
+    "day",
+    558,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "semi-skilled i",
+    "",
+    "2024-04-01",
+    "base",
+    12294,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "semi-skilled i",
+    "",
+    "2024-04-01",
+    "da",
+    2225,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "semi-skilled i",
+    "",
+    "2024-04-01",
+    "month",
+    14519,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "semi-skilled i",
+    "",
+    "2024-04-01",
+    "day",
+    558,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "semi-skilled ii",
+    "",
+    "2024-04-01",
+    "base",
+    10571,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "semi-skilled ii",
+    "",
+    "2024-04-01",
+    "da",
+    2225,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "semi-skilled ii",
+    "",
+    "2024-04-01",
+    "month",
+    12796,
+    null
+   ],
+   [
+    "madhya-pradesh_2024-04",
+    4,
+    "semi-skilled ii",
+    "",
+    "2024-04-01",
+    "day",
+    492,
     null
    ]
   ]

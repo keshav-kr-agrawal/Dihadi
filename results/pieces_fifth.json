@@ -1,4 +1,56 @@
 {
+ "Patram 1.5": {
+  "goa_2023-08 p2": {
+   "figures": 2,
+   "whole": 2,
+   "strips": 2
+  },
+  "goa_2023-08 p3": {
+   "figures": 2,
+   "whole": 2,
+   "strips": 2
+  },
+  "goa_2023-08 p4": {
+   "figures": 4,
+   "whole": 4,
+   "strips": 4
+  },
+  "gujarat_2023-04 p2": {
+   "figures": 6,
+   "whole": 6,
+   "strips": 6
+  },
+  "gujarat-contract_2024-04 p1": {
+   "figures": 6,
+   "whole": 1,
+   "strips": 4
+  },
+  "maharashtra_2023-07 p1": {
+   "figures": 117,
+   "whole": 50,
+   "strips": 88
+  },
+  "maharashtra_2023-07 p3": {
+   "figures": 108,
+   "whole": 58,
+   "strips": 93
+  },
+  "maharashtra-seepz_2026-01 p1": {
+   "figures": 18,
+   "whole": 18,
+   "strips": 18
+  },
+  "maharashtra-seepz_2026-01 p2": {
+   "figures": 9,
+   "whole": 9,
+   "strips": 9
+  },
+  "maharashtra-seepz_2026-01 p3": {
+   "figures": 27,
+   "whole": 27,
+   "strips": 27
+  }
+ },
  "Docling": {
   "goa_2023-08 p2": {
    "figures": 2,

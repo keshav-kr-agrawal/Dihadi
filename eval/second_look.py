@@ -23,6 +23,7 @@ ROOT = pathlib.Path(__file__).parents[1]
 sys.path.append(str(ROOT / "eval"))
 from unseen import BLIND, READ, same  # noqa: E402
 
+MARATHI = "maharashtra_2023-07", "maharashtra_2026-07"  # Patram cannot read their digits. Split off after the answers were seen
 
 
 def given(kind: str, code: str) -> None:
@@ -133,6 +134,7 @@ def main():
         calls["Whole page"].append((r, (q, page)))
         if s:
             calls["Heading and row only"].append((r, (q, s)))
+    calls["Whole page, Marathi left out"] = [c for c in calls["Whole page"] if c[0]["order"] not in MARATHI]
     print(f"{len(rows)} wages given in the blind tests, {sum(not r['right'] for r in rows)} of them wrong\n")
     out = {}
     for way, todo in calls.items():
@@ -150,9 +152,9 @@ def main():
                 print("   ", r["order"], r["page"], r["category"], r["ref"]["text"], "right" if r["right"] else "wrong", "|", text[:120])
         out[way] = {f"{k[0]}, {k[1]}": v for k, v in n.items()}
         for x in ("wrong", "right"):
-            print(f"{way:22} {x} wages {sum(v for k, v in n.items() if k[0] == x):4}   held back {n[x, 'held back']:4}   let through {n[x, 'let through']:4}   Patram named no class {n[x, 'no answer']:4}")
+            print(f"{way:30} {x} wages {sum(v for k, v in n.items() if k[0] == x):4}   held back {n[x, 'held back']:4}   let through {n[x, 'let through']:4}   Patram named no class {n[x, 'no answer']:4}")
         kept = [n[x, "let through"] + n[x, "no answer"] for x in ("right", "wrong")]
-        print(f"{'':22} so {sum(kept)} of {len(todo)} are given, {kept[1]} of them wrong ({100 * kept[1] / sum(kept):.1f}%). Without the second look, {100 * sum(not r['right'] for r, _ in todo) / len(todo):.1f}% are wrong\n")
+        print(f"{'':30} so {sum(kept)} of {len(todo)} are given, {kept[1]} of them wrong ({100 * kept[1] / sum(kept):.1f}%). Without the second look, {100 * sum(not r['right'] for r, _ in todo) / len(todo):.1f}% are wrong\n")
     if out:
         (ROOT / "results/second_look.json").write_text(json.dumps(out, indent=1))
 

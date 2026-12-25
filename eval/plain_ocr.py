@@ -58,7 +58,7 @@ def main():
         rows.append((name, [("", shot(d, p), want) for d, p, want in known]))
     unseen = json.loads((ROOT / "data/orders/unseen.json").read_text(encoding="utf-8"))
     facts = json.loads((ROOT / "data/labels/unseen.json").read_text(encoding="utf-8"))
-    for name, sets in (("Blind tests 1 to 3", ("english", "hindi", "new layout", "next issue", "third")), ("Blind test 4", ("known again", "fourth"))):
+    for name, sets in (("Blind tests 1 to 3", ("english", "hindi", "new layout", "next issue", "third")), ("Blind test 4", ("known again", "fourth")), ("Blind test 5", ("fifth", "fifth-known"))):
         rows.append((name, [(o.get("script") or ("devanagari" if o["set"].startswith("hindi") else ""), picture(o["id"], p, ROOT / "data/pages", replay=not a.live), [f[k] for f in facts if f["doc"] == o["id"] and f["page"] == p for k in FIELDS if f[k] is not None])
                             for o in unseen if o["set"] in sets for p in o["pages"]]))
     out = {}

@@ -9,7 +9,7 @@ import pytest
 ROOT = pathlib.Path(__file__).parents[1]
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 WRITEUP = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", (ROOT / "docs/writeup.html").read_text(encoding="utf-8"))))
-SETS = "english", "hindi", "new_layout", "next_issue", "third", "known_again", "fourth"
+SETS = "english", "hindi", "new_layout", "next_issue", "third", "known_again", "fourth", "fifth", "fifth-known"
 res = lambda f: json.loads((ROOT / f"results/{f}.json").read_text(encoding="utf-8"))  # noqa: E731
 pct = lambda a, b: f"{100 * a / b:.1f}%"  # noqa: E731
 
@@ -30,20 +30,36 @@ def claims():
         yield pct(r["in_its_row"], r["figures"]), "writeup"
     yield both(f"{q['wrong_wage']} of {q['rows']}")
 
-    s = res("second_look")["Whole page"]
-    wrong, right = (sum(v for k, v in s.items() if k.startswith(w)) for w in ("wrong", "right"))
-    held, lost = s["wrong, held back"], s["right, held back"]
-    left = wrong + right - held - lost
-    yield both(f"{pct(wrong, wrong + right)}")
-    yield both(f"{pct(wrong - held, left)}")
-    yield both(f"held back {100 * lost / right:.0f}% of the right ones")
-    yield f"{held} of 78 wrong wages, and also {lost} of {right} right ones", "readme"
+    look = res("second_look")
+    for way in ("Whole page", "Whole page, Marathi left out"):
+        s = look[way]
+        wrong, right = (sum(v for k, v in s.items() if k.startswith(w)) for w in ("wrong", "right"))
+        held, lost = s["wrong, held back"], s["right, held back"]
+        left, passed = wrong + right - held - lost, wrong - held
+        yield f"{pct(wrong, wrong + right)}, then {pct(passed, left)}", "readme"
+        yield both(pct(passed, left))
+        if way == "Whole page":
+            yield both(f"({pct(wrong, wrong + right)})")
+            yield f"Held back {held} of {wrong} wrong wages, and also {lost} of {right} right ones. Of the {left} left, {passed} are wrong", "readme"
+        else:
+            yield both(f"from {pct(wrong, wrong + right)} to {pct(passed, left)}")
+            yield both(f"held back {100 * lost / right:.0f}% of the right ones")
+            yield f"{held} of {wrong} and {lost} of {right} held back, {passed} of {left} left are wrong", "readme"
+            yield f"held back {held} of {wrong} wrong wages and {lost} of {right} right ones; of the {left} left, {passed} were wrong", "writeup"
 
-    t = res("text_layer")["The four blind tests"]["both kinds of scan, no Marathi"]
-    assert t["Patram 1.5"] == t["figures"]
-    yield both(f"{t['figures']} figures")
-    for who in ("Docling", "Qwen3-VL 8B", "Tesseract"):
+    t = res("text_layer")["The five blind tests"]["both kinds of scan, no Marathi"]
+    yield both(f"{t['figures']:,} figures")
+    for who in ("Patram 1.5", "Docling", "Qwen3-VL 8B", "Tesseract"):
         yield both(pct(t[who], t["figures"]))
+    known, new = (res(f"unseen_blind_{x}") for x in ("fifth-known", "fifth"))
+    for x in (known, new):
+        x, = x.values()
+        yield both(pct(x["in_its_row"], x["figures"]))
+        yield both(f"{x['wrong_wage']} of {x['rows']}")
+    strips = [v for f in ("pieces", "pieces_fifth") for who in ("Patram 1.5",) for k, v in res(f)[who].items() if k.startswith(("maharashtra_2023-07", "maharashtra_2026-07"))]
+    n, whole, cut = (sum(v[k] for v in strips) for k in ("figures", "whole", "strips"))
+    yield f"Marathi, {n} figures: Patram {whole}, in strips {cut}", "readme"
+    yield f"{whole} of {n} on the four Marathi ones", "writeup"
 
     x = res("direct")
     first = lambda s: (re.findall(r"\d[\d,]*(?:\.\d+)?", s) or ["-1"])[0].replace(",", "")  # noqa: E731

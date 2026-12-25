@@ -209,6 +209,9 @@ def work_above(before: str) -> str:
         return m[1]
     if m := re.search(r"(?:^|\s|>)\d\s*\.\s*([^.:<>\d]{4,70}?)\s*:\W*$", t):  # '1. Gem & Jewellery Units (Residuary Employment):-'
         return m[1]
+    m = re.search(r"अनुसूची\s*[-–]\s*[\u0905-\u0939]\s+(?:\(([^)]{3,40})\)|(?:किसी\s+)?((?:(?!अनुसूची\s*[-–]).){3,80}?)\s+में\s+(?:नियोजन|कार्यरत|मासिक))(?!.*अनुसूची\s*[-–])", t)
+    if m:  # Madhya Pradesh: a lettered schedule each for 67 kinds of work, slate pencils, printing, government offices and farms
+        return (m[1] or m[2]).strip()
     m = (re.search(r"employment (?:in|on|of)\s+([^.:;]{4,120})$", t, re.I) or re.search(r"employment of\s*[\"“]\s*([^\"”]{4,120})[\"”]", t, re.I)
          or re.search(r"([\u0900-\u097f][\u0900-\u097f ,/]{2,80}?)\s+में\s*नियोजन(?!\S*\s*में)", t))
     return m[1].strip() if m and not re.search(r"\bstate\b|scheduled|अनुसूचित|\ball\b", m[1], re.I) else ""
@@ -279,6 +282,8 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
                 continue
             label = under or label
             cat = category(label) or ("unskilled" if r[cat_col] is lowest else None)
+            if not cat and re.search(r"clerical|office staff", english(label), re.I) and cat_col + 1 < len(r) and not is_value(r[cat_col + 1].text):
+                cat = category(r[cat_col + 1].text)  # Haryana: 'clerical staff' beside 'below matric', 'matric', 'graduate'
             if not cat:
                 continue
             grades, mates = re.findall(r"\(\s*([a-d])\s*\)", english(label), re.I), below[r[cat_col].row]
@@ -377,6 +382,10 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
                 out.append(rate)
         if _misfit(out[first:], sums := _sums(t, cat_col)):
             out[first:] = _by_adding(ti, t, cat_col, sums, near or page_eff, area, work)
+    said = re.search(r"above rates.{0,40}? effective from\W{0,3}(.{6,30})", re.sub(r"\s+", " ", re.sub(r"</?\w+>", "", page_text)), re.I)
+    if said and (ds := dates(said[1])) and len({r.effective for r in out}) == 1:  # Meghalaya: the heading still names the half-year before
+        for r in out:
+            r.effective = str(ds[0])
     for r in out:
         if r.effective and r.effective[5:] in ("03-31", "06-30", "09-30", "12-31"):  # the last day of a half-year is when rates end
             r.effective = str(page_eff) if page_eff and str(page_eff)[5:] != r.effective[5:] else None

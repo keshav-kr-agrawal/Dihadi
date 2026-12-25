@@ -13,7 +13,7 @@ _WAGE = r"(?:वेतन|मजदूरी|मजूरी|मजदुरी)
 _GAP = r"[\s\-–:]*"
 WORDS = [(re.compile(a), f" {b} ") for a, b in (
     # who
-    (rf"{_HALF}{_GAP}कुशल|अवै{_GAP}कुशल|अर्[\u0915-\u0939\u094d]{{1,3}}{_GAP}कुशल", "semi-skilled"),
+    (rf"{_HALF}{_GAP}कुशल|अधे{_GAP}कुशल|अवै{_GAP}कुशल|अर्[\u0915-\u0939\u094d]{{1,3}}{_GAP}कुशल", "semi-skilled"),
     (rf"(?:अति|उच्च|अत्यधिक|उच्चतर){_GAP}कुशल", "highly skilled"),
     (rf"अकुशल|अ{_GAP}कुशल", "unskilled"),
     (r"(?<![\u0900-\u097f])कुशल", "skilled"),  # with letters in front it is some other class: better none than a wrong one
@@ -48,12 +48,23 @@ _MONTH = {"जनवरी": "January", "फरवरी": "February", "मा�
           "नवंबर": "November", "दिसम्बर": "December", "दिसंबर": "December"}
 
 
+_PUNJABI = [(re.compile(a), b) for a, b in ((rf"({_D})\s*ਤੋਂ", r"with effect from \1"), ("ਮਾਸਿਕ|ਮਹੀਨਾਵਾਰ", "monthly"), ("ਰੋਜ਼ਾਨਾ|ਰੋਜ਼ਾਨਾ", "daily"), (r"ਪ੍ਰਤੀ\s*ਘੰਟਾ", "per hour"))]
+
+
 def is_hindi(text: str) -> bool:
     return bool(re.search(r"[\u0904-\u0939]", text))
 
 
+def is_marathi(text: str) -> bool:
+    """Marathi is written in the letters of Hindi. ळ and these small words give it away."""
+    return len(re.findall(r"ळ|(?<![\u0900-\u097f])(?:आणि|आहे|आहेत|नुसार|येत|असलेल्या|पासून)(?![\u0900-\u097f])", text)) > 2
+
+
 def english(text: str) -> str:
     """The wage words of a heading or a row label in English. Anything else is left as printed."""
+    if re.search(r"[\u0a05-\u0a39]", text):
+        for pat, e in _PUNJABI:
+            text = pat.sub(e, text)
     if not is_hindi(text):
         return text
     t = text.translate(_DIGITS).translate(_NUKTA)

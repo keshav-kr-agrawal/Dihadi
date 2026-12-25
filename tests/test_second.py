@@ -60,9 +60,11 @@ def test_a_second_look_that_names_another_class_or_a_part_of_the_wage_speaks_aga
     assert disagrees("I cannot find it", "unskilled") == (False, None)
 
 
-@pytest.mark.parametrize("second, want", [("Unskilled | Per day | total", "₹100 a day"), ("Skilled | Per day | total", "will not vouch")])
+@pytest.mark.parametrize("second, want", [
+    ("Unskilled | Per day | total", "₹100 a day"), ("Skilled | Per day | total", "will not vouch"), ("मराठी", "in Marathi, whose small digits")])
 def test_your_own_order_is_looked_at_twice(second, want, tmp_path, monkeypatch, capsys):
-    page = "GOVERNMENT OF NCT OF DELHI. Rates with effect from 01.10.2025" + _table(("Category", "Per month", "Per day"), ("Unskilled", 18200, 700), ("Semi-skilled", 20800, 800), ("Skilled", 23400, 900))
+    note = "अकुशल आणि कुशल कामगारांना किमान वेतन देय आहे. परिमंडळ नुसार दर. परिमंडळ १. " if second == "मराठी" else ""
+    page = note + "GOVERNMENT OF NCT OF DELHI. Rates with effect from 01.10.2025" + _table(("Category", "Per month", "Per day"), ("Unskilled", 18200, 700), ("Semi-skilled", 20800, 800), ("Skilled", 23400, 900))
     asked = []
 
     def patram(calls, n):
@@ -75,4 +77,4 @@ def test_your_own_order_is_looked_at_twice(second, want, tmp_path, monkeypatch, 
     monkeypatch.setattr("sys.argv", ["dihadi", "Helper in Delhi, 600 a day", "--file", str(photo), "--today", "2025-12-01", "--out", str(tmp_path / "marked.png")])
     main.main()
     said = capsys.readouterr().out
-    assert want in said and ("₹100" in said) == (want == "₹100 a day") and len(asked) == 2, said
+    assert want in said and ("₹100" in said) == (want == "₹100 a day") and len(asked) == (1 if note else 2), said

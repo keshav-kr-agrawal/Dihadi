@@ -60,3 +60,16 @@ def test_classes_across_and_the_parts_of_the_wage_down_the_side():
     got = read_rates(parse_tables(page), page)
     assert [(r.category, r.base, r.da, r.month) for r in got] == [("skilled", 12000, 3000, 15000), ("unskilled", 10000, 3000, 13000)]
     assert got[1].refs["month"].row == 3 and got[1].refs["month"].col == 2 and "Toy Units" in got[1].scope
+
+
+def test_marathi_is_told_from_hindi():
+    from dihadi.hindi import is_marathi
+
+    assert is_marathi("कुशल आणि अकुशल कामगारांना खालील परिमंडळ नुसार वेतन देय आहे")
+    assert not is_marathi("कुशल एवं अकुशल श्रमिकों को निम्नानुसार न्यूनतम वेतन देय होगा, जो दिनांक 01.10.2025 से लागू है") and not is_marathi("Minimum wages")
+
+
+def test_clerical_staff_by_schooling():
+    page = ("<table><tr><th>श्रेणी</th><th>योग्यता</th><th>दिनांक 01.01.2024 से लागू न्यूनतम वेतन (रु०)</th></tr><tr><td>अकुशल</td><td></td><td>10924.24</td></tr><tr><td>कुशल</td><td></td><td>12646.12</td></tr>"
+            "<tr><td rowspan='3'>लिपिकीय तथा सामान्य स्टाफ</td><td>(i) मैट्रिक से कम</td><td>11470.41</td></tr><tr><td>(ii) मैट्रिक लेकिन स्नातक नहीं</td><td>12043.91</td></tr><tr><td>(iv) स्टेनो टाईपिस्ट</td><td>12043.92</td></tr></table>")
+    assert [(r.category, r.month) for r in read_rates(parse_tables(page), page)][2:] == [("non-matriculate", 11470.41), ("matriculate", 12043.91)]

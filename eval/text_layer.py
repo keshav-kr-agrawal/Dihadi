@@ -23,6 +23,7 @@ from ways import N, figures  # noqa: E402
 from dihadi.pages import orders, picture  # noqa: E402
 from dihadi.patram import NotRecorded, Reader  # noqa: E402
 
+MARATHI = "maharashtra_2026-07", "maharashtra_2023-07"
 DIGITS = str.maketrans("०१२३४५६७८९೦೧೨೩೪೫೬೭೮೯", "0123456789" * 2)
 
 
@@ -39,8 +40,8 @@ def main():
     by = {"Patram 1.5": lambda s: Reader(rec), "Docling": lambda s: Reader(rec, model={"": "docling", "devanagari": "docling-hindi", "ka": "docling-kannada"}[s], revision=VERSION),
           "Qwen3-VL 8B": lambda s: Other(rec, None, **OTHERS["qwen"]), "Tesseract": lambda s: Reader(rec, model="tesseract-hindi" if s == "devanagari" else "tesseract", revision=TESSERACT)}
     known, unseen = (json.loads((ROOT / f"data/labels/{f}.json").read_text(encoding="utf-8")) for f in ("facts", "unseen"))
-    sets = {"The four blind tests": [(o["id"], p, o.get("script") or ("devanagari" if o["set"].startswith("hindi") else ""), [f[k] for f in unseen if (f["doc"], f["page"]) == (o["id"], p) for k in FIELDS if f[k] is not None])
-                                     for o in json.loads((ROOT / "data/orders/unseen.json").read_text(encoding="utf-8")) if o["set"] != "hindi work" and not o["set"].startswith("fifth") for p in o["pages"]],
+    sets = {"The five blind tests": [(o["id"], p, o.get("script") or ("devanagari" if o["set"].startswith("hindi") else ""), [f[k] for f in unseen if (f["doc"], f["page"]) == (o["id"], p) for k in FIELDS if f[k] is not None])
+                                     for o in json.loads((ROOT / "data/orders/unseen.json").read_text(encoding="utf-8")) if o["set"] != "hindi work" for p in o["pages"]],
             "The orders the code was written on": [(o["id"], p, "", [v for f in known if (f["doc"], f["page"]) == (o["id"], p) for v in printed(f)]) for o in orders() for p in o["pages"]]}
     out, held = {}, {}
     for title, pages in sets.items():
@@ -49,7 +50,7 @@ def main():
             if not want:
                 continue
             kind, text = own_text(d, p)
-            kinds = [kind, "all"] + ["both kinds of scan, no Marathi"] * (kind != "typed pages" and d != "maharashtra_2026-07")
+            kinds = [kind, "all"] + ["both kinds of scan, no Marathi"] * (kind != "typed pages" and d not in MARATHI)
             for k in kinds:
                 got[k]["pages"] += 1
                 got[k]["figures"] += len(want)

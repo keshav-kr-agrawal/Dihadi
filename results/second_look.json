@@ -1,18 +1,26 @@
 {
  "Whole page": {
-  "right, let through": 165,
-  "right, held back": 128,
-  "wrong, held back": 69,
-  "right, no answer": 6,
-  "wrong, let through": 4,
-  "wrong, no answer": 5
+  "right, let through": 213,
+  "right, held back": 222,
+  "wrong, held back": 120,
+  "right, no answer": 10,
+  "wrong, let through": 21,
+  "wrong, no answer": 21
  },
  "Heading and row only": {
-  "right, let through": 147,
-  "right, held back": 44,
+  "right, let through": 198,
+  "right, held back": 98,
   "wrong, held back": 24,
-  "right, no answer": 34,
+  "right, no answer": 38,
   "wrong, no answer": 16,
   "wrong, let through": 3
+ },
+ "Whole page, Marathi left out": {
+  "right, let through": 208,
+  "right, held back": 205,
+  "wrong, held back": 69,
+  "right, no answer": 9,
+  "wrong, let through": 4,
+  "wrong, no answer": 5
  }
 }

@@ -127,14 +127,14 @@ const count = n => { if (n == tn) return; tn = n; const x = tally.image.getConte
 const KX = 470, copy = { s: new Sheet(poor, 14.2, 20) };
 const squares = (n, c, w = 9.4) => drawn(940, 940, (x) => { for (let i = 0; i < 100; i++) { const a = (i % 10) * 94 + 7, b = (i / 10 | 0) * 94 + 7; if (i < n) { x.fillStyle = c; x.fillRect(a, b, 80, 80); } else { x.strokeStyle = 'rgba(26,21,18,.4)'; x.lineWidth = 5; x.strokeRect(a + 3, b + 3, 74, 74); } } });
 // First the figures that were read fill the squares, then only those put in the right place stay.
-const steps = (a, b, c) => Array.from({ length: 15 }, (_, i) => squares(Math.round(a + (b - a) * i / 14), c)), g98 = steps(0, 98, INK), g72 = steps(98, 72, INK), g91 = steps(0, 91, SOFT), g26 = steps(91, 26, SOFT);
+const steps = (a, b, c) => Array.from({ length: 15 }, (_, i) => squares(Math.round(a + (b - a) * i / 14), c)), g98 = steps(0, 98, INK), g72 = steps(98, 72, INK), g91 = steps(0, 91, SOFT), g26 = steps(91, 25, SOFT);
 const a72 = new Sheet(g98[0], 9.4, 9.4, { shade: 0 }), a26 = new Sheet(g91[0], 9.4, 9.4, { shade: 0 }), rate = (n, who, c) => print([[n, 3.6, 2.8, c], [who, 1.15, 4.35, c, 700]], 10, 5), t98 = rate('98%', 'Patram 1.5', INK), t91 = rate('91%', 'Docling', SOFT), rnote = print([['figures read, 52 known pages at 700 px', .92, 1, INK, 600]], 24, 1.4);
-const t72 = print([['72%', 3.6, 2.8], ['Patram 1.5', 1.15, 4.35, INK, 700]], 10, 5), t26 = print([['26%', 3.6, 2.8, SOFT], ['Docling', 1.15, 4.35, SOFT, 700]], 10, 5), tnote = print([['figures put in the right place, 52 known pages at 700 px', .92, 1, INK, 600]], 24, 1.4);
+const t72 = print([['72%', 3.6, 2.8], ['Patram 1.5', 1.15, 4.35, INK, 700]], 10, 5), t26 = print([['25%', 3.6, 2.8, SOFT], ['Docling', 1.15, 4.35, SOFT, 700]], 10, 5), tnote = print([['figures put in the right place, 52 known pages at 700 px', .92, 1, INK, 600]], 24, 1.4);
 order += 6; const ph2 = phone(scr[6]);
-// The weak spot: 1,405 figures in four blind tests, 276 in the right place.
-const LX = 590, dots = drawn(1640, 440, x => { for (let i = 0; i < 1405; i++) { const c = i / 11 | 0, r = i % 11, hit = i * 233 % 1405 < 276; x.fillStyle = hit ? INK : 'transparent'; x.strokeStyle = hit ? INK : MARK; x.lineWidth = 2; x.beginPath(); x.rect(c * 12.75 + 3, r * 39.4 + 4, 8.4, 30); x.fill(); x.stroke(); } });
+// The weak spot: 2,056 figures in five blind tests, 496 in the right place.
+const LX = 590, dots = drawn(1640, 440, x => { for (let i = 0; i < 2056; i++) { const c = i / 16 | 0, r = i % 16, hit = i * 233 % 2056 < 496; x.fillStyle = hit ? INK : 'transparent'; x.strokeStyle = hit ? INK : MARK; x.lineWidth = 2; x.beginPath(); x.rect(c * 12.68 + 3, r * 27.3 + 3, 8.4, 19); x.fill(); x.stroke(); } });
 const odd = await Promise.all((await J('build/odd.json')).map(n => load('build/' + n))), oddS = odd.map(m => { const h = 15, w = h * m.image.width / m.image.height; return new Sheet(m, w, h); });
-const dotS = new Sheet(dots, 24.6, 6.6, { shade: 0 }), t13 = print([['1 in 5', 5.2, 4], ['in the right place, 276 of 1,405 figures', 1, 5.6, INK, 600]], 20, 6.2);
+const dotS = new Sheet(dots, 24.6, 6.6, { shade: 0 }), t13 = print([['1 in 4', 5.2, 4], ['in the right place, 496 of 2,056 figures', 1, 5.6, INK, 600]], 20, 6.2);
 const H2 = paper(d25, LX + 33, -12, .012, 14.19, 20), penAgain = new Pen(H2, ring(1012, 975, 260, 39));
 order += 6; const fan = [0, 1, 2, 3, 4, 5].map(i => { order += 5; return phone(scr[[1, 2, 0, 3, 4, 5][i]], 13.4); });
 const EX = 722, big = print([['दिहाड़ी', 6.6, 7.4, INK, 800, 'center']], 26, 11), url = print([['keshav-kr-agrawal.github.io/Dihadi', 1.25, 1.2, INK, 700, 'center']], 26, 1.8), url2 = print([['Every result replays with one command: python evaluate.py', .82, .85, INK, 600, 'center']], 28, 1.4);
@@ -219,9 +219,9 @@ function draw(t) {
   const inK = t > on('copy') - .5 && t < on('none') + .45, K = w => word('copy', w); inK ? copy.s.drop(t, on('copy') - .3, .45, KX, 0, { r: .03, z: 18, from: [0, -20] }) : copy.s.hide();
   if (inK && t > K('Even')) {
     const pop = (s, x, w, till) => s.put(x, -6.4, { k: t < till ? cl((t - K(w) + .05) / .15) : 0, s: mix(1.25, 1, out((t - K(w) + .05) / .25)) });
-    pop(t98, KX + 15.6, '98%', K('72%') - .05); pop(t91, KX + 30.6, '91%', K('26%') - .05); rnote.put(KX + 22.6, 8.1, { k: t < K('puts') ? cl((t - K('figures') + .1) / .2) : 0 });
+    pop(t98, KX + 15.6, '98%', K('72%') - .05); pop(t91, KX + 30.6, '91%', K('25%') - .05); rnote.put(KX + 22.6, 8.1, { k: t < K('puts') ? cl((t - K('figures') + .1) / .2) : 0 });
     a72.put(KX + 15.3, 1.5); t < K('puts') ? flick(a72, g98, (t - K('reads')) / (K('98%') + .2 - K('reads'))) : flick(a72, g72, (t - K('puts')) / (K('72%') + .3 - K('puts'))); t72.put(KX + 15.6, -6.4, { k: cl((t - K('72%') + .05) / .15), s: mix(1.25, 1, out((t - K('72%') + .05) / .25)) }); tnote.put(KX + 22.6, 8.1, { k: cl((t - K('puts')) / .2) });
-    a26.put(KX + 30.3, 1.5, { k: cl((t - K('Docling') + .5) / .2) }); t < K('Docling’s') - .1 ? flick(a26, g91, (t - K('Docling')) / .7) : flick(a26, g26, (t - K('Docling’s') + .1) / .8); t26.put(KX + 30.6, -6.4, { k: cl((t - K('26%') + .05) / .15), s: mix(1.25, 1, out((t - K('26%') + .05) / .25)) });
+    a26.put(KX + 30.3, 1.5, { k: cl((t - K('Docling') + .5) / .2) }); t < K('Docling’s') - .1 ? flick(a26, g91, (t - K('Docling')) / .7) : flick(a26, g26, (t - K('Docling’s') + .1) / .8); t26.put(KX + 30.6, -6.4, { k: cl((t - K('25%') + .05) / .15), s: mix(1.25, 1, out((t - K('25%') + .05) / .25)) });
   } else [a72, a26, t72, t26, tnote, t98, t91, rnote].forEach(x => x.hide());
 
   // No order, no rate.
