@@ -131,10 +131,10 @@ const steps = (a, b, c) => Array.from({ length: 15 }, (_, i) => squares(Math.rou
 const a72 = new Sheet(g98[0], 9.4, 9.4, { shade: 0 }), a26 = new Sheet(g91[0], 9.4, 9.4, { shade: 0 }), rate = (n, who, c) => print([[n, 3.6, 2.8, c], [who, 1.15, 4.35, c, 700]], 10, 5), t98 = rate('98%', 'Patram 1.5', INK), t91 = rate('91%', 'Docling', SOFT), rnote = print([['figures read, 52 known pages at 700 px', .92, 1, INK, 600]], 24, 1.4);
 const t72 = print([['72%', 3.6, 2.8], ['Patram 1.5', 1.15, 4.35, INK, 700]], 10, 5), t26 = print([['26%', 3.6, 2.8, SOFT], ['Docling', 1.15, 4.35, SOFT, 700]], 10, 5), tnote = print([['figures put in the right place, 52 known pages at 700 px', .92, 1, INK, 600]], 24, 1.4);
 order += 6; const ph2 = phone(scr[6]);
-// The weak spot: 736 figures on layouts the code had never seen, 54 in the right place.
-const LX = 590, dots = drawn(1640, 440, x => { for (let i = 0; i < 736; i++) { const c = i / 9 | 0, r = i % 9, hit = i * 233 % 736 < 54; x.fillStyle = hit ? INK : 'transparent'; x.strokeStyle = hit ? INK : MARK; x.lineWidth = 2.6; x.beginPath(); x.rect(c * 19.9 + 3, r * 48 + 5, 13.5, 37); x.fill(); x.stroke(); } });
+// The weak spot: 1,405 figures in four blind tests, 276 in the right place.
+const LX = 590, dots = drawn(1640, 440, x => { for (let i = 0; i < 1405; i++) { const c = i / 11 | 0, r = i % 11, hit = i * 233 % 1405 < 276; x.fillStyle = hit ? INK : 'transparent'; x.strokeStyle = hit ? INK : MARK; x.lineWidth = 2; x.beginPath(); x.rect(c * 12.75 + 3, r * 39.4 + 4, 8.4, 30); x.fill(); x.stroke(); } });
 const odd = await Promise.all((await J('build/odd.json')).map(n => load('build/' + n))), oddS = odd.map(m => { const h = 15, w = h * m.image.width / m.image.height; return new Sheet(m, w, h); });
-const dotS = new Sheet(dots, 24.6, 6.6, { shade: 0 }), t13 = print([['7%', 5.2, 4], ['in the right place, 54 of 736 figures', 1, 5.6, INK, 600]], 20, 6.2);
+const dotS = new Sheet(dots, 24.6, 6.6, { shade: 0 }), t13 = print([['1 in 5', 5.2, 4], ['in the right place, 276 of 1,405 figures', 1, 5.6, INK, 600]], 20, 6.2);
 const H2 = paper(d25, LX + 33, -12, .012, 14.19, 20), penAgain = new Pen(H2, ring(1012, 975, 260, 39));
 order += 6; const fan = [0, 1, 2, 3, 4, 5].map(i => { order += 5; return phone(scr[[1, 2, 0, 3, 4, 5][i]], 13.4); });
 const EX = 722, big = print([['दिहाड़ी', 6.6, 7.4, INK, 800, 'center']], 26, 11), url = print([['keshav-kr-agrawal.github.io/Dihadi', 1.25, 1.2, INK, 700, 'center']], 26, 1.8), url2 = print([['Every result replays with one command: python evaluate.py', .82, .85, INK, 600, 'center']], 28, 1.4);
@@ -230,7 +230,7 @@ function draw(t) {
   // The weak spot.
   const inL = t > on('limit') - .5 && t < on('six') + .5, L = (w, k) => word('limit', w, k || 0);
   oddS.forEach((s, i) => inL ? s.drop(t, on('limit') - .1 + i * .3, .4, LX + (i ? 9.3 : -9.3), 1.6, { r: i ? -.04 : .03, z: 14, from: [i ? 14 : -14, 0] }) : s.hide());
-  inL ? (dotS.put(LX + 1.8, -11, { k: cl((t - L('only') + .3) / .2) }), t13.put(LX + .6, -18.4, { k: cl((t - L('7%') + .05) / .12), s: mix(1.2, 1, out((t - L('7%') + .05) / .25)) }), H2.s.put(H2.x, H2.y, { r: H2.r })) : [dotS, t13, H2.s].forEach(x => x.hide());
+  inL ? (dotS.put(LX + 1.8, -11, { k: cl((t - L('only') + .3) / .2) }), t13.put(LX + .6, -18.4, { k: cl((t - L('five') + .05) / .12), s: mix(1.2, 1, out((t - L('five') + .05) / .25)) }), H2.s.put(H2.x, H2.y, { r: H2.r })) : [dotS, t13, H2.s].forEach(x => x.hide());
   penAgain.draw(inL ? io((t - L('cell') + .1) / .45) : 0);
 
   // Six languages.
