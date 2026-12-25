@@ -4,7 +4,9 @@ The labels were made and committed before any reader saw these pages. The blind 
 stood before those pages were scored: commit 2647487 for the English orders, 0abeda7 for the Hindi ones, whose
 code was written on Haryana, Uttar Pradesh and Jharkhand only. The rules were then corrected on all of these, and
 tested blind a second time on three more orders, with commit 28f36b3, and a third time on two more, with b4877e0, when
-Patram's own list had been added for pages the rules cannot place. Every later score is not blind.
+Patram's own list had been added for pages the rules cannot place. The fourth test is nine orders
+from 2026 with commit 3d54368. Orders found at the same time that list trades instead of worker classes (Kerala,
+Tamil Nadu, Himachal Pradesh) were left out, before any was read. Every later score is not blind.
 
   python eval/unseen.py --blind    the blind scores, with the old code taken from the repository's history
   python eval/unseen.py            the code as it is now
@@ -22,11 +24,13 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).parents[1]
 READ = "Extract all text from this page."
-BLIND = {"english": "2647487", "hindi": "0abeda7", "new layout": "28f36b3", "next issue": "28f36b3", "third": "b4877e0"}
+BLIND = {"english": "2647487", "hindi": "0abeda7", "new layout": "28f36b3", "next issue": "28f36b3", "third": "b4877e0",
+         "known again": "3d54368", "fourth": "3d54368"}
 FIELDS = ("base", "da", "month", "day")
 SETS = {"english": "English orders", "hindi work": "Hindi orders the code was written on", "hindi": "Hindi orders kept apart",
         "new layout": "Second test: states and layouts new to the corrected code", "next issue": "Second test: the next issue of orders it knows",
-        "third": "Third test: new layouts, with Patram's own list where the rules find nothing"}
+        "third": "Third test: new layouts, with Patram's own list where the rules find nothing",
+        "known again": "Fourth test: 2026 orders of six states it knows, some with a new layout", "fourth": "Fourth test: orders in Marathi and Kannada"}
 
 
 def norm(s: str) -> str:
@@ -34,8 +38,8 @@ def norm(s: str) -> str:
 
 
 def fits(f: dict, r) -> bool:
-    """Same worker, same start date, same area, and the kind of work if the label names one."""
-    where = f["zone"] == r.zone or not f["zone"].isascii() and norm(f["zone"]) in norm(r.zone)
+    """Same worker, same start date, same area, and the kind of work if the label names one. A | divides two names of one area."""
+    where = any(z == r.zone or not z.isascii() and norm(z) in norm(r.zone) for z in f["zone"].split("|"))
     return r.category == f["category"] and r.effective == f["effective"] and where and norm(f["scope"]) in norm(r.scope)
 
 
@@ -118,14 +122,15 @@ def main():
     pages.ORDERS = ROOT / "data/orders"
     orders = [o for o in json.loads((ROOT / "data/orders/unseen.json").read_text()) if a.set in (None, o["set"])]
     facts = json.loads((ROOT / "data/labels/unseen.json").read_text(encoding="utf-8"))
-    backend, known, hindi = None, {}, None
+    backend, known, hindi, kannada = None, {}, None, None
     if a.reader == "docling":
         sys.path.append(str(ROOT / "eval"))
         from rival import VERSION, Docling
 
         known = dict(model="docling", revision=VERSION)
         backend = Docling() if a.live else None
-        hindi = Reader(a.recordings, Docling(hindi=True) if a.live else None, model="docling-hindi", revision=VERSION)
+        hindi = Reader(a.recordings, Docling("devanagari") if a.live else None, model="docling-hindi", revision=VERSION)
+        kannada = Reader(a.recordings, Docling("ka") if a.live else None, model="docling-kannada", revision=VERSION)
     elif a.live:
         from dihadi.live import connect
 
@@ -136,8 +141,8 @@ def main():
         from rival import OTHERS, Other
 
         reader = Other(a.recordings, backend, **OTHERS[a.reader])
-    of = lambda o: hindi if hindi and o["set"].startswith("hindi") else reader  # noqa: E731
-    for rd in [reader, hindi] if hindi else [reader]:
+    of = lambda o: reader if not hindi else kannada if o.get("script") == "ka" else hindi if o["set"].startswith("hindi") or "script" in o else reader  # noqa: E731
+    for rd in [reader, hindi, kannada] if hindi else [reader]:
         if a.live:
             if rd is reader and a.reader == "patram":
                 from dihadi.second import ASK as LIST

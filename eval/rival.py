@@ -40,20 +40,20 @@ class Other(Reader):
 
 
 class Docling:
-    """Its defaults cannot read Hindi letters, so Hindi pages get its Devanagari model."""
+    """Its defaults cannot read Indian letters, so those pages get its model for the script: "devanagari", or "ka" for Kannada."""
     batch, setup = 1, f"docling {VERSION}, defaults for a scanned page"
 
-    def __init__(self, hindi: bool = False):
+    def __init__(self, script: str = ""):
         from docling.document_converter import DocumentConverter, ImageFormatOption
 
         self.reader = DocumentConverter()
-        if hindi:
+        if script:
             from docling.datamodel.base_models import InputFormat
             from docling.datamodel.pipeline_options import PdfPipelineOptions, RapidOcrOptions
 
-            how = ImageFormatOption(pipeline_options=PdfPipelineOptions(ocr_options=RapidOcrOptions(lang=["devanagari"])))
+            how = ImageFormatOption(pipeline_options=PdfPipelineOptions(ocr_options=RapidOcrOptions(lang=[script])))
             self.reader = DocumentConverter(format_options={InputFormat.IMAGE: how})
-            self.setup = f"docling {VERSION}, RapidOCR devanagari"
+            self.setup = f"docling {VERSION}, RapidOCR {script}"
 
     def __call__(self, calls, n):
         import io

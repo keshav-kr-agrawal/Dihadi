@@ -353,5 +353,161 @@
   "also": [],
   "source": "https://github.com/peopleandlaws/minimum-wages-india",
   "sha256": "2b76c5c874dd1a7b535ea5316f75765cf1028866a38d83a825638125736201a9"
+ },
+ {
+  "id": "uttar-pradesh_2026-04",
+  "state": "Uttar Pradesh",
+  "set": "known again",
+  "signed": "2026-04-17",
+  "pages": [
+   3
+  ],
+  "also": [
+   1
+  ],
+  "script": "devanagari",
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/04/document-33.pdf",
+  "sha256": "2d0871c9219ce6fe39d26d1037952b223549bd692e2d58fb84837b0776ff46bb"
+ },
+ {
+  "id": "uttar-pradesh_2026-10",
+  "state": "Uttar Pradesh",
+  "set": "known again",
+  "signed": "2026-10-21",
+  "pages": [
+   1,
+   2
+  ],
+  "also": [],
+  "script": "devanagari",
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/U.P.-Minimum-Wages-w.e.f.-01.10.2026-to-31.03.2027-1.pdf",
+  "sha256": "1145dbb73d8745f6e67c729ab16281b06e75acdf124f02eba7e2fcc40bd5876d"
+ },
+ {
+  "id": "bihar_2026-04",
+  "state": "Bihar",
+  "set": "known again",
+  "signed": "2026-04-01",
+  "pages": [
+   2
+  ],
+  "also": [
+   1
+  ],
+  "script": "devanagari",
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/04/Bihar-Minimum-Wages-w.e.f-1st-April-2026.pdf",
+  "sha256": "0c3eccfa2011c61b586b702ce13a04783e4d09665cd144b7a1ad92c94232e32a"
+ },
+ {
+  "id": "bihar_2026-04",
+  "state": "Bihar",
+  "set": "known again",
+  "signed": "2026-04-01",
+  "pages": [
+   17
+  ],
+  "also": [],
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/04/Bihar-Minimum-Wages-w.e.f-1st-April-2026.pdf",
+  "sha256": "0c3eccfa2011c61b586b702ce13a04783e4d09665cd144b7a1ad92c94232e32a"
+ },
+ {
+  "id": "madhya-pradesh_2026-10",
+  "state": "Madhya Pradesh",
+  "set": "known again",
+  "signed": "2026-09-30",
+  "pages": [
+   6,
+   9
+  ],
+  "also": [],
+  "script": "devanagari",
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Madhya-Pradesh-Minimum-Wages-VDA-Revised-Rates-Effective-01.10.2026-to-31.03.2027.pdf",
+  "sha256": "e6ecd1b779846832866e212b285ec41365ca0c1b94f97f98869a3af14e8bcece"
+ },
+ {
+  "id": "chhattisgarh_2026-04",
+  "state": "Chhattisgarh",
+  "set": "known again",
+  "signed": "2026-04-09",
+  "pages": [
+   2,
+   3
+  ],
+  "also": [
+   1
+  ],
+  "script": "devanagari",
+  "source": "https://cdn.s3waas.gov.in/s304ecb1fa28506ccb6f72b12c0245ddbc/uploads/2026/04/17762551746691.pdf",
+  "sha256": "38be4432f243a8241c814329d68ef2582a734c3b3de3ed295a0b6dc444f4f471"
+ },
+ {
+  "id": "jharkhand_2026-10",
+  "state": "Jharkhand",
+  "set": "known again",
+  "signed": "2026-10-15",
+  "pages": [
+   5,
+   6
+  ],
+  "also": [],
+  "script": "devanagari",
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Jharkhand_Minimum-Wages-Notification-October-2026.pdf",
+  "sha256": "079eefedca0697fa698df94f02a41b6af5119d7c64773e87d3662b8d8176de26"
+ },
+ {
+  "id": "jharkhand_2026-10",
+  "state": "Jharkhand",
+  "set": "known again",
+  "signed": "2026-10-15",
+  "pages": [
+   10,
+   11
+  ],
+  "also": [],
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/10/Jharkhand_Minimum-Wages-Notification-October-2026.pdf",
+  "sha256": "079eefedca0697fa698df94f02a41b6af5119d7c64773e87d3662b8d8176de26"
+ },
+ {
+  "id": "uttarakhand_2026-10",
+  "state": "Uttarakhand",
+  "set": "known again",
+  "signed": "2026-10-15",
+  "pages": [
+   1
+  ],
+  "also": [],
+  "script": "devanagari",
+  "source": "https://cdnbbsr.s3waas.gov.in/s36547884cea64550284728eb26b0947ef/uploads/2026/10/20261016907866791.pdf",
+  "sha256": "a15db4a844b072b52dfe657d3b197c6aba490c6d229580dc6b5ea5b39835ba0a"
+ },
+ {
+  "id": "maharashtra_2026-07",
+  "state": "Maharashtra",
+  "set": "fourth",
+  "signed": "2026-08-05",
+  "pages": [
+   1,
+   2
+  ],
+  "also": [],
+  "script": "devanagari",
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/08/Minimum-Wages-Maharashtra-5-8-2026.pdf",
+  "sha256": "203a40c6aebb4d7a8258cae1013e793b96d2830727c81c02045f70a6beafcd5f"
+ },
+ {
+  "id": "karnataka_2026-05",
+  "state": "Karnataka",
+  "set": "fourth",
+  "signed": "2026-05-22",
+  "pages": [
+   7,
+   10
+  ],
+  "also": [
+   1
+  ],
+  "script": "ka",
+  "source": "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/05/Minimum-Wages-Final-Notification.pdf",
+  "sha256": "b3f3fc3d709d8683cff8db1caaf34ddda0c6eade631c79486430080847d2b33d"
  }
 ]
