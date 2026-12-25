@@ -22,7 +22,7 @@ from collections import Counter
 
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
-from dihadi.patram import NotRecorded, Reader, made  # noqa: E402
+from dihadi.patram import NotRecorded, Reader, key, made  # noqa: E402
 
 READ, MAX = "Extract all text from this page.", 4096
 ASK = ("Answer the question from this page. Give only the answer: a number, or a few words copied from the page. "
@@ -132,6 +132,9 @@ def main():
 
     some = sorted(random.Random(28).sample(range(len(questions)), 500))
     patram = readers["Patram 1.5"]
+    # The answers were asked where Docling's readings were not at hand: a row needs an answer for every page it found.
+    have = lambda p, i: patram.backend or key(patram.model, patram.revision, ASK.format(q=questions[i][1]), picture[p], 200) in patram.seen  # noqa: E731
+    found = {n: f for n, f in found.items() if n == "Patram 1.5" or all(have(p, i) for i in some for p in f[i][:1])}
     asked = {(p, i) for f in found.values() for i in some for p in f[i][:1]} | {(questions[i][0], i) for i in some}
     order = sorted(asked, key=lambda x: (x[1], x[0]))
     try:
@@ -149,7 +152,7 @@ def main():
             out["answers, " + name] = dict(right=sum(ok.values()), right_and_cited=both, n=len(some))
             print(f"  {name:48}" + "".join(f"{c:>24}" for c in cells) + f"   right, with the right page cited: {both}")
     (ROOT / "results").mkdir(exist_ok=True)
-    if found:
+    if out:
         (ROOT / "results/find_page.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
 
 
