@@ -120,6 +120,25 @@ def _too_tall(rows: list[list[tuple[str, int, int, bool]]]) -> list[list[tuple[s
     return [first, *rows[1:]] if out == 0 else rows
 
 
+def _lines_apart(rows: list) -> list:
+    """Chhattisgarh's zones, written as three lines inside each cell of one row, are three rows.
+
+    Only when one cell holds nothing but zone letters, a line each, and at least two others hold that many figures.
+    Every other cell of the row stands beside all of the lines.
+    """
+    out = []
+    for r in rows:
+        lines = [[x.strip() for x in c[0].split("\n") if x.strip()] for c in r]
+        n = next((len(x) for x in lines if len(x) > 1 and all(re.fullmatch(r"[A-Dअबवस]", v) for v in x)), 0)
+        split = [bool(n) and len(x) == n and (all(map(is_value, x)) or all(len(v) == 1 for v in x)) for x in lines]
+        if sum(split) < 3:
+            out.append(r)
+            continue
+        for k in range(n):
+            out.append([(x[k], 1, c[2], c[3]) if cut else (c[0], n, c[2], c[3]) for c, x, cut in zip(r, lines, split) if cut or not k])
+    return out
+
+
 def _expand(rows: list[list[tuple[str, int, int, bool]]]) -> list[list[Cell]]:
     rows = _too_tall(rows)
     grid: list[dict[int, Cell]] = [{} for _ in rows]
@@ -171,7 +190,7 @@ class _HTML(HTMLParser):
             t["cell"] = [[], span("rowspan"), span("colspan"), tag == "th" or t["thead"]]
             t["rows"][-1].append(t["cell"])
         elif tag == "br" and t["cell"]:
-            t["cell"][0].append(" ")
+            t["cell"][0].append("\n")
         elif tag == "caption":
             t["incap"] = True
         elif tag == "thead":
@@ -211,7 +230,8 @@ def from_html(text: str) -> list[Table]:
     p.close()
     out = []
     for t in p.tables:
-        rows = [[(_clean("".join(c[0])), c[1], c[2], c[3]) for c in r] for r in t["rows"] if r]
+        rows = _lines_apart([[("".join(c[0]), c[1], c[2], c[3]) for c in r] for r in t["rows"] if r])
+        rows = [[(_clean(c[0]), *c[1:]) for c in r] for r in rows]
         if rows:
             out.append(Table(_expand(rows), _clean(t["caption"]), _clean(t["before"])))
     return out

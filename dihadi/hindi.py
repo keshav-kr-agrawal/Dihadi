@@ -8,12 +8,12 @@ import re
 
 _DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 _NUKTA = str.maketrans({"\u093c": None, "\u200d": None, "\u200c": None, "ँ": "ं", "।": "."})
-_HALF = r"अ(?:र्?|द)[दध््वध्र]*"  # अर्द्ध, अर्ध, अद्ध, अर्द्व
+_HALF = r"[अआ](?:र्?|द)[दध््वध्र]*"  # अर्द्ध, अर्ध, अद्ध, अर्द्व
 _WAGE = r"(?:वेतन|मजदूरी|मजूरी|मजदुरी)"
 _GAP = r"[\s\-–:]*"
 WORDS = [(re.compile(a), f" {b} ") for a, b in (
     # who
-    (rf"{_HALF}{_GAP}कुशल|अर्[\u0915-\u0939\u094d]{{1,3}}{_GAP}कुशल", "semi-skilled"),
+    (rf"{_HALF}{_GAP}कुशल|अवै{_GAP}कुशल|अर्[\u0915-\u0939\u094d]{{1,3}}{_GAP}कुशल", "semi-skilled"),
     (rf"(?:अति|उच्च|अत्यधिक|उच्चतर){_GAP}कुशल", "highly skilled"),
     (rf"अकुशल|अ{_GAP}कुशल", "unskilled"),
     (r"(?<![\u0900-\u097f])कुशल", "skilled"),  # with letters in front it is some other class: better none than a wrong one
@@ -24,11 +24,11 @@ WORDS = [(re.compile(a), f" {b} ") for a, b in (
     (r"\(\s*ए\s*\)", "(a)"), (r"\(\s*बी\s*\)", "(b)"),
     # what the figure is
     (rf"परिवर्त\S*\s*म\S*गाई\s*भत्त\S*|म\S*गाई\s*भत्त\S*|वी\.?\s*डी\.?\s*ए\.?", "dearness allowance"),
-    (rf"मूल\s*{_WAGE}|मूल\s*दर\S*|आधारभूत\s*{_WAGE}", "basic wage"),
+    (rf"मूल\s*(?:न्यूनतम\s*)?{_WAGE}|मूल\s*दर\S*|आधारभूत\s*{_WAGE}", "basic wage"),
     (rf"कुल\s*{_WAGE}|कुल\s*योग|कुल|योग", "total wage"),
     (rf"न्यूनतम\s*{_WAGE}|{_WAGE}", "minimum wage"),
-    (r"प्रति\s*माह|मासिक|प्रति\s*महीना", "per month"),
-    (r"प्रति\s*दिन|प्रति\s*दिवस|दैनिक", "per day"),
+    (r"(?:प्रति|पत्ति|पति)\s*माह|मासिक|प्रति\s*महीना", "per month"),
+    (r"(?:प्रति|पत्ति|पति)\s*दिन|प्रति\s*दिवस|दैनिक", "per day"),
     (r"प्रति\s*घंटा|घंटेवार", "per hour"),
     (r"दर(?:ें|ों|े)?(?=\W|$)", "rate"),
     (r"रा[उऊ]ं?ड\s*अप(?:\s*कर)?|पूर्णांकित", "rounded"),
@@ -58,6 +58,8 @@ def english(text: str) -> str:
     t = text.translate(_DIGITS).translate(_NUKTA)
     for m, e in _MONTH.items():
         t = t.replace(m.translate(_NUKTA), e)
+    # '... से 31.03.2027 तक': the date a rate ends is never the date it starts
+    t = re.sub(rf"(?<=से)(\s*(?:दिनांक\W*)?)(?:{_D}|\d{{1,2}}\s*[A-Z][a-z]+,?\s*\d{{4}})(?=\s*तक)", r"\1", t)
     # '01.10.2025 से ... लागू / प्रभावी / देय / तक': the date a rate starts from
     t = re.sub(rf"({_D}|\d{{1,2}}\s*[A-Z][a-z]+,?\s*\d{{4}})\s*(?:की\s*तिथि\s*)?से(?=[^\u0900-\u097f]|$)", r" with effect from \1 ", t)
     for pat, e in WORDS:

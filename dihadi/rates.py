@@ -151,7 +151,7 @@ def _role(head: str) -> tuple[str, str] | None:
     if NOT_WAGE.search(h) or re.search(r"per\W{0,3}hour|hourly", h, re.I) and not (DAY.search(h) or MONTH.search(h)):
         return None
     period = "day" if DAY.search(h) else "month" if MONTH.search(h) else ""
-    has_total = re.search(r"total (min|wage|rate)|with v\.?d|including|after adding|incl", h, re.I)
+    has_total = re.search(r"total (min|wage|rate)|with v\.?d|including|after adding|incl|(?:allowance|\bv?da\b)\s*\+\s*(?:basic|minimum)", h, re.I)
     if DA.search(h) and not has_total:
         return ("da_total" if re.search(r"total|cumulat|previous", h, re.I) else "da"), period
     whole = re.search(r"basic min\w*\.? rates?", h, re.I)  # the full wage where a state fixes it without an allowance
@@ -226,6 +226,8 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
             continue
         work = work_above(t.before) or page_work
         heads = {c: english(t.header_path(c)) for c in range(t.n_cols) if c != cat_col}
+        _dates_by_side(heads, cat_col)
+        lowest = _lowest_of_four(t, cat_col)
         roles = {c: _role(h) for c, h in heads.items()}
         for c in roles:
             cells = [x for x in (r[c].text for r in t.body if c < len(r)) if x.strip()]
@@ -269,7 +271,7 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
                 under = ""  # 'OFFICE STAFF:' ends the class above it
                 continue
             label = under or label
-            cat = category(label)
+            cat = category(label) or ("unskilled" if r[cat_col] is lowest else None)
             if not cat:
                 continue
             grades, mates = re.findall(r"\(\s*([a-d])\s*\)", english(label), re.I), below[r[cat_col].row]
@@ -285,10 +287,14 @@ def read_rates(tables: list[Table], page_text: str = "", work: str = "") -> list
                 group = _GROUP.search(heads[min(c for k, c in cols.items() if isinstance(c, int))]) if any(isinstance(c, int) for c in cols.values()) else None
                 scope = " ".join(x for x in (row_scope, group and group[1]) if x)
                 near_zone = [c for c in zones if c < min((c for c in cols.values() if isinstance(c, int)), default=0)]
-                if near_zone and (z := re.fullmatch(r"\W*([A-Dअबस])\W*", r[near_zone[-1]].text)):
-                    zone = "Zone " + {"अ": "A", "ब": "B", "स": "C"}.get(z[1], z[1])
+                if near_zone and (z := re.fullmatch(r"\W*([A-Dअबवस])\W*", r[near_zone[-1]].text)):
+                    if is_hindi(zone):  # the heading that told two blocks apart names the kind of work, not the place
+                        scope = " ".join(x for x in (scope, zone.split(" | ")[0]) if x)
+                    zone = "Zone " + {"अ": "A", "ब": "B", "व": "B", "स": "C"}.get(z[1], z[1])
                 zone = zone or area
                 rate = Rate(cat, label, scope=scope, zone=zone)
+                if r[cat_col] is lowest:
+                    rate.doubts.append("The class of this row could not be read. It is taken as unskilled, the lowest of the four rows.")
                 if set(cols) & {"stack"}:
                     # Monthly over daily, inside one cell or in rows that share the worker's cell.
                     vs, at = [], []
@@ -445,8 +451,33 @@ def _plain_zones(t: Table, heads: dict, roles: dict) -> None:
             roles[c] = ("total", per or ("day" if max(vs) < 2000 else "month"))  # nobody's monthly wage is under 2,000
 
 
+def _dates_by_side(heads: dict[int, str], cat_col: int) -> None:
+    """Madhya Pradesh prints the old half-year left of the classes and the new one right. A heading cell read one column
+    too wide would put a new date over an old figure, so one odd date next to the classes gives way to its own side."""
+    right = [c for c in heads if c > cat_col]
+    if len(right) > 3 and not dates(heads[right[-1]]) and len({str(dates(heads[c])[:1]) for c in right[:-1]}) == 1 and dates(heads[right[0]]):
+        heads[right[-1]] += " | " + dates(heads[right[0]])[0].strftime("%d.%m.%Y")  # read one column too narrow
+    side = [c for c in heads if c < cat_col]
+    ds = [dates(heads[c]) for c in side]
+    if len(side) > 3 and all(ds) and any(dates(h) for c, h in heads.items() if c > cat_col):
+        first = [d[0] for d in ds]
+        if len(set(first[:-1])) == 1 and first[-1] != first[0]:
+            heads[side[-1]] = re.sub(r"\d{1,2}[./-]\d{1,2}[./-]\d{4}", first[0].strftime("%d.%m.%Y"), heads[side[-1]], count=1)
+
+
+def _lowest_of_four(t: Table, cat_col: int) -> Cell | None:
+    """The first row, when its class could not be read and semi-skilled, skilled and highly skilled follow at rising rates."""
+    if len(t.body) != 4 or any(cat_col >= len(r) for r in t.body):
+        return None
+    names, top = [category(r[cat_col].text) for r in t.body], [max((amount(c.text) or 0 for c in r), default=0) for r in t.body]
+    cell = t.body[0][cat_col]
+    return cell if names == [None, "semi-skilled", "skilled", "highly skilled"] and cell.text and top == sorted(set(top)) else None
+
+
 def _area_above(t: Table) -> str:
     """The one area named in the text above a table: '"A" category areas shall be paid ...'."""
+    if m := re.search(r"\(\s*श्रेणी\W{0,3}(प्रथम|द्वितीय|तृतीय)\s*\)\W*$", t.before):  # Uttar Pradesh, from April 2026
+        return f"श्रेणी-{m[1]}"
     found = {z for m in re.finditer(r"\b(?:zone|area)\W{0,3}(?:iv|iii|ii|i|[A-D])\b", english(t.before)) if (z := _zone(m[0]))}
     found = found or {f"Area {x}" for x in re.findall(r"[\"'“‘]([A-D])[\"'”’]\s*category\s*areas?\b", t.before, re.I)}
     return found.pop() if len(found) == 1 else ""
@@ -582,7 +613,8 @@ def _periods(roles, heads, totals) -> list[tuple[dt.date | None, str, dict]]:
             groups[-1][2][period] = c  # the same rate again, rounded: that is the one paid
             continue
         for g in groups:
-            if g[0] == eff and g[1] == zone and period not in g[2]:
+            same = g[1] == zone or not zone and " | " in g[1] and is_hindi(g[1]) and g[1].split(" | ")[0] == heads[c].split(" | ")[0]
+            if g[0] == eff and same and period not in g[2]:
                 g[2][period] = c
                 break
         else:
