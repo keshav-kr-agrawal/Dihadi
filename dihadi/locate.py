@@ -34,7 +34,7 @@ def deskew_angle(gray: np.ndarray) -> float:
     return float(np.median(ang)) if ang else 0.0
 
 
-def ruled_tables(page: np.ndarray) -> tuple[list[list[list[Box]]], np.ndarray]:
+def ruled_tables(page: np.ndarray) -> tuple[list[list[list[Box]]], np.ndarray, list[bool]]:
     """Tables top to bottom, each a list of rows, each a list of cell boxes left to right."""
     gray = page if page.ndim == 2 else cv2.cvtColor(page, cv2.COLOR_BGR2GRAY)
     h, w = gray.shape
@@ -53,12 +53,18 @@ def ruled_tables(page: np.ndarray) -> tuple[list[list[list[Box]]], np.ndarray]:
                  if c > w * 0.012 and d > h * 0.006 and ar > 0.6 * c * d and a > 0 and b > 0 and a + c < bw and b + d < bh]
         if len(cells) < 4:
             continue
-        tables.append((y, _rows(cells)))
-    return [t for _, t in sorted(tables, key=lambda t: t[0])], rot
+        rows = _rows(cells)
+        low, tall = max(c[1] + c[3] for c in cells), np.median([c[3] for c in rows[-1]])
+        rest = frame[low - y + 4:, :]  # what is left of the frame under the last row
+        inner = [c[0] - x for c in rows[-1][1:]]
+        go_on = sum(rest[:, max(0, e - 6):e + 5].max(axis=1).mean() > 0.6 for e in inner) if len(rest) > 0.5 * tall else 0
+        tables.append((y, rows, go_on > len(inner) / 2))  # the columns go on, so a last row was not traced
+    tables.sort(key=lambda t: t[0])
+    return [t[1] for t in tables], rot, [t[2] for t in tables]
 
 
 def _rows(cells: list[Box]) -> list[list[Box]]:
-    """Rows by vertical centre. A cell merged over several rows joins the first it spans."""
+    """Rows by vertical centre. A cell merged over several rows joins the one its middle falls in."""
     rows: list[list[Box]] = []
     for c in sorted(cells, key=lambda c: c[1] + c[3] / 2):
         mid = c[1] + c[3] / 2
@@ -69,7 +75,11 @@ def _rows(cells: list[Box]) -> list[list[Box]]:
                 break
         else:
             rows.append([c])
-    return [sorted(r) for r in sorted(rows, key=lambda r: min(q[1] for q in r))]
+    # A cell merged over two rows has its middle on the line between them. It is no row of its own.
+    mids = [np.median([q[1] + q[3] / 2 for q in r]) for r in rows]
+    rows = [r for r in rows if not all(sum(q[1] < m < q[1] + q[3] for m, o in zip(mids, rows) if o is not r and len(o) > len(r)) > 1 for q in r)]
+    # In order of their shortest cells: a cell merged over several rows would pull its row too far up.
+    return [sorted(r) for r in sorted(rows, key=lambda r: min((q[3], q[1] + q[3] / 2) for q in r)[1])]
 
 
 def _back(box: Box, rot: np.ndarray) -> list[list[float]]:
@@ -85,10 +95,12 @@ def find_cell(page: np.ndarray, table: int, row_from_end: int, col_from_end: int
     A stamp or a smudge can break one box open. Its row and column are still known from the
     neighbours, so the cell is taken as the crossing of the two.
     """
-    tables, rot = traced or ruled_tables(page)
+    tables, rot, cut = traced or ruled_tables(page)
     if table >= len(tables):
         return None
     rows = tables[table]
+    if cut[table]:  # counting from the foot would be off by the row that is missing
+        return None
     return _in_full_rows(rows, rot, row_from_end, col_from_end, n_body, n_cols) or _between_edges(rows, rot, row_from_end, col_from_end, n_body, n_cols, n_header)
 
 
@@ -137,7 +149,7 @@ def _in_full_rows(rows, rot, row_from_end, col_from_end, n_body, n_cols) -> list
     row = body[-1 - row_from_end]
     lo, hi = cols[-1 - col_from_end]
     for b in row:
-        if abs(b[0] - lo) < 0.25 * (hi - lo) and abs(b[0] + b[2] - hi) < 0.25 * (hi - lo):
+        if abs(b[0] - lo) < 0.25 * (hi - lo) and abs(b[0] + b[2] - hi) < 0.25 * (hi - lo) and b[3] < 1.6 * np.median([q[3] for q in row]):
             return _back(b, rot)
     single = [b for b in row if b[3] <= 1.6 * np.median([q[3] for q in row])]
     y0, y1 = np.median([b[1] for b in single]), np.median([b[1] + b[3] for b in single])

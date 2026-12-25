@@ -78,7 +78,7 @@ def main():
         old.unlink()
     for (doc, page), tables in sorted(pages.items()):
         colour = cv2.imdecode(np.frombuffer(picture(doc, page), np.uint8), 1)
-        found, rot = locate.ruled_tables(colour)
+        found, rot, _ = locate.ruled_tables(colour)
         gray = cv2.cvtColor(colour, cv2.COLOR_BGR2GRAY)
         flat = cv2.warpAffine(gray, rot, gray.shape[::-1], borderValue=255)
         cells, bank = [], {}

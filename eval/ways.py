@@ -56,7 +56,7 @@ def view(image: bytes, side: int | None, crop: bool, name: str) -> bytes:
     if crop:
         # Lines are looked for on an enlarged copy, because thin rules vanish on a small one.
         big = cv2.resize(im, None, fx=2000 / max(im.shape[:2]), fy=2000 / max(im.shape[:2]), interpolation=cv2.INTER_CUBIC)
-        tables, rot = ruled_tables(big)
+        tables, rot, _ = ruled_tables(big)
         boxes = [c for t in tables for r in t for c in r]
         if boxes:
             h, w = big.shape[:2]
