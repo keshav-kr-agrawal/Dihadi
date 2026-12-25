@@ -4,5 +4,53 @@
   "in_its_row": 1107,
   "total": 1171,
   "printed": 1159
+ },
+ "Whole page as Markdown": {
+  "on_the_page": 1159,
+  "in_its_row": 1071,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Whole page as HTML": {
+  "on_the_page": 1159,
+  "in_its_row": 1107,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Whole page as JSON": {
+  "on_the_page": 1153,
+  "in_its_row": 520,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Table cropped": {
+  "on_the_page": 1159,
+  "in_its_row": 891,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Small copy, 1000 px": {
+  "on_the_page": 1159,
+  "in_its_row": 1052,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Small copy, 1000 px, table cropped and enlarged": {
+  "on_the_page": 1156,
+  "in_its_row": 863,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Small copy, 700 px": {
+  "on_the_page": 1137,
+  "in_its_row": 845,
+  "total": 1171,
+  "printed": 1159
+ },
+ "Small copy, 700 px, table cropped and enlarged": {
+  "on_the_page": 1092,
+  "in_its_row": 710,
+  "total": 1171,
+  "printed": 1159
  }
 }

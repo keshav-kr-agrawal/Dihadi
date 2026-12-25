@@ -29,6 +29,7 @@ def main():
         ("Worker questions, from hand-made labels", ["eval/questions.py", "--from", "labels"]),
         ("Dihadi against asking Patram directly", ["eval/direct.py"]),
         ("Ways of reading a page", ["eval/ways.py"]),
+        ("The same pages and copies with Docling", ["eval/ways.py", "--reader", "docling"]),
         ("Finding the right order", ["eval/search.py"]),
         ("TableVQA-Bench, a public benchmark", ["eval/tablevqa.py"]),
         ("The same benchmark, answered from Patram's reading and from Docling's", ["eval/readers.py", "--n", "100"]),
