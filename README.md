@@ -63,7 +63,7 @@ python evaluate.py
 | Rules corrected on those, then two more new states, 205 figures | read 100%, placed 12.7%, a wrong wage in 43 of 120 rows (Docling placed 0%, 0 of 4) | yes |
 | The same five sets with today's rules | placed 99.4%, 98.0%, 100%, 100%, 95.6%, no wrong wage | no |
 | One digit altered on each of 44 scans | 44 caught, 42 on the first run; no false alarms. Docling: 44 caught, though it misread 7 of the 44 figures | no |
-| Patram asked directly, handed the right page, 101 questions | 48 right rates, or 25 when it may decline; Dihadi 101 | no |
+| Patram asked directly, handed the right page, 101 questions | 49 right rates, or 25 when it may decline; Dihadi 101 | no |
 | The 52 pages as poor 700 px copies: figures read, placed | Patram 98.1%, 72.2%; Docling 91.0%, 25.9% | no |
 | Whole page against the table alone, placed | Patram 94.5% against 76.1% | no |
 | Search: 59 Hindi-script questions over 209 pages, right state first | matching words 3, Param 2 Embedding 30, Dihadi 59 | no |

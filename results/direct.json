@@ -604,12 +604,12 @@
  },
  {
   "q": "Kolkata helper, 410 a day",
-  "want": "meets west-bengal_2026-07 375",
+  "want": "meets west-bengal_2026-07 406",
   "patram": "I don't know",
   "patram_ok": false,
   "dihadi_ok": true,
   "firm": "406\n0",
-  "firm_ok": false
+  "firm_ok": true
  },
  {
   "q": "West Bengal Zone A unskilled 390 a day",

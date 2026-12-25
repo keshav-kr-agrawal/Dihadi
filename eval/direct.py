@@ -25,6 +25,8 @@ from dihadi.patram import NotRecorded, Reader  # noqa: E402
 ASK = """{q}
 
 Answer from this government order only. First line: the printed rate that applies to this worker, as a number. Second line: how many rupees less than that rate the worker is paid, or 0. If the order does not cover this worker's place, answer: I don't know."""
+# Dihadi used to ask which zone these two meant, so they were not in this test when Patram was asked, and are left out still.
+LATER = {"कोलकाता में हेल्पर को 380 रोज़ मिलते हैं", "howrah me skilled worker 470 roz"}
 FIRM = ASK.split(" If the order does not")[0]  # the same request without the way out
 KINDS = {"below": "paid less than the order", "meets": "paid enough", "rate": "asks for the rate", "nf": "place not covered"}
 
@@ -57,7 +59,7 @@ def main():
     rd = Reader(a.recordings, backend, name=a.name)
     facts = json.loads((ROOT / "data/labels/facts.json").read_text())
     qs = [ln.rsplit(" | ", 1) for ln in (ROOT / "data/questions/questions.txt").read_text(encoding="utf-8").splitlines() if ln and ln[0] != "#"]
-    qs = [(q, w.split()) for q, w in qs if w.split()[0] in KINDS]
+    qs = [(q, w.split()) for q, w in qs if w.split()[0] in KINDS and q not in LATER]
     pages = [picture(*(("delhi_2025-04", 1) if w[0] == "nf" else (w[1], page_of(w[1], float(w[2]), facts)))) for q, w in qs]
     replies = rd.ask_many([(ASK.format(q=q), im) for (q, _), im in zip(qs, pages)], 200, "direct")
     try:
