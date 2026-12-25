@@ -62,7 +62,7 @@ CITIES = {
     "Madhya Pradesh": "gwalior|jabalpur|ujjain|pithampur|rewa|satna|ग्वालियर|जबलपुर|उज्जैन|पीथमपुर|रीवा|सतना|एमपी|इन्दौर",
     "Maharashtra": "thane|nashik|navi mumbai|aurangabad|kolhapur|solapur|bhiwandi|pimpri|ठाणे|नासिक|नाशिक|नागपुर|भिवंडी|कोल्हापुर", "Gujarat": "bhavnagar|jamnagar|vapi|morbi|gandhinagar|ankleshwar|राजकोट|वडोदरा|वापी|मोरबी|भावनगर|जामनगर",
     "Karnataka": "mysore|hubli|mangalore|mangaluru|belgaum|मैसूर|हुबली|मंगलौर|बंगलौर|बेंगलूरु", "Tamil Nadu": "madurai|trichy|salem|hosur|tirupur|मदुरै|कोयंबटूर|तिरुपुर|तिरुप्पुर", "Kerala": "cochin|kozhikode|thrissur|trivandrum|ernakulam|perumbavoor|तिरुवनंतपुरम|कोझिकोड",
-    "Telangana": "secunderabad|warangal|karimnagar|nizamabad|सिकंदराबाद|वारंगल|करीमनगर|निजामाबाद", "Andhra Pradesh": "guntur|tirupati|nellore|kurnool|विशाखापत्तनम|गुंटूर|तिरुपति",
+    "Telangana": "secunderabad|warangal|karimnagar|nizamabad|सिकंदराबाद|वारंगल|करीमनगर|निजामाबाद", "Andhra Pradesh": "guntur|tirupati|nellore|kurnool|विशाखापत्तनम|विशाखापट्टनम|विशाखापटनम|वाइज़ैग|विज़ाग|गुंटूर|तिरुपति",
     "West Bengal": "siliguri|asansol|durgapur|haldia|सिलीगुड़ी|आसनसोल|दुर्गापुर|हावड़ा", "Jharkhand": "bokaro|hazaribagh|deoghar|giridih|बोकारो|हज़ारीबाग|हजारीबाग|देवघर|गिरिडीह|जमशेदपुर|धनबाद|टाटानगर",
     "Chhattisgarh": "bhilai|bilaspur|korba|raigarh|durg|भिलाई|बिलासपुर|कोरबा|रायगढ़|दुर्ग", "Uttarakhand": "rishikesh|rudrapur|haldwani|roorkee|हरिद्वार|ऋषिकेश|रुद्रपुर|हल्द्वानी|रुड़की",
     "Himachal Pradesh": "baddi|solan|manali|बद्दी|सोलन|मनाली", "Goa": "margao|vasco|मडगांव",
@@ -90,9 +90,10 @@ CLASSES = [
 
 # Job words. The class is the one both job lists give, or the lower one where they differ.
 JOBS = [  # looked for from the last to the first, so that an assistant electrician is not taken for an electrician
-    ("unskilled", "mazdoor|majdoor|mazdur|majdur|labour|labourer|laborer|beldar|coolie|khalasi|sweeper|safai|cleaner|chowkidar|watchman|peon|mali|gardener|loader|packer|"
-                  "मज़दूर|मजदूर|मज़दूरी|मजदूरी|लेबर|बेलदार|कुली|खलासी|सफाई|सफ़ाई|झाड़ू|चौकीदार|चपरासी|माली|दिहाड़ीदार|पल्लेदार|हम्माल|ईंट ढो"),
-    ("skilled", "mason|raj ?mistri|rajmistri|electrician|carpenter|welder|painter|plumber|driver|turner|राजमिस्त्री|राज मिस्त्री|मिस्त्री|बिजली मिस्त्री|इलेक्ट्रीशियन|बढ़ई|वेल्डर|पेंटर|प्लंबर|प्लम्बर|ड्राइवर"),
+    ("unskilled", r"mazdoor|majdoor|mazdur|majdur|labour|labourer|laborer|beldar|coolie|khalasi|sweeper|safai|cleaner|chowkidar|watchman|peon|mali|gardener|loader|packer|"
+                  r"guard|security guard|securityguard|office boy|house ?keeping|loading|unloading|packing|palledar\w*|beldari|majduri|majdoori|mazduri|mazdoori|"
+                  r"गार्ड|सिक्योरिटी|सिक्यूरिटी|ऑफिस बॉय|हाउसकीपिंग|लोडिंग|लोडर|पैकिंग|पल्लेदारी|बेलदारी|मज़दूर|मजदूर|मज़दूरी|मजदूरी|लेबर|बेलदार|कुली|खलासी|सफाई|सफ़ाई|झाड़ू|चौकीदार|चपरासी|माली|दिहाड़ीदार|पल्लेदार|हम्माल|ईंट ढो"),
+    ("skilled", r"mason|raj ?mistri|rajmistri|electrician|carpenter|welder|painter|plumber|driver|turner|fitter|mechanic|bar ?bender|(?:raj|bijli|tile|plumber)? ?mist[er]*[iy]|राजमिस्त्री|राज मिस्त्री|मिस्त्री|बिजली मिस्त्री|इलेक्ट्रीशियन|बढ़ई|वेल्डर|पेंटर|प्लंबर|प्लम्बर|ड्राइवर|ड्राईवर|कारपेंटर|कारपेन्टर|फिटर|फ़िटर|मैकेनिक|मिस्तरी|बार बेंडर|सरिया बाँध\w*"),
     ("semi-skilled", "assistant electrician|assistant fitter|assistant welder|gate ?keeper|sales ?man|store ?keeper|सेल्समैन|सहायक मिस्त्री"),
     ("unskilled", "helper|हेल्पर"),  # a mason's helper is a helper
 ]
@@ -101,13 +102,13 @@ MONTHS = {
     1: "jan|january|जनवरी", 2: "feb|february|फरवरी|फ़रवरी", 3: "mar|march|मार्च", 4: "apr|april|अप्रैल", 5: "may|मई", 6: "june?|जून",
     7: "july?|जुलाई", 8: "aug|august|अगस्त", 9: "sept?|september|सितंबर|सितम्बर", 10: "oct|october|अक्टूबर|अक्तूबर", 11: "nov|november|नवंबर|नवम्बर", 12: "dec|december|दिसंबर|दिसम्बर",
 }
-_MONTHLY = r"month|monthly|महीन|माह|मासिक|mahin|mahina|salary|तनख्वाह|तनख़्वाह|वेतन|पगार|per month|p\.?m\b"
-_DAILY = r"day|daily|दिन|रोज|रोज़|दिहाड़ी|दिहाडी|दैनिक|\bdin\b|\broz|dihadi"
+_MONTHLY = r"month|monthly|सैलरी|pagar|tankh|महीन|माह|मासिक|mahin|mahina|salary|तनख्वाह|तनख़्वाह|वेतन|पगार|per month|p\.?m\b"
+_DAILY = r"day|daily|roj|दिन|रोज|रोज़|दिहाड़ी|दिहाडी|दैनिक|\bdin\b|\broz|dihadi"
 _MONEY = r"rs\b|rupa?y?e+s?|रु|रुप"
 # Pay counted in any other way cannot be set beside an order, which prints a day or a month. So it is asked about, never converted.
 OTHER = (r"(?:per|an|each|every|/) ?(?:hours?|hrs?)\b|\bhourly|\bghant[aeo]\w*|घंट|घण्ट|ঘণ্ট|ঘন্ট|ਘੰਟ|ଘଣ୍ଟା|\bweek(?:s|ly)?\b|\bhaft\w*|हफ्त|हफ़्त|सप्ताह|সপ্তাহ|হপ্তা|ਹਫ਼ਤ|ਹਫਤ|ସପ୍ତାହ|"
-         r"\bfortnight\w*|पखवाड़|(?:per|a|each|every) (?:year|annum|shift|night|trip|piece|bag|brick|thousand)\b|\byearly|\bannual\w*|\blpa\b|सालाना|(?:प्रति|हर|एक) (?:साल|शिफ्ट|फेरा|नग|पीस|बोरी|ईंट|हज़ार|हजार)|\bpiece ?rate|\btheke\b|ठेके (?:पर|का|के|में)|फुट के|per sq\w*")
-_WEAK = r"salary|तनख|वेतन|पगार|বেতন|মাইনে|মাহিনা|ਤਨਖ|ଦରମା|ବେତନ|দৰমহা|दिहाड़ी|दिहाडी|dihadi|ਦਿਹਾੜੀ|হাজিরা|হাজিৰা"  # just "wages", when the sentence also says how they are counted
+         r"\bfortnight\w*|पखवाड़|(?:per|a|each|every) (?:year|annum|shift|night|trip|piece|bag|brick|thousand)\b|\byearly|\bannual\w*|\blpa\b|सालाना|(?:प्रति|हर|एक) (?:साल|शिफ्ट|फेरा|नग|पीस|बोरी|ईंट|हज़ार|हजार)|\bpiece ?rate|\btheke\b|ठेके (?:पर|का|के|में)|फुट के|per sq\w*|(?:हज़ार|हजार|सौ|ha[zj]a+r|sau|thousand|hundred|\d+) ?(?:ईंट|ईट|eent|bricks?|पीस|pieces?|नग|बोरी|bags?)\b")
+_WEAK = r"salary|pagar|tankh|सैलरी|तनख|वेतन|पगार|বেতন|মাইনে|মাহিনা|ਤਨਖ|ଦରମା|ବେତନ|দৰমহা|दिहाड़ी|दिहाडी|dihadi|ਦਿਹਾੜੀ|হাজিরা|হাজিৰা"  # just "wages", when the sentence also says how they are counted
 _N_DAYS = r"(?<![\d.,])(\d{1,2})[ -]*(?:days?|din|dino|दिनों|दिन|দিন|ਦਿਨਾਂ|ਦਿਨ|ଦିନ)"
 _N_HOURS = r"(?<![\d.,])(\d{1,2})[ -]*(?:hours?|hrs?|ghant\w*|घंट\w*|घण्ट\w*|ঘণ্টা|ঘন্টা|ਘੰਟੇ?|ଘଣ୍ଟା)"
 
@@ -120,9 +121,9 @@ _TO_99 = """दस das ten,ग्यारह gyarah eleven,बारह barah t
 NUMBERS = {w: n for n, ws in enumerate([u.replace("|", " ") for u in re.sub(r"(पाँच)\|", r"\1 ", _UNITS).split("|")] + _TO_99.replace("\n", "").split(","), 1) for w in normalize("NFC", ws).split()}
 _HUNDRED = "सौ|sau|soo|hundred|শো|শত|শ|ਸੌ|ଶହ"
 _THOUSAND = "हज़ार|हजार|hazaar|hazar|hajar|hajaar|thousand|k|হাজার|হাজাৰ|ਹਜ਼ਾਰ|ਹਜਾਰ|ହଜାର"
-_HALF = {"साढ़े": .5, "साढे": .5, "sadhe": .5, "saadhe": .5}
-_WHOLE = {"डेढ़": 1.5, "डेढ": 1.5, "dedh": 1.5, "ढाई": 2.5, "dhai": 2.5}
-_AFTER = r"\s*(?:$|[,.;:?!।/₹)\-]|(?:rs|rupa?y?e\w*|रु|टका|টাকা|টকা|ਰੁ|ଟଙ୍କା|per|a|an|every|each|for|in|only|day|daily|month|roz|din|mahin|haft|ghant|ka|ke|ki|hi|he|hai|mil|det|de|pa|tak|me|mein|प्रति|हर|रोज|दिन|मही|माह|हफ|हफ़|सप्ता|घंट|का|के|की|ही|है|हैं|मिल|दे|पा|तक|में|मे|एक|[\u0980-\u0B7F]))"  # what may follow an amount that is complete
+_HALF = {"सवा": .25, "sava": .25, "sawa": .25, "पौने": -.25, "paune": -.25, "साढ़े": .5, "साढे": .5, "sadhe": .5, "saadhe": .5, "sadhey": .5}
+_WHOLE = {"सवा": 1.25, "sava": 1.25, "sawa": 1.25, "डेढ़": 1.5, "डेढ": 1.5, "dedh": 1.5, "ढाई": 2.5, "dhai": 2.5}
+_AFTER = r"\s*(?:$|[,.;:?!।/₹)\-]|(?:rs|rupa?y?e\w*|रु|टका|টাকা|টকা|ਰੁ|ଟଙ୍କା|per|a|an|every|each|for|in|only|day|daily|month|salary|pagar|tankh|wage|ro[zj]|din|dihadi|mahin|haft|ghant|ka|ke|ki|hi|he|hai|mil|det|de|pa|tak|me|mein|प्रति|हर|रोज|दिन|दिहाड़ी|दिहाडी|सैलरी|तनख|पगार|वेतन|मही|माह|हफ|हफ़|सप्ता|घंट|का|के|की|ही|है|हैं|मिल|दे|पा|तक|में|मे|एक|[\u0980-\u0B7F]))"  # what may follow an amount that is complete
 
 # The same lists, with the other languages' words. Letters are put in one form, since a phone may send either.
 _nfc = lambda s: normalize("NFC", s)
@@ -131,7 +132,7 @@ STATES = {s: _more(w, s) for s, w in STATES.items()}
 CLASSES = [(c, _more(w, c)) for c, w in CLASSES]
 JOBS = [(c, _more(w, "helper" if w.startswith("helper") else f"job {c}")) for c, w in JOBS]
 _skilled = dict(JOBS)["skilled"]  # the assistant of any skilled worker is semi-skilled
-JOBS = [(c, w + _nfc(f"|(?:assistant|सहायक|সহকারী|সহকাৰী|ਸਹਾਇਕ|ਅਸਿਸਟੈਂਟ|ସହକାରୀ)[ -](?:{_skilled})") if c == "semi-skilled" else w) for c, w in JOBS]
+JOBS = [(c, w + _nfc(f"|(?:assistant|असिस्टेंट|असिस्टेन्ट|सहायक|সহকারী|সহকাৰী|ਸਹਾਇਕ|ਅਸਿਸਟੈਂਟ|ସହକାରୀ)[ -](?:{_skilled})") if c == "semi-skilled" else w) for c, w in JOBS]
 MONTHS = {n: _more(w, f"month {n}") for n, w in MONTHS.items()}
 CENTRAL, MAYBE_CENTRAL, AREA_A = _more(CENTRAL, "central"), _more(MAYBE_CENTRAL, "maybe"), _more(AREA_A, "area a")
 WORK = [(k, _more(w, k)) for k, w in WORK]
@@ -146,11 +147,12 @@ _B, _E = f"(?<![{_IN}])", f"(?![{_IN}])"
 _E_ = _E
 
 _N = r"\d+(?:\.\d+)?|" + "|".join(sorted(NUMBERS, key=len, reverse=True))
+_NOW = r"\b(?:ab|abhi|now)\b|अब|अभी"  # "earlier 400, now 450"
 _WORDS = _B + f"(?:(?:({'|'.join(_HALF)})\\s+)?({_N})|({'|'.join(_WHOLE)}))\\s*({_THOUSAND}|{_HUNDRED}){_E}(?:\\s*({_N})(?:\\s*({_HUNDRED}){_E}(?:\\s*({_N}){_E})?|{_E}))?"
 
 # Where someone comes from is not where they work. What stands beside a place's name tells the two apart.
-HOME_AFTER = _nfc(r"\s*(?:(?:ka|ke|ki|se|का|के|की|से)\s+(?:hu|hun|hoon|hoo|hai|hain|aaya|aya|aaye|aye|rehne|rahne|हूँ|हूं|हु|हैं|है|आया|आये|आए|आई|रहने|रहनेवाला|निवासी)" + _E_ + r"|\s*(?:ਤੋਂ|ਦਾ ਰਹਿਣ|থেকে|ৰ পৰা|র বাসিন্দা|ରୁ ଆସି))")
-HOME_BEFORE = r"(?:\bfrom|native of|belong to|home is|born in|village in)\s+$"
+HOME_AFTER = _nfc(r"\s*(?:(?:ka|ke|ki|se|का|के|की|से)\s+(?:hu|hun|hoon|hoo|hai|hain|aaya|aya|aaye|aye|rehne|rahne|हूँ|हूं|हु|हैं|है|आया|आये|आए|आई|रहने|रहनेवाला|निवासी)" + _E_ + r"|(?:me|mein|main|में|मे)\s+(?:mera |मेरा )?(?:ghar|gaon|घर|गाँव|गांव)" + _E_ + r"|\s*(?:ਤੋਂ|ਦਾ ਰਹਿਣ|থেকে|ৰ পৰা|র বাসিন্দা|ରୁ ଆସି))")
+HOME_BEFORE = r"(?:\bfrom|native of|belong to|home is|born in|village in|ghar|gaon|घर|गाँव|गांव)\s+$"
 WORK_AFTER = _nfc(r"\s*(?:(?:me|mein|mei|main|mai|में|मे|ਵਿੱਚ|ਵਿਚ)" + _E_ + r"|(?<=তে)|(?<=ত)|(?<=ରେ))")
 WORK_BEFORE = r"\b(?:in|at)\s+$"
 
@@ -173,6 +175,9 @@ class Ask:
     maybe_central: str | None = None
     among: list[str] = field(default_factory=list)  # places named, when it is not clear which one the work is in
     unclear_pay: bool = False  # pay was given, but not for a day or a month
+
+
+WAGES = _nfc("मज़दूरी|मजदूरी|ma[jz]d(?:u|oo)ri")
 
 
 def _find(words: str, t: str):
@@ -200,7 +205,7 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
         # A named trade wins over 'majdoori', which is also just the word for wages.
         for cls, w in reversed(JOBS):
             m = _find(w, t)
-            if m and (m[0] not in (_nfc("मज़दूरी"), "मजदूरी") or re.search(re.escape(m[0]) + r" (?:का काम|कर)", t)):
+            if m and (not re.fullmatch(WAGES, m[0], re.I) or re.search(re.escape(m[0]) + r" (?:का काम|कर|kar|ka kaam)", t, re.I)):
                 a.category, a.job = cls, m[0]
                 break
     a.on = _when(t, today)
@@ -258,6 +263,7 @@ def _value(m) -> float:
 def _pay(t: str) -> tuple[float | None, str, bool]:
     """What was paid, whether for a day or a month, and whether the amount was given in a way that must be asked about."""
     s = re.sub(_IN_MONTH, " ", re.sub(r"\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b", " ", t), flags=re.I)
+    s = re.sub(f"{_B}({'|'.join(sorted(NUMBERS, key=len, reverse=True))})(?=[ -]*(?:days?|din|दिन))", lambda m: str(NUMBERS[m[1].lower()]), s, flags=re.I)
     part = False
 
     def figure(m):
@@ -274,12 +280,13 @@ def _pay(t: str) -> tuple[float | None, str, bool]:
     units = [u for u in units if u not in weak]
     kinds, weaker = {u[2] for u in units}, {u[2] for u in weak}
     usual = "month" if "month" in kinds | weaker and "day" not in kinds | weaker else "day"
-    nums = [(m.start(), m.end(), float(m[0].replace(",", ""))) for m in re.finditer(r"(?<![\d.])\d[\d,]*(?:\.\d+)?", s) if not any(x <= m.start() < y for x, y, _ in counted)]
+    nums = [(m.start(), m.end(), float(m[0].replace(",", ""))) for m in re.finditer(r"(?<!\d)(?<!\d\.)\d[\d,]*(?:\.\d+)?", s) if not any(x <= m.start() < y for x, y, _ in counted)]
     money = [n for n in nums if re.search(r"(₹|rs\.?|रु\.?|रुपए?|inr|ਰੁ\.?|ਰੁਪਏ|টাকা|টকা|ଟଙ୍କା)\s*$", s[max(0, n[0] - 8):n[0]], re.I) or re.match(r"[\d,.]*\s*(/-|₹|" + _MONEY + ")", s[n[0]:], re.I)]
     pick = money or [n for n in nums if 80 <= n[2] <= 60000 and not 2010 <= n[2] <= 2035]
     if not pick:  # an amount in words that were not understood is asked for again
         return None, usual, bool(re.search(f"{_B}(?:{_HUNDRED}|{_THOUSAND}|lakh|लाख){_E}", s, re.I)) or bool(nums) and "other" in kinds
-    p, q, v = pick[0]
+    now = re.search(_NOW, s, re.I) if len(pick) > 1 else None
+    p, q, v = next((n for n in pick if now and n[0] > now.start()), pick[0])
     away = lambda u: u[0] - q if u[0] >= q else p - u[1]  # noqa: E731
     near = min(units, key=away, default=None)
     if part or near and near[2] == "other":

@@ -22,9 +22,11 @@ const Dihadi = (D => {
   // How pay is counted, and amounts in words: _pay in dihadi/ask.py, step by step.
   const C = D.count, [MONTHLY, DAILY] = D.pay, all = w => new RegExp(w, 'gi'), starts = w => new RegExp('^(?:' + w + ')', 'i'), latin = c => /^[a-z]$/i.test(c || '');
   const MONEY = new RegExp('^[\\d,.]*\\s*(\\/-|₹|' + D.pay[2] + ')', 'i'), SIGN = /(₹|rs\.?|रु\.?|रुपए?|inr|ਰੁ\.?|ਰੁਪਏ|টাকা|টকা|ଟଙ୍କା)\s*$/i, HUNDRED = new RegExp('^(?:' + C.hundred + ')$', 'i');
+  const COUNTED = new RegExp(B + '(' + Object.keys(C.numbers).sort((x, y) => y.length - x.length).join('|') + ')(?=[ -]*(?:days?|din|दिन))', 'gi'), WAGES = new RegExp('^(?:' + C.wages + ')$', 'i');
   function pay(t) {
     let s = t.replace(/\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b/g, ' ').replace(all(D.pay[3]), ' '), part = false;
     const n = w => !w ? 0 : /^\d/.test(w) ? +w : C.numbers[w.toLowerCase()];
+    s = s.replace(COUNTED, (m, w) => C.numbers[w.toLowerCase()]);
     s = s.replace(all(C.words), (m, half, first, whole, big, second, hundred, last, p, str) => {
       part ||= !starts(C.after).test(str.slice(p + m.length));
       return +((whole ? C.whole[whole.toLowerCase()] : n(first) + (half ? C.half[half.toLowerCase()] : 0)) * (HUNDRED.test(big) ? 100 : 1000) + n(second) * (hundred ? 100 : 1) + n(last)).toPrecision(10) + '';
@@ -36,10 +38,11 @@ const Dihadi = (D => {
     for (const [w, k] of [[DAILY, 'day'], [MONTHLY, 'month']]) units.push(...seen(w).filter(u => !inside(u[0])).map(u => [...u, k]));
     const weak = units.filter(u => starts(C.weak).test(s.slice(u[0]))); units = units.filter(u => !weak.includes(u));
     const has = k => units.some(u => u[2] == k) || weak.some(u => u[2] == k), usual = has('month') && !has('day') ? 'month' : 'day';
-    const nums = [...s.matchAll(/(?<![\d.])\d[\d,]*(?:\.\d+)?/g)].map(m => [m.index, m.index + m[0].length, +m[0].replace(/,/g, '')]).filter(x => !inside(x[0]));
+    const nums = [...s.matchAll(/(?<!\d)(?<!\d\.)\d[\d,]*(?:\.\d+)?/g)].map(m => [m.index, m.index + m[0].length, +m[0].replace(/,/g, '')]).filter(x => !inside(x[0]));
     const money = nums.filter(([p]) => SIGN.test(s.slice(Math.max(0, p - 8), p)) || MONEY.test(s.slice(p))), pick = money.length ? money : nums.filter(([, , v]) => v >= 80 && v <= 60000 && !(v >= 2010 && v <= 2035));
     if (!pick.length) return [null, usual, !!find(C.hundred + '|' + C.thousand + '|lakh|लाख', s) || nums.length > 0 && units.some(u => u[2] == 'other')];
-    const [p, q, v] = pick[0], away = u => u[0] >= q ? u[0] - q : p - u[1], near = units.reduce((m, u) => !m || away(u) < away(m) ? u : m, null);
+    const now = pick.length > 1 ? s.search(new RegExp(C.now, 'i')) : -1;
+    const [p, q, v] = now >= 0 && pick.find(x => x[0] > now) || pick[0], away = u => u[0] >= q ? u[0] - q : p - u[1], near = units.reduce((m, u) => !m || away(u) < away(m) ? u : m, null);
     if (part || near && near[2] == 'other') return [null, usual, true];
     let kind = near ? near[2] : weak.length ? usual : v >= 4000 ? 'month' : 'day';
     if (kind == 'day' && v >= 4000) { if (near && away(near) <= 12 && !has('month')) return [null, usual, true]; kind = 'month'; }
@@ -76,7 +79,7 @@ const Dihadi = (D => {
     if (cls) a.category = cls[0];
     else for (const [c, w] of [...D.jobs].reverse()) {
       const m = find(w, t);
-      if (m && (!['मज़दूरी', 'मजदूरी'].map(x => x.normalize('NFC')).includes(m[0]) || new RegExp(m[0] + ' (?:का काम|कर)').test(t))) { a.category = c; a.job = m[0]; break; }
+      if (m && (!WAGES.test(m[0]) || new RegExp(m[0] + ' (?:का काम|कर|kar|ka kaam)', 'i').test(t))) { a.category = c; a.job = m[0]; break; }
     }
     a.on = when(t, today);
     [a.paid, a.period, a.unclear] = pay(t);

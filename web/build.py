@@ -9,6 +9,7 @@ import argparse
 import json
 import pathlib
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import cv2
 import numpy as np
@@ -40,6 +41,11 @@ def box(image: np.ndarray, page, ref, traced) -> list | None:
     return [[round(x / w, 4), round(y / h, 4)] for x, y in q] if q is not None else None
 
 
+def traced_page(k):
+    im = cv2.imdecode(np.frombuffer(picture(*k), np.uint8), 1)
+    return k, im, ruled_tables(im)
+
+
 def names() -> dict:
     """What each language calls the states, grades, months and jobs."""
     out = dict(hi=dict(state={**answer.HI_STATE}, grade=answer.HI_CLASS, month=answer.HI_MONTH, job="मज़दूर|हेल्पर|बेलदार|सफ़ाई कर्मी|चौकीदार|माली|चपरासी|सहायक मिस्त्री|सेल्समैन|राजमिस्त्री|बिजली मिस्त्री|प्लंबर|बढ़ई|पेंटर|वेल्डर|ड्राइवर"),
@@ -67,7 +73,10 @@ def main():
     pages: dict = {}
     book = from_labels() if a.src == "labels" else with_later(str(ROOT / "recordings"), pages)
     first = {o["id"] for o in orders()}
-    out, used, cache = [], {}, {}
+    if a.src != "labels":
+        with ProcessPoolExecutor() as pool:
+            cache = {k: (im, pages[k], traced) for k, im, traced in pool.map(traced_page, sorted({(o.id, p) for o, p, r in book.rows if r.day or r.month}))}
+    out, used = [], {}
     for o, p, r in book.rows:
         if not (r.day or r.month):
             continue
@@ -76,9 +85,6 @@ def main():
         row = dict(o=o.id, p=p, c=r.category, l=r.label, e=r.effective, d=r.day, m=r.month, n=r.days, s=r.scope, z=r.zone,
                    k=[equation(c, r) for c in found], right=checks.settles(r, found, others), mp=r.base_period)
         if a.src != "labels":
-            if (o.id, p) not in cache:
-                im = cv2.imdecode(np.frombuffer(picture(o.id, p), np.uint8), 1)
-                cache[o.id, p] = im, pages[o.id, p], ruled_tables(im)
             im, pg, traced = cache[o.id, p]
             row["b"] = {k: b for k in ("day", "month") if k in r.refs and (b := box(im, pg, r.refs[k], traced))}
             row["ref"] = {k: r.refs[k].text for k in ("day", "month") if k in r.refs}
@@ -99,7 +105,7 @@ def main():
 
 def write(path, out, used):
     data = dict(rows=out, orders=used, states=ask.STATES, classes=ask.CLASSES, jobs=ask.JOBS, months=ask.MONTHS, pay=[ask._MONTHLY, ask._DAILY, ask._MONEY, ask._IN_MONTH], central=[ask.CENTRAL, ask.MAYBE_CENTRAL, ask.AREA_A], work=ask.WORK,
-                names=names(), count=dict(other=ask.OTHER, weak=ask._WEAK, days=ask._N_DAYS, hours=ask._N_HOURS, words=ask._WORDS, hundred=ask._HUNDRED, thousand=ask._THOUSAND, after=ask._AFTER, numbers=ask.NUMBERS, half=ask._HALF, whole=ask._WHOLE),
+                names=names(), count=dict(other=ask.OTHER, weak=ask._WEAK, days=ask._N_DAYS, hours=ask._N_HOURS, words=ask._WORDS, hundred=ask._HUNDRED, thousand=ask._THOUSAND, after=ask._AFTER, numbers=ask.NUMBERS, half=ask._HALF, whole=ask._WHOLE, now=ask._NOW, wages=ask.WAGES),
                 where=[ask.HOME_AFTER, ask.HOME_BEFORE, ask.WORK_AFTER, ask.WORK_BEFORE])
     pathlib.Path(path).write_text("const DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\nif (typeof module !== 'undefined') module.exports = DATA;\n", encoding="utf-8")
 

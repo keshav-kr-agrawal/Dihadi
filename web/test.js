@@ -30,6 +30,14 @@ for (const l of four) {
   known += got.every((g, i) => g == want[i]);
 }
 console.log(`${known} of ${four.length} understood in Bengali, Punjabi, Odia and Assamese, and none misread`.replace(bad ? ', and none misread' : /$/, ''));
+// Questions by outsiders in Hindi, Hinglish and English: eval/asked.py scores them, and here the browser must not misread any.
+const asked = ['asked.tsv', 'asked_2.tsv'].map(f => path.join(__dirname, '../data/questions', f)).filter(fs.existsSync).flatMap(f => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean)); let same = 0;
+for (const l of asked) {
+  const [, q, ...want] = l.split('\t'), a = D.understand(q, '2026-12-24'), got = [a.state || '-', a.category || '-', a.unclear ? 'ASK' : String(a.paid || '-'), a.paid ? a.period : '-'];
+  if (want[1].endsWith('?')) want[1] = got[1]; if (+want[2]) want[2] = String(+want[2]);
+  if (got.every((g, i) => g == want[i])) same++; else if (process.argv.includes('--show')) console.log(q, '| expected', want.join(' '), '| got', got.join(' '));
+}
+console.log(`${same} of ${asked.length} understood in Hindi, Hinglish and English`);
 // One order that gives two rates for the same work: neither is vouched for.
 const d = require(process.env.DIHADI_DATA || './data.js'), r = d.rows.find(x => d.orders[x.o].state == 'Delhi' && x.c == 'skilled' && x.e == d.rows.filter(y => d.orders[y.o].state == 'Delhi').reduce((m, y) => y.e > m ? y.e : m, ''));
 d.rows.push({ ...r, d: r.d + 50 });

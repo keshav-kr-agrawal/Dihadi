@@ -50,7 +50,7 @@ def ruled_tables(page: np.ndarray) -> tuple[list[list[list[Box]]], np.ndarray]:
         frame = (lab[y:y + bh, x:x + bw] == i).astype(np.uint8)
         m, _, st, _ = cv2.connectedComponentsWithStats(1 - frame, connectivity=4)
         cells = [(x + a, y + b, c, d) for a, b, c, d, ar in st[1:m]
-                 if c > w * 0.02 and d > h * 0.006 and ar > 0.6 * c * d and a > 0 and b > 0 and a + c < bw and b + d < bh]
+                 if c > w * 0.012 and d > h * 0.006 and ar > 0.6 * c * d and a > 0 and b > 0 and a + c < bw and b + d < bh]
         if len(cells) < 4:
             continue
         tables.append((y, _rows(cells)))
@@ -79,7 +79,7 @@ def _back(box: Box, rot: np.ndarray) -> list[list[float]]:
     return [[float(v) for v in inv @ np.array([px, py, 1.0])] for px, py in ((x, y), (x + w, y), (x + w, y + h), (x, y + h))]
 
 
-def find_cell(page: np.ndarray, table: int, row_from_end: int, col_from_end: int, n_body: int, n_cols: int, traced=None) -> list[list[float]] | None:
+def find_cell(page: np.ndarray, table: int, row_from_end: int, col_from_end: int, n_body: int, n_cols: int, traced=None, n_header: int = 1) -> list[list[float]] | None:
     """Corners of a body cell, counted from the bottom right, where headers cannot disturb the count.
 
     A stamp or a smudge can break one box open. Its row and column are still known from the
@@ -89,6 +89,44 @@ def find_cell(page: np.ndarray, table: int, row_from_end: int, col_from_end: int
     if table >= len(tables):
         return None
     rows = tables[table]
+    return _in_full_rows(rows, rot, row_from_end, col_from_end, n_body, n_cols) or _between_edges(rows, rot, row_from_end, col_from_end, n_body, n_cols, n_header)
+
+
+def _bands(cells: list[Box], k: int) -> list[tuple[float, float]]:
+    """The columns (k=0) or rows (k=1) of a table with merged cells: the smallest cells, one after the other, cover it."""
+    out: list[list[Box]] = []
+    for c in sorted(cells, key=lambda c: c[k + 2]):
+        mid = c[k] + c[k + 2] / 2
+        for b in out:
+            lo, size = np.median([q[k] for q in b]), np.median([q[k + 2] for q in b])
+            if abs(mid - lo - size / 2) < 0.4 * size and c[k + 2] < 1.4 * size:
+                b.append(c)
+                break
+        else:
+            if not any(c[k] <= np.median([q[k] + q[k + 2] / 2 for q in b]) <= c[k] + c[k + 2] for b in out):  # not a cell that spans others
+                out.append([c])
+    return sorted((float(np.median([q[k] for q in b])), float(np.median([q[k] + q[k + 2] for q in b]))) for b in out)
+
+
+def _between_edges(rows, rot, row_from_end, col_from_end, n_body, n_cols, n_header) -> list[list[float]] | None:
+    """For tables with merged cells, where no row has every cell of its own.
+
+    Two rates printed in one box are read as two rows, which would push the count off by one. So the rows must add up
+    exactly, unless the heading is so stacked that its own rows cannot be counted.
+    """
+    cells = [c for r in rows for c in r]
+    cols, lines = _bands(cells, 0), _bands(cells, 1)
+    if len(cols) != n_cols or len(lines) < n_body or row_from_end >= n_body or col_from_end >= n_cols:
+        return None
+    if len(lines) != n_body + n_header and n_header < 3:
+        return None
+    (x0, x1), (y0, y1) = cols[-1 - col_from_end], lines[-1 - row_from_end]
+    x, y = (x0 + x1) / 2, (y0 + y1) / 2
+    here = [c for c in cells if c[0] <= x <= c[0] + c[2] and c[1] <= y <= c[1] + c[3]]
+    return _back(here[0], rot) if len(here) == 1 and here[0][2] < 1.3 * (x1 - x0) and here[0][3] < 1.6 * (y1 - y0) else None
+
+
+def _in_full_rows(rows, rot, row_from_end, col_from_end, n_body, n_cols) -> list[list[float]] | None:
     if len(rows) < n_body or row_from_end >= n_body or col_from_end >= n_cols:
         return None
     body = rows[-n_body:]

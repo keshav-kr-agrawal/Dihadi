@@ -23,7 +23,8 @@ Hyderabad helper 14500 month | choose telangana_2026-06
 Hyderabad mason 21000 a month | meets telangana_2026-06 16500
 Delhi mason 700 a day in November 2019 | meets delhi_2019-10 689
 main Bihar se hoon, Noida me helper, 420 roz | below uttar-pradesh_2025-10 423.88 3.88
-Bihar me ghar hai, Delhi me kaam, helper 600 roz | need state
+Bihar me ghar hai, Delhi me kaam, helper 600 roz | below delhi_2025-04 710 110
+Bihar Delhi helper 500 roz | need state
 Patna helper, hafte ke 2400 | need pay
 Delhi unskilled ₹80 per hour | need pay
 मुंबई में हेल्पर को 600 रोज़ मिलते हैं | nf

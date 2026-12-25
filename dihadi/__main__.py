@@ -57,7 +57,16 @@ def state_named(texts: list[str]) -> str | None:
 def corners(image: np.ndarray, page: Page, ref: dict, traced=None) -> list | None:
     t = page.tables[ref["table"]]
     own = max(c.row for r in t.body for c in r) + 1  # rows printed on this page, without headings borrowed from the last one
-    return locate.find_cell(image, ref["table"], own - 1 - ref["row"], t.n_cols - 1 - ref["col"], len(t.body), t.n_cols, traced)
+    n = t.n_cols  # a last column with nothing in it is not one the page has
+    while n > ref["col"] + 1 and not any(c.text.strip() for r in t.body for c in r if c.col == n - 1):
+        n -= 1
+    traced = traced or locate.ruled_tables(image)
+    at = lambda k: locate.find_cell(image, k, own - 1 - ref["row"], n - 1 - ref["col"], len(t.body), n, traced, t.n_header)  # noqa: E731
+    found = at(ref["table"])
+    if found is None and len(traced[0]) != len(page.tables):  # a heading read as a table of its own shifts the count
+        fits = [q for k in range(len(traced[0])) if (q := at(k)) is not None]
+        found = fits[0] if len(fits) == 1 else None
+    return found
 
 
 def mark(image: bytes, page: Page, ref: dict, out: pathlib.Path) -> bool:
