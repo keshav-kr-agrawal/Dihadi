@@ -51,6 +51,12 @@ for (const l of kept) {
   if (got.join() != [status, why, short].join()) { bad++; console.log(q, '| expected', status, why, short, '| got', got.join(' ')); }
 }
 console.log(`${kept.length - bad + then} of ${kept.length} questions about pay that is not what it seems answered as they should be`);
+const hard = fs.readFileSync(path.join(__dirname, '../data/questions/hard.tsv'), 'utf8').split('\n').filter(Boolean).slice(1), sofar2 = bad;
+for (const l of hard) {
+  const [, q, , , , status, hours] = l.split('\t'), a = D.answer(q, '2026-12-26'), got = [{ nf: 'not_found', choose: 'need' }[a.status] || a.status, String(a.q.hours || '-')];
+  if (got.join() != [status, hours].join()) { bad++; console.log(q, '| expected', status, hours, '| got', got.join(' ')); }
+}
+console.log(`${hard.length - bad + sofar2} of ${hard.length} hard questions answered as in Python`);
 // Questions by outsiders in Hindi, Hinglish and English: eval/asked.py scores them, and here the browser must not misread any.
 const asked = ['asked.tsv', 'asked_2.tsv', 'asked_3.tsv'].map(f => path.join(__dirname, '../data/questions', f)).filter(fs.existsSync).flatMap(f => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean)); let same = 0;
 for (const l of asked) {

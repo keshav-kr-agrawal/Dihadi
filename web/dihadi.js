@@ -36,7 +36,7 @@ const Dihadi = (D => {
   // Money given back, cut, or shared by several people: such pay is never called enough on the strength of the amount named.
   const flags = t => ({ less: find(C.less[0], t) ? 'back' : find(C.less[1], t) ? 'cut' : new RegExp(C.less[2], 'i').test(t) ? 'back' : null, shared: !!find(C.shared[0], t) && !find(C.shared[1], t), nrega: !!find(C.nrega, t), owed: !!find(C.owed, t) });
   function pay(t) {
-    let s = t.replace(all(C.since), ' ').replace(/\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b/g, ' ').replace(all(D.pay[3]), ' '), part = false;
+    let s = t.replace(all(C.since), ' ').replace(new RegExp(C.day24, 'g'), ' ').replace(/\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b/g, ' ').replace(all(D.pay[3]), ' '), part = false;
     s = s.replace(all(C.worked), (m, a, b) => +(a || b) < 26 ? ' '.repeat(m.length) : m);
     const n = w => !w ? 0 : /^\d/.test(w) ? +w : C.numbers[w.toLowerCase()];
     s = s.replace(all(C.words), (m, half, first, whole, big, second, hundred, last, p, str) => {
@@ -68,6 +68,8 @@ const Dihadi = (D => {
       const mine = pick.filter(n => new RegExp(C.mine[0], 'i').test(s.slice(0, n[0])) || new RegExp(C.mine[1], 'i').test(s.slice(n[0])));
       if (mine.length) pick = mine.slice(-1);
       if (pick.some(n => n[2] != pick[0][2] && n[2] / pick[0][2] > .4 && n[2] / pick[0][2] < 2.5)) return [null, usual, true];
+      const timed = pick.filter(n => units.some(u => u[2] != 'other' && (u[0] - n[1] >= 0 && u[0] - n[1] <= 9 || n[0] - u[1] >= 0 && n[0] - u[1] <= 3)));
+      if (new Set(timed.map(n => n[2])).size == 1 && !timed.includes(pick[0])) pick = timed;  // "took 20,000 in advance, now 500 a day"
     }
     const [p, q, v] = now >= 0 && pick.find(x => x[0] > now) || pick[0], away = u => u[0] >= q ? u[0] - q : p - u[1], near = units.reduce((m, u) => !m || away(u) < away(m) ? u : m, null);
     if (part || near && near[2] == 'other') return [null, usual, true];
@@ -104,11 +106,19 @@ const Dihadi = (D => {
   const digits = more => (m, x) => more + C.numbers[x.toLowerCase()];
 
   // How long the day is, told by the clock: _clock in dihadi/ask.py.
-  const part = (...xs) => C.parts.findIndex(w => xs.some(x => x && new RegExp('^(?:' + w + ')$', 'i').test(x)));
-  const clock = t => [...[...t.matchAll(all(C.openshut))].map(m => (+m[2] - +m[1] + 12) % 12).map(g => g < 6 ? g + 12 : g), ...[...t.matchAll(all(C.day24))].map(m => m[2] - m[1]), ...[...t.matchAll(all(C.clock))].filter(m => [m[3], m[7]].every(h => h >= 1 && h <= 12)).map(m => {
-    const a = part(m[1], m[2], m[4]), b = part(m[5], m[6], m[8]), gap = (+m[7] - +m[3] + 12) % 12;
-    return a >= 0 && b >= 0 && a != b && gap < 6 || !gap ? gap + 12 : gap;
-  })];
+  const clock = t => {
+    let m = t.match(new RegExp(C.day24)); if (m) return m[2] - parseInt(m[1], 10);
+    const at = [];  // every hour that is told, on a clock of 24, or without its part of the day
+    for (m of t.matchAll(all(C.time))) {
+      const said = m[1] || m[4], n = +m[2], part = said ? C.parts.findIndex(w => new RegExp('^(?:' + w + ')$', 'i').test(said)) : -1;
+      if ((said || m[3]) && n >= 1 && n <= 12) at.push([n, part < 0 ? null : n % 12 + (part == 0 ? 0 : part == 1 || n > 5 && n < 12 ? 12 : 24)]);
+    }
+    if (at.length < 2) return new RegExp(C.samehour).test(t) ? 12 : 0;
+    const [[a, begin], [b, end]] = at;
+    if (begin != null && end != null) return (end - begin + 48) % 24;
+    const gap = (b - a + 12) % 12;  // one of the two is not said to be morning or night: the likelier length
+    return gap > 3 ? gap : gap + 12;
+  };
   // The area a named town is in, unless the worker says it is not theirs or is only near: town_of in dihadi/ask.py.
   const townOf = q => {
     for (const [z, names] of Object.entries(D.places.towns[q.state] || {})) {
@@ -120,7 +130,7 @@ const Dihadi = (D => {
   };
 
   function understand(text, today) {
-    const t = plain(text).replace(all(C.yearwords), digits(2000)).replace(all(C.countwords), digits(0)), a = { text, state: null, category: null, job: null, zone: null, scope: null, label: null };
+    const t = plain(text).replace(all(C.yearwords), digits(2000)).replace(all(C.countwords), digits(0)).replace(all(C.clockwords[0]), (m, p, x) => p + C.numbers[x.toLowerCase()]).replace(all(C.clockwords[1]), (m, x) => C.numbers[x.toLowerCase()]), a = { text, state: null, category: null, job: null, zone: null, scope: null, label: null };
     [a.state, a.among] = place(t);
     if (find(D.central[0], t)) {
       a.state = 'Central'; a.among = [];
@@ -144,7 +154,7 @@ const Dihadi = (D => {
     [a.paid, a.period, a.unclear] = pay(t);
     Object.assign(a, flags(t));
     a.hours = [...t.matchAll(all(C.hours))].map(m => +m[1]).filter(h => h >= 10 && h <= 20).reduce((m, h) => Math.max(m, h), 0) || null;
-    a.hours = Math.max(a.hours || 0, ...clock(t).filter(h => h >= 10 && h <= 17)) || null;
+    a.hours = Math.max(a.hours || 0, ...[clock(t)].filter(h => h >= 10 && h <= 17)) || null;
     const w = t.match(new RegExp(C.worked, 'i')), n = w && +(w[1] || w[2]);
     a.days = n > 1 && n < 26 ? n : null;
     if (a.days && a.paid && a.period == 'month') { a.paid = null; a.unclear = true; }

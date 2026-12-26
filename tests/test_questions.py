@@ -156,3 +156,12 @@ def test_pay_given_back_cut_or_shared_is_never_called_enough():
         a = book.answer(q, dt.date(2026, 12, 25))
         assert (a.status, str(a.short_by) if status == "below" else "-") == (status, short), q
         assert why == "-" or says[why] in a.say_en, q
+
+
+def test_hard_questions_stay_as_they_were_judged():
+    """Written by AI models that had not seen the code, and judged by hand on their first run. The answers they get now must not change unnoticed."""
+    book = with_later(str(ROOT / "recordings"), {})
+    for line in (ROOT / "data/questions/hard.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+        _, q, _, _, _, status, hours = line.split("\t")
+        a = book.answer(q, dt.date(2026, 12, 26))
+        assert (a.status, str(a.ask["hours"] or "-")) == (status, hours), q
