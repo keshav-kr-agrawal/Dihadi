@@ -34,7 +34,7 @@ const Dihadi = (D => {
   const MONEY = new RegExp('^[\\d,.]*\\s*(\\/-|₹|' + D.pay[2] + ')', 'i'), SIGN = /(₹|rs\.?|रु\.?|रुपए?|inr|ਰੁ\.?|ਰੁਪਏ|টাকা|টকা|ଟଙ୍କା)\s*$/i, HUNDRED = new RegExp('^(?:' + C.hundred + ')$', 'i');
   const WAGES = new RegExp('^(?:' + C.wages + ')$', 'i');
   // Money given back, cut, or shared by several people: such pay is never called enough on the strength of the amount named.
-  const flags = t => ({ less: find(C.less[0], t) ? 'back' : find(C.less[1], t) ? 'cut' : null, shared: !!find(C.shared[0], t) && !find(C.shared[1], t), nrega: !!find(C.nrega, t), owed: !!find(C.owed, t) });
+  const flags = t => ({ less: find(C.less[0], t) ? 'back' : find(C.less[1], t) ? 'cut' : new RegExp(C.less[2], 'i').test(t) ? 'back' : null, shared: !!find(C.shared[0], t) && !find(C.shared[1], t), nrega: !!find(C.nrega, t), owed: !!find(C.owed, t) });
   function pay(t) {
     let s = t.replace(all(C.since), ' ').replace(/\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b/g, ' ').replace(all(D.pay[3]), ' '), part = false;
     s = s.replace(all(C.worked), (m, a, b) => +(a || b) < 26 ? ' '.repeat(m.length) : m);
@@ -73,6 +73,7 @@ const Dihadi = (D => {
     if (part || near && near[2] == 'other') return [null, usual, true];
     let kind = near ? near[2] : weak.length ? usual : v >= 4000 ? 'month' : 'day';
     if (kind == 'day' && v >= 4000) { if (near && away(near) <= 12 && !has('month')) return [null, usual, true]; kind = 'month'; }
+    if (v <= 150 && !(near && away(near) <= 12)) return [null, usual, true];  // the price of a bag or a shirt, not of a day
     return kind == 'month' && v < 1500 ? [null, 'month', true] : [v, kind, false];
   }
 
@@ -104,13 +105,14 @@ const Dihadi = (D => {
 
   // How long the day is, told by the clock: _clock in dihadi/ask.py.
   const part = (...xs) => C.parts.findIndex(w => xs.some(x => x && new RegExp('^(?:' + w + ')$', 'i').test(x)));
-  const clock = t => [...t.matchAll(all(C.clock))].filter(m => [m[3], m[7]].every(h => h >= 1 && h <= 12)).map(m => {
+  const clock = t => [...[...t.matchAll(all(C.openshut))].map(m => (+m[2] - +m[1] + 12) % 12).map(g => g < 6 ? g + 12 : g), ...[...t.matchAll(all(C.day24))].map(m => m[2] - m[1]), ...[...t.matchAll(all(C.clock))].filter(m => [m[3], m[7]].every(h => h >= 1 && h <= 12)).map(m => {
     const a = part(m[1], m[2], m[4]), b = part(m[5], m[6], m[8]), gap = (+m[7] - +m[3] + 12) % 12;
     return a >= 0 && b >= 0 && a != b && gap < 6 || !gap ? gap + 12 : gap;
-  });
+  })];
   // The area a named town is in, unless the worker says it is not theirs or is only near: town_of in dihadi/ask.py.
   const townOf = q => {
-    for (const [z, w] of Object.entries(D.places.towns[q.state] || {})) {
+    for (const [z, names] of Object.entries(D.places.towns[q.state] || {})) {
+      const w = `(?:${names})(?:র|ের|ৰ)?`;
       const m = find(w, plain(q.text).replace(all(`${B}(?:${w})${E}(?:${C.notplace[1]}|${C.near[0]})|(?:${C.notplace[2]}|${C.near[1]})(?:${w})${E}`), ' '));
       if (m) return [z, m[0].trim()];
     }
@@ -128,7 +130,9 @@ const Dihadi = (D => {
     for (const [k, w] of D.trades) { const m = find(w, t); if (m) { a.trade = k; a.tradeWord = m[0]; break; } }
     const z = t.match(/\b(zone|area)[ -]?([a-d])\b/i);
     if (z) a.zone = z[1][0].toUpperCase() + z[1].slice(1).toLowerCase() + ' ' + z[2].toUpperCase();
-    const said = DENIED.reduce((s, r) => s.replace(r, ' '), t).replace(HELPS, ' helper '), cls = D.classes.find(([, w]) => find(w, said));
+    let named = DENIED.reduce((s, r) => s.replace(r, ' '), t);
+    if (new RegExp(C.onpaper[1], 'i').test(named)) for (const [, w] of D.jobs) named = named.replace(all(`${B}(?:${w})${C.onpaper[0]}`), ' ');
+    const said = named.replace(HELPS, ' helper '), cls = D.classes.find(([, w]) => find(w, said));
     const school = cls && C.school.includes(cls[0]) ? cls[0] : null;  // a grade of office work: any other job that is named comes first
     if (cls && !school) a.category = cls[0];
     else for (const [c, w] of [...D.jobs].reverse()) {
