@@ -10,7 +10,7 @@ import json
 from dataclasses import asdict, dataclass, field
 
 from . import checks
-from .ask import _DIGITS, Ask, _find, _nfc, understand
+from .ask import Ask, town_of, understand
 from .pages import ORDERS
 from .rates import Rate
 
@@ -154,7 +154,7 @@ class Book:
             return Answer("not_found", f"{sh} के जो आदेश दिहाड़ी ने पढ़े हैं, उनमें खेती के काम की दर नहीं है।", f"The orders Dihadi has read for {q.state} give no rate for farm work.", **base)
         notes = []
         pay = lambda r: r.month if q.period == "month" and r.month else r.day or (r.month or 0) / (r.days or 26)
-        town = next((z for z, w in PLACES["towns"].get(q.state, {}).items() if _find(_nfc(w), _nfc(q.text).translate(_DIGITS))), None) if not q.zone else None
+        town = town_of(q.text, PLACES["towns"].get(q.state, {}))[0] if not q.zone else None
         for k in ("scope", "zone", "label"):
             want = getattr(q, k) or (town if k == "zone" else None)
             if want:
@@ -223,6 +223,9 @@ class Book:
         if short is not None and short <= 0 and q.less == "cut":
             notes.append(f"Money is cut from the {rs(paid)}, so Dihadi does not say whether the pay is enough. It cannot tell whether the cut is allowed.")
             short = None
+        if q.owed and paid is not None:
+            notes.append("You say wages are owed. Dihadi compares only the rate, so it does not say that all is well. The labour office can be asked about unpaid wages.")
+            short = short if short and short > 0 else None
         if short is None:
             return Answer("rate", head_hi, head_en, **common)
         unit_hi, unit_en = ("रोज़", "a day") if q.period == "day" else ("महीना", "a month")

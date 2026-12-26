@@ -47,10 +47,10 @@ console.log(`${amounts.length - bad + sofar} of ${amounts.length} questions with
 // Pay that is partly given back, cut or shared is never called enough: the same questions as in tests/test_questions.py.
 const kept = fs.readFileSync(path.join(__dirname, '../data/questions/kept.tsv'), 'utf8').split('\n').filter(Boolean), then = bad;
 for (const l of kept) {
-  const [q, status, why, short] = l.split('\t'), a = D.answer(q, '2026-12-25'), got = [a.status == 'nf' ? 'not_found' : a.status, a.why || '-', a.status == 'below' ? a.short.toFixed(1) : '-'];
+  const [q, status, why, short] = l.split('\t'), a = D.answer(q, '2026-12-25'), got = [{ nf: 'not_found', choose: 'need' }[a.status] || a.status, ['shared', 'back', 'nrega'].includes(a.why) ? a.why : '-', a.status == 'below' ? a.short.toFixed(1) : '-'];
   if (got.join() != [status, why, short].join()) { bad++; console.log(q, '| expected', status, why, short, '| got', got.join(' ')); }
 }
-console.log(`${kept.length - bad + then} of ${kept.length} questions about pay given back, cut or shared answered as they should be`);
+console.log(`${kept.length - bad + then} of ${kept.length} questions about pay that is not what it seems answered as they should be`);
 // Questions by outsiders in Hindi, Hinglish and English: eval/asked.py scores them, and here the browser must not misread any.
 const asked = ['asked.tsv', 'asked_2.tsv', 'asked_3.tsv'].map(f => path.join(__dirname, '../data/questions', f)).filter(fs.existsSync).flatMap(f => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean)); let same = 0;
 for (const l of asked) {

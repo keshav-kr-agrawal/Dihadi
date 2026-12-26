@@ -81,7 +81,7 @@
       });
       const notes = [a.converted != null && t.conv(a.row.n, rs(a.converted)), a.cannotCompare && t.cannot, o.pages[a.row.p] && !a.row.b?.[a.kind] && t.unmarked].filter(Boolean);
       const over = a.ended, late = over ? over.next ? t.ended(date(over.until), date(over.from)) : t.endedLast(date(over.until)) : (new Date(a.q.on) - new Date(a.row.e)) / 864e5 > 200 ? t.aged(date(a.row.e)) : '', extra = a.q.hours && a.q.paid ? t.hours(a.q.hours) : '', cut = a.q.less && a.q.paid ? (a.cut ? t.cutRate : t.cut)(rs(a.q.paid)) : '';
-      const told = a.status == 'doubtful' ? [] : [late, extra, cut].filter(Boolean), rates = a.options && a.options.map(x => x.rate);
+      const told = a.status == 'doubtful' ? [] : [late, extra, cut, a.q.owed && a.q.paid ? t.owed : ''].filter(Boolean), rates = a.options && a.options.map(x => x.rate);
       const heed = [a.chosen && `<p class="for">${esc(a.chosen)}</p>`, (rates || told.length) && `<div class="heed">${told.map(x => `<p>${x}</p>`).join('')}${over?.next && told.length ? `<a href="../data/orders/${over.next}.pdf#page=${over.page}" target="_blank" rel="noopener">${t.newer}</a>` : ''}${rates ? `<p>${t.several(rs(rates.at(-1)), rs(rates[0]))}</p><button type="button" id="mine">${t.mine}</button>` : ''}</div>`].filter(Boolean).join('');
       const due = a.converted ?? a.due, days = a.q.days || a.row.n || 26, compared = ['below', 'meets', 'ended'].includes(a.status);
       const loss = a.status == 'below' && a.q.period == 'day' ? t.loss(days, rs(a.converted != null && days == a.row.n ? a.row.m - a.q.paid * days : a.short * days)) : '';

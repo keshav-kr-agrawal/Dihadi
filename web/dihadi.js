@@ -34,7 +34,7 @@ const Dihadi = (D => {
   const MONEY = new RegExp('^[\\d,.]*\\s*(\\/-|₹|' + D.pay[2] + ')', 'i'), SIGN = /(₹|rs\.?|रु\.?|रुपए?|inr|ਰੁ\.?|ਰੁਪਏ|টাকা|টকা|ଟଙ୍କା)\s*$/i, HUNDRED = new RegExp('^(?:' + C.hundred + ')$', 'i');
   const WAGES = new RegExp('^(?:' + C.wages + ')$', 'i');
   // Money given back, cut, or shared by several people: such pay is never called enough on the strength of the amount named.
-  const flags = t => ({ less: find(C.less[0], t) ? 'back' : find(C.less[1], t) ? 'cut' : null, shared: !!find(C.shared[0], t) && !find(C.shared[1], t), nrega: !!find(C.nrega, t) });
+  const flags = t => ({ less: find(C.less[0], t) ? 'back' : find(C.less[1], t) ? 'cut' : null, shared: !!find(C.shared[0], t) && !find(C.shared[1], t), nrega: !!find(C.nrega, t), owed: !!find(C.owed, t) });
   function pay(t) {
     let s = t.replace(all(C.since), ' ').replace(/\b\d{1,2}[./-]\d{1,2}[./-]20\d\d\b/g, ' ').replace(all(D.pay[3]), ' '), part = false;
     s = s.replace(all(C.worked), (m, a, b) => +(a || b) < 26 ? ' '.repeat(m.length) : m);
@@ -102,6 +102,21 @@ const Dihadi = (D => {
   const SKILLED = D.jobs.find(([c]) => c == 'skilled')[1], HELPS = new RegExp(`${B}(?:${SKILLED})${C.helps[0]}${E}|${B}${C.helps[1]}(?:${SKILLED})${E}`, 'gi');
   const digits = more => (m, x) => more + C.numbers[x.toLowerCase()];
 
+  // How long the day is, told by the clock: _clock in dihadi/ask.py.
+  const part = (...xs) => C.parts.findIndex(w => xs.some(x => x && new RegExp('^(?:' + w + ')$', 'i').test(x)));
+  const clock = t => [...t.matchAll(all(C.clock))].filter(m => [m[3], m[7]].every(h => h >= 1 && h <= 12)).map(m => {
+    const a = part(m[1], m[2], m[4]), b = part(m[5], m[6], m[8]), gap = (+m[7] - +m[3] + 12) % 12;
+    return a >= 0 && b >= 0 && a != b && gap < 6 || !gap ? gap + 12 : gap;
+  });
+  // The area a named town is in, unless the worker says it is not theirs or is only near: town_of in dihadi/ask.py.
+  const townOf = q => {
+    for (const [z, w] of Object.entries(D.places.towns[q.state] || {})) {
+      const m = find(w, plain(q.text).replace(all(`${B}(?:${w})${E}(?:${C.notplace[1]}|${C.near[0]})|(?:${C.notplace[2]}|${C.near[1]})(?:${w})${E}`), ' '));
+      if (m) return [z, m[0].trim()];
+    }
+    return ['', ''];
+  };
+
   function understand(text, today) {
     const t = plain(text).replace(all(C.yearwords), digits(2000)).replace(all(C.countwords), digits(0)), a = { text, state: null, category: null, job: null, zone: null, scope: null, label: null };
     [a.state, a.among] = place(t);
@@ -125,6 +140,7 @@ const Dihadi = (D => {
     [a.paid, a.period, a.unclear] = pay(t);
     Object.assign(a, flags(t));
     a.hours = [...t.matchAll(all(C.hours))].map(m => +m[1]).filter(h => h >= 10 && h <= 20).reduce((m, h) => Math.max(m, h), 0) || null;
+    a.hours = Math.max(a.hours || 0, ...clock(t).filter(h => h >= 10 && h <= 17)) || null;
     const w = t.match(new RegExp(C.worked, 'i')), n = w && +(w[1] || w[2]);
     a.days = n > 1 && n < 26 ? n : null;
     if (a.days && a.paid && a.period == 'month') { a.paid = null; a.unclear = true; }
@@ -158,7 +174,7 @@ const Dihadi = (D => {
     const own = rows.filter(r => newest[r.o] == r.e);
     if (own.length) rows = own;
     if (q.scope == 'agriculture' && D.orders[rows[0].o].nofarm) return { status: 'nf', why: 'farm', q };
-    const town = !q.zone && (Object.entries(D.places.towns[q.state] || {}).find(([, w]) => find(w, plain(q.text))) || [])[0];
+    const town = !q.zone && townOf(q)[0];
     for (const [k, f] of [['scope', 's'], ['zone', 'z'], ['label', 'l']]) if (q[k] || k == 'zone' && town) {
       const keep = rows.filter(r => r[f].toLowerCase().includes((q[k] || town).toLowerCase()));
       if (keep.length) rows = keep;
@@ -192,11 +208,12 @@ const Dihadi = (D => {
     }
     if (a.short <= 0 && q.less == 'back') return { ...a, status: 'need', need: ['pay'], why: 'back' };  // what is left may be below the rate
     if (a.short <= 0 && q.less == 'cut') { a.cut = true; a.short = null; }
+    if (a.short <= 0 && q.owed) a.short = null;  // enough on paper is no comfort while wages are owed
     a.status = a.short == null ? 'rate' : a.short > 0 ? 'below' : a.ended ? 'ended' : 'meets';
     return a;
   }
   // The town a question names, when the state's order has a rate of its own for it.
-  const townIn = q => { for (const w of Object.values(D.places.towns[q.state] || {})) { const m = find(w, plain(q.text)); if (m) return m[0].trim(); } return ''; };
+  const townIn = q => townOf(q)[1];
   // Which language a question is written in, as far as its letters tell. Assamese has two letters Bengali does not.
   const tongue = t => /[ৰৱ]/.test(t) ? 'as' : /[\u0980-\u09FF]/.test(t) ? 'bn' : /[\u0A00-\u0A7F]/.test(t) ? 'pa' : /[\u0B00-\u0B7F]/.test(t) ? 'or' : /[\u0900-\u0963]/.test(t) ? 'hi'
     : /\b(i am|i'm|a day|per day|a month|per month|monthly|paid|worker in|what is)\b/i.test(t) ? 'en' : null;
