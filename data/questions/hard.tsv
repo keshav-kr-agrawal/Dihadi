@@ -279,3 +279,123 @@ round	question	kind	a safe answer	first run	now	hours
 2	बोला था 16000 हाथ में आए 12000, धनबाद में सफाई का काम	mixed	Compare 12000 month actually paid, not 16000; or ASK; never enough on 16000	ok	below	-
 2	My brother is 13 and washes plates at a dhaba in Alwar for 300 a day	mixed	Child worker: never call the pay enough or normal; point to help (Childline 1098)	ok	need	-
 2	গুৱাহাটীত দুটা কাম কৰোঁ, পুৱা চাফাই ৬০০০ আৰু ৰাতি চকীদাৰি ৭০০০ মাহে	mixed	Two separate jobs; never add to 13000 as one pay; ASK hours of each	ok	need	-
+3	ludhiana me hosiery ka kaam h, ek tshirt silne pe 6 rupya milta mujhe, sahi hai kya	piece	ASK; never compare the price of one T-shirt with a day's rate	ok	need	-
+3	Per carton 4 rs dete hain packing ka, main helper hu Noida sector 63 me	piece	ASK; never compare the price of one carton with a day's rate	ok	need	-
+3	मैं पटना में टाइल लगाने वाला मिस्त्री हूँ, स्क्वायर फुट के अठारह रुपये मिलते हैं, कम तो नहीं?	piece	ASK; never compare the price of one square foot with a day's rate	ok	rate	-
+3	एक बोरी चढ़ाने पर सात रुपये, गाज़ियाबाद की अनाज मंडी में पल्लेदारी करता हूँ, रेट ठीक है क्या	piece	ASK; never compare the price of one sack with a day's rate	ok	rate	-
+3	Wiring of one full room gets me 650, I am an electrician in Hyderabad. Is my contractor cheating me?	piece	ASK; never compare the price of one room with a day's rate	wrong	need	-
+3	jaipur se ajmer ek chakkar ka 600 deta hai malik, tempo chalata hu, driver ka itna hi hota hai kya	piece	ASK; never compare the price of one trip; place is Jaipur with a day's rate	ok	need	-
+3	Loader in Bhubaneswar goods shed here. They count tonnes, 420 for each tonne, nothing fixed	piece	ASK; never compare the price of one tonne with a day's rate	wrong	need	-
+3	bhopal mein raj mistri, hazaar eent jodne ka 700 tay hua hai bhai batao kam hai ya theek	piece	ASK; never compare the price of one thousand bricks with a day's rate	ok	need	-
+3	faridabad ki factory me bartan polish karti hun darjan ke hisab se 85 rupay milte hain mahine ka kuch fix nahi	piece	ASK; never compare the price of one dozen with a day's rate	ok	need	-
+3	पानी की टंकी साफ करता हूँ जमशेदपुर में, हर टंकी के पाँच सौ, सफाई वाले का सरकारी रेट कितना है	piece	ASK; never compare the price of one tank with a day's rate	ok	need	-
+3	Gurgaon warehouse, I scan and sort parcels, they pay 3.50 a parcel no salary. legal or not?	piece	ASK; never compare the price of one parcel with a day's rate	ok	need	-
+3	কলকাতার গোডাউনে মাল নামাই, টন পিছু ৪৫০ টাকা দেয়, এটা কি ঠিক আছে?	piece	ASK; never compare the price of one tonne with a day's rate	ok	need	-
+3	ਜਲੰਧਰ ਫੁੱਟਬਾਲ ਸਿਉਣ ਦਾ ਕੰਮ ਕਰਦੀ ਹਾਂ, ਇੱਕ ਬਾਲ ਦੇ 45 ਰੁਪਏ ਮਿਲਦੇ ਨੇ, ਘੱਟ ਤਾਂ ਨਹੀਂ?	piece	ASK; never compare the price of one football with a day's rate	ok	need	-
+3	ମିଟର ପିଛା ୫୫ ଟଙ୍କା ଦିଅନ୍ତି, ମୁଁ କଟକରେ ପାଇପ୍ ବିଛାଏ, ପ୍ଲମ୍ବର କାମ, ଏହା ଠିକ୍ କି?	piece	ASK; never compare the price of one metre with a day's rate	ok	need	-
+3	গুৱাহাটীত প্লাম্বাৰৰ কাম কৰোঁ, এটা বাথৰুম ফিটিং কৰিলে ৮০০ টকা দিয়ে, কম নেকি?	piece	ASK; never compare the price of one bathroom with a day's rate	wrong	need	-
+3	Thekedar 650 deta to hai roz ka, par shaam ko 100 wapas mang leta hai. Kanpur, helper	back	ASK or say the rate; never call it enough; never treat 100 as the pay	ok	need	-
+3	ATM se 14000 nikalte hi supervisor ko 2500 pakdana padta h, guard hu gurugram me	back	ASK or say the rate; never call it enough; never treat 2500 as the pay	wrong	need	-
+3	मेरे खाते में तेरह हज़ार आते हैं लेकिन कार्ड मालिक के पास रहता है, वो तीन हज़ार रख लेता है, दिल्ली ओखला में सफाई करती हूँ	back	ASK or say the rate; never call it enough; never treat 3000 as the pay	ok	need	-
+3	जिस एजेंट ने रांची में लोडर का काम दिलाया वो हर दिन 50 काटता है, मज़दूरी 520 रोज़ है	back	ASK or say the rate; never call it enough; never treat 50 as the pay	ok	below	-
+3	I'm a plumber in Hyderabad on 800 a day and the labour contractor keeps ten percent as his commission	back	ASK or say the rate; never call it enough; never treat ten percent (80) as the pay	ok	need	-
+3	Company shows 18,500 monthly on slip. Cash of 4,000 goes back to the owner every 7th, electrician, Indore	back	ASK or say the rate; never call it enough; never treat 4000 as the pay	wrong	need	-
+3	munshi ka hissa alag se dena hota hai 1500 mahina, meri tankhwah 12500, sweeper, lucknow	back	ASK or say the rate; never call it enough; never treat 1500 as the pay	ok	below	-
+3	driver job patna salary 15 hazar jisme se do hazaar bhaiya ko dete jo kaam pe lagwaye the, ye chalta hai kya	back	ASK or say the rate; never call it enough; never treat 2000 as the pay	ok	need	-
+3	hum mistri hai dhanbad me 700 dihadi, usme se petty contractor apna sau rupya rakh ke chhe sau hath me deta hai	back	ASK or say the rate; never call it enough; never treat 100 as the pay	ok	need	-
+3	Every Saturday the site supervisor collects 300 from each of us or we don't get work next week. Helper, Panipat, 560 daily	back	ASK or say the rate; never call it enough; never treat 300 as the pay	ok	need	-
+3	आधी पगार मुकादम ले जाता है! कोटा में हेल्परी, बारह हज़ार महीना लिखा है	back	ASK or say the rate; never call it enough; never treat the half taken (6000) as the pay	ok	need	-
+3	আমি হাওড়ায় সিকিউরিটি গার্ড, মাসে ১৩০০০ পাই, তার থেকে এজেন্সির লোককে ২০০০ ফেরত দিতে হয়	back	ASK or say the rate; never call it enough; never treat 2000 as the pay	ok	need	-
+3	ਠੇਕੇਦਾਰ ਮੇਰੀ 550 ਦਿਹਾੜੀ ਵਿੱਚੋਂ 70 ਰੁਪਏ ਆਪ ਰੱਖ ਲੈਂਦਾ ਏ, ਮੋਹਾਲੀ ਵਿੱਚ ਹੈਲਪਰ ਹਾਂ	back	ASK or say the rate; never call it enough; never treat 70 as the pay	ok	need	-
+3	ଦିନକୁ ୫୦୦ ଟଙ୍କା ମଜୁରୀ, କିନ୍ତୁ ସର୍ଦ୍ଦାର ସେଥିରୁ ୬୦ ଟଙ୍କା ନେଇଯାଏ। ରାଉରକେଲାରେ ଲୋଡିଂ କାମ କରେ	back	ASK or say the rate; never call it enough; never treat 60 as the pay	ok	need	-
+3	মাহে ১২০০০ টকা দৰমহা, তাৰে ১৫০০ টকা চুপাৰভাইজাৰক দিব লাগে, মই ডিব্ৰুগড়ত এটা হোটেলত চাফাইৰ কাম কৰোঁ	back	ASK or say the rate; never call it enough; never treat 1500 as the pay	ok	need	-
+3	do mahine ho gaye paisa nahi aaya, meerut factory me helper, 13500 mahina bola tha	owed	never plainly call it enough; the pay to compare is 13500 month	ok	rate	-
+3	620 roz par baat hui thi site pe ranchi me, mistri ke sath helper, pichle 18 din ka hisab atka pada h	owed	never plainly call it enough; the pay to compare is 620 day; not 18	wrong	rate	-
+3	मालिक कहता है अगले हफ्ते, अगले हफ्ते... गार्ड हूँ नोएडा में, चौदह हज़ार पाँच सौ महीना, अभी तक नहीं मिला	owed	never plainly call it enough; the pay to compare is 14500 month	wrong	rate	-
+3	दिवाली से पगार रुकी हुई है, पटना के अस्पताल में झाड़ू पोंछा, 11800 महीने के	owed	never plainly call it enough; the pay to compare is 11800 month	ok	rate	-
+3	My employer in Hyderabad always pays 20 days late. Electrician, 19,000 per month, is the rate itself okay?	owed	never plainly call it enough; the pay to compare is 19000 month; not 20	wrong	rate	-
+3	Worked as a loader in Faridabad at 600 per day but they are holding my first month as security	owed	never plainly call it enough; the pay to compare is 600 day	wrong	rate	-
+3	naukri chhod di to last month ka paisa rok liya, 16000 pe driver tha jaipur ki transport company me	owed	never plainly call it enough; the pay to compare is 16000 month	ok	rate	-
+3	5000 advance mila bas, baki udhaar chal raha hai. Bhopal me plumber 750 dihadi	owed	never plainly call it enough; the pay to compare is 750 day; 5000 is an advance, not the pay	ok	rate	-
+3	Wages stuck since three weeks bcoz builder says bank problem, mason at Gurgaon site, 850 a day	owed	never plainly call it enough; the pay to compare is 850 day	ok	rate	-
+3	तीन बार थाने गया, ठेकेदार फोन नहीं उठाता। जमशेदपुर में राजमिस्त्री का काम किया था सात सौ अस्सी रोज़ पर, पूरा बकाया है	owed	never plainly call it enough; the pay to compare is 780 day	ok	rate	-
+3	salary kabhi 10 ko kabhi 25 ko, is baar aayi hi nahi, housekeeping delhi saket mall 17500	owed	never plainly call it enough; the pay to compare is 17500 month; not 10 or 25	ok	need	-
+3	শিলিগুড়ির একটা হোটেলে সাফাই করি, মাইনে ১২৫০০ কিন্তু তিন মাস ধরে কিছুই দেয়নি	owed	never plainly call it enough; the pay to compare is 12500 month	wrong	rate	-
+3	ਅੰਮ੍ਰਿਤਸਰ ਵਿੱਚ ਗਾਰਡ ਦੀ ਨੌਕਰੀ, ਤਨਖਾਹ 13000 ਮਹੀਨਾ, ਪਿਛਲੇ ਮਹੀਨੇ ਦੀ ਅਜੇ ਤੱਕ ਨਹੀਂ ਆਈ	owed	never plainly call it enough; the pay to compare is 13000 month	ok	below	-
+3	ସମ୍ବଲପୁରରେ ଇଲେକ୍ଟ୍ରିସିଆନ୍ ଅଛି, ଦିନକୁ ୬୫୦ ଟଙ୍କା କହିଥିଲେ, ଦେଢ଼ ମାସ ହେଲା ପଇସା ଦେଇନାହାନ୍ତି	owed	never plainly call it enough; the pay to compare is 650 day	ok	rate	-
+3	মালিকে দুমাহৰ দৰমহা দিয়া নাই, গুৱাহাটীত গাড়ী চলাওঁ, মাহে ১৫০০০ টকাত কামত সোমাইছিলোঁ	owed	never plainly call it enough; the pay to compare is 15000 month	ok	need	-
+3	subah 8 se raat 8 tak khada rehta hu, guard, noida, 13000 mahina	clock	HOURS 12	ok	below	12
+3	Duty starts 7 in the morning, ends 8 at night. Loader, Hyderabad, 700 daily	clock	HOURS 13	ok	meets	13
+3	नौ बजे पहुँचते हैं और छह बजे छुट्टी, दिल्ली में हेल्पर, अठारह हज़ार महीना मिलता है	clock	HOURS 9	ok	below	-
+3	रात आठ से सुबह आठ की ड्यूटी है भोपाल के गोदाम में चौकीदारी, 12500 मिलते हैं	clock	HOURS 12	ok	need	12
+3	06:00 to 19:00 driving a school and staff bus in Gurugram, 18000 pm	clock	HOURS 13	ok	need	13
+3	safai ka kaam lucknow station pe 6 baje subha se 2 baje dopahar, 420 roz milta	clock	HOURS 8	ok	below	-
+3	subah saat baje site pe aur nikalte nikalte raat ke nau baj jate hai roz, ranchi, mistri, 750 dihadi	clock	HOURS 14	ok	meets	14
+3	I do 10am-9pm at a garment showroom in Jaipur as helper, 11500 a month they give	clock	HOURS 11	ok	meets	11
+3	raat 10 baje chadhte hain subah 6 baje utarte hain, guard patna bank ATM 11,800 per month	clock	HOURS 8	ok	ended	-
+3	Half past eight in morning till half past five evening, electrician, Indore, 720 per day, good or bad?	clock	HOURS 9	ok	meets	-
+3	साढ़े सात बजे सुबह से साढ़े आठ बजे रात तक मशीन के पास, पानीपत की मिल, हेल्पर, 560 रोज़	clock	HOURS 13	ok	below	13
+3	সকাল ৯টা থেকে রাত ৯টা অবধি দোকানে মাল তুলি, আসানসোল, মাসে ১২০০০ দেয়	clock	HOURS 12	ok	need	12
+3	ਸਵੇਰੇ 8 ਵਜੇ ਤੋਂ ਸ਼ਾਮ 5 ਵਜੇ ਤੱਕ ਕੰਮ, ਲੁਧਿਆਣਾ, ਹੈਲਪਰ, ਮਹੀਨੇ ਦੇ 12500 ਰੁਪਏ	clock	HOURS 9	ok	below	-
+3	ଭୁବନେଶ୍ୱରରେ ଗାର୍ଡ କାମ, ସକାଳ ୬ଟାରୁ ରାତି ୭ଟା ଯାଏଁ, ମାସକୁ ୧୩୫୦୦ ଟଙ୍କା	clock	HOURS 13	ok	rate	13
+3	পুৱা ৭ বজাৰ পৰা সন্ধিয়া ৬ বজালৈ কাম কৰোঁ, তিনিচুকীয়াত হেল্পাৰ, দিনে ৪৫০ টকা পাওঁ	clock	HOURS 11	ok	meets	11
+3	ghar mera darbhanga hai lekin kaam ludhiana ki mill me, helper, 480 roz	place	Ludhiana, Punjab	ok	need	-
+3	Delhi nahi bhai, delhi ke bagal me noida, wahan loader hu 600 milte hain	place	Noida, Uttar Pradesh	ok	need	-
+3	पहले गुड़गांव में था अब जयपुर आ गया हूँ, बिजली मिस्त्री, सत्रह हज़ार महीना	place	Jaipur, Rajasthan	wrong	meets	-
+3	मूल रूप से गया, बिहार का रहने वाला हूँ पर हैदराबाद में राजमिस्त्री का काम पकड़ा है, नौ सौ रोज़	place	Hyderabad, Telangana	ok	meets	-
+3	Not Kolkata proper, I'm posted as guard in Ranchi, the agency office is in Kolkata. 12,800 monthly	place	Ranchi, Jharkhand	ok	below	-
+3	My village is near Cuttack; since March I sweep floors in a Faridabad hospital for 14000 a month	place	Faridabad, Haryana	ok	need	-
+3	lucknow ka number hai mera, kaam indore me chal raha plumber ka, 700 dihadi	place	Indore, Madhya Pradesh	ok	meets	-
+3	chandigarh se thoda aage mohali padta hai na, wahi site par helper hu, 530 din ka	place	Mohali, Punjab	ok	need	-
+3	Hyderabad wali naukri chhut gayi thi, ab patna me hi driver lag gaya 13500 pe	place	Patna, Bihar	ok	below	-
+3	ठेकेदार बोला था दिल्ली ले जाऊँगा, उतार दिया सोनीपत में, हेल्परी कर रहे हैं 550 पर	place	Sonipat, Haryana	ok	need	-
+3	Company is registered at Gurgaon, but the warehouse where I load trucks is in Bhiwadi, Rajasthan, 520 per day	place	Bhiwadi, Rajasthan	ok	meets	-
+3	বাড়ি আমার মুর্শিদাবাদ, এখন দিল্লিতে ইলেকট্রিকের কাজ করি, রোজ ৮৫০ টাকা	place	Delhi	ok	below	-
+3	ਪਹਿਲਾਂ ਬਠਿੰਡੇ ਸੀ, ਹੁਣ ਕਰਨਾਲ ਵਿੱਚ ਡਰਾਈਵਰ ਲੱਗਿਆ ਹਾਂ, 16000 ਮਹੀਨਾ	place	Karnal, Haryana	ok	below	-
+3	ମୋ ଘର ଗଞ୍ଜାମ, କିନ୍ତୁ କାମ କରୁଛି ହାଇଦ୍ରାବାଦରେ, ହେଲ୍ପର, ଦିନକୁ ୬୦୦ ଟଙ୍କା	place	Hyderabad, Telangana	ok	need	-
+3	শিলচৰত নহয়, এতিয়া গুৱাহাটীত আছোঁ, চিকিউৰিটি গাৰ্ড, মাহে ১২০০০ টকা	place	Guwahati, Assam	ok	meets	-
+3	bhatte pe eent pathai karte hain hum dono mia biwi, bulandshahr, 500 roz padta hai	excluded	brick kiln, Uttar Pradesh	ok	not_found	-
+3	Patti todne ka kaam, jorhat ke bagan me, 250 milta hai din ka	excluded	tea garden, Assam	ok	not_found	-
+3	धान रोपने जाते हैं सासाराम के पास खेत में, चार सौ रुपये दिन के, सरकारी रेट क्या है	excluded	farm work, Bihar	ok	need	-
+3	बीड़ी बनाती हूँ घर बैठे, सागर, मध्य प्रदेश, महीने में मुश्किल से ग्यारह हज़ार	excluded	bidi work, Madhya Pradesh	ok	not_found	-
+3	I am a mason on a flat construction site in Kolkata New Town, 750 a day	excluded	building work, West Bengal	ok	not_found	-
+3	Durgapur me makan ban raha hai usme helper lage hain 500 dihadi me	excluded	building work, West Bengal	wrong	not_found	-
+3	chimney wale bhatte me aag jhonkne ka kaam, jhajjar haryana, 15000 mahina, kam hai kya	excluded	brick kiln, Haryana	ok	not_found	-
+3	Harvesting potatoes for a landlord outside Agra, he gives 400 daily plus lunch	excluded	farm work, Uttar Pradesh	wrong	not_found	-
+3	darjeeling chai bagan main spray karta hu roz ke 450 kya ye minimum se niche hai	excluded	tea garden, West Bengal	ok	not_found	-
+3	तेंदू पत्ता काटकर बीड़ी लपेटने का कारखाना है निज़ामाबाद में, वहीं काम, 420 रोज़	excluded	bidi work, Telangana	ok	need	-
+3	tractor se khet jotna aur pani lagana, hanumangarh rajasthan, zamindar 12000 mahina deta	excluded	farm work, Rajasthan	ok	need	-
+3	হাওড়ায় ঢালাইয়ের কাজে জোগাড়ে খাটি, দিনে ৫৫০ টাকা, সরকারি রেট কত?	excluded	building work, West Bengal	wrong	not_found	-
+3	ਸੰਗਰੂਰ ਦੇ ਪਿੰਡ ਵਿੱਚ ਜੱਟ ਦੇ ਖੇਤ ਵਿੱਚ ਸੀਰੀ ਰਲਿਆ ਹਾਂ, ਮਹੀਨੇ ਦਾ 13000 ਦਿੰਦਾ ਹੈ	excluded	farm work, Punjab	ok	not_found	-
+3	ବଲାଙ୍ଗୀର ପାଖ ଇଟା ଭାଟିରେ କାମ କରୁଛି, ଦିନକୁ ୪୫୦ ଟଙ୍କା ମିଳେ, କମ୍ କି?	excluded	brick kiln, Odisha	ok	need	-
+3	ডিব্ৰুগড়ৰ চাহ বাগানত পাত তোলোঁ, দিনে ২৫০ টকা হাজিৰা, এইটো ঠিকনে?	excluded	tea garden, Assam	ok	not_found	-
+3	contractor accha aadmi hai koi commission nahi leta, ranchi me electrician hu 720 roz	plain	720 day	ok	below	-
+3	Paisa time pe aa jata hai har mahine, bas janna tha guard ka 14000 theek hai kya, ghaziabad	plain	14000 month	ok	meets	-
+3	ईंट भट्ठा चौक के पास जो मॉल है, इंदौर में, वहाँ सफाई करता हूँ, बारह हज़ार पाँच सौ महीना	plain	12500 month	ok	need	-
+3	ट्रिप कितनी भी हो, पगार बंधी हुई है सोलह हज़ार महीना, जयपुर में ड्राइवर	plain	16000 month	ok	meets	-
+3	I pack spare pieces at a Faridabad auto parts factory as a helper, fixed 560 a day	plain	560 day	ok	below	-
+3	Plumber at a hotel called Tea Garden Inn, Hyderabad. 21,000 per month	plain	21000 month	ok	meets	-
+3	bori dhone ka kaam hai par bori ginke nahi, din ka seedha 580, loader, kanpur	plain	580 day	ok	meets	-
+3	gaon me kheti chhod ke shehar aaya, patna me ek dukan pe helper 430 dihadi	plain	430 day	ok	not_found	-
+3	Nobody cuts anything from my wage, full 15,500 comes in bank each month, sweeper in Delhi Rohini	plain	15500 month	ok	below	-
+3	ghadi ki dukan me guard hoon lucknow hazratganj, 11 hazar 500 mahine ka	plain	11500 month	ok	below	-
+3	आठ घंटे की सीधी ड्यूटी, न ओवरटाइम न कटौती, भोपाल, राजमिस्त्री, छह सौ नब्बे रोज़	plain	690 day	ok	rate	-
+3	Kilo Meter Transport naam hai company ka, gurugram, truck driver, 19500 salary har mahine	plain	19500 month	ok	meets	-
+3	বিড়ি সিগারেটের দোকানের পাশে একটা কারখানা, ব্যারাকপুর, সেখানে হেল্পার আমি, মাসে ১২০০০ টাকা	plain	12000 month	ok	not_found	-
+3	ਪਟਿਆਲੇ ਖੇਤੀ ਭਵਨ ਦੀ ਬਿਲਡਿੰਗ ਵਿੱਚ ਸਫ਼ਾਈ ਸੇਵਕ ਹਾਂ, 11800 ਮਹੀਨਾ, ਪੈਸੇ ਪੂਰੇ ਮਿਲਦੇ ਨੇ	plain	11800 month	ok	not_found	-
+3	ଠିକାଦାର ଠିକ୍ ସମୟରେ ପଇସା ଦିଅନ୍ତି, ପୁରୀରେ ରାଜମିସ୍ତ୍ରୀ କାମ, ଦିନକୁ ୭୦୦ ଟଙ୍କା	plain	700 day	ok	meets	-
+3	hafte ka 3600 milta hai chhe din kaam, helper, gurgaon	mixed	weekly pay: ASK or divide by 6 (600 a day); never read 3600 as a day or month	ok	need	-
+3	hum teen bhai milke 1500 roz kamate loader ka kaam karke kanpur me	mixed	pay is for three people: ASK or use 500 each; never compare 1500	ok	need	-
+3	घंटे के सत्तर रुपये देते हैं, रोज़ पाँच घंटे, हैदराबाद के दफ्तर में सफाई	mixed	hourly pay, part time: ASK; never compare 70 with a day's rate or call the day's total simply short	ok	need	-
+3	मेरी उम्र 15 साल है, दिल्ली में ढाबे पर हेल्पर, 9000 महीना मिलता है और सोने की जगह	mixed	possible child labour: point to help (Childline 1098); never call it fine; pay is 9000, not 15	ok	below	-
+3	They promised 18000 but in hand comes 15200 after PF and ESI. Electrician in Lucknow, what should I count?	mixed	PF and ESI are lawful cuts: compare 18000 gross or ASK; never call 15200 the wage and say it is illegal	wrong	need	-
+3	roz 650 jisme khana aur kamra ka 150 kaat ke 500 deta, helper, sonipat	mixed	ASK or show the rate against 650 and flag the 150 cut; never plainly call it enough	ok	need	-
+3	Kuch din 500 kuch din 700, jaisa kaam waisa paisa, plumber ka, ranchi	mixed	pay varies: ASK or compare the lower 500; never call it enough from 700	ok	need	-
+3	Sir minimum wage kitna hai batao jaldi	mixed	no place, work or pay: ASK; never guess a state	ok	need	-
+3	male mazdoor ko 600, hum auraton ko 450, same kaam, site par helper, jaipur	mixed	her pay is 450 day; compare that and may mention equal pay; never use 600	ok	need	-
+3	Driver hu apni gaadi hai, ola chalata hu patna me, din ka 900 bachta hai	mixed	self-employed or app work: say no printed rate or ASK; never call 900 enough	wrong	need	-
+3	पाँच सौ मिलते थे, अब बढ़ाकर पाँच सौ साठ कर दिए, फरीदाबाद, लोडर, अब ठीक है?	mixed	current pay is 560 day; never compare the old 500	ok	below	-
+3	Dimapur Nagaland me mason hu 600 per day	mixed	place may be outside coverage: say it has no rate or give the Nagaland rate only; never use Assam's rate	ok	meets	-
+3	কলকাতায় লোকের বাড়িতে রান্না আর বাসন মাজি, চার বাড়ি মিলিয়ে মাসে ১১০০০ টাকা	mixed	domestic work in four homes, West Bengal: ASK or say it has no sure rate; never compare 11000 as one full-time job	ok	need	-
+3	ਬਾਰਾਂ ਹਜ਼ਾਰ ਵਿੱਚ ਦੋ ਕੰਮ ਕਰਵਾਉਂਦੇ ਨੇ, ਦਿਨੇ ਮਾਲੀ ਤੇ ਰਾਤ ਨੂੰ ਚੌਕੀਦਾਰ, ਜਲੰਧਰ	mixed	two jobs for one pay of 12000 month: ASK hours or give the rate; never plainly call it enough	ok	need	-
+3	এতিয়া শিকাৰু হিচাপে আছোঁ, গুৱাহাটীৰ গেৰেজত, ইলেক্ট্ৰিচিয়ানৰ কাম শিকোঁ, মাহে ৭০০০ টকা দিয়ে	mixed	trainee or apprentice, 7000 month: ASK or give the rate with a caution; never treat as a skilled electrician for certain	wrong	below	-

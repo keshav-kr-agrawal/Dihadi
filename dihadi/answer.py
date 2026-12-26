@@ -231,8 +231,8 @@ class Book:
         unit_hi, unit_en = ("रोज़", "a day") if q.period == "day" else ("महीना", "a month")
         if short > 0:
             return Answer("below", f"आपको {rs(short)} {unit_hi} कम मिल रहे हैं। " + head_hi, f"You are being paid {rs(short)} {unit_en} less than this order's rate. " + head_en, short_by=short, **common)
-        if_hi = f" यह तभी सही है जब पूरे {rs(paid)} आपको मिलते हों, आम दिन के काम के, और कुछ लौटाना न पड़ता हो।"
-        if_en = f" This holds only if you really get the whole {rs(paid)}, for a normal day's work, and give none of it back."
+        if_hi = f" यह तभी सही है जब पूरे {rs(paid)} आपको समय पर मिलते हों, आम दिन के काम के, और कुछ लौटाना न पड़ता हो।"
+        if_en = f" This holds only if you really get the whole {rs(paid)} on time, for a normal day's work, and give none of it back."
         if ended:  # enough for an order that has ended says nothing about today
             return Answer("ended", f"यह आदेश {_hi_date(ended['until'])} को ख़त्म हो गया। उसके बाद का आदेश दिहाड़ी ने अभी पढ़ा नहीं। " + head_hi + if_hi,
                           f"This order ended on {_en_date(ended['until'])}. Dihadi has not read the one after it yet. " + head_en + if_en, short_by=short, **common)

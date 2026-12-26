@@ -1,4 +1,4 @@
-"""The numbers in the README and the write-up are the ones the recorded results give."""
+"""The numbers in the README, the page of results and the write-up are the ones the recorded results give."""
 import html
 import json
 import pathlib
@@ -7,7 +7,7 @@ import re
 import pytest
 
 ROOT = pathlib.Path(__file__).parents[1]
-README = (ROOT / "README.md").read_text(encoding="utf-8")
+README = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "docs/results.md").read_text(encoding="utf-8")
 WRITEUP = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", (ROOT / "docs/writeup.html").read_text(encoding="utf-8"))))
 SETS = "english", "hindi", "new_layout", "next_issue", "third", "known_again", "fourth", "fifth", "fifth-known"
 res = lambda f: json.loads((ROOT / f"results/{f}.json").read_text(encoding="utf-8"))  # noqa: E731
@@ -42,10 +42,17 @@ def claims():
         kept = d["right"] - d["right ones held back"]
         left[t] = pct(wrong, wrong + right), pct(passed, given), pct(d["wrong"], d["given"])
         if not t:
-            yield both(f"one wage in four was the wrong amount for the worker ({left[t][0]})")
             h = [look["held to everything: " + w] for w in ("Every wage", "Patram asked again", "Docling must agree")]
-            yield both(f"down to {left[t][2]}")
-            yield both(f"kept {kept} of the {right} right ones")
+            yield f"one wage in four was the wrong amount for the worker ({left[t][0]})", "writeup"
+            yield f"| {wrong + right} | {wrong} ({left[t][0]}) | {right} of {right} | {h[0]['all right']} |", "readme"
+            one = look["held to everything: Docling must agree, one wage to a description"]
+            yield f"of the {sum(one.values())} it then gives, {one['all right']} are right in everything ({100 * one['all right'] / sum(one.values()):.0f}%)", "readme"
+            yield f"--w:{h[2]['all right']}", "bars"
+            yield f"--w:{kept - h[2]['all right']}", "bars"
+            yield f"--w:{right - lost - h[1]['all right']}", "bars"
+            yield f"--w:{right - h[0]['all right']}", "bars"
+            yield f"down to {left[t][2]}", "writeup"
+            yield f"kept {kept} of the {right} right ones", "writeup"
             yield f"| {given} | {passed} ({left[t][1]}) | {right - lost} of {right} | {h[1]['all right']} |", "readme"
             yield f"| {d['given']} | **{d['wrong']} ({left[t][2]})** | {kept} of {right} | {h[2]['all right']} |", "readme"
             yield f"Right in everything: {h[0]['all right']} of {wrong + right} with no check, {h[1]['all right']} of {given} when Patram is asked again, {h[2]['all right']} of {d['given']} when", "readme"
@@ -57,6 +64,7 @@ def claims():
         else:
             yield f"{held} of {wrong} and {lost} of {right} held back, {passed} of {given} left are wrong", "readme"
             yield f"Without Marathi {d['given']}, {d['wrong']} and {kept} of {right}", "readme"
+            yield f"{left[t][0]} were wrong with no check, {left[t][1]} when Patram was asked again and {left[t][2]} with Docling", "readme"
             yield f"shares are {left[t][0]}, {left[t][1]} and {left[t][2]}", "readme"
             yield f"{left[t][0]} were wrong, then {left[t][1]} and {left[t][2]}", "writeup"
 
@@ -68,6 +76,9 @@ def claims():
     ours, own, patram = (pct(v, w["figures"]) for v in w["read"].values())
     yield f"{own} read, against {ours} with our prompt and {patram} for Patram", "readme"
     yield f"({own} against {ours}, on {w['pages']} pages)", "writeup"
+    layers = res("text_layer").values()
+    typed, every = (sum(x[k]["pages"] for x in layers) for k in ("typed pages", "all"))
+    yield f"Of the {every} labelled pages with figures, {every - typed} are scans and {typed} were typed", "readme"
     known, new = (res(f"unseen_blind_{x}") for x in ("fifth-known", "fifth"))
     for x in (known, new):
         x, = x.values()
@@ -102,6 +113,11 @@ def claims():
     a = res("asked_blind")
     k = {w: sum(v[w] for v in a.values()) for w in ("understood", "asked for a detail", "misread")}
     yield f"understood {k['understood']}, asked for a missing detail in {k['asked for a detail']} and misread {k['misread']}", "both"
+    hard = [line.split("\t") for line in (ROOT / "data/questions/hard.tsv").read_text(encoding="utf-8").splitlines()[1:]]
+    wrong = [sum(q[0] == n and q[4] == "wrong" for q in hard) for n in "123"]
+    yield f"wrong or falsely comforting in {sum(wrong)} (rounds: {', '.join(f'{x} of {sum(q[0] == n for q in hard)}' for n, x in zip('123', wrong))})", "readme"
+    yield f"wrong or falsely comforting in {sum(wrong)} ({100 * sum(wrong) / len(hard):.0f}%)", "readme"
+    yield f"Of {len(hard)} made hard on purpose (piece pay, money handed back, wages owed), {sum(wrong)} first answers were wrong", "writeup"
     w, d = res("ways"), res("ways_docling")
     share = lambda x, k, of: f"{100 * x[k][of] / x[k]['total' if of == 'in_its_row' else 'printed']:.1f}"  # noqa: E731
     for size, side in (("1000", "writeup"), ("700", "both")):
@@ -111,15 +127,18 @@ def claims():
         if side == "both":
             yield f"Patram {share(w, k, 'on_the_page')}%, {share(w, k, 'in_its_row')}%; Docling {share(d, k, 'on_the_page')}%, {share(d, k, 'in_its_row')}%", "readme"
     p, k = res("altered_pages"), res("altered_pages_docling")
-    yield f"printed and placed {p['read as altered']} {k['read as altered']} ", "writeup"
+    yield f"exactly as printed each time ({p['read as altered']}, Docling {k['read as altered']})", "writeup"
     yield f"misread {k['misread']} of the 44 figures and {k['row not read']} more could not be placed", "readme"
     m = res("marks")
     yield f"{m['marked']} marked", "readme"
-    yield f"all {m['marked']} hold the figure given, {m['by_ocr']} by a second program and {m['by_eye']} by eye", "writeup"
+    yield f"all {m['marked']} marked cells hold the figure given, checked {m['by_ocr']} by a second program and {m['by_eye']} by eye", "writeup"
 
 
 @pytest.mark.parametrize("text,where", list(claims()))
 def test_the_numbers_are_those_of_the_results(text, where):
+    if where == "bars":  # the lengths in the write-up's chart
+        assert text + '"' in (ROOT / "docs/writeup.html").read_text(encoding="utf-8")
+        return
     if where != "writeup":
         assert text in README
     if where != "readme":

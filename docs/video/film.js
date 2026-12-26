@@ -155,7 +155,7 @@ c(on('count') + .65, CX + 20.5, CY - .6, 80, .2, 0); c(end('count') + .05, CX + 
 c(on('real') + .7, 393, 6.6, 15, .36, -.04); c(word('real', '21,927') + .1, 393.4, 6.3, 11.5, .3, -.02); c(word('real', 'Its'), 393.4, 6.2, 11.2, .3, -.02, lin); c(word('real', 'Its') + .7, 393.6, 4.7, 14.6, .2, 0); c(word('real', 'So') - .1, 393.6, 4.6, 14.2, .2, 0, lin); c(word('real', 'So') + .6, 401, 4, 20, .16, .01); c(end('real') + .15, 401.2, 4, 19, .16, .01, lin);
 c(on('copy') + .6, KX, 1.5, 21, .34, .05); c(word('copy', 'Even') - .1, KX, .5, 15.5, .3, .02, lin); c(word('copy', 'Even') + .8, KX + 14.8, -1, 51, .14, 0); c(end('copy') + .05, KX + 15, -1, 49, .14, 0, lin);
 c(on('none') + .6, 540, -.9, 33, .22, -.05); c(end('none') + .05, 540, -.9, 29.5, .2, -.03, lin);
-c(on('limit') + .6, LX, 1, 40, .3, .03); c(word('limit', 'one') - .35, LX, 0, 38, .24, .01, lin); c(word('limit', 'one') + .3, LX + .6, -14.4, 38, .1, 0); c(word('limit', 'And') - .1, LX + .6, -14.4, 36.5, .1, 0, lin); c(word('limit', 'And') + .75, LX + 36.3, -12.1, 15, .3, -.04); c(end('limit') + .05, LX + 36.5, -12, 12, .25, -.02, lin);
+c(on('limit') + .6, LX, 1, 40, .3, .03); c(word('limit', 'one') - .35, LX, 0, 38, .24, .01, lin); c(word('limit', 'one') + .3, LX + .6, -14.4, 38, .1, 0); c(word('limit', 'place') - .1, LX + .6, -14.4, 36.5, .1, 0, lin); c(word('limit', 'place') + .75, LX + 36.3, -12.1, 15, .3, -.04); c(end('limit') + .05, LX + 36.5, -12, 12, .25, -.02, lin);
 c(on('six') + .65, 664, -.6, 47, .24, .02); c(on('end') - .5, 664, -.6, 43.5, .2, 0, lin);
 c(on('end') + .2, EX, -1, 38, .08, 0); c(film.total, EX, -1, 35, .04, 0, lin);
 function camera(t) {

@@ -93,9 +93,9 @@ const Dihadi = (D => {
     hits = hits.filter((h, i) => !hits.slice(0, i).some(g => g[0] <= h[0] && h[0] < g[1]));
     const after = (w, h) => { const r = new RegExp(w, 'iy'); r.lastIndex = h[1]; return r.test(t); }, before = (w, h) => new RegExp(w, 'i').test(t.slice(0, h[0]));
     let left = hits.filter(h => !after(HOME_AFTER, h) && !before(HOME_BEFORE, h));
-    if (left.length > 1) { const work = left.filter(h => after(WORK_AFTER, h) || before(WORK_BEFORE, h)); if (work.length) left = work; }
     const now = left.length > 1 ? t.search(new RegExp(C.now, 'i')) : -1;
     if (now >= 0 && left.some(h => h[0] > now)) left = left.filter(h => h[0] > now);
+    if (left.length > 1) { const work = left.filter(h => after(WORK_AFTER, h) || before(WORK_BEFORE, h)); if (work.length) left = work; }
     return left.length == 1 ? [left[0][2], []] : [null, left.map(h => h[2])];
   }
 

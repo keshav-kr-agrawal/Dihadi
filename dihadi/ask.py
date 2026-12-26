@@ -133,7 +133,7 @@ STATE_OWN = "state rate|राज्य की दर|রাজ্যের দ�
 # The annexure to the central orders puts these cities in area A.
 AREA_A = ("ahmedabad|bengaluru|bangalore|delhi|dilli|mumbai|kolkata|hyderabad|kanpur|chennai|nagpur|lucknow|pune|faridabad|ghaziabad|noida|secunderabad|gurgaon|gurugram|"
           "अहमदाबाद|बेंगलुरु|बैंगलोर|दिल्ली|मुंबई|कोलकाता|हैदराबाद|कानपुर|चेन्नई|नागपुर|लखनऊ|पुणे|फरीदाबाद|गाजियाबाद|नोएडा|सिकंदराबाद|गुड़गांव|गुरुग्राम")
-WORK = [("construction", r"construction|site|building|road|निर्माण|साइट|सड़क|बिल्डिंग|इमारत"), ("agriculture", r"agricultur\w*|farm\w*|khet\w*|खेत[\u0900-\u0963]*|खेती|कृषि")]
+WORK = [("construction", r"construction|site|building|road|निर्माण|साइट|सड़क|बिल्डिंग|इमारत"), ("agriculture", r"agricultur\w*|harvest\w*|paddy|fasal|dhan ?rop\w*|farm\w*|khet\w*|खेत[\u0900-\u0963]*|खेती|कृषि")]
 
 # Work that some orders leave out, or give a rate of its own. data/orders/places.json says which.
 TRADES = [("kiln", r"brick ?kilns?|kilns?|(?:eent|int|it) ?bhat+h?[ae]?|bhat+h?[ae] (?:me|mein|par|pe|ma[jz]door|worker|labou?r)|भट्ट[\u0900-\u0963]*|भट्ठ[\u0900-\u0963]*|ইটা? ?ভাটা[\u0980-\u09FF]*|ভাটা[\u0980-\u09FF]*|ਭੱਠ[\u0A00-\u0A65]*|ଇଟା ?ଭାଟି[\u0B00-\u0B65]*"),
@@ -141,7 +141,7 @@ TRADES = [("kiln", r"brick ?kilns?|kilns?|(?:eent|int|it) ?bhat+h?[ae]?|bhat+h?[
           ("bidi", r"bidis?|beedis?|biri|बीड़ी|बीडी|বিড়ি|বিড়ি|ਬੀੜੀ|ବିଡ଼ି|ବିଡି"),
           ("home", r"domestic (?:help|worker|work|maid)s?|house ?maids?|maid|gharelu\w*|घरेलू|गृह ?कर्मी|গৃহকর্মী|কাজের মাসি|ਘਰੇਲੂ|ଘରୋଇ"),
           ("agriculture", r"agricultur\w*|farm\w*|khet\w*|खेत[\u0900-\u0963]*|खेती|कृषि"),
-          ("building", r"construction|raj ?mistri|rajmistri|masons?|निर्माण|मकान बना[\u0900-\u0963]*|ढलाई|makaa?n bana\w*|dhalai|shuttering|राज ?मिस्त्री|রাজ ?মিস্ত্রি[\u0980-\u09FF]*|রাজ ?মিস্তিরি[\u0980-\u09FF]*|ৰাজ ?মিস্ত্ৰী[\u0980-\u09FF]*|কনস্ট্রাকশন[\u0980-\u09FF]*|নির্মাণ[\u0980-\u09FF]*|নিৰ্মাণ[\u0980-\u09FF]*|ਰਾਜ ?ਮਿਸਤਰੀ|ରାଜ ?ମିସ୍ତ୍ରୀ|কনষ্ট্ৰাকচন[\u0980-\u09FF]*")]
+          ("building", r"construction|raj ?mistri|rajmistri|masons?|निर्माण|मकान बना[\u0900-\u0963]*|मकान बन[\u0900-\u0963]*|ढलाई|makaa?n ban\w*|ঢালাই[\u0980-\u09FF]*|dhalai|shuttering|राज ?मिस्त्री|রাজ ?মিস্ত্রি[\u0980-\u09FF]*|রাজ ?মিস্তিরি[\u0980-\u09FF]*|ৰাজ ?মিস্ত্ৰী[\u0980-\u09FF]*|কনস্ট্রাকশন[\u0980-\u09FF]*|নির্মাণ[\u0980-\u09FF]*|নিৰ্মাণ[\u0980-\u09FF]*|ਰਾਜ ?ਮਿਸਤਰੀ|ରାଜ ?ମିସ୍ତ୍ରୀ|কনষ্ট্ৰাকচন[\u0980-\u09FF]*")]
 
 # (class, words that name it outright)
 CLASSES = [
@@ -287,7 +287,7 @@ _OTHERS = r"dost|friends?|others?|other (?:people|workers?)|do+sr\w*|dusr\w*|ba+
 _OFFICIAL = r"minimum|sarkari|government|govt|official|legal|kanooni|न्यूनतम|सरकारी|क़ानूनी|कानूनी"
 # Money given back, cut, or shared by several people. Such pay must never be called enough on the strength of the amount named.
 _BOSS = "thekedar|thekedaar|contractor|supervisor|superwiser|super ?viser|malik|maalik|seth|boss|owner|agent|dalal|manager|munshi|ठेकेदार|सुपरवाइज़र|सुपरवाइजर|मालिक|सेठ|एजेंट|दलाल|मैनेजर|मुंशी"
-_GIVE = "de(?:ta|te|ti|na|ni|ne)|देत[\u0900-\u0963]+|देन[\u0900-\u0963]+"
+_GIVE = "pakda\\w*|thama\\w*|lauta\\w*|पकड़ा[\u0900-\u0963]*|थमा[\u0900-\u0963]*|de(?:ta|te|ti|na|ni|ne)|देत[\u0900-\u0963]+|देन[\u0900-\u0963]+"
 _TAKES = "(?:(?:le|rakh|ले|रख) )?(?:let[aei]|rakht[aei]|लेत[\u0900-\u0963]+|रखत[\u0900-\u0963]+) (?:hai|hain|h|है|हैं)|le let[aei]|le jat[aei]|rakh let[aei]|nikal let[aei]|ले जात[\u0900-\u0963]+|ले लेत[\u0900-\u0963]+|रख लेत[\u0900-\u0963]+"
 _WORKED = "kaa?t|काट|कट|kaa?m|काम|ghant|घंट|\\bhour|chh?utt|छुट्ट"  # "takes 12 hours of work" is no money, and what is cut is told apart from what is handed over
 BACK = _nfc(f"(?:{_BOSS}) (?:ko|को)(?:(?!{_WORKED})[^,;।?]){{0,40}}?{_B0}(?:{_GIVE})|(?:{_GIVE})(?: (?:hu|hoon|hun|hota|padta|हूँ|हूं|होता|पड़ता))? (?:{_BOSS}) (?:ko|को)|"
@@ -295,12 +295,12 @@ BACK = _nfc(f"(?:{_BOSS}) (?:ko|को)(?:(?!{_WORKED})[^,;।?]){{0,40}}?{_B0}(
             r"(?<!\bi )\b(?:takes?|keeps?)\s+(?:back\s+|away\s+)?(?:rs\.?|₹)?\s*\d{2,}(?!\s*(?:hours|hrs))|dalali|दलाली|দালালি|ਦਲਾਲੀ|ଦଲାଲି|"
             r"(?:wa+p[ai]?s|va+p[ai]?s|वापस|वापिस)\s*(?:le|de|li|di|lo|kar|ma+n?g|chah|rakh|ले|दे|कर|मांग|माँग|रख)[\w\u0900-\u0963]*|laut[ao]\w*|लौटा[\u0900-\u0963]*|(?:take|give|hand|pay|ask|want)\w*\b[^.]{0,24}\bback|(?:took|gave)\b[^.]{0,24}\bback|return\w*\s+(?:to|him|it|rs\.?|₹|\d)|kick ?backs?|commission|cut money|কাটমানি|कमीशन|"
             r"(?:ফেরত|ਵਾਪਸ|ਵਾਪਿਸ|ଫେରସ୍ତ|ওভতাই|ঘূৰাই)|ফিরিয়ে|ਮੋੜ(?:ਨੇ|ਦੇ|ਨਾ)?|ଫେରାଇ|କମିଶନ|কমিশন|ਕਮਿਸ਼ਨ")
-OUT_OF = _nfc(r"\b(?:hiss[ae]|parsent|percent|chai[ -]?pani|rishwat|ghoos)\b|हिस्स[ाे]|परसेंट|प्रतिशत|चाय[ -]?पानी|रिश्वत|\b(?:sau|haz[ae]+r|hajar) (?:rup\w* )?(?:roz |mahin\w* )?(?:le|rakh|nikal) (?:let|jat)[aei]|(?:wants?|demands?|charges?) (?:rs\.? ?|₹ ?)?\d|(?:mujhe|मुझे) (?:de ?dena|wapas|दे ?देना|वापस)|\b(?:us|is|jis)(?:me|mein|mei|mai| me| mein) se\b|(?:उस|इस|जिस)(?:में| में) से|out of (?:which|it|that|this)\b|\d\s*(?:rs\.?|rupees)?\s*goes? to\b|(?:তার|তা|এর) থেকে|তার মধ্যে|তাৰে|তাৰ পৰা|ਵਿੱਚੋਂ|ਵਿਚੋਂ|ସେଥିରୁ|(?:দিতে|দিয়ে দিতে) হয়|দিব লাগে|নিয়ে (?:নেয়|যায়)|রেখে দেয়|লৈ যায়|ৰাখি থয়|(?:ਰੱਖ|ਲੈ) ਲੈਂ?ਦ[\u0A00-\u0A65]*|ਦੇਣ[\u0A00-\u0A65]* ਪੈਂਦ[\u0A00-\u0A65]*|ନେଇ ?ଯା[\u0B00-\u0B65]*|ଦେବାକୁ ପଡ଼[\u0B00-\u0B65]*")  # some of it goes elsewhere
+OUT_OF = _nfc(r"\b(?:hiss[ae]|parsent|percent|chai[ -]?pani|rishwat|ghoos)\b|हिस्स[ाे]|परसेंट|प्रतिशत|चाय[ -]?पानी|रिश्वत|\b(?:sau|haz[ae]+r|hajar) (?:rup\w* )?(?:roz |mahin\w* )?(?:le|rakh|nikal) (?:let|jat)[aei]|(?:wants?|demands?|charges?) (?:rs\.? ?|₹ ?)?\d|(?:mujhe|मुझे) (?:de ?dena|wapas|दे ?देना|वापस)|\b(?:us|is|jis)(?:me|mein|mei|mai| me| mein) se\b|(?:उस|इस|जिस)(?:में| में) से|out of (?:which|it|that|this)\b|\d\s*(?:rs\.?|rupees)?\s*(?:goes?|is given|is paid|has to go) (?:back )?to\b|(?:তার|তা|এর) থেকে|তার মধ্যে|তাৰে|তাৰ পৰা|ਵਿੱਚੋਂ|ਵਿਚੋਂ|ସେଥିରୁ|(?:দিতে|দিয়ে দিতে) হয়|দিব লাগে|নিয়ে (?:নেয়|যায়)|রেখে দেয়|লৈ যায়|ৰাখি থয়|(?:ਰੱਖ|ਲੈ) ਲੈਂ?ਦ[\u0A00-\u0A65]*|ਦੇਣ[\u0A00-\u0A65]* ਪੈਂਦ[\u0A00-\u0A65]*|ନେଇ ?ଯା[\u0B00-\u0B65]*|ଦେବାକୁ ପଡ଼[\u0B00-\u0B65]*")  # some of it goes elsewhere
 _PAY = "salary|salery|selary|paisa|paise|pese|pagar|tankh?w?a+h?|vetan|payment|wages?|majduri|mazdoori|सैलरी|पैसा|पैसे|पगार|तनख[\u0900-\u0963]*|वेतन|पेमेंट|भुगतान|मज़दूरी|मजदूरी"
 _PAY2 = "বেতন|মাইনে|মজুরি|টাকা|পয়সা|দৰমহা|মজুৰি|টকা|পইচা|ਤਨਖਾਹ|ਤਨਖ਼ਾਹ|ਪੈਸੇ|ਪੈਸਾ|ਮਜ਼ਦੂਰੀ|ଦରମା|ଟଙ୍କା|ମଜୁରି|ପଇସା"
 OWED = _nfc(  # wages that have not come: a rate that is enough on paper is no comfort then
     "(?<!chhutti )(?<!chutti )(?<!kaam )(?<!khana )(?<!room )(?<!छुट्टी )(?<!काम )(?<!खाना )(?:nahi|nahin|nhi|नहीं|नही) (?:diy[ae]|diye|di|दिया|दिए|दी|mil[ai] (?:hai|abhi)|मिल[ाी] है)|(?:still |is |are |abhi )pending|(?:baa?ki|बाकी|বাকি|বাকী|ਬਾਕੀ|ବାକି)(?!\\s*(?:log|sab|kuch|kuchh|saath|sath|worker|teen|do|din|लोग|सब|कुछ|साथ|दिन|hisab|ਸਭ|সব))|"
-    "h[eo]lds? back|holding back|nobody (?:has |have )?(?:ever )?paid|(?:aadh[ai]|adh[ai]|आध[ाी]) (?:de|दे|paisa|पैसा|paid|salary)[ \\w\u0900-\u0963]|daba (?:rakh|li)\\w*|दबा (?:रख|लि)[\u0900-\u0963]*|latka|लटक|পোৱা নাই|পাইনি|পাই নি|মেলেনি|ମିଳିନ|ଦରମା ବନ୍ଦ|ਨਹੀਂ ਮਿਲ[ੀਿੇ]|(?:late|लेट|ਲੇਟ|লেট|ଲେଟ) (?:hi )?(?:mil|मिल|ਮਿਲ|ਦਿੰਦ|দেয়|ଦିଅ)[\\w\u0900-\u0963\u0A00-\u0A65\u0B00-\u0B65]*|"
+    "atak|atk[aie]|अटक[\u0900-\u0963]*|(?:abhi|ab|अभी|अब) (?:tak|तक) (?:nahi|nahin|nhi|नहीं|नही)(?! ?(?:bad|barh|बढ))|days? late|late by|holding (?:my|our)|দেয়নি|দেয় নি|দেয় নাই|ਨਹੀਂ ਆਈ|ਨਹੀਂ ਆਇਆ|ਨਹੀਂ ਦਿੱਤ[\u0A00-\u0A65]*|h[eo]lds? back|holding back|nobody (?:has |have )?(?:ever )?paid|(?:aadh[ai]|adh[ai]|आध[ाी]) (?:de|दे|paisa|पैसा|paid|salary)[ \\w\u0900-\u0963]|daba (?:rakh|li)\\w*|दबा (?:रख|लि)[\u0900-\u0963]*|latka|लटक|পোৱা নাই|পাইনি|পাই নি|মেলেনি|ମିଳିନ|ଦରମା ବନ୍ଦ|ਨਹੀਂ ਮਿਲ[ੀਿੇ]|(?:late|लेट|ਲੇਟ|লেট|ଲେଟ) (?:hi )?(?:mil|मिल|ਮਿਲ|ਦਿੰਦ|দেয়|ଦିଅ)[\\w\u0900-\u0963\u0A00-\u0A65\u0B00-\u0B65]*|"
     "bakaya|बकाया|(?:ek|एक) (?:bhi )?(?:rupa[iy]?y?a|रुपया|paisa|पैसा) (?:bhi |भी )?(?:nahi|nahin|nhi|नहीं|नही)|(?:aadh[ai]|adh[ai]|आध[ाी]) (?:hi |ही )?(?:mil[ai]|मिल[ाी]|di|dee|दी)|(?:hisab|hisaab|हिसाब) (?:nahi|nhi|नहीं)|(?:kal|baad me|agle mah[ie]+ne|कल|अगले महीने)(?: (?:ek ?sath|एक साथ))? (?:dunga|dega|denge|दूंगा|दूँगा|देगा|देंगे)|"
     "(?:late|लेट|der se|देर से) (?:se |से )?(?:de[tn]|mil|aat|दे|मिल|आत)[\\w\u0900-\u0963]*|(?:de[tn]|milt|aat)[ae]i? (?:hai|h|hain) (?:late|der se)|"
     f"(?<!minimum )(?<!nyuntam )(?<!न्यूनतम )(?:{_PAY})(?:(?!minimum|न्यूनतम|nyuntam)[^,;।?]){{0,30}}?\\s(?:nahi|nahin|nhi|nai|नहीं|नही) (?:mil[aei]?|milt[aei]|mil rah\\w*|di[ya]\\w*|de rah\\w*|det[aei]|aa?y[aie]|मिल[ाीे]?|मिलत[ाीे]|मिल रह[ाीे]|दिय[ाे]|दी|दिए|दे रह[ाीे]|देत[ाे]|आय[ाी]|आई)|"
@@ -321,7 +321,7 @@ KEEP = [_nfc(x) for x in (  # this one is the pay: the whole wage before anythin
     f"{_A}{_RS}\\s*(?:में से|me se|mein se|mai se)(?=.*(?:{_CUT}|{_CUT_EN}|\\bpf\\b|पीएफ))",
     f"\\bgross{_GAP}{{0,14}}{_A}", f"{_A}{_RS}\\s*(?:gross|before (?:pf|esi|tax|deduct\\w*|cut\\w*))",
     f"^(?!.*(?:{_OTHERS}|{_OFFICIAL}))(?:.*?)(?:pagar|salary|tankh\\w*|पगार|वेतन|सैलरी|तनख[\u0900-\u0963]*)\\s*(?:is|hai|है|:)?\\s*(?:rs\\.?|₹)?\\s*{_A}(?!.*(?:{_NOW}))")]
-DROP = [_nfc(x) for x in (f"(?:bakaya|बकाया|pending|वसूल){_GAP}{{0,14}}?{_A}", f"{_A}{_RS}\\s*(?:hai |है )?(?:bakaya|baa?ki|pending|due|बकाया|बाकी|বাকি|বাকী)(?!\\s*(?:log|sab))",  # this one is not, if another is named: an old wage, one taken back, one that is only written down
+DROP = [_nfc(x) for x in (f"{_A}{_RS}\\s*(?:goes?|is given|is paid) (?:back )?to\\b", f"(?:bakaya|बकाया|pending|वसूल){_GAP}{{0,14}}?{_A}", f"{_A}{_RS}\\s*(?:hai |है )?(?:bakaya|baa?ki|pending|due|बकाया|बाकी|বাকি|বাকী)(?!\\s*(?:log|sab))",  # this one is not, if another is named: an old wage, one taken back, one that is only written down
     f"{_A}{_RS}(?:(?!{_WORKED}){_GAP}){{0,16}}?{_B0}(?:commission|dalali|kiraya|कमीशन|दलाली|किराया)", f"(?:commission|dalali|kiraya|rent|कमीशन|दलाली|किराया){_GAP}{{0,12}}?{_A}", f"{_A}(?:(?!{_WORKED}){_GAP}){{0,24}}?{_B0}(?:{_TAKES})",
     f"{_A}(?:(?!{_WORKED}){_GAP}){{0,16}}?(?:{_BOSS}) (?:ko|को)", f"(?:{_BOSS}) (?:ko|को) {_GAP}{{0,8}}?{_A}(?={_GAP}{{0,14}}(?:{_GIVE}))", f"{_A}{_GAP}{{0,16}}(?:mujhe|मुझे) (?:de|दे) ?(?:dena|देना)", f"\\b(?:takes?|keeps?)\\s+(?:rs\\.?|₹)?\\s*{_A}",
     f"{_A}{_GAP}{{0,28}}?{_B}(?:tha|thi|was|were|था|थी|थे|थीं|ਸੀ|ਸਨ|ছিল|আছিল|ଥିଲା){_E}",
@@ -337,7 +337,9 @@ _ITEM = ("kilo|kgs?|quintals?|tons?|tonnes?|bori|boriya\\w*|bora|bags?|box|boxes
          "কেজি|কিলো|বস্তা|প্যাকেট|পিস|বাক্স|ইট|ডজন|বস্তাত|পেকেট|ਕਿਲੋ|ਬੋਰੀ|ਪੈਕਟ|ਪੀਸ|ਡੱਬਾ|ਇੱਟ|ਦਰਜਨ|କିଲୋ|ବସ୍ତା|ପ୍ୟାକେଟ|ପିସ|ବାକ୍ସ|ଇଟା")
 _COIN = "(?:rs\\.?|₹|/-|rup+[aeiy]\\w*|रुपये|रुपए|रुपया|रुपे|रु\\.?|টাকা|টকা|ਰੁਪਏ|ਰੁਪਈਏ|ଟଙ୍କା)"
 _PER = "(?:per|a|an|each|every|for|in|ek|har|ke|ka|me|mein|/|एक|हर|प्रति|के|का|में|প্রতি|প্ৰতি|ਪ੍ਰਤੀ|ਹਰ|ਇੱਕ|ପ୍ରତି)"
-UNSURE = [_nfc(x) for x in (
+UNSURE = [_nfc(x) for x in (f"\\d\\s*{_COIN}?\\s*(?:for|per) (?:each|every|one) (?!{_TIME}|mon|wee|week|hour|shift)", f"{_B}(?:one|each|every|ek|एक|हर) (?:full |whole |pure |poore )?(?:room|kamr[ae]|house|job|wall|floor|tank|tanki|flat|point|ball|कमर[\u0900-\u0963]*|टंकी|দেওয়াল){_E}[^\\d,;।?]{{0,16}}\\d", f"{_B}(?!mah|apne|मह|अपन)(?:[a-z]+ne|[\u0900-\u0963]+ने) (?:pe|par|पर|पे) (?:rs\\.? ?|₹ ?)?\\d",
+    "\\b(?:ola|uber|rapido)\\b|(?:apni|अपनी|my own) (?:hi |ही )?(?:gaa?di|gaari|auto|taxi|cab|car|rickshaw|गाड़ी|ऑटो|टैक्सी)", "^(?!.*(?:gross|ग्रॉस)).*(?:in ?hand|ha+th|हाथ).*(?:after|baad|बाद).{0,12}(?:pf|esi|पीएफ)",
+    f"(?:এটা|একটা|প্রতিটা|ਇੱਕ|ଗୋଟିଏ)\\s+(?!{_TIME}|দিন|মাস|মাহ|ਦਿਨ|ਮਹੀ|ଦିନ|ମାସ)[^\\d,;।?]{{2,24}}?(?:করলে|কৰিলে|ਕਰਨ ਦੇ|କଲେ)\\s+\\d{{1,3}}\\s*{_COIN}",
     f"(?:\\d\\s*{_COIN}|{_COIN}\\s*\\d[\\d,.]*)\\s*(?:{_PER}\\s*){{0,2}}(?:\\d+\\s*)?(?:{_ITEM}){_E}",  # "2 rupaye kilo", "300 rupees for 100 boxes"
     f"\\d\\s*{_COIN}?\\s*(?:per|प्रति|প্রতি|প্ৰতি|ਪ੍ਰਤੀ|ପ୍ରତି)\\s+(?!{_TIME}|mon|wee|week|hour|ghant|head|worker|labou|shift|year|सप्त|घंट|व्यक्ति|দিন|মাস|মাহ|ਦਿਨ|ਮਹੀ|ଦିନ|ମାସ|ঘণ্ট)[^\\s\\d,;।?]{{2,}}",  # "700 per bathroom"
     f"{_B}(?:{_ITEM}){_E}[^;।?]*\\d\\s*{_COIN}\\s*(?:each|apiece){_E}",  # "40 shirts a day at 12 rupees each"
@@ -519,10 +521,10 @@ def _place(t: str) -> tuple[str | None, list[str]]:
     hits = [h for i, h in enumerate(hits) if not any(g[0] <= h[0] < g[3].end() for g in hits[:i])]  # "west bengal" is one place
     home = [h for h in hits if re.match(HOME_AFTER, t[h[3].end():], re.I) or re.search(HOME_BEFORE, t[:h[0]], re.I)]
     left = [h for h in hits if h not in home]
+    if len(left) > 1 and (now := re.search(_NOW, t, re.I)):  # "I was in Gurgaon, now I am in Jaipur"
+        left = [h for h in left if h[0] > now.start()] or left
     if len(left) > 1:
         left = [h for h in left if re.compile(WORK_AFTER, re.I).match(t, h[3].end()) or re.search(WORK_BEFORE, t[:h[0]], re.I)] or left
-    if len(left) > 1 and (now := re.search(_NOW, t, re.I)):
-        left = [h for h in left if h[0] > now.start()] or left
     if len(left) == 1:
         return left[0][2], []
     return None, [h[2] for h in left if len(left) > 1]
