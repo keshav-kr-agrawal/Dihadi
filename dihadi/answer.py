@@ -143,6 +143,10 @@ class Book:
             return Answer("need", " ".join(hi[k] for k in need), " ".join(en[k] for k in need), need=need, options=[dict(state=s) for s in q.among], **base)
         rows = self.find(q.state, q.category, on, q.scope == "agriculture")
         sh, ch = HI_STATE.get(q.state, q.state), HI_CLASS.get(q.category, q.category)
+        others = [c for c in ("unskilled", "semi-skilled", "skilled", "highly skilled") if self.find(q.state, c, on)] if not rows else []
+        if others:  # the order has rates, but none for this grade
+            return Answer("need", f"{sh} के आदेश में {ch} काम की अलग दर नहीं है। आपका काम इनमें से कौन सा है: {', '.join(HI_CLASS[c] for c in others)}?",
+                          f"The {q.state} order has no separate rate for {q.category} work. Which of these is yours: {', '.join(others)}?", need=["category"], options=[dict(category=c) for c in others], **base)
         if not rows:
             return Answer("not_found", f"{sh} में {_hi_date(str(on))} के लिए {ch} काम की दर दिहाड़ी के पढ़े हुए किसी आदेश में नहीं मिली।",
                           f"No order Dihadi has read gives a rate for {q.category} work in {q.state} on {_en_date(str(on))}.", **base)

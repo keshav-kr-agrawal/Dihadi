@@ -148,9 +148,9 @@ CLASSES = [
     ("highly skilled", r"highly[ -]?skilled|अति[ -]?कुशल|अत्यधिक कुशल|उच्च कुशल|हाईली स्किल्ड"),
     ("semi-skilled", r"semi[ -]?skilled|अर्ध[ -]?कुशल|अर्द्ध[ -]?कुशल|सेमी[ -]?स्किल्ड|ardh[ -]?kushal"),
     ("unskilled", r"un[ -]?skilled|अकुशल|अ-कुशल|अनस्किल्ड|akushal"),
-    ("non-matriculate", r"non[ -]?matric\w*|दसवीं से कम|दसवीं फेल|दसवीं पास नहीं|नॉन[ -]?मैट्रिक"),
-    ("matriculate", r"matriculate|दसवीं पास|10th pass|मैट्रिक"),
-    ("graduate", r"graduate|स्नातक|ग्रेजुएट"),
+    ("non-matriculate", r"non[ -]?matric\w*|दसवीं से कम|दसवीं फेल|दसवीं पास नहीं|नॉन[ -]?मैट्रिक|(?:[5-9]th|[5-9]वीं|पाँचवीं|पांचवीं|आठवीं|नौवीं|aathvi\w*|10th|10वीं|दसवीं|dasvi\w*) (?:pass|पास)(?=.{0,3}(?:नहीं|nahi|not))|(?:[5-9]th|[5-9]वीं|पाँचवीं|पांचवीं|आठवीं|नौवीं|aathvi\w*) (?:class )?(?:pass|पास)|(?:10th|10वीं|dasvi\w*) (?:fail|फेल)"),
+    ("matriculate", r"matriculate|दसवीं पास|1[0-2]th (?:class )?pass|1[0-2]वीं पास|बारहवीं पास|dasvi\w* pass|barahvi\w* pass|inter(?:mediate)? pass|इंटर पास|मैट्रिक"),
+    ("graduate", r"graduate|स्नातक|ग्रेजुएट|b\.? ?a\.? (?:pass|पास)|b\.? ?(?:com|sc|tech)\.?|बी\.? ?(?:ए|कॉम|एससी|टेक)\.?(?: पास)?"),
     ("skilled", r"skilled|कुशल|स्किल्ड|\bkushal"),
 ]
 
@@ -197,6 +197,7 @@ _nfc = lambda s: normalize("NFC", s)
 _more = lambda known, kind: _nfc("|".join(x for x in (known, words(kind)) if x))
 STATES = {s: _more(w, s) for s, w in STATES.items()}
 CLASSES = [(c, _more(w, c)) for c, w in CLASSES]
+SCHOOL = "non-matriculate", "matriculate", "graduate"
 JOBS = [(c, _more(w, "helper" if w.startswith("helper") else f"job {c}")) for c, w in JOBS]
 _skilled = dict(JOBS)["skilled"]  # the assistant of any skilled worker is semi-skilled
 JOBS = [(c, w + _nfc(f"|(?:assistant|asst\\.?|असिस्टेंट|असिस्टेन्ट|सहायक|সহকারী|সহকাৰী|ਸਹਾਇਕ|ਅਸਿਸਟੈਂਟ|ସହକାରୀ)[ -](?:{_skilled})") if c == "semi-skilled" else w) for c, w in JOBS]
@@ -365,11 +366,12 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
     if m := re.search(r"\b(zone|area)[ -]?([a-d])\b", t, re.I):
         a.zone = f"{m[1].title()} {m[2].upper()}"
     w_ = _denied(t)
+    school = None  # "matriculate" and the like are grades of office work, so any other job that is named comes first
     for cls, w in CLASSES:
         if _find(w, w_):
-            a.category = cls
+            a.category, school = (None, cls) if cls in SCHOOL else (cls, None)
             break
-    else:
+    if not a.category:
         # A named trade wins over 'majdoori', which is also just the word for wages.
         for cls, w in reversed(JOBS):
             for m in re.finditer(f"{_B}(?:{w}){_E}", w_, re.I):
@@ -378,6 +380,7 @@ def understand(text: str, today: dt.date | None = None) -> Ask:
                     break
             if a.category:
                 break
+        a.category = a.category or school
     a.on = _when(t, today)
     a.paid, a.period, a.unclear_pay = _pay(t)
     a.less = "back" if _find(BACK, t) else "cut" if _find(CUTS, t) else None

@@ -66,10 +66,10 @@
         for (const b of out.querySelectorAll('.picks button')) b.onclick = () => ask(a.q.text + ', ' + b.dataset.v);
         return;
       }
-      const list = k == 'state' ? (a.q.among.length ? a.q.among : Dihadi.states).map(s => [s == 'Central' ? t.central : state(s), s]) : GRADES.map(c => [cap(job(c)), c, jobsOf(c).slice(0, 3).join(', ')]);
-      head([t.need[k], 1], '', `<div class="picks">${list.map(([n, v, eg]) => `<button type="button" data-v="${esc(v)}"><span>${esc(n)}${eg ? `<small>${esc(eg)}</small>` : ''}</span></button>`).join('')}</div>`);
+      const list = k == 'state' ? (a.q.among.length ? a.q.among : Dihadi.states).map(s => [s == 'Central' ? t.central : state(s), s]) : GRADES.filter(c => !a.has || a.has.includes(c)).map(c => [cap(job(c)), c, jobsOf(c).slice(0, 3).join(', ')]);
+      head([t.need[k], 1], a.why == 'grade' ? t.noGrade(state(a.q.state), job(a.q.category)) : '', `<div class="picks">${list.map(([n, v, eg]) => `<button type="button" data-v="${esc(v)}"><span>${esc(n)}${eg ? `<small>${esc(eg)}</small>` : ''}</span></button>`).join('')}</div>`);
       // The choice is added to the question, so the link, the Back button and the answer all agree.
-      for (const b of out.querySelectorAll('.picks button')) b.onclick = () => ask(a.q.text + ', ' + (k == 'state' ? state(b.dataset.v) : job(b.dataset.v)));
+      for (const b of out.querySelectorAll('.picks button')) b.onclick = () => a.has ? (show(Dihadi.answer({ ...a.q, category: b.dataset.v, job: null }, today), cap(job(b.dataset.v))), settle()) : ask(a.q.text + ', ' + (k == 'state' ? state(b.dataset.v) : job(b.dataset.v)));
     } else if (a.status == 'choose') {
       head([t.choose, 1], t.chooseLine, `<div class="picks">${a.options.map((o, i) => `<button type="button" data-o="${i}"><span>${named(a.order, o).map((x, i) => i ? `<small>${esc(x)}</small>` : esc(x)).join('')}</span><b>${rs(o.rate)}</b></button>`).join('')}</div>`);
       for (const b of out.querySelectorAll('.picks button')) b.onclick = () => { show(Dihadi.answer({ ...a.q, ...a.options[b.dataset.o], rate: undefined }, today), named(a.order, a.options[b.dataset.o]).join('. ')); settle(); };

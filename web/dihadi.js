@@ -114,11 +114,13 @@ const Dihadi = (D => {
     const z = t.match(/\b(zone|area)[ -]?([a-d])\b/i);
     if (z) a.zone = z[1][0].toUpperCase() + z[1].slice(1).toLowerCase() + ' ' + z[2].toUpperCase();
     const said = DENIED.reduce((s, r) => s.replace(r, ' '), t).replace(HELPS, ' helper '), cls = D.classes.find(([, w]) => find(w, said));
-    if (cls) a.category = cls[0];
+    const school = cls && C.school.includes(cls[0]) ? cls[0] : null;  // a grade of office work: any other job that is named comes first
+    if (cls && !school) a.category = cls[0];
     else for (const [c, w] of [...D.jobs].reverse()) {
       const m = [...said.matchAll(new RegExp(`${B}(?:${w})${E}`, 'gi'))].find(m => !WAGES.test(m[0]) || new RegExp(m[0] + ' (?:का काम|कर|kar|kr|ka kaam)', 'i').test(said) || new RegExp(D.count.labour + m[0], 'i').test(said));
       if (m) { a.category = c; a.job = m[0].trim(); break; }
     }
+    a.category ||= school;
     a.on = when(t, today);
     [a.paid, a.period, a.unclear] = pay(t);
     Object.assign(a, flags(t));
@@ -145,7 +147,10 @@ const Dihadi = (D => {
     const need = [...['state', 'category'].filter(k => !q[k]), ...q.unclear || q.shared && q.paid ? ['pay'] : []];
     if (need.length) return { status: 'need', need, q, why: q.shared && q.paid ? 'shared' : null };
     const also = D.places.classes[q.state]?.[q.category], mine = also ? D.rows.map(r => r.c == also ? { ...r, c: q.category } : r) : D.rows;
-    let rows = mine.filter(r => D.orders[r.o].state == q.state && r.e <= q.on && (r.c == q.category || / (i|ii|a|b)$/.test(r.c) && r.c.replace(/ \w+$/, '') == q.category));
+    const graded = c => mine.filter(r => D.orders[r.o].state == q.state && r.e <= q.on && (r.d || r.m) && (r.c == c || / (i|ii|a|b)$/.test(r.c) && r.c.replace(/ \w+$/, '') == c));
+    let rows = graded(q.category);
+    const has = rows.length ? [] : ['unskilled', 'semi-skilled', 'skilled', 'highly skilled'].filter(c => graded(c).length);
+    if (has.length) return { status: 'need', need: ['category'], q, why: 'grade', has };  // the order has rates, but none for this grade
     if (!rows.length) return { status: 'nf', why: 'date', q };
     if (q.scope == 'agriculture') { const farm = rows.filter(r => !D.orders[r.o].nofarm); if (farm.length) rows = farm; }
     const last = rows.reduce((m, r) => r.e > m ? r.e : m, '');
