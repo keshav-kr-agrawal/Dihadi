@@ -1,14 +1,15 @@
 // Draws the film frame by frame into docs/dihadi.mp4. Serve the repository first: python -m http.server 8123
 //   python docs/video/materials.py                the pictures it needs
 //   node docs/video/render.js [voice.wav]        PARTS=4 draws four stretches at once
+//   PAGE=inside.html draws the part on how it works, which docs/video/join.sh puts into the film
 // The published file was then made smaller: ffmpeg -i film.mp4 -c:v libx264 -preset veryfast -crf 26 -maxrate 5M -bufsize 10M -c:a copy -movflags +faststart dihadi.mp4
 const { chromium } = require('playwright'), { spawn, execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
-const FPS = 30, OUT = process.env.OUT || path.join(__dirname, '..', 'dihadi.mp4'), voice = process.argv[2], PARTS = +process.env.PARTS || 4;
+const FPS = 30, PAGE = process.env.PAGE || 'index.html', OUT = process.env.OUT || path.join(__dirname, '..', 'dihadi.mp4'), voice = process.argv[2], PARTS = +process.env.PARTS || 4;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'film'));
 async function stretch(k) {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   p.on('pageerror', e => { console.error(e.message); process.exitCode = 1; });
-  await p.goto('http://127.0.0.1:8123/docs/video/index.html?still');
+  await p.goto('http://127.0.0.1:8123/docs/video/' + PAGE + '?still');
   await p.waitForFunction('window.ready', null, { timeout: 120000 });
   const n = Math.round(await p.evaluate(() => film.total) * FPS);
   const from = Math.round(n * k / PARTS), to = Math.round(n * (k + 1) / PARTS), file = path.join(tmp, `${k}.mp4`);

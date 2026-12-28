@@ -6,7 +6,7 @@
 >
 > **₹110 रोज़ कम मिल रहे हैं.** दिल्ली के आदेश में अकुशल काम की दर ₹710 रोज़ है, 1 अप्रैल 2025 से.
 
-**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** · **[Watch the film](docs/dihadi.mp4)** (1 min 54 s) · **[Read the two-page write-up](docs/writeup.pdf)**
+**[Try it on your phone](https://keshav-kr-agrawal.github.io/Dihadi/)** · **[Watch the film](docs/dihadi.mp4)** (2 min 49 s) · **[See the slides](docs/Dihadi-deck.pdf)** · **[Read the two-page write-up](docs/writeup.pdf)**
 
 ![The phone page: speak, or choose three things, and get the answer with the printed cell enlarged](docs/phone.png)
 
@@ -64,7 +64,7 @@ Minimum wage orders are mostly scans, mostly in English, and many states revise 
 
 In Hindi, Hinglish and English, an AI model that had not seen the code wrote 390 questions. Run once on frozen code, Dihadi understood 279, asked for a missing detail in 85 and misread 26. In 400 harder ones on purpose, such as pay by the piece, money handed back or wages owed, the first answer was wrong or falsely comforting in 52 (13%), and three rounds of fixes did not lower that on new questions. So "not below the rate" now always says what it depends on. We corrected the rules after each round ([details](docs/results.md#how-well-it-understands-questions)). The text in Bengali, Punjabi, Odia and Assamese was checked by an AI model, not yet by native speakers.
 
-Every page in the film is a real order or one of our altered test copies, and every frame is drawn by the code in `docs/video/`. The voices, sounds and music are synthetic, made with ElevenLabs.
+Every page in the film is a real order or one of our altered test copies, and every frame is drawn by the code in `docs/video/`. In the part on how it works, the model, the command and the live site are real runs: Patram read that page on a computer without a GPU, and the film only speeds it up ([its output, second by second](docs/video/patram_run.jsonl)). The photos in the slides are AI-generated illustrations. The voices, sounds and music are synthetic, made with ElevenLabs.
 
 ## See the results
 

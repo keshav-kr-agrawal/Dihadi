@@ -20,6 +20,9 @@ def orders() -> list[dict]:
 
 
 def length(order: str) -> int:
+    known = json.loads((ORDERS / "lengths.json").read_text(encoding="utf-8")).get(order)
+    if known:  # so that saved readings can be replayed without the PDFs
+        return known
     import pymupdf
 
     with pymupdf.open(ORDERS / f"{order}.pdf") as d:

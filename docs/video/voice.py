@@ -1,6 +1,6 @@
 """Makes the film's sound from script.json: the voices, the small sounds and the music, and writes voice.wav.
 
-  python docs/video/voice.py OUT_FOLDER      needs ELEVENLABS_API_KEY, ffmpeg and numpy
+  python docs/video/voice.py OUT_FOLDER [inside.json]      needs ELEVENLABS_API_KEY, ffmpeg and numpy
 
 Each take is transcribed again. That checks what was really said, and gives the time of every word, which the
 picture is cut to. The times go back into script.json: "at" is a line's start, "w" the start of each caption word.
@@ -99,7 +99,8 @@ SOUNDS = dict(note="A single crisp banknote being laid down on a wooden table, c
 MUSIC = ("Instrumental only. Minimal modern Indian documentary underscore, 104 bpm: dry hand-played dholak and tabla pulse, plucked sitar-like string ostinato in short notes, warm upright bass, light finger snaps. "
          "Curious and determined, forward moving, sparse, leaves space for a narrator. Starts immediately with plucks, drops to near silence around 24 seconds, builds again, ends with one clean resolved hit. No vocals, no synth pads.")
 
-film = json.loads((HERE / "script.json").read_text(encoding="utf-8"))
+SCRIPT = HERE / (sys.argv[2] if len(sys.argv) > 2 else "script.json")  # inside.json is the part about the pipeline and the real runs
+film = json.loads(SCRIPT.read_text(encoding="utf-8"))
 lines = film["lines"]
 OUT.mkdir(parents=True, exist_ok=True)
 with ThreadPoolExecutor(5) as pool:
@@ -141,5 +142,5 @@ m = m[:n] / np.sqrt((music ** 2).mean()) * 0.07 * (1 - 0.6 * speaking)
 save(OUT / "mix.wav", (voice[:n] + extra[:n] + m) * 0.8)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", OUT / "mix.wav", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(SR), OUT / "voice.wav"], check=True)
 film["lines"] = lines
-(HERE / "script.json").write_text(f'{{"start": {film["start"]}, "total": {film["total"]}, "music": {json.dumps(film["music"])}, "lines": [\n' + ",\n".join(" " + json.dumps(x, ensure_ascii=False) for x in lines) + "\n]}\n", encoding="utf-8")
+SCRIPT.write_text(f'{{"start": {film["start"]}, "total": {film["total"]}, "music": {json.dumps(film["music"])}, "lines": [\n' + ",\n".join(" " + json.dumps(x, ensure_ascii=False) for x in lines) + "\n]}\n", encoding="utf-8")
 print("total", film["total"], "s")

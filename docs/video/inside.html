@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Dihadi, inside: the pipeline and the real runs</title>
+<style>
+@font-face{font-family:Anek;src:url(../../web/fonts/anek-devanagari.woff2);font-weight:400 800;unicode-range:U+0900-097F,U+200C-200D,U+20B9}
+@font-face{font-family:Anek;src:url(../../web/fonts/anek-latin.woff2);font-weight:400 800;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#ffc812;color:#1a1512;font:600 28px/1.25 Anek,sans-serif}
+#grid{position:absolute;inset:0;background:linear-gradient(#1a15120f 2px,transparent 2px) 0 0/100% 72px,linear-gradient(90deg,#1a15120f 2px,transparent 2px) 0 0/240px 100%}
+#light{position:absolute;inset:0;background:radial-gradient(1500px 1000px at 38% 26%,rgb(255 255 255/.16),transparent 60%),radial-gradient(1500px 1050px at 50% 46%,transparent 55%,rgb(90 45 0/.3));pointer-events:none}
+.scene{position:absolute;inset:0}
+h1{position:absolute;left:58px;top:44px;font-size:76px;font-weight:800;line-height:1.1}
+.card{position:absolute;top:214px;width:272px;height:500px;background:#fff;border-radius:10px;box-shadow:0 14px 34px rgb(90 45 0/.3);overflow:hidden}
+.card .pic{height:262px;position:relative;overflow:hidden;background:#f3efe6;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px}
+.card h2{font-size:36px;font-weight:800;padding:18px 18px 0;line-height:1.1}.card p{font-size:26px;line-height:1.25;padding:8px 18px;color:#4d443c}
+.card code{position:absolute;left:18px;bottom:12px;font:600 19px 'Liberation Mono','DejaVu Sans Mono',monospace;color:#8a7d70}
+.who{position:absolute;top:166px;height:40px;font-size:25px;font-weight:700;display:flex;align-items:center}
+.chip{background:#fff;border:3px solid #1a1512;border-radius:8px;padding:9px 13px 5px;font-size:28px;font-weight:700;display:flex;justify-content:space-between}
+.chip small{font-size:23px;font-weight:600;color:#6a5f55}
+svg.lines{position:absolute;inset:0}
+#back{position:absolute;left:1158px;top:796px;width:430px;background:#d8230f;color:#fff;border-radius:10px;padding:16px 22px 10px;font-size:32px;font-weight:800;line-height:1.15;box-shadow:0 14px 34px rgb(90 45 0/.3)}
+.panel{position:absolute;background:#1a1512;color:#f7efe2;border-radius:16px;box-shadow:0 20px 50px rgb(90 45 0/.4);overflow:hidden}
+.bar{height:76px;padding:8px 30px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #ffffff22;font-size:31px;font-weight:700}.bar b{color:#ffc812}
+pre{font:400 25px/1.42 'Liberation Mono','DejaVu Sans Mono',Anek,monospace;white-space:pre-wrap;word-break:break-word}
+mark{background:#ffc812;color:#1a1512;padding:0 6px;font-weight:700}
+#page{position:absolute;left:70px;top:48px;width:596px;transform:rotate(-1.2deg);box-shadow:0 16px 40px rgb(90 45 0/.4)}
+#phone{position:absolute;left:560px;top:46px;width:446px;height:890px;border:13px solid #1a1512;border-radius:54px;overflow:hidden;background:#1a1512;box-shadow:0 24px 60px rgb(90 45 0/.45)}#phone img{width:420px;display:block}
+#side{position:absolute;left:1080px;top:250px;width:760px}#side h1{position:static;margin-bottom:26px}#side p{font-size:40px;line-height:1.3}
+#cap{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);background:#1a1512;color:#fff;font:600 46px/1.2 Anek,sans-serif;padding:17px 30px 11px;border-radius:14px;white-space:nowrap}#cap:empty{display:none}#cap i{font-style:normal;opacity:.38}
+</style></head><body><div id="grid"></div>
+<div class="scene" id="arch"><h1>How Dihadi really works</h1><svg class="lines" width="1920" height="1080" fill="none" stroke="#1a1512" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></svg></div>
+<div class="scene" id="live"><img id="page" src="../../data/pages/delhi_2024-10_p2.jpg"><svg class="lines" width="1920" height="1080" fill="none" stroke="#d8230f" stroke-width="6" stroke-linecap="round"><path id="ring"/></svg>
+<div class="panel" style="left:730px;top:60px;width:1120px;height:850px"><div class="bar"><span><b>Patram1.5-7B</b> &nbsp;reading the page, no GPU</span><span id="clock"></span></div><div style="position:absolute;left:30px;right:30px;top:96px;bottom:24px;overflow:hidden"><pre id="out" style="position:absolute;bottom:0"></pre></div></div></div>
+<div class="scene" id="term"><div class="panel" style="left:150px;top:90px;width:1620px;height:800px"><div class="bar"><span>Real output, from this repository</span></div><pre id="tt" style="padding:26px 34px;font-size:27px"></pre></div></div>
+<div class="scene" id="site"><div id="phone"><img></div><div id="side"><h1>The live site</h1><p>keshav-kr-agrawal.github.io/Dihadi</p><p style="margin-top:22px;color:#4d3f1e">No login. No app to install.<br>Works in six languages.</p></div></div>
+<div id="light"></div><div id="cap"></div><script type="module" src="inside.js"></script></body></html>
