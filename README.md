@@ -45,6 +45,7 @@ What this does not show:
 
 - **Patram wins on scans and poor copies.** On the 54 scanned blind-test pages that are not in Marathi, it read 99.6% of 1,160 figures, Docling 96.4%.
 - **Patram loses on Marathi.** It read 149 of 423 figures, Docling 364, often taking १ for ९. So Dihadi vouches for no rate on a new Marathi order.
+- **You can see this on Patram's own playground.** On 28 December 2026 we gave BharatGen's [playground](https://playground.bharatgen.com/vision/chat) (it needs a login) [page 2 of Delhi's October 2024 order](data/pages/delhi_2024-10_p2.jpg) and asked: "Extract all text from this page." It returned the same table as our saved output, with ₹21,927 for "Matriculate but not Graduate", as printed. The page's own sum, 21,813 + 104, gives ₹21,917. Patram reads what is printed; Dihadi checks whether it adds up. This is one page, tried once by hand.
 - **Reading first is not always best.** On clean public tables, Patram answered 71.6% straight from the picture and 64.8% from its own reading. Dihadi reads first because only then can code check the sums, compare orders and mark the cell.
 
 [Every test, with its limits](docs/results.md), is on a page of its own, and the [two-page write-up](docs/writeup.pdf) has the short version.
